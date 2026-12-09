@@ -23,6 +23,11 @@
 
 ## 工作记录
 
+### 2026-12-09 · claude · claude/gap-wording
+
+- **完成**：按负责人意见修正空白的表述。原来只说“动态图视觉 GNN 的转换未见”，把空白说窄了；改为两层：视觉数据上的 GNN 转换整体未见（固定图和动态图都没有），动态图是其中最难、方法要攻克的一类。固定图视觉 GNN（MobileViG、MobileViGv2、ST-GCN）从对照组升为贡献的一部分，新增 RQ0。同步改了 PROPOSAL、INNOVATION、README、AGENTS、任务 01，并记入 DECISIONS。
+- **注意**：团队未发表的超像素前作不作为先例写进论文。
+
 ### 2026-12-08 · claude · main（初始提交）
 
 - **完成**：

@@ -8,7 +8,7 @@
 
 ## 背景
 
-本仓库要做“动态图视觉 GNN（ViG、Pyramid ViG、DGCNN 等）的免训练 ANN→SNN 转换”，目标是顶会或顶刊。方案 v0.1 在 `docs/PROPOSAL.md`，创新点评估在 `docs/INNOVATION.md`，待定决策在 `docs/DISCUSSION.md`。
+本仓库要做“视觉图神经网络的免训练 ANN→SNN 转换”：已发表工作中未见视觉数据上的 GNN 转换（固定图和动态图都没有），其中每层按特征重新选邻居的动态图模型（ViG、Pyramid ViG、DGCNN 等）是重点攻克的难点。目标是顶会或顶刊。方案 v0.1 在 `docs/PROPOSAL.md`，创新点评估在 `docs/INNOVATION.md`，待定决策在 `docs/DISCUSSION.md`。
 
 方案建立在 gnn2gsnn 的文献树 v2 和你此前的文献核查之上。负责人要求：实施前和 Gemini 把方案（尤其是数据集与对比方法）沟通清楚。
 
