@@ -4,9 +4,11 @@
 
 ## 项目概述
 
-本项目研究**视觉图神经网络的免训练 ANN→SNN 转换**：第一次把现成的视觉 GNN 不改结构、不重训地转成低时间步脉冲网络，覆盖固定图（MobileViG、ST-GCN 等）和每层按特征重新选邻居的动态图（ViG、Pyramid ViG、DGCNN 等），重点攻克动态图。目标是顶会或顶刊。
+本项目研究**视觉图神经网络的免训练 ANN→SNN 转换**：已发表工作中未见视觉数据上的 GNN 转换。系列按“图怎么连”从易到难推进（`docs/ROADMAP.md`）。
 
-现阶段只有研究方案和讨论文档（`docs/`），还没有代码。
+**当前在做论文一**：固定拓扑 + 加权求和（A 类）的视觉 GNN，即 GCN、GIN、MoNet，数据是超像素图像分类（`docs/PROPOSAL.md`）。论文一是开创性工作，不预设具体期刊。
+
+现阶段只有方案和讨论文档（`docs/`），还没有代码。
 
 相关仓库：
 - 文献与讲解：[Casey-sketch-cyber/gnn2gsnn](https://github.com/Casey-sketch-cyber/gnn2gsnn)，其中文献树 v2 是本方案的依据；
@@ -28,9 +30,11 @@
 
 ## 目录结构
 
-- `docs/PROPOSAL.md`：研究方案，按版本升级。
-- `docs/INNOVATION.md`：创新点评估。
-- `docs/DISCUSSION.md`：待定决策与各方意见。
+- `docs/ROADMAP.md`：系列路线图（按拓扑 × 聚合方式拆成多篇论文）。
+- `docs/PROPOSAL.md`：当前论文（论文一）的方案，按版本升级。
+- `docs/INNOVATION.md`：论文一的创新点评估。
+- `docs/DISCUSSION.md`：论文一的待定决策与各方意见。
+- `docs/archive/`：已归档的方案（动态图方向 v0.1），当前不执行。
 - `docs/reviews/`：审阅意见，一个审阅者一个版本一个文件。
 - `docs/PROGRESS.md`、`docs/DECISIONS.md`、`docs/ARCHITECTURE.md`：进度、决策、结构。
 - `tasks/`：任务说明，每个任务一个文件。
@@ -73,4 +77,5 @@
 
 ## 当前注意事项
 
-- 方案处于 v0.1 讨论阶段；在负责人拍板 D1–D12、方案升到 v1.0 之前，不要开始写实验代码。
+- 论文一方案处于 v0.2 讨论阶段；在负责人拍板 `docs/DISCUSSION.md` 的 D1–D11、方案升到 v1.0 之前，不要开始写实验代码。
+- `docs/archive/` 里的动态图方案只作参考，不要按它干活。

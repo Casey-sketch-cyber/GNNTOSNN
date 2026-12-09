@@ -4,24 +4,33 @@
 
 ## 当前状态
 
-研究方案 v0.1 已写好，等 Gemini 审阅（任务 01）和负责人拍板 D1–D12。还没有代码。
+系列路线图与论文一方案 v0.2 已写好（固定拓扑 + A 类：GCN、GIN、MoNet，超像素图像分类）。等 Gemini 审阅（任务 01）和负责人拍板 D1–D11。还没有代码。
 
 ## 待办
 
-- [ ] Gemini：任务 01，审阅方案、核实 V1–V11、填写 `docs/DISCUSSION.md` 的意见。
-- [ ] 负责人：在 `docs/DISCUSSION.md` 里拍板 D1–D12。
-- [ ] 负责人：决定是否给 DCGS 作者发邮件，询问代码使用许可（仓库没有许可证）。
-- [ ] Claude：根据审阅意见和决定，出方案 v0.2 / v1.0；写阶段 0 的任务文件（交给 Codex）。
+- [ ] Gemini：任务 01，审阅论文一方案、核实 V1–V9、填写 `docs/DISCUSSION.md` 的意见。
+- [ ] 负责人：与 Gemini 讨论后，在 `docs/DISCUSSION.md` 里拍板 D1–D11。
+- [ ] Claude：根据审阅意见和决定，出方案 v1.0；写阶段 0 的任务文件（交给 Codex）。
 
 ## 已知问题
 
-- ViG 的 COCO 检测权重是否公开未核实，影响 D4。
-- 动态图上没有找到强的训练后量化基线，影响 D7。
-- ICCV 2027、NeurIPS 2027 官方截稿日期都未公布。
+- MNIST 75（SpikingGCN 用的）与 Benchmarking 的 MNIST 超像素构造不同，数字不可混比（V2）。
+- MoNet 在 Benchmarking Table 7 的精度尚未记录（V1）。
+- 直接训练的脉冲 GNN 在超像素数据上的结果目前只知道 SpikingGCN 一个（V3）。
 
 ---
 
 ## 工作记录
+
+### 2026-12-09 · claude · claude/paper1-proposal
+
+- **完成**：按负责人当天的讨论重组方案。
+  - 新增 `docs/ROADMAP.md`（系列：拓扑 T1–T4 × 聚合 A/B/C）；
+  - `docs/PROPOSAL.md` 改写为论文一方案 v0.2（固定拓扑 + A 类，GCN、GIN、MoNet；三个超像素数据集；四个价值维度；同结构直接训练对照）；
+  - 新写 `docs/INNOVATION.md`、`docs/DISCUSSION.md`（D1–D11）、任务 01；
+  - 旧的动态图方案移到 `docs/archive/dynamic-graph-v0.1/`；
+  - README、AGENTS、ARCHITECTURE、DECISIONS 同步更新。
+- **注意**：SpikingGCN（IJCAI 2022）在 MNIST 75 超像素上直接训练得到 94.50%（T=20），附录 A 断言转换不可行，是论文一要正面回应的对象（数字来自 gnn2gsnn `literature/02-spiking-gnn.md`）。
 
 ### 2026-12-09 · claude · claude/gap-wording
 

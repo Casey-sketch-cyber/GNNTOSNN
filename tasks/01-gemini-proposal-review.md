@@ -1,77 +1,77 @@
-# 任务 01：审阅研究方案 v0.1，核实事实，参与决策讨论
+# 任务 01：审阅论文一方案 v0.2，核实事实，参与决策讨论
 
 - 执行：Gemini
 - 分支：`gemini/proposal-review`
 - 依赖：无
 - 审查：Claude（按 ai-workflow 的 pr-review 流程）
-- 预计交付：一个 PR
+- 交付：一个 PR
 
 ## 背景
 
-本仓库要做“视觉图神经网络的免训练 ANN→SNN 转换”：已发表工作中未见视觉数据上的 GNN 转换（固定图和动态图都没有），其中每层按特征重新选邻居的动态图模型（ViG、Pyramid ViG、DGCNN 等）是重点攻克的难点。目标是顶会或顶刊。方案 v0.1 在 `docs/PROPOSAL.md`，创新点评估在 `docs/INNOVATION.md`，待定决策在 `docs/DISCUSSION.md`。
+本仓库研究视觉图神经网络的免训练 ANN→SNN 转换。已发表工作中，未见视觉数据上的 GNN 转换。
 
-方案建立在 gnn2gsnn 的文献树 v2 和你此前的文献核查之上。负责人要求：实施前和 Gemini 把方案（尤其是数据集与对比方法）沟通清楚。
+负责人 2026-12-09 定下：
+- 系列按“图怎么连”从易到难推进（`docs/ROADMAP.md`）；
+- 论文一只做“固定拓扑 + 加权求和”这一类：GCN、GIN、MoNet，数据是超像素图像分类；
+- 定位是开创性工作，价值首先在“第一个做、并把做法立起来”。
+
+方案在 `docs/PROPOSAL.md`（v0.2），创新点评估在 `docs/INNOVATION.md`，待定决策在 `docs/DISCUSSION.md`。旧的动态图方案已归档，不在本任务范围内。
 
 ## 要做的事
 
-### 第 1 部分：核实（每条写结论 + 证据 + 核对深度）
+### 第 1 部分：核实
 
-把结果写进 `docs/reviews/gemini-review-v0.1.md` 的“核实”一节。
+把结果写进 `docs/reviews/gemini-review-paper1-v0.2.md` 的“核实”一节。每条写明结论、证据（链接、表号、代码文件与行号）和核对深度。
 
 | 编号 | 要核实的事 | 怎么查（建议） |
 | --- | --- | --- |
-| V1 | ViG / Pyramid ViG 官方是否发布 COCO 检测或实例分割的代码与权重 | `huawei-noah/Efficient-AI-Backbones` 的 `vig_pytorch` 目录与 releases；ViG 论文 Table 10 |
-| V2 | HD-GCN 哪个分支每层按特征重算 kNN；官方权重对应哪些模态和数据集；ST-GCN 权重能否下载 | HD-GCN 官方仓库源码（S-EdgeConv 实现）与 README |
-| V3 | GreedyViG 的 UTRL 许可是否允许在论文里报告用其权重转换的结果（只评测、不分发代码） | 许可全文 |
-| V4 | 有没有针对 ViG、DGCNN 或点云动态图的强训练后量化方法，代码是否公开；BRECQ / QDrop 的官方代码能否直接用于 ViG（卷积 + BN + GELU） | 检索 2023–2026；读代码 |
-| V5 | 2026-11-16 之后有无新的视觉 GNN 转换或脉冲化工作 | 对 ViG、Pyramid ViG、DGCNN、MobileViG、GreedyViG、HD-GCN 做被引排查（Semantic Scholar / Google Scholar），关键词 spik*、SNN、neuromorphic、conversion |
-| V6 | 直接训练的脉冲网络截至 2026-12 的最好数字：ImageNet、ModelNet40、ScanObjectNN、NTU-60 / 120（精度、T、参数量） | 各论文原表，注明表号 |
-| V7 | NeurIPS 2027、ICCV 2027 官方截稿日期（官方未公布就写“未公布”，不要用第三方推算的日期） | 官网 |
-| V8 | ClusterViG（arXiv 2501.10640）及 2025 年后其他动态图视觉骨干的权重、许可、是否每层按特征建图 | 论文与仓库 |
-| V9 | AnTao97/dgcnn.pytorch 的 ModelNet40 权重是否就是 k=20、1024 点；有无 ScanObjectNN 权重的其他可信来源 | README 与权重文件 |
-| V10 | PROPOSAL §6.2 表里每个方法的发表处、代码链接、许可证是否正确 | 逐条打开 |
-| V11 | yanx27/Pointnet_Pointnet2_pytorch 预训练 PointNet++ 是否为原版 MaxPool、精度多少 | 仓库 README 与 `log/` |
+| V1 | Benchmarking GNNs 中 GCN、GIN、MoNet 在 MNIST、CIFAR10 超像素上的确切设置（层数、隐藏维、BN、残差、读出、是否用边权、MoNet 伪坐标、位置编码、数据划分、节点特征），以及 MoNet 在 Table 7 的精度；有没有 GraphSAGE 求平均版的现成配置 | 论文 Table 7 与附录；`graphdeeplearning/benchmarking-gnns` 的 `configs/` 和 `layers/` 源码 |
+| V2 | MNIST 75 超像素数据集的来源与构造（MoNet 原论文、PyG 的 `MNISTSuperpixels`），与 Benchmarking 版本的区别；MoNet、SplineCNN、SpikingGCN 在其上的数字与 T | MoNet（CVPR 2017）、SplineCNN（CVPR 2018）、SpikingGCN（IJCAI 2022）Table 5 |
+| V3 | 所有直接训练的脉冲 GNN 在超像素图像数据集上的结果：精度、T、训练设置、训练成本（若有）、代码 | 从 SpikingGCN 的被引列表与 gnn2gsnn 的 `literature/02-spiking-gnn.md` 出发 |
+| V4 | One-Spike SNN（IEEE TETC 2025）的代码是否公开；方法细节能否直接用于 GCN、GIN、MoNet | 论文 Section IV-C；作者主页 |
+| V5 | 可改到图上的免训练 ANN→SNN 转换方法：有无代码、什么许可（含 SNN Calibration、FTBC、Adaptive Calibration 等，以及 2025–2026 年的新方法） | 各论文与仓库 |
+| V6 | 2026-11-16 之后有无视觉 GNN 转换的新工作（尤其超像素图） | 对 SpikingGCN、One-Spike、Benchmarking GNNs 做被引排查 |
+| V7 | 能耗常数：Horowitz（ISSCC 2014）表中 FP32、INT8 的加法与乘加数值；SNN 论文的常用计数口径 | 原文表格 |
+| V8 | LRGB 的 PascalVOC-SP、COCO-SP：构造、规模、任务、GCN 基线、许可 | LRGB 论文（NeurIPS 2022 Datasets and Benchmarks）与仓库 |
+| V9 | Degree-Quant（ICLR 2021）是否在 MNIST、CIFAR10 超像素上评测了 GCN、GIN；关于高入度节点的结论与数字 | 论文正文与表格 |
 
 ### 第 2 部分：审阅方案
 
 逐节读 `docs/PROPOSAL.md`，把问题写进审阅文件的“审阅意见”一节。每条写明：哪一节、问题是什么、建议怎么改、依据。重点看：
 
-1. **数据集与教师**（§5）：有没有更有代表性的动态图视觉模型被漏掉；优先级是否合理；有没有许可或权重问题。
-2. **对比方法**（§6）：有没有该比却没列的方法，尤其是 2025–2026 年的免训练转换方法；公平性协议有没有漏洞。
-3. **§2 的推导与 §4 的方法候选**：有没有事实错误；有没有已发表的工作已经做了 M1–M4 中的某一个。
-4. **§8 的判据**：阈值是否合理；有没有更好的判据。
-5. **§10 的风险**：有没有漏掉的风险。
+1. **数据集**（§5）：选择是否合理；有没有更合适、同一类的超像素或图像图数据集。
+2. **价值与对比**（§6、§7）：四个价值维度是否完整；对比对象有没有漏掉；比法是否公平。
+3. **研究问题与方法候选**（§8、§9）：有没有已发表工作已经解决了其中某一项。
+4. **判据与风险**（§10、§12）：阈值是否合理；有没有漏掉的风险。
 
-**不要直接改 `docs/PROPOSAL.md`**，问题都写进你的审阅文件。Claude 会据此出 v0.2。
+**不要直接改 `docs/PROPOSAL.md`**，问题都写进你的审阅文件。Claude 会据此出下一版。
 
 ### 第 3 部分：参与决策讨论
 
-在 `docs/DISCUSSION.md` 里，每个决策（D1–D12）的“Gemini 意见”一栏写下你的意见：
-- 同意、反对或补充，加理由与证据；
-- 你认为漏掉的决策，按 D13 起编号加在文末；
+- 在 `docs/DISCUSSION.md` 里，给每个决策（D1–D11）的“Gemini 意见”一栏写下同意、反对或补充，附理由与证据；
+- 你认为漏掉的决策，按 D12 起编号加在文末；
 - “决定”一栏留空，由负责人填。
 
 ### 第 4 部分（可选）：Notion 通俗版
 
-在 Notion 上建一页“研究方案通俗版”，用负责人能看懂的话讲清楚四件事：
-- 要做什么；
-- 为什么难（配图：kNN 翻转、max 高估）；
-- 和谁比；
-- 怎么判断成败。
+在 Notion 上建一页“论文一方案通俗版”，用负责人能看懂的话讲清楚：
+- 什么是固定拓扑、什么是加权求和；
+- 转换的价值是什么；
+- 和谁比、怎么判断成败。
 
-导出的 Markdown 放 `notion/proposal-explained.md`。
+导出的 Markdown 放 `notion/paper1-explained.md`。
 
 ## 交付物
 
-- `docs/reviews/gemini-review-v0.1.md`：核实 + 审阅意见。
+- `docs/reviews/gemini-review-paper1-v0.2.md`：核实 + 审阅意见。
 - `docs/DISCUSSION.md`：填好“Gemini 意见”。
-- （可选）`notion/proposal-explained.md`。
+- （可选）`notion/paper1-explained.md`。
 - `docs/PROGRESS.md`：追加工作记录。
 
 ## 验收标准
 
-- V1–V11 每条都有结论；查不到的写“未找到”，并附查过的地方。
+- V1–V9 每条都有结论；查不到的写“未找到”，并附查过的地方。
 - 每个事实都有可打开的出处；数字注明表号或节号。
-- D1–D12 每条都有意见和理由。
-- 没有改动 `docs/PROPOSAL.md`、`docs/INNOVATION.md`。
+- D1–D11 每条都有意见和理由。
+- 没有改动 `docs/PROPOSAL.md`、`docs/INNOVATION.md`、`docs/ROADMAP.md`。
 - 遵守 `AGENTS.md` 的内容规范：不编造；区分事实、判断、未知；不复制论文原文。
