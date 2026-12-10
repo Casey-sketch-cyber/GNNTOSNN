@@ -4,23 +4,37 @@
 
 ## 当前状态
 
-系列路线图与论文一方案 v0.2 已写好（固定拓扑 + A 类：GCN、GIN、MoNet，超像素图像分类）。等 Gemini 审阅（任务 01）和负责人拍板 D1–D11。还没有代码。
+系列路线图与论文一方案 v0.2 已写好（固定拓扑 + A 类：GCN、GIN、MoNet，超像素图像分类）。Gemini 已在分支 `gemini/proposal-review` 完成任务 01（V1–V9 一手核实、v0.2 逐节审阅、`docs/DISCUSSION.md` D1–D11 意见与 D12–D14 增补、Notion 通俗版），待 Claude 审查 PR 及负责人拍板 D1–D14 后升级方案 v1.0。还没有代码。
 
 ## 待办
 
-- [ ] Gemini：任务 01，审阅论文一方案、核实 V1–V9、填写 `docs/DISCUSSION.md` 的意见。
-- [ ] 负责人：与 Gemini 讨论后，在 `docs/DISCUSSION.md` 里拍板 D1–D11。
+- [x] Gemini：任务 01，审阅论文一方案、核实 V1–V9、填写 `docs/DISCUSSION.md` 的意见（PR 待审查）。
+- [ ] Claude：审查 `gemini/proposal-review` PR，并结合审阅报告补充 `docs/DISCUSSION.md` 中 D12–D14 的建议。
+- [ ] 负责人：与 Gemini/Claude 讨论后，在 `docs/DISCUSSION.md` 里拍板 D1–D14。
 - [ ] Claude：根据审阅意见和决定，出方案 v1.0；写阶段 0 的任务文件（交给 Codex）。
 
 ## 已知问题
 
-- MNIST 75（SpikingGCN 用的）与 Benchmarking 的 MNIST 超像素构造不同，数字不可混比（V2）。
-- MoNet 在 Benchmarking Table 7 的精度尚未记录（V1）。
-- 直接训练的脉冲 GNN 在超像素数据上的结果目前只知道 SpikingGCN 一个（V3）。
+- MNIST 75（SpikingGCN 用的）与 Benchmarking 的 MNIST 超像素构造不同，数字不可混比（V2 已核实）；且 SpikingGCN `94.50%` 位于 Table 6（非 Table 5），其开源 notebook 仅加载预提取的 64 维 SplineCNN 嵌入。
+- `benchmarking-gnns` 中 GCN、GIN、MoNet 的首层均无 ReLU，且全部采用 ReLU 后残差（MoNet 另含残差后置 bias），存在跨层有符号负激活，阶段 0 前必须通过 D12 定下脉冲化协议（V1 已核实）。
+- Benchmarking Table 7 中图盲 MLP（`95.340% / 56.340%`）高于 GCN 与 MoNet（`90.805% / 54.655%`），建议结合 D14（`MoNet-Geo`）与 D2（提前纳入 `PascalVOC-SP`）应对审稿质疑（V1/V8 已核实）。
+- V5 核查的多数 2023–2026 免训练转换仓库均无开源 LICENSE，代码阶段须按论文公式洁净重实现，不可直接复用无许可代码。
 
 ---
 
 ## 工作记录
+
+### 2026-12-09 · gemini · gemini/proposal-review
+
+- **完成**：独立完成任务 01（不参考其他 AI 分支/PR，全部通过一手 PDF、官方仓库源码、OpenAlex/arXiv/GitHub API 核实）：
+  - 新建 `docs/reviews/gemini-review-paper1-v0.2.md`：完成 V1–V9 逐项核实（注明出处、表号/节号、代码文件行号及核对深度），并对 `docs/PROPOSAL.md` v0.2 提出 6 大类审阅意见与 v1.0 修订优先级清单；
+  - 更新 `docs/DISCUSSION.md`：独立填写 D1–D11 的“Gemini 意见”，新增 D12（有符号激活与 ReLU 后残差脉冲协议）、D13（统一 PyG 框架选型）、D14（`MoNet-Geo` 几何伪坐标变体），保留全部“决定”栏为空；
+  - 完成可选第 4 部分：在 Notion 创建私密草稿页“[论文一方案通俗版](https://app.notion.com/p/4320e3342e6f81739722c717f471e338?pvs=204)”，并导出同步 Markdown 至 `notion/paper1-explained.md`。
+- **未完成**：无（等待 Claude 审查 PR 与负责人拍板 D1–D14）。
+- **注意 / 坑**：
+  - **V1 源码暗礁**：`benchmarking-gnns` 超像素图是**有向 $k=8$ 近邻图**（出度恒 8、入度可变含 0），GCN 无自环（`self_loop=False`，与 PyG `GCNConv` 默认不同），三模型均有无 ReLU 首层 + ReLU 后残差 +（MoNet）后置 bias；Table 7 中 MoNet 为 `90.805 ± 0.032%`（MNIST）/ `54.655 ± 0.518%`（CIFAR10），MNIST 极小方差使原 G0 判据过脆；GraphSAGE 无 `mean` 配置且源码每层强制执行非线性 L2 归一化（`graphsage_layer.py` L197），不宜纳入论文一。
+  - **V2/V3 文献纠偏**：SpikingGCN `94.50% (T=20)` 出自 **Table 6**（Table 5 为规则网格 MNIST `99.35%`）；新检出 3 篇超像素直接训练脉冲 GNN（Yin et al. ASPAI 2023 / `arXiv:2403.17040`、Xu et al. `arXiv:2407.20508`、CSGO `arXiv:2404.01897v3`），但 4 篇均未报告超像素训练耗时与显存，且 PascalVOC-SP / COCO-SP 上仍为 0 篇。
+  - **V4/V5/V6/V9**：One-Spike SNN（IEEE TETC Vol. 13 No. 1, 2025, DOI `10.1109/TETC.2024.3386893`）无公开代码且方法含 `XW->A` 负截断与 `w>=10` 等待延迟；截至 2026-12-09 视觉 GNN 免训练转换仍属空白；Degree-Quant（ICLR 2021）已测 Benchmarking 超像素并发现其入度呈窄高斯而非重尾；TopGQ（DAC 2026）已在 GNN PTQ 中将按度缩放吸收进 $\tilde{A}$，论文一须显式引用并区分 SNN 时间步动态误差。
 
 ### 2026-12-09 · claude · claude/paper1-proposal
 
