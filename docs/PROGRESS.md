@@ -24,6 +24,14 @@
 
 ## 工作记录
 
+### 2026-12-09 · gemini · gemini/ann2snn-value-survey
+
+- **完成**：应负责人要求完成 2015–2026 年 24 篇代表性 ANN→SNN 转换与硬件能效评述论文的深度调研（其中 22 篇下载一手 PDF 精读），并将调研结果及与负责人关于“转换 SNN 相对原 ANN 本质价值”的讨论共识整理入库：
+  - 新增 `docs/research/ann2snn-value-framing-survey.md`：沉淀“两层价值逻辑”顶层共识（第一层 SNN vs ANN 聚焦省能耗与神经形态部署前提，第二层 转换 vs 直接训练 打透免训练/高精度/多 $T$ 摊销优势）、十年四阶段演化、八大价值叙事柱、六大审稿人杀招与防线、五类首页图表范式、对 `docs/PROPOSAL.md` §6 的 6 条映射建议及 24 篇速查矩阵；
+  - 在 `docs/DISCUSSION.md` 的 D6“Gemini 意见”下补充两层价值逻辑与文献指引（保持全部“决定”栏为空、未动 Claude 原文）。
+- **依赖**：本分支基于尚未合并的 `gemini/proposal-review`（PR #1）创建。
+- **未完成**：待 Claude 审查 PR #1 与本 PR，以及负责人拍板 `docs/DISCUSSION.md` D1–D14 后升级方案 v1.0。
+
 ### 2026-12-09 · gemini · gemini/proposal-review
 
 - **完成**：独立完成任务 01（不参考其他 AI 分支/PR，全部通过一手 PDF、官方仓库源码、OpenAlex/arXiv/GitHub API 核实）：

@@ -109,6 +109,7 @@
     3. **同位宽公平对照：INT8 权重转换 SNN**（如 One-Spike Table VI，INT8 累加 `0.03 pJ` / INT32 累加 `0.10 pJ`） vs INT8 QNN（`0.23 / 0.30 pJ`），展示真实算术盈亏点（每突触总脉冲数需 $< 3.0$，与 Yan 等 IEEE TCAD 2026 接轨）。
   - **GNN 专属算子拆解计费**：① 静态首层 `embedding_h` 按 **1 次 MAC** 计费（不乘 $T$）；② 节点线性变换 $SW$ 按事件驱动 AC；③ 边加权聚合须区分模型——GIN 边权为 1 为纯 AC；Benchmarking 有向 8-NN 上的 GCN 出度恒 8 可折入 $W$、目标入度 $d_{\text{in}}^{-1/2}$ 可折入节点阈值 $\theta_i$，亦可纯 AC；而 MoNet 含 $K=3$ 连续高斯边权 $g_k(u_{ij})$，若放在 $SW_k$ 之后须按 $|E|\cdot K \cdot d$ 次 **MAC** 如实计费！
   - **访存定量讨论**：结合 Horowitz Fig. 1.1.9（8KB SRAM 64b = `10 pJ`，DRAM = `1.3–2.6 nJ`）及 Yan 等（2026）/ Bhattacharjee 等（2024），报告每图膜电位 SRAM 读写与图邻接表间接访存量。
+  - **2026-12-09 补充（24 篇 ANN→SNN 价值调研与负责人讨论共识，详见证据 [`docs/research/ann2snn-value-framing-survey.md`](research/ann2snn-value-framing-survey.md)）**：必须将价值主张明确拆成**两层逻辑**避免混谈——① **第一层（转换 SNN vs 原 ANN）**：终极北极星就是**低功耗/事件驱动硬件部署潜力**（精准规避 Davidson & Furber 2021 与 Lemaire 2022/2023 指出的高脉冲率访存反噬，强调低 $T$ + 高稀疏 + 同位宽 INT8 权重参照 + 同精度 `SOP90/95` + 未来迈向事件图流的路线图地基）；② **第二层（转换 SNN vs 直接训练 SNN）**：在“需要低功耗 SNN”的大前提下，主打**零架构改动即插即用、近无损精度天花板、分钟级免训练获取成本、以及一次转换弹性覆盖多 $T$ 的成本摊销曲线**（参考 AdaFire AAAI 2025 Table 1、SpikeZIP-TF ICML 2024 Table 7、Inference-Scale CVPR 2025 Table S5）。
 - **决定**：
 
 ## D7 时间步网格与主报告值
