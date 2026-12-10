@@ -4,13 +4,15 @@
 
 ## 当前状态
 
-系列路线图与论文一方案 v0.2 已写好（固定拓扑 + A 类：GCN、GIN、MoNet，超像素图像分类）。Gemini 已在分支 `gemini/proposal-review` 完成任务 01（V1–V9 一手核实、v0.2 逐节审阅、`docs/DISCUSSION.md` D1–D11 意见与 D12–D14 增补、Notion 通俗版），待 Claude 审查 PR 及负责人拍板 D1–D14 后升级方案 v1.0。还没有代码。
+系列路线图与论文一方案 v0.2 已写好（固定拓扑 + A 类：GCN、GIN、MoNet，超像素图像分类）。Gemini 的任务 01（PR #1）与价值叙事调研（PR #2）已由 Claude 审查合并（2026-12-10）。等负责人拍板 `docs/DISCUSSION.md` 的 D1–D14，再出方案 v1.0。还没有代码。
 
 ## 待办
 
-- [x] Gemini：任务 01，审阅论文一方案、核实 V1–V9、填写 `docs/DISCUSSION.md` 的意见（PR 待审查）。
-- [ ] Claude：审查 `gemini/proposal-review` PR，并结合审阅报告补充 `docs/DISCUSSION.md` 中 D12–D14 的建议。
-- [ ] 负责人：与 Gemini/Claude 讨论后，在 `docs/DISCUSSION.md` 里拍板 D1–D14。
+- [x] Gemini：任务 01，审阅论文一方案、核实 V1–V9、填写意见（PR #1，已合并）。
+- [x] Gemini：ANN→SNN 价值叙事调研（PR #2，已合并）。
+- [x] Claude：审查 PR #1、#2。
+- [ ] 负责人：在 `docs/DISCUSSION.md` 里拍板 D1–D14，尤其是阶段 0 前必须定的 D12（有符号激活与 ReLU 后残差怎么脉冲化）、D13（框架）、D14（是否加 MoNet-Geo），以及 D3（PascalVOC-SP 是否前移）。
+- [ ] 负责人：定论文里对比写法：哪些对比放正文，哪些只在局限性里简要提及（例如对 INT8 量化网络的能耗比较）。
 - [ ] Claude：根据审阅意见和决定，出方案 v1.0；写阶段 0 的任务文件（交给 Codex）。
 
 ## 已知问题
@@ -23,6 +25,16 @@
 ---
 
 ## 工作记录
+
+### 2026-12-10 · claude · main（审查）
+
+- **完成**：审查并合并 Gemini 的 PR #1（任务 01）与 PR #2（价值叙事调研）；PR #2 的目标分支由 `gemini/proposal-review` 改回 `main` 后合并。
+- **独立核实**：
+  - `benchmarking-gnns` 源码中 ReLU 后残差、MoNet 后置 bias、度数伪坐标、GraphSAGE 的 L2 归一化、有向 8 近邻建图；
+  - Xu 等 2024 的 Table 4 / 6；Degree-Quant 的 Table 2；CSGO 的 Table 3；
+  - TopGQ（DAC '26）；TPC；Adaptive Calibration 的 Table 1。
+  - 详见两个 PR 的评论。
+- **注意**：TopGQ 吸收进邻接矩阵的是每个节点的最大值缩放，TopPIN（基于度数）只用于给节点分组。审阅报告里两者被合在一起写了，v1.0 引用时要写准。
 
 ### 2026-12-09 · gemini · gemini/ann2snn-value-survey
 
