@@ -4,13 +4,14 @@
 
 ## 当前状态
 
-系列路线图与论文一方案 v0.2 已写好（固定拓扑 + A 类：GCN、GIN、MoNet，超像素图像分类）。Gemini 的任务 01（PR #1）与价值叙事调研（PR #2）已由 Claude 审查合并（2026-12-10）。等负责人拍板 `docs/DISCUSSION.md` 的 D1–D14，再出方案 v1.0。还没有代码。
+系列路线图与论文一方案 v0.2 已写好（固定拓扑 + A 类：GCN、GIN、MoNet，超像素图像分类）。Gemini 的任务 01（PR #1）与价值叙事调研（PR #2）已由 Claude 审查合并（2026-12-10）。Claude 已补齐 D12–D14 的建议，并对 D3、D7、D8、D9 写了第二轮回应（2026-12-11）。等负责人拍板 `docs/DISCUSSION.md` 的 D1–D14，再出方案 v1.0。还没有代码。
 
 ## 待办
 
 - [x] Gemini：任务 01，审阅论文一方案、核实 V1–V9、填写意见（PR #1，已合并）。
 - [x] Gemini：ANN→SNN 价值叙事调研（PR #2，已合并）。
 - [x] Claude：审查 PR #1、#2。
+- [x] Claude：补齐 D12–D14 的建议，对 D3、D7、D8、D9 写第二轮回应（2026-12-11，分支 `claude/d12-d14-suggestions`）。
 - [ ] 负责人：在 `docs/DISCUSSION.md` 里拍板 D1–D14，尤其是阶段 0 前必须定的 D12（有符号激活与 ReLU 后残差怎么脉冲化）、D13（框架）、D14（是否加 MoNet-Geo），以及 D3（PascalVOC-SP 是否前移）。
 - [ ] 负责人：定论文里对比写法：哪些对比放正文，哪些只在局限性里简要提及（例如对 INT8 量化网络的能耗比较）。
 - [ ] Claude：根据审阅意见和决定，出方案 v1.0；写阶段 0 的任务文件（交给 Codex）。
@@ -25,6 +26,16 @@
 ---
 
 ## 工作记录
+
+### 2026-12-11 · claude · claude/d12-d14-suggestions
+
+- **完成**：补齐 12-10 审查时漏掉的待办：给 `docs/DISCUSSION.md` 的 D12–D14 写 Claude 建议，并对 D3、D7、D8、D9 写第二轮回应。“决定”栏全部未动。
+- **独立核实**（2026-12-11，读 GitHub 源码与原文）：
+  - `benchmarking-gnns` 三个教师中会出现负值的量只有三种：`embedding_h` 的输出、MoNet 残差后的 `bias`、最后的分类得分。据此建议 D12 采用静态—动态拆分，全程只用 `{0,1}` 单极性神经元；
+  - 仓库用的是 DGL 0.6.1，不是 0.4/0.5；
+  - DGL `GraphConv` 的 `norm='both'`：源节点按出度、目标节点按入度归一化；PyG `gcn_norm` 两端都按入度。所以有向 8 近邻图上的 GCN 不能直接用 PyG 的 `GCNConv`；
+  - Monti 等 CVPR 2017 §5.1 / Table 2：超像素实验用极坐标伪坐标、25 个核、Graclus 池化，75 个超像素的 MNIST 上为 91.11%。所以“MoNet-Geo 忠实于原论文”和“可望显著超越 MLP”两种说法都不成立。
+- **未核实**：PyG `GNNBenchmarkDataset` 是否保留有向边；LRGB 在 PascalVOC-SP 上的模型配置与 F1 数值。
 
 ### 2026-12-10 · claude · main（审查）
 
