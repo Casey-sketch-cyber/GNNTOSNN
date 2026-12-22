@@ -71,7 +71,7 @@ def epoch_pass(model, loader, cfg, device, optimizer=None) -> dict:
             losses += loss.detach()
             indices = cfg.classes * y + logits.detach().argmax(dim=-1)
             confusion.scatter_add_(0, indices, torch.ones_like(indices))
-    # 两个原作的标准档调度按批次平均损失。item() 在计时结束前同步 CUDA。
+    # Benchmarking 的调度器使用批次损失的算术平均值。item() 在计时结束前同步 CUDA。
     mean_loss = losses.item() / len(loader)
     if not math.isfinite(mean_loss):
         raise FloatingPointError("训练或评估出现非有限损失")

@@ -133,14 +133,58 @@ def test_node_weighting_and_global_f1():
     assert score(matrix, False) == 75
 
 
-def test_timing_prototype_backward_and_reset():
-    teacher = make_model("mnist-sp", "gcn")
+@pytest.mark.parametrize("name", ["gcn", "gin", "monet", "gcn_plus", "gin_plus"])
+def test_timing_prototype_backward_and_reset(name):
+    teacher = make_model("mnist-sp", name)
     model = TimingPrototype(teacher)
     batch = small_batch("mnist-sp", torch.float32)
+    torch.manual_seed(42)
     first = model(batch)
     first.square().sum().backward()
     assert any(isinstance(m, torch.nn.ReLU) for m in teacher.modules())
     assert not any(isinstance(m, torch.nn.ReLU) for m in model.modules())
     assert torch.isfinite(model.model.embed.weight.grad).all()
     assert model.model.embed.weight.grad.abs().sum() > 0
+    torch.manual_seed(42)
     torch.testing.assert_close(first, model(batch))
+
+
+@pytest.mark.parametrize("collision", [True, False])
+def test_conflicting_or_interrupted_test_never_replayed(tmp_path, monkeypatch, collision):
+    graphs = toy_data()
+    result = tmp_path / "reports/mnist-sp/mlp/seed41.json"
+    marker = result.with_suffix(".test-started.tmp")
+    tested = []
+
+    def load(_, dataset, split):
+        if split == "test" and collision:
+            # 模拟另一个进程在本进程训练期间完成了相同设置。
+            result.write_text("{}", encoding="utf-8")
+        return graphs[:4]
+
+    def run(model, loader, cfg, device, optimizer=None):
+        if marker.exists():
+            tested.append(True)
+            raise InterruptedError("模拟评估被中断")
+        return {"loss": 1.0, "score": 10.0, "seconds": 0.01}
+
+    monkeypatch.setattr(train, "load_split", load)
+    monkeypatch.setattr(train, "epoch_pass", run)
+    monkeypatch.setattr(train, "should_stop", lambda *args: True)
+    args = dict(
+        config_path=ROOT / "configs/mnist-sp/mlp.json",
+        data=tmp_path,
+        seed=41,
+        device=torch.device("cpu"),
+        full=True,
+        results=tmp_path / "reports",
+        output=tmp_path / "job",
+    )
+    with pytest.raises(FileExistsError if collision else InterruptedError):
+        train.fit(**args)
+    assert marker.exists() == (not collision)
+    with pytest.raises(FileExistsError):
+        train.fit(**args, resume=True)
+    assert len(tested) == (0 if collision else 1)
+    if collision:
+        assert result.read_text(encoding="utf-8") == "{}"

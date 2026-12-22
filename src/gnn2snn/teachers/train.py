@@ -33,10 +33,14 @@ def datasets(root: Path, cfg: Config, full: bool):
 
 
 def identity(config_path, cfg, seed, device, full):
+    path = config_path.resolve()
+    repo = Path.cwd().resolve()
     return {
         "mode": "full" if full else "smoke",
         "commit": revision(),
-        "config_path": f"configs/{cfg.dataset}/{cfg.model}.json",
+        "config_path": path.relative_to(repo).as_posix()
+        if path.is_relative_to(repo)
+        else path.name,
         "config_sha256": sha256(config_path),
         "config": asdict(cfg),
         "batch_size": cfg.batch_size,
@@ -178,6 +182,10 @@ def fit(
         model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
         test_loader = DataLoader(load_split(data, cfg.dataset, "test"), **kwargs)
         marker.touch(exist_ok=False)
+        # 另一个进程可能已在本次训练期间结束评估并释放标记。
+        if result.exists():
+            marker.unlink()
+            raise FileExistsError(f"已有测试结果，拒绝再次评估 {key}")
         test = epoch_pass(model, test_loader, cfg, device)
         report.update(test_score=test["score"], test_loss=test["loss"])
     tmp = result.with_suffix(".json.tmp")
