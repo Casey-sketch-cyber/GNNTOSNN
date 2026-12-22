@@ -120,6 +120,20 @@ lab-run 0 python scripts/timing.py --data "$GNN2SNN_DATA"
 python -m gnn2snn.stage0
 ```
 
+## 核验选中的教师与重算预算
+
+核验在服务器运行。保留原训练副本不动，使用含下列工具的独立分析副本，激活同一环境并将 `PYTHONPATH` 指向分析副本的 `src`。下例中 `TRAIN` 指向训练副本根目录，`OUT` 与训练时相同，`TRAIN_COMMIT` 取开跑前记录的完整提交号。本轮为 `0c695b57189e743a52334c3b32369fbbf9796e5e`。
+
+```bash
+python tests/verify_trained.py --output "$OUT" --commit "$TRAIN_COMMIT" \
+  --results "$TRAIN/results/stage0/teachers" --report "$OUT/trained_checks.json"
+python scripts/budget.py --root "$TRAIN/results/stage0"
+```
+
+- 核对 64 份记录的提交号、配置、数据哈希、种子、参数量、训练轮次、选轮依据、断点和权重。检查 SHA-256 后还要严格加载模型，逐张量与断点的选中权重比对。不读数据集，也不重新评分。
+- 不带 `--report` 时只做一致性核验。指定新的 JSON 路径后，另按 D12 用选中的教师在[固定合成小图](../tests/reference/fixed.py)上复查拆分与长时间步误差。记录实际数值，和 U6、U7 的单测结果分开报告。这不能用于判断真实图上的转换掉点。
+- 预算按方案 §8、§13.1 计算。教师用独占训练均时乘各自实际轮数。直接训练沿用对应教师的平均轮数，T=4 用原型均时，T=8 暂估两倍。三种建图共 12 次，暂用两套 SP 的 GIN 平均耗时。转换与评测沿用原预算上限。结果是净训练成本估算，不能把共卡进程的墙钟时间相加当作 GPU 小时。
+
 ## 参考实现与核对深度
 
 查阅了 [Benchmarking GNNs 的超像素网络与配置](https://github.com/graphdeeplearning/benchmarking-gnns/tree/b6c407712fa576e9699555e1e035d1e327ccae6c/nets/superpixels_graph_classification)、[GNNPlus 的层](https://github.com/LUOyk1999/GNNPlus/tree/0e02ad9acc2f1e54b5ad71c051bf5dfb1fcb4f28/GNNPlus/layer)、对应训练脚本和配置。许可见[第三方说明](THIRD_PARTY.md)。公开精度与判断标准沿用任务文件，此处未重新审阅论文全文。

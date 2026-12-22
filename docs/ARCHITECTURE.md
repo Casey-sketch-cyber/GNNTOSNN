@@ -48,8 +48,8 @@ src/gnn2snn/
 └── direct_train/  # SpikingJelly T=4 计时原型
 configs/           # 每个数据集、网络一个 JSON，公共配方在 src/gnn2snn/config.py
 requirements/      # Linux CUDA、Windows CPU、独立 DGL 参考环境锁定文件
-scripts/           # prepare.py、train.py、smoke.py、teachers.py（队列）、timing.py（独占计时）
-tests/             # 单元测试和参考数据（存 JSON）
+scripts/           # prepare.py、train.py、smoke.py、teachers.py（队列）、timing.py（独占计时）、budget.py（预算）
+tests/             # 单元测试、参考数据和 verify_trained.py（服务器权重与固定小图复查）
 results/           # 每次运行一个 JSON（含提交号、配置、种子、权重哈希）
 ```
 
