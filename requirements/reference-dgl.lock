@@ -1,0 +1,15 @@
+# Python 3.8 / Windows x86-64。只用于生成测试参考值。
+certifi==2026.11.20
+charset-normalizer==3.5.3
+colorama==0.4.6
+dgl==0.6.1
+future==1.0.0
+idna==3.15
+networkx==2.8.8
+numpy==1.23.5
+requests==2.32.4
+scipy==1.10.1
+six==1.17.0
+torch==1.6.0+cpu
+tqdm==4.70.1
+urllib3==2.2.3

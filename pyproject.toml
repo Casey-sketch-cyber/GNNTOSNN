@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gnn2snn"
+version = "0.1.0"
+description = "视觉图网络教师复现与阶段 0 核验"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "torch==2.10.0",
+    "torch-geometric==2.8.1",
+    "spikingjelly==2.1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]

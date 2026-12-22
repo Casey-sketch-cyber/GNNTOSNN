@@ -1,0 +1,9 @@
+{
+  "dataset": "cifar10-sp",
+  "model": "monet",
+  "layers": 4,
+  "width": 90,
+  "dropout": 0,
+  "lr": 0.001,
+  "readout_layers": 3
+}

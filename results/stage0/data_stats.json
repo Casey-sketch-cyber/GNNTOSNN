@@ -1,0 +1,198 @@
+{
+  "commit": "31ed6977ef479d12783cf151e6d81f100fbabc25",
+  "pyg": "2.8.1",
+  "datasets": {
+    "mnist-sp": {
+      "url": "https://data.pyg.org/datasets/benchmarking-gnns/MNIST_v2.zip",
+      "sha256": "fb8285ddade5578cd8676b6c537803cc9afa6fae68582970f0e3e507211cd482",
+      "graphs": {
+        "train": 55000,
+        "val": 5000,
+        "test": 10000
+      },
+      "input_dim": 3,
+      "nodes": 4939668,
+      "edges": 39517344,
+      "nodes_per_graph": {
+        "mean": 70.56668571428571,
+        "std": 6.839718781902567,
+        "min": 40,
+        "max": 75
+      },
+      "edges_per_graph": {
+        "mean": 564.5334857142857,
+        "std": 54.71775025522054,
+        "min": 320,
+        "max": 600
+      },
+      "in_degree": {
+        "mean": 8.0,
+        "std": 2.0452299963031866,
+        "min": 0,
+        "max": 18
+      },
+      "out_degree": {
+        "mean": 8.0,
+        "std": 0.0,
+        "min": 8,
+        "max": 8
+      },
+      "zero_in_degree_nodes": 556,
+      "one_way_edges": 8391266,
+      "one_way_fraction": 0.21234387614714187,
+      "symmetric": false,
+      "nodes_with_self_loop": 0,
+      "self_loop_fraction": 0.0,
+      "raw_pos_range": [
+        0.005950927734375,
+        0.96435546875
+      ],
+      "pos_divisor": 1
+    },
+    "cifar10-sp": {
+      "url": "https://data.pyg.org/datasets/benchmarking-gnns/CIFAR10_v2.zip",
+      "sha256": "00e4892cc799a383b91bdbe08fe4c10eec88113db9a7e754ff38df3f9fb7d273",
+      "graphs": {
+        "train": 45000,
+        "val": 5000,
+        "test": 10000
+      },
+      "input_dim": 5,
+      "nodes": 7058005,
+      "edges": 56464040,
+      "nodes_per_graph": {
+        "mean": 117.63341666666666,
+        "std": 4.285981022635379,
+        "min": 85,
+        "max": 150
+      },
+      "edges_per_graph": {
+        "mean": 941.0673333333333,
+        "std": 34.287848181083035,
+        "min": 680,
+        "max": 1200
+      },
+      "in_degree": {
+        "mean": 8.0,
+        "std": 1.9228764609103954,
+        "min": 0,
+        "max": 19
+      },
+      "out_degree": {
+        "mean": 8.0,
+        "std": 0.0,
+        "min": 8,
+        "max": 8
+      },
+      "zero_in_degree_nodes": 558,
+      "one_way_edges": 11319174,
+      "one_way_fraction": 0.2004669520636497,
+      "symmetric": false,
+      "nodes_with_self_loop": 0,
+      "self_loop_fraction": 0.0,
+      "raw_pos_range": [
+        0.0,
+        0.96875
+      ],
+      "pos_divisor": 1
+    },
+    "mnist-75": {
+      "url": "https://data.pyg.org/datasets/MNISTSuperpixels.zip",
+      "sha256": "7976935992c7708b4921273ee781e04e45e9d07af14d61d144b17745e4cb4d93",
+      "graphs": {
+        "train": 55000,
+        "val": 5000,
+        "test": 10000
+      },
+      "input_dim": 3,
+      "nodes": 5250000,
+      "edges": 97512027,
+      "nodes_per_graph": {
+        "mean": 75.0,
+        "std": 0.0,
+        "min": 75,
+        "max": 75
+      },
+      "edges_per_graph": {
+        "mean": 1393.028957142857,
+        "std": 69.4244771886157,
+        "min": 1169,
+        "max": 1690
+      },
+      "in_degree": {
+        "mean": 18.57371942857143,
+        "std": 6.784004809504107,
+        "min": 2,
+        "max": 40
+      },
+      "out_degree": {
+        "mean": 18.57371942857143,
+        "std": 6.784004809504107,
+        "min": 2,
+        "max": 40
+      },
+      "zero_in_degree_nodes": 0,
+      "one_way_edges": 0,
+      "one_way_fraction": 0.0,
+      "symmetric": true,
+      "nodes_with_self_loop": 254807,
+      "self_loop_fraction": 0.04853466666666666,
+      "raw_pos_range": [
+        0.0,
+        27.0
+      ],
+      "pos_divisor": 28,
+      "original_graphs": {
+        "train": 60000,
+        "test": 10000
+      },
+      "split_seed": 42,
+      "indices_sha256": {
+        "train": "bebe15763731aa2cb17aef437a025f65e51bb787560afa8cd3823db74186d8ff",
+        "val": "daa1edbb015d056afe63bf18ed456ab49e07d78f3ecf993b5a9f55067c858d4b"
+      }
+    },
+    "pascalvoc-sp": {
+      "url": "https://www.dropbox.com/s/8x722ai272wqwl4/pascalvocsp.zip?dl=1",
+      "sha256": "2a48462c0fb556447f1edd4ffe8adb7f5e17904e5792f6015a07bde41c4ea03e",
+      "graphs": {
+        "train": 8498,
+        "val": 1428,
+        "test": 1429
+      },
+      "input_dim": 14,
+      "nodes": 5443545,
+      "edges": 30777444,
+      "nodes_per_graph": {
+        "mean": 479.3963011889036,
+        "std": 16.51672396023739,
+        "min": 198,
+        "max": 500
+      },
+      "edges_per_graph": {
+        "mean": 2710.475033025099,
+        "std": 96.67024652348722,
+        "min": 1044,
+        "max": 2942
+      },
+      "in_degree": {
+        "mean": 5.653933971336693,
+        "std": 1.2038112378277497,
+        "min": 1,
+        "max": 32
+      },
+      "out_degree": {
+        "mean": 5.653933971336693,
+        "std": 1.2038112378277497,
+        "min": 1,
+        "max": 32
+      },
+      "zero_in_degree_nodes": 0,
+      "one_way_edges": 0,
+      "one_way_fraction": 0.0,
+      "symmetric": true,
+      "nodes_with_self_loop": 0,
+      "self_loop_fraction": 0.0
+    }
+  }
+}
