@@ -32,7 +32,7 @@ PROPOSAL v1.0（已定稿）+ DECISIONS（判断标准已冻结）
       ▼
 tasks/02 ──► Codex 写代码、跑实验（PR）──► Claude 审查并合并 ──► Gemini 独立复核 ──► 下一阶段的 tasks/
       ▲                                                                                  │
-      └──── 关口没过：Claude 按方案 §12.3 改计划，改动记进 DECISIONS，由负责人拍板 ◄────┘
+      └──── 关口没过：保留目标和原结果，定位差距、做对照、验证改进，再按原口径复核 ◄────┘
 ```
 
 ## 代码目录（阶段 0）
@@ -54,5 +54,5 @@ results/           # 每次运行一个 JSON（含提交号、配置、种子、
 ```
 
 - 源码目录不要叫 `data/`、`datasets/`、`weights/`、`checkpoints/`、`runs/`、`logs/`、`tmp/`：`.gitignore` 会忽略任何一层的这些名字，代码会漏提交。
-- 数据集与权重放本地或网盘，不入库。
+- 数据集、权重和断点放在服务器个人目录，不入库。中转数据核验后从本机删除，权重和断点不回传本机。
 - 运行及复现命令见 [STAGE0.md](STAGE0.md)。全量统计在 [data_stats.json](../results/stage0/data_stats.json)。真实训练结果和计时表在第二个 PR 中交付。

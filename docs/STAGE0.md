@@ -2,6 +2,8 @@
 
 执行范围按 [任务 02](../tasks/02-codex-stage0.md) 和[冻结口径](DECISIONS.md)确定。第一个 PR 已合并。正式训练期间保持训练目录的版本不变。
 
+数据、正式权重和断点只放在服务器个人目录。先在服务器下载并校验，确实无法直连才经本机中转。中转时核对两端文件的 SHA-256 都与[固定值](../src/gnn2snn/graphs/archives.py)一致，确认后删除本机中转文件。正式权重在服务器原地按结果 JSON 核验，只回传 JSON 和汇总。哈希能检查内容是否一致，不能恢复损坏的文件。服务器没有独立备份。
+
 ## 从空环境开始
 
 主环境为 Linux x86-64、Python 3.12 和支持 CUDA 12.8 的驱动。只用 PyTorch 和 PyG 内建图算子，无需 torch-scatter。实验室服务器须先按 [ServerConfig](https://github.com/Casey-sketch-cyber/ServerConfig/blob/main/docs/training.md) 检查本人目录、配额、约定时段和卡上计算进程。不要改公共 base、驱动或已发布数据。
