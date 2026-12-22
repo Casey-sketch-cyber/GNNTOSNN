@@ -2,7 +2,9 @@
 
 import hashlib
 import shutil
+from http.client import HTTPException
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 from zipfile import ZipFile
 
@@ -28,6 +30,11 @@ ARCHIVES = {
     ),
 }
 
+VOC_MIRROR = (
+    "https://zenodo.org/records/6975830/files/"
+    "voc_superpixels_edge_wt_region_boundary.zip?download=1"
+)
+
 
 def _verify(path: Path, expected: str):
     with path.open("rb") as stream:
@@ -36,17 +43,35 @@ def _verify(path: Path, expected: str):
         raise ValueError(f"{path.name} SHA-256 不一致，拒绝解包")
 
 
+def _download(archive: Path, name: str):
+    url, digest = ARCHIVES[name]
+    sources = (url, VOC_MIRROR) if name == "pascalvoc-sp" else (url,)
+    errors = []
+    # 临时目录与缓存位于同一文件系统，校验成功后再原子替换。
+    with TemporaryDirectory(dir=archive.parent) as directory:
+        tmp = Path(directory) / archive.name
+        for source_url in sources:
+            try:
+                with urlopen(source_url, timeout=90) as source, tmp.open("wb") as target:
+                    shutil.copyfileobj(source, target)
+                _verify(tmp, digest)
+            except (OSError, HTTPException, ValueError) as exc:
+                errors.append(f"{source_url} {exc}")
+                continue
+            tmp.replace(archive)
+            print(f"{archive.name} 已下载并校验，来源 {source_url}", flush=True)
+            return
+    raise RuntimeError(f"{archive.name} 未能下载并校验通过\n" + "\n".join(errors))
+
+
 def prepare_raw(root: Path, archives: Path, name: str, *, download: bool = False):
     url, digest = ARCHIVES[name]
     archive = archives / url.split("?")[0].split("/")[-1]
     if download and not archive.is_file():
         archives.mkdir(parents=True, exist_ok=True)
-        tmp = archive.with_suffix(".zip.part")
-        with urlopen(url, timeout=90) as source, tmp.open("wb") as target:
-            shutil.copyfileobj(source, target)
-        _verify(tmp, digest)
-        tmp.replace(archive)
-    _verify(archive, digest)
+        _download(archive, name)
+    else:
+        _verify(archive, digest)
     raw = root / FOLDERS[name] / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     prefix = "voc_superpixels_edge_wt_region_boundary/" if name == "pascalvoc-sp" else ""

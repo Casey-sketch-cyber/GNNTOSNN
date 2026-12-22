@@ -1,7 +1,9 @@
 import hashlib
 import json
 import os
+from io import BytesIO
 from pathlib import Path
+from zipfile import ZipFile
 
 import numpy as np
 import pytest
@@ -9,6 +11,7 @@ import torch
 from conftest import ROOT
 from torch_geometric.data import Data
 
+from gnn2snn.graphs import archives
 from gnn2snn.graphs.archives import ARCHIVES, prepare_raw
 from gnn2snn.graphs.datasets import Inputs, mnist75_indices
 from gnn2snn.graphs.stats import count_one_way, measure
@@ -108,3 +111,42 @@ def test_reject_corrupt_archive(tmp_path):
     with pytest.raises(ValueError, match="SHA-256"):
         prepare_raw(tmp_path / "ds", tmp_path, "mnist-sp")
     assert not (tmp_path / "ds").exists()
+
+
+@pytest.mark.parametrize("failure", ["timeout", "wrong_content"])
+def test_voc_download_uses_verified_mirror_once(tmp_path, monkeypatch, failure):
+    name = "pascalvoc-sp"
+    primary = ARCHIVES[name][0]
+    content = BytesIO()
+    with ZipFile(content, "w") as z:
+        for split in ("train", "val", "test"):
+            z.writestr(f"voc_superpixels_edge_wt_region_boundary/{split}.pickle", split)
+    payload = content.getvalue()
+    monkeypatch.setitem(ARCHIVES, name, (primary, hashlib.sha256(payload).hexdigest()))
+    calls = []
+
+    def fetch(url, timeout):
+        calls.append(url)
+        if url == primary:
+            if failure == "timeout":
+                raise TimeoutError
+            return BytesIO(b"<html>temporarily unavailable</html>")
+        return BytesIO(payload)
+
+    monkeypatch.setattr(archives, "urlopen", fetch)
+    cache, root = tmp_path / "cache", tmp_path / "graphs"
+    for _ in range(2):
+        prepare_raw(root, cache, name, download=True)
+    assert calls == [primary, archives.VOC_MIRROR]
+    assert (cache / "pascalvocsp.zip").read_bytes() == payload
+    assert (root / name / "raw/train.pickle").read_bytes() == b"train"
+
+
+def test_failed_download_leaves_no_data_or_partial_cache(tmp_path, monkeypatch):
+    monkeypatch.setattr(archives, "urlopen", lambda url, timeout: BytesIO(b"bad"))
+    cache, root = tmp_path / "cache", tmp_path / "graphs"
+    with pytest.raises(RuntimeError, match="未能下载并校验通过") as exc:
+        prepare_raw(root, cache, "pascalvoc-sp", download=True)
+    assert all(url in str(exc.value) for url in (ARCHIVES["pascalvoc-sp"][0], archives.VOC_MIRROR))
+    assert not list(cache.iterdir())
+    assert not root.exists()
