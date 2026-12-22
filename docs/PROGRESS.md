@@ -36,6 +36,10 @@
   - DGL `GraphConv` 的 `norm='both'`：源节点按出度、目标节点按入度归一化；PyG `gcn_norm` 两端都按入度。所以有向 8 近邻图上的 GCN 不能直接用 PyG 的 `GCNConv`；
   - Monti 等 CVPR 2017 §5.1 / Table 2：超像素实验用极坐标伪坐标、25 个核、Graclus 池化，75 个超像素的 MNIST 上为 91.11%。所以“MoNet-Geo 忠实于原论文”和“可望显著超越 MLP”两种说法都不成立。
 - **未核实**：PyG `GNNBenchmarkDataset` 是否保留有向边；LRGB 在 PascalVOC-SP 上的模型配置与 F1 数值。
+- **更正（2026-12-22）**：上面两项都已有答案，已补进 D3、D13。
+  - PyG 的数据保留了有向边（出度恒 8，入度约 8 ± 2），由数据文件直接统计得到；
+  - LRGB 的配置与 F1，Gemini 的 V8 早已核实，是我漏看了；
+  - D12 的静态电流成本由“约 2%”改为“约 2%～6%”。
 
 ### 2026-12-10 · claude · main（审查）
 
