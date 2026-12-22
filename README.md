@@ -7,7 +7,7 @@
 **论文一方案 v1.0 已定稿（2026-12-22），进入阶段 0**：
 - 内容：固定拓扑 + 加权求和（A 类），即 GCN、GIN、MoNet，以及强档的 GCN+、GIN+；数据是超像素图；
 - 决定：D1–D17 已全部拍板，判断标准已冻结在 [`docs/DECISIONS.md`](docs/DECISIONS.md)；
-- 已按[任务 02](tasks/02-codex-stage0.md)完成代码、[四套数据统计](results/stage0/data_stats.json)和 16 个组合的小批量验证。代码 PR 合并并落实正式存储位置后，再训练完整教师、计时并判断 G0。
+- 进度：[任务 02](tasks/02-codex-stage0.md) 的第一个 PR（代码、[四套数据统计](results/stage0/data_stats.json)、单元测试）已审查通过。下一步由 Codex 在实验室服务器上训练 64 个教师、计时、判断 G0。
 
 ## 先读哪些
 
