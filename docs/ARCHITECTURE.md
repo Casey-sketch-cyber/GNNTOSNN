@@ -11,7 +11,7 @@ GNNTOSNN/
 │   ├── ROADMAP.md             # 系列路线图（拓扑 × 聚合方式）
 │   ├── PROPOSAL.md            # 论文一方案（按版本升级，由 Claude 维护）
 │   ├── INNOVATION.md          # 论文一创新点评估（findInnovation 模板）
-│   ├── DISCUSSION.md          # 论文一待定决策 D1–D11 与各方意见；“决定”栏由负责人填
+│   ├── DISCUSSION.md          # 论文一待定决策 D1–D17 与各方意见；“决定”栏由负责人填
 │   ├── reviews/               # 审阅意见，例如 gemini-review-paper1-v0.2.md
 │   ├── archive/               # 已归档方案（dynamic-graph-v0.1/）
 │   ├── PROGRESS.md            # 进度与交接
@@ -24,16 +24,16 @@ GNNTOSNN/
 文档之间的流转：
 
 ```
-PROPOSAL v0.2 ──► Gemini 审阅（reviews/）+ 意见（DISCUSSION）──► 负责人拍板（DISCUSSION 的“决定”栏）
+PROPOSAL v0.3 ──► Gemini 审阅（reviews/）+ 意见（DISCUSSION）──► 负责人拍板（DISCUSSION 的“决定”栏）
       ▲                                                                      │
-      └─────────── Claude 出 v0.2 / v1.0，决定抄进 DECISIONS ◄────────────────┘
+      └─────────── Claude 出新版 / v1.0，决定抄进 DECISIONS ◄────────────────┘
 ```
 
 ## 计划（代码阶段，待 D11 确认）
 
 ```
 src/
-├── teachers/      # 教师训练与加载：GCN、GIN、MoNet（Benchmarking GNNs 设置）
+├── teachers/      # 教师训练与加载：GCN、GIN、MoNet（Benchmarking GNNs 设置）；GCN+、GIN+（GNN+ 设置，去掉边特征）；MLP 对照
 ├── neurons/       # IF、正负多阈值、差分输出等神经元
 ├── convert/       # 各转换方法：率编码、归一化、偏移、校准、One-Spike，以及我们的方法
 ├── graph_ops/     # 图聚合的脉冲版本（加权求和、度数归一化）

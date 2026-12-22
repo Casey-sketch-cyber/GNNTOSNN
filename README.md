@@ -4,28 +4,27 @@
 
 ## 当前阶段
 
-**论文一方案 v0.2 讨论中**：
-- 内容：固定拓扑 + 加权求和（A 类），即 GCN、GIN、MoNet，数据是超像素图像分类；
-- 流程：Gemini 审阅 → 负责人拍板 D1–D11 → 方案升 v1.0 → 开始实验。
+**论文一方案 v0.3（v1.0 候选稿）等负责人拍板**：
+- 内容：固定拓扑 + 加权求和（A 类），即 GCN、GIN、MoNet，以及强档的 GCN+、GIN+；数据是超像素图；
+- 流程：负责人拍板 D1–D17 → 方案升 v1.0 → 开始实验。
 
 ## 先读哪些
 
 | 文件 | 内容 |
 | --- | --- |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | 系列路线图：拓扑（T1–T4）× 聚合（A/B/C），每篇解决什么新问题 |
-| [`docs/PROPOSAL.md`](docs/PROPOSAL.md) | 论文一方案：空白、范围、模型、数据集、转换的价值与对比对象、研究问题、阶段与判据、风险 |
-| [`docs/DISCUSSION.md`](docs/DISCUSSION.md) | 论文一需要定下来的 11 个决策，每条有选项和 Claude 的建议 |
+| [`docs/PROPOSAL.md`](docs/PROPOSAL.md) | 论文一方案：主线、数据集、要转换的网络、方法、对比对象、指标、消融、目标与关口、流程与算力（§1 是一页总览） |
+| [`docs/DISCUSSION.md`](docs/DISCUSSION.md) | 论文一需要定下来的 17 个决策；开头有一张“拍板速览”表 |
 | [`docs/INNOVATION.md`](docs/INNOVATION.md) | 论文一的创新点评估 |
 | [`tasks/01-gemini-proposal-review.md`](tasks/01-gemini-proposal-review.md) | 给 Gemini 的任务：审阅、核实 9 项事实、参与讨论 |
 | [`AGENTS.md`](AGENTS.md) | 所有 AI 的工作规则 |
 
 ## 论文一要点
 
-- **模型**：GCN、GIN、MoNet。每条边的权重在推理时是定数，“和邻居交流”是线性的加权求和。
+- **模型**：标准档 GCN、GIN、MoNet；强档 GCN+、GIN+（不用边特征）。每条边的权重在推理时是定数，“和邻居交流”是线性的加权求和。
 - **数据**：
-  - 主实验：Benchmarking GNNs 的 MNIST 超像素、CIFAR10 超像素；
-  - 与直接训练的 SpikingGCN 正面比较：MNIST 75 超像素；
-  - 补强（有余力再做）：LRGB 的 PascalVOC-SP、COCO-SP。
+  - 主实验：Benchmarking GNNs 的 MNIST 超像素、CIFAR10 超像素，以及 MNIST-75（SpikingGCN 用过的数据集）；
+  - 补强：LRGB 的 PascalVOC-SP（真实照片）。
 - **转换的价值（四个维度）**：
   1. 精度保得住，比原网络；
   2. 时间步少，看精度—时间步曲线；

@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-系列路线图与论文一方案 v0.2 已写好（固定拓扑 + A 类：GCN、GIN、MoNet，超像素图像分类）。Gemini 的任务 01（PR #1）与价值叙事调研（PR #2）已由 Claude 审查合并（2026-12-10）。Claude 已补齐 D12–D14 的建议，并对 D3、D7、D8、D9 写了第二轮回应（2026-12-11）。等负责人拍板 `docs/DISCUSSION.md` 的 D1–D14，再出方案 v1.0。还没有代码。
+论文一方案已升到 v0.3（v1.0 候选稿，2026-12-22）：数据集、要转换的网络、对比对象、指标、消融、目标、流程与算力都已写定默认值。等负责人拍板 `docs/DISCUSSION.md` 的 D1–D17，再升 v1.0 开跑。还没有代码。
 
 ## 待办
 
@@ -12,20 +12,43 @@
 - [x] Gemini：ANN→SNN 价值叙事调研（PR #2，已合并）。
 - [x] Claude：审查 PR #1、#2。
 - [x] Claude：补齐 D12–D14 的建议，对 D3、D7、D8、D9 写第二轮回应（2026-12-11，分支 `claude/d12-d14-suggestions`）。
-- [ ] 负责人：在 `docs/DISCUSSION.md` 里拍板 D1–D14，尤其是阶段 0 前必须定的 D12（有符号激活与 ReLU 后残差怎么脉冲化）、D13（框架）、D14（是否加 MoNet-Geo），以及 D3（PascalVOC-SP 是否前移）。
-- [ ] 负责人：定论文里对比写法：哪些对比放正文，哪些只在局限性里简要提及（例如对 INT8 量化网络的能耗比较）。
-- [ ] Claude：根据审阅意见和决定，出方案 v1.0；写阶段 0 的任务文件（交给 Codex）。
+- [x] Claude：写方案 v0.3（v1.0 候选稿），新增 D15–D17（2026-12-22，分支 `claude/paper1-research-flow`）。
+- [ ] 负责人：在 `docs/DISCUSSION.md` 里拍板 D1–D17。开头有“拍板速览”表；重点看 D3（数据集）、D15（强档教师）、D16（主方法）、D17（目标）。
+- [ ] 负责人：定对 INT8 量化网络的能耗比较放在哪里。v0.3 的默认做法是放正文表 4，如实报告。
+- [ ] Gemini：对 D15–D17 填写意见。
+- [ ] Claude：拍板后升方案 v1.0，把决定和冻结的阈值抄进 `docs/DECISIONS.md`，写阶段 0 的任务文件（交给 Codex）。
+- [ ] Gemini：方案定稿后更新 Notion 通俗版和 `notion/paper1-explained.md`（目前对应 v0.2）。
 
 ## 已知问题
 
 - MNIST 75（SpikingGCN 用的）与 Benchmarking 的 MNIST 超像素构造不同，数字不可混比（V2 已核实）；且 SpikingGCN `94.50%` 位于 Table 6（非 Table 5），其开源 notebook 仅加载预提取的 64 维 SplineCNN 嵌入。
 - `benchmarking-gnns` 中 GCN、GIN、MoNet 的首层均无 ReLU，且全部采用 ReLU 后残差（MoNet 另含残差后置 bias），存在跨层有符号负激活，阶段 0 前必须通过 D12 定下脉冲化协议（V1 已核实）。
-- Benchmarking Table 7 中图盲 MLP（`95.340% / 56.340%`）高于 GCN 与 MoNet（`90.805% / 54.655%`），建议结合 D14（`MoNet-Geo`）与 D2（提前纳入 `PascalVOC-SP`）应对审稿质疑（V1/V8 已核实）。
+- Benchmarking Table 7 中图盲 MLP（`95.340% / 56.340%`）高于 GCN 与 MoNet（`90.805% / 54.655%`），v0.3 的应对办法是加强档教师（D15）和 `PascalVOC-SP`（D3），不再考虑 `MoNet-Geo`（V1/V8 已核实）。
 - V5 核查的多数 2023–2026 免训练转换仓库均无开源 LICENSE，代码阶段须按论文公式洁净重实现，不可直接复用无许可代码。
 
 ---
 
 ## 工作记录
+
+### 2026-12-22 · claude · claude/paper1-research-flow
+
+- **完成**：应负责人要求设计论文一的完整研究流程。
+  - `docs/PROPOSAL.md` 升到 v0.3：数据集、两档教师、四组对比对象、指标与统计规则、实验清单 E1–E7、消融 A1–A9、三档目标、关口 G0–G3、不达预期时怎么写、算力预算。改动一览见 §15；
+  - `docs/DISCUSSION.md`：新增“拍板速览”表和 D15–D17，对 D3–D6、D8、D12–D14 补充回应。17 个“决定”栏全部留空；
+  - `docs/INNOVATION.md` 升到 v0.3；README、AGENTS、ARCHITECTURE 同步版本号和决策编号。
+- **依赖**：本分支基于尚未合并的 `claude/d12-d14-suggestions`（PR #3）。
+- **核实**（2026-12-21～22）：
+  - GNN+（arXiv 2502.09263）的 Table 5、6、8–11 与源码；Benchmarking GNNs 的 Table 7（精度与训练耗时）；Degree-Quant 的 Table 2；SGNNBench 的式 13 与 Table 11；
+  - 下载 PyG 公开的 MNIST、CIFAR10、MNIST-75 数据文件，统计边数与入度（只做统计，未入库）；
+  - 并发工作排查：检索范围内仍未见视觉 GNN 的免训练转换。
+- **合成数据预检**：为了筛掉不行的设计，在本机临时目录用人造数字图跑了小检查，结果在方案附录 A。
+  - 脚本没有入库，因为拍板前不写实验代码；这些数字不能当论文证据；
+  - 有效：拆分、输出层校准、按入度分组的阈值；
+  - 无效、已放弃：邻居错开初始膜电位、按度数公式缩放阈值、消息级校准。
+- **未核实**：见方案 §17。最重要的一条是分组阈值在真实数据上是否有效。
+- **注意 / 坑**：
+  - 标准档 GCN 与强档 GCN+ 的归一化方式不同，不能共用一个函数（D13）；
+  - GNN+ 在 PascalVOC-SP 上用的是 GELU，要换成 ReLU 重训；带边特征的版本不属于 A 类。
 
 ### 2026-12-11 · claude · claude/d12-d14-suggestions
 
