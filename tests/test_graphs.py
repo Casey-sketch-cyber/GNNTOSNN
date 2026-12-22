@@ -98,7 +98,9 @@ def test_pascal_standardization():
 
 
 def test_directed_edges():
-    assert count_one_way(np.array([0, 1, 0, 2]), np.array([1, 0, 2, 2]), 3) == 1
+    count = count_one_way(np.array([0, 1, 0, 2]), np.array([1, 0, 2, 2]), 3)
+    assert count == 1
+    assert json.dumps({"one_way_edges": count}) == '{"one_way_edges": 1}'
 
 
 def test_reject_corrupt_archive(tmp_path):

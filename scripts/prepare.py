@@ -8,6 +8,7 @@ import torch_geometric
 
 from gnn2snn.graphs.archives import ARCHIVES, prepare_raw
 from gnn2snn.graphs.stats import measure
+from gnn2snn.teachers.state import revision
 
 
 def main():
@@ -17,7 +18,7 @@ def main():
     parser.add_argument("--download", action="store_true", help="从官方源下载缺失的归档")
     parser.add_argument("--output", type=Path, default=Path("results/stage0/data_stats.json"))
     args = parser.parse_args()
-    report = {"pyg": torch_geometric.__version__, "datasets": {}}
+    report = {"commit": revision(), "pyg": torch_geometric.__version__, "datasets": {}}
     for name, (url, digest) in ARCHIVES.items():
         prepare_raw(args.data, args.archives, name, download=args.download)
         row = measure(args.data, name)

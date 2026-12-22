@@ -46,7 +46,7 @@ def count_one_way(src: np.ndarray, dst: np.ndarray, n: int) -> int:
     positions = np.searchsorted(edges, reverse)
     in_bounds = positions < len(edges)
     matched = np.count_nonzero(edges[positions[in_bounds]] == reverse[in_bounds])
-    return len(edges) - matched
+    return len(edges) - int(matched)
 
 
 def measure(root: Path, name: str) -> dict:
