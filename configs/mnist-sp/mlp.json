@@ -1,0 +1,9 @@
+{
+  "dataset": "mnist-sp",
+  "model": "mlp",
+  "layers": 4,
+  "width": 168,
+  "dropout": 0,
+  "lr": 0.001,
+  "readout_layers": 3
+}

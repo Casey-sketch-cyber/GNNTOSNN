@@ -1,0 +1,188 @@
+"""单个教师的训练入口。默认只抽取训练集做两轮单批核验。"""
+
+import json
+from dataclasses import asdict
+from pathlib import Path
+from time import perf_counter
+
+import torch
+from torch.utils.data import Subset
+from torch_geometric.loader import DataLoader
+
+from gnn2snn.config import Config
+from gnn2snn.graphs import load_split
+from gnn2snn.graphs.archives import ARCHIVES
+from gnn2snn.graphs.datasets import SPLIT_SEED
+
+from .engine import epoch_pass, optimization, should_stop
+from .model import Teacher
+from .state import atomic_save, restore_rng, revision, rng_state, seed_all, sha256, versions
+
+
+def datasets(root: Path, cfg: Config, full: bool):
+    train = load_split(root, cfg.dataset, "train")
+    if full:
+        return train, load_split(root, cfg.dataset, "val")
+    # 开发用两个互斥小批，均出自训练集；不加载验证或测试标签。
+    generator = torch.Generator().manual_seed(SPLIT_SEED)
+    count = cfg.batch_size
+    indices = torch.randperm(len(train), generator=generator)[: 2 * count].tolist()
+    if len(indices) != 2 * count:
+        raise ValueError("小批量核验至少需要两个批次")
+    return Subset(train, indices[:count]), Subset(train, indices[count:])
+
+
+def identity(config_path, cfg, seed, device, full):
+    return {
+        "mode": "full" if full else "smoke",
+        "commit": revision(),
+        "config_path": f"configs/{cfg.dataset}/{cfg.model}.json",
+        "config_sha256": sha256(config_path),
+        "config": asdict(cfg),
+        "batch_size": cfg.batch_size,
+        "archive_sha256": ARCHIVES[cfg.dataset][1],
+        "split_seed": SPLIT_SEED,
+        "seed": seed,
+        "versions": versions(),
+        "gpu": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
+        "metric": "macro_f1" if cfg.node_task else "accuracy_percent",
+        "selection": "best_validation" if cfg.plus else "last",
+    }
+
+
+def fit(
+    config_path: Path,
+    data: Path,
+    output: Path,
+    seed: int,
+    device: torch.device,
+    *,
+    full: bool = False,
+    resume: bool = False,
+    stop_after: int | None = None,
+    results: Path = Path("results/stage0/teachers"),
+) -> dict | None:
+    """stop_after 只在轮末中断并留断点，绝不把提前中断当成训练结束。"""
+    cfg = Config.load(config_path)
+    if seed not in cfg.seeds:
+        raise ValueError(f"该配方的种子应为 {cfg.seeds}")
+    if stop_after is not None and stop_after < 1:
+        raise ValueError("中断轮数必须为正")
+    meta = identity(config_path, cfg, seed, device, full)
+    key = Path(cfg.dataset) / cfg.model / f"seed{seed}"
+    folder = output / meta["mode"] / key
+    checkpoint = folder / "checkpoint.pt"
+    result = (results / key).with_suffix(".json") if full else folder / "smoke.json"
+    marker = result.with_suffix(".test-started.tmp")
+    if result.exists() or marker.exists():
+        raise FileExistsError(f"本设置已经评估或开始评估，拒绝重复执行 {key}")
+    if resume and not checkpoint.is_file():
+        raise FileNotFoundError(checkpoint)
+    folder.mkdir(parents=True, exist_ok=resume)
+    seed_all(seed)
+    cuda = device.type == "cuda"
+    if cuda:
+        torch.cuda.reset_peak_memory_stats(device)
+    generator = torch.Generator().manual_seed(seed)
+    train, val = datasets(data, cfg, full)
+    kwargs = {"batch_size": cfg.batch_size, "pin_memory": cuda}
+    train_loader = DataLoader(train, shuffle=True, generator=generator, **kwargs)
+    val_loader = DataLoader(val, **kwargs)
+    model = Teacher(cfg).to(device)
+    opt, scheduler = optimization(model, cfg)
+    history = []
+    selected, selected_epoch = None, 0
+    elapsed, peak = 0.0, 0
+    done = False
+    if resume:
+        state = torch.load(checkpoint, map_location="cpu", weights_only=True)
+        if state["meta"] != meta:
+            raise ValueError("断点的提交、配置、种子、模式或环境不匹配")
+        model.load_state_dict(state["model"])
+        opt.load_state_dict(state["optimizer"])
+        scheduler.load_state_dict(state["scheduler"])
+        selected, selected_epoch = state["selected"], state["selected_epoch"]
+        history, elapsed, peak = state["history"], state["elapsed"], state["peak"]
+        done = state["done"]
+        restore_rng(state["rng"], generator, device)
+
+    while not done:
+        epoch = len(history) + 1
+        start = perf_counter()
+        lr = opt.param_groups[0]["lr"]
+        tr = epoch_pass(model, train_loader, cfg, device, opt)
+        va = epoch_pass(model, val_loader, cfg, device)
+        if cfg.plus:
+            scheduler.step()
+        else:
+            scheduler.step(va["loss"])
+        if (
+            not cfg.plus
+            or selected is None
+            or va["score"] > history[selected_epoch - 1]["val_score"]
+        ):
+            selected_epoch = epoch
+            selected = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+        row = {
+            "epoch": epoch,
+            "lr": lr,
+            "train_loss": tr["loss"],
+            "train_score": tr["score"],
+            "val_loss": va["loss"],
+            "val_score": va["score"],
+            "train_seconds": tr["seconds"],
+            "val_seconds": va["seconds"],
+        }
+        history.append(row)
+        print(json.dumps(row, allow_nan=False), flush=True)
+        elapsed += perf_counter() - start
+        if cuda:
+            peak = max(peak, torch.cuda.max_memory_allocated(device))
+        done = should_stop(cfg, epoch, opt.param_groups[0]["lr"], elapsed) if full else epoch >= 2
+        atomic_save(
+            {
+                "meta": meta,
+                "model": model.state_dict(),
+                "optimizer": opt.state_dict(),
+                "scheduler": scheduler.state_dict(),
+                "selected": selected,
+                "selected_epoch": selected_epoch,
+                "rng": rng_state(generator, device),
+                "history": history,
+                "elapsed": elapsed,
+                "peak": peak,
+                "done": done,
+            },
+            checkpoint,
+        )
+        if not done and stop_after is not None and epoch >= stop_after:
+            return None
+
+    weights = folder / "teacher.pt"
+    atomic_save(selected, weights)
+    report = {
+        **meta,
+        "epochs": len(history),
+        "selected_epoch": selected_epoch,
+        "val_score": history[selected_epoch - 1]["val_score"],
+        "parameters": sum(p.numel() for p in model.parameters() if p.requires_grad),
+        "elapsed_seconds": elapsed,
+        "peak_allocated_bytes": peak,
+        "weights_file": weights.relative_to(output).as_posix(),
+        "weights_sha256": sha256(weights),
+        "history": history,
+    }
+    result.parent.mkdir(parents=True, exist_ok=True)
+    if full:
+        # 只从已保存的选中权重评估一次。若评估中断，保留标记供人工复核。
+        model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
+        test_loader = DataLoader(load_split(data, cfg.dataset, "test"), **kwargs)
+        marker.touch(exist_ok=False)
+        test = epoch_pass(model, test_loader, cfg, device)
+        report.update(test_score=test["score"], test_loss=test["loss"])
+    tmp = result.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    tmp.replace(result)
+    if full:
+        marker.unlink()
+    return report

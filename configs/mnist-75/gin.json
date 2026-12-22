@@ -1,0 +1,9 @@
+{
+  "dataset": "mnist-75",
+  "model": "gin",
+  "layers": 4,
+  "width": 110,
+  "dropout": 0,
+  "lr": 0.001,
+  "readout_layers": 1
+}

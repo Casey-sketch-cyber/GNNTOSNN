@@ -1,0 +1,9 @@
+{
+  "dataset": "pascalvoc-sp",
+  "model": "gcn_plus",
+  "layers": 14,
+  "width": 85,
+  "dropout": 0.1,
+  "lr": 0.001,
+  "readout_layers": 1
+}

@@ -1,0 +1,9 @@
+{
+  "dataset": "mnist-sp",
+  "model": "gcn_plus",
+  "layers": 6,
+  "width": 60,
+  "dropout": 0.15,
+  "lr": 0.0005,
+  "readout_layers": 1
+}

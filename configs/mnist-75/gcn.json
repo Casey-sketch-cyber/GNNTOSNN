@@ -1,0 +1,9 @@
+{
+  "dataset": "mnist-75",
+  "model": "gcn",
+  "layers": 4,
+  "width": 146,
+  "dropout": 0,
+  "lr": 0.001,
+  "readout_layers": 3
+}
