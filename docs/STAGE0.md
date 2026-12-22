@@ -133,6 +133,17 @@ lab-run 0 python scripts/diagnose.py --data "$GNN2SNN_DATA" --output "$OUT" \
 - `positive_neighbors` 是 D15 的 GIN+ 备选对照，在原版基础上只对发送给邻居的特征做 ReLU，自己这一项保持原值。单元测试用全零边特征的 GINEConv 独立核对前向和输入梯度。
 - 每个对照的结果与断点分开保存在 `$OUT/diagnostics/<变体>/<数据集>/<网络>/seed<种子>/`。确认原进程已退出后，在原命令加 `--resume` 续跑。只取回 `result.json`。验证对照不参与正式四种子均值，也不能代替 G0。
 
+完整四个种子结束后，用同一批验证图在 CPU 双精度下逐图配对。下面的 `TRAIN` 是正式训练副本根目录。
+
+```bash
+python -m scripts.paired_validation --data "$GNN2SNN_DATA" --output "$OUT" \
+  --config configs/cifar10-sp/gin_plus.json --results "$TRAIN/results/stage0/teachers" \
+  --variants readout_l2 positive_neighbors --report "$OUT/paired_validation.json"
+```
+
+- 先核对配置、种子、数据、学习率序列、选轮及服务器权重哈希。每种对照与正式版本单独比较。保留原记录和本次复算的验证准确率，配对计数采用复算的预测。
+- `gained` 和 `lost` 分别计原版答错、对照答对的图和反向变化的图。`delta_pp` 为净增答对数除以验证集大小再乘 100。`correct_count_changes` 在同一张图上先汇总四个种子答对次数的差，再统计每种差值的图数。四个种子共享同一验证集，不能按四倍独立样本推断。这些图参与过选轮，配对差只供查因。
+
 ## 核验选中的教师与重算预算
 
 核验在服务器运行。保留原训练副本不动，使用含下列工具的独立分析副本，激活同一环境并将 `PYTHONPATH` 指向分析副本的 `src`。下例中 `TRAIN` 指向训练副本根目录，`OUT` 与训练时相同，`TRAIN_COMMIT` 取开跑前记录的完整提交号。本轮为 `0c695b57189e743a52334c3b32369fbbf9796e5e`。
