@@ -5,6 +5,7 @@ from pathlib import Path
 
 import torch
 
+from gnn2snn.stage0 import require_clean
 from gnn2snn.teachers.train import fit
 
 
@@ -19,6 +20,8 @@ def main():
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--stop-after", type=int, help="在指定轮末留断点，供续跑验证")
     args = parser.parse_args()
+    if args.full:
+        require_clean()
     result = fit(
         args.config,
         args.data,
