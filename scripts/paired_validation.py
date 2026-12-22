@@ -15,10 +15,7 @@ from gnn2snn.graphs.datasets import SPLIT_SEED
 from gnn2snn.stage0 import require_clean
 from gnn2snn.teachers import Teacher
 from gnn2snn.teachers.state import revision, sha256
-from scripts.diagnose import change_one
-
-
-VARIANTS = ("readout_l2", "positive_neighbors")
+from scripts.diagnose import VARIANTS, change_one
 
 
 def selected(path, cfg, seed, variant, results, output):

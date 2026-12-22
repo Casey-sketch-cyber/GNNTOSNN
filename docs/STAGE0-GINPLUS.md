@@ -30,6 +30,14 @@
 2. 按公开层的构造顺序改用 PyG Linear 对照了初始参数。核对了每轮学习率、验证最高轮、断点选中张量及权重 SHA-256。没有发现偏离项目配方的地方。查阅了 [GNN+ 网络入口](https://github.com/LUOyk1999/GNNPlus/blob/0e02ad9acc2f1e54b5ad71c051bf5dfb1fcb4f28/GNNPlus/network/custom_gnn.py)、[GINE 层](https://github.com/LUOyk1999/GNNPlus/blob/0e02ad9acc2f1e54b5ad71c051bf5dfb1fcb4f28/GNNPlus/layer/gine_conv_layer.py)和 [PyG 2.3.1 的 GraphGym 读出实现](https://github.com/pyg-team/pytorch_geometric/blob/2.3.1/torch_geometric/graphgym/models/layer.py)。未找到作者去掉边特征后的专用 GIN+ 代码，无法认定论文实际使用了哪种写法。
 3. [单元测试](../tests/test_diagnose.py)确认 D15 备选与输入全零边向量的 GINEConv 前向及输入梯度一致。将四份选中权重传给 [probe](../tests/verify_trained.py)，在[固定小图](../tests/reference/fixed.py)上重做 U6、U7。[复查结果](../results/stage0/diagnostics/positive_neighbors_checks.json)显示，拆分最大绝对误差低于 2×10⁻¹³，T=1024 的输出误差低于 8.2×10⁻⁵。这里只验证数值实现。
 
+## 另一个待验证的问题
+
+前两组结果已知后，再单独问一个问题。读出头恢复 L2 后有小幅的平均增益，能否在推理仍为原始线性层时，仅改变训练损失里的尺度？
+
+- 这项探索不叠加 D15 的邻居改动。使用原版 GIN+ 和完全相同的 0、1、2、3 四个种子，每次 200 轮，仍按验证准确率首次达到最高值的轮次选权重。事先指定比较四个同种子验证分差的平均值，逐项列出，不选择性保留种子。
+- 记最后一个 ReLU 的输出为 `h`。将交叉熵的输入改成 `(W h + b) / sqrt(1 + ||h||²)`。等价于把常数 1 拼在 `h` 末尾、对整个向量归一化，再左乘 `[W, b]`。分母严格为正，固定权重时不改变类别排序。训练梯度会改变，不能由此推断精度会提高。
+- 验证时沿用 `W h + b`。原作的读出归一化在偏置之前，这里连同偏置一起缩放，两者对损失和预测的作用有区别。此项只用于诊断，不对它使用测试集，不据此更换 D15 的四份已选权重。
+
 ## 判断和边界
 
 优先核验 D15 备选。它与原方案的固定拓扑、按节点激活和线性聚合相容，四种子均值和末段曲线都支持继续查证。现有数据不能证明真实测试精度也会提升。原来 64 次的配置、成绩和验收线不变。复算命令与结果位置见[阶段 0 说明](STAGE0.md)。

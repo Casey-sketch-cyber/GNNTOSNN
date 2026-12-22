@@ -44,9 +44,44 @@ def test_neighbors_match_zero_edge_gine():
     )
 
 
-@pytest.mark.parametrize("variant", ["readout_l2", "positive_neighbors"])
+def test_training_scale_includes_bias_and_keeps_eval_exact():
+    model = make_model("cifar10-sp", "gin_plus").double()
+    reference = deepcopy(model)
+    diag.change_one(model, "loss_homogeneous")
+    assert model.state_dict().keys() == reference.state_dict().keys()
+    for key, value in model.state_dict().items():
+        assert torch.equal(value, reference.state_dict()[key])
+    classifier = model.head[-1]
+    h = torch.randn(16, model.cfg.width, dtype=torch.double).relu()
+    h[0].zero_()
+    h.requires_grad_()
+    logits = classifier(h)
+    weight = torch.cat((classifier.weight, classifier.bias[:, None]), dim=1)
+    h_aug = torch.cat((h, h.new_ones((len(h), 1))), dim=1)
+    expected = F.normalize(h_aug, dim=1) @ weight.T
+    torch.testing.assert_close(logits, expected)
+    target = torch.arange(len(h)) % 10
+    args = (h, classifier.weight, classifier.bias)
+    grad = torch.autograd.grad(F.cross_entropy(logits, target), args)
+    explicit = torch.autograd.grad(F.cross_entropy(expected, target), args)
+    torch.testing.assert_close(grad, explicit)
+    model.eval()
+    raw = classifier(h)
+    assert torch.equal(raw, reference.head[-1](h))
+    assert torch.equal(raw.argmax(dim=1), logits.argmax(dim=1))
+    assert not torch.allclose(logits, raw)
+    with pytest.raises(ValueError):
+        diag.change_one(make_model("mnist-sp", "gin_plus"), "loss_homogeneous")
+
+
+@pytest.mark.parametrize("variant", diag.VARIANTS)
 def test_no_test_read_even_after_resume(monkeypatch, tmp_path, variant):
     graphs = toy_data()[:32]
+    dataset = "mnist-sp"
+    if variant == "loss_homogeneous":
+        dataset = "cifar10-sp"
+        for graph in graphs:
+            graph.x = F.pad(graph.x, (0, 2))
     calls = []
 
     def loader(path, dataset, split):
@@ -57,7 +92,7 @@ def test_no_test_read_even_after_resume(monkeypatch, tmp_path, variant):
     monkeypatch.setattr(diag, "load_split", loader)
     monkeypatch.setattr(diag.Config, "epochs", property(lambda self: 3))
     args = dict(
-        path=Path("configs/mnist-sp/gin_plus.json"),
+        path=Path("configs") / dataset / "gin_plus.json",
         data=tmp_path,
         seed=0,
         variant=variant,

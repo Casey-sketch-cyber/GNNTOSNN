@@ -18,6 +18,9 @@ from gnn2snn.teachers.state import atomic_save, restore_rng, rng_state, seed_all
 from gnn2snn.teachers.train import identity
 
 
+VARIANTS = ("readout_l2", "positive_neighbors", "loss_homogeneous")
+
+
 class ReadoutReLU(nn.ReLU):
     """复现 GraphGym 隐藏层的 ReLU 后 L2 归一化。"""
 
@@ -37,6 +40,14 @@ class PositiveNeighbors(nn.Module):
         return self.conv((self.gate(x), x), edge_index)
 
 
+def scale_loss_logits(layer, args, logits):
+    """只在训练时对 [h, 1] 归一化。评估时保留原始线性得分和偏置。"""
+    if layer.training:
+        (hidden,) = args
+        return logits * torch.rsqrt(1 + hidden.square().sum(dim=-1, keepdim=True))
+    return logits
+
+
 def change_one(model, variant):
     cfg = model.cfg
     if not cfg.plus or cfg.node_task:
@@ -45,6 +56,8 @@ def change_one(model, variant):
         for i, layer in enumerate(model.head):
             if isinstance(layer, nn.ReLU):
                 model.head[i] = ReadoutReLU()
+    elif variant == "loss_homogeneous" and cfg.readout_layers == 2:
+        model.head[-1].register_forward_hook(scale_loss_logits)
     elif variant == "positive_neighbors" and cfg.model == "gin_plus":
         for block in model.blocks:
             block.conv = PositiveNeighbors(block.conv)
@@ -143,7 +156,7 @@ def main():
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, required=True)
-    parser.add_argument("--variant", choices=("readout_l2", "positive_neighbors"), required=True)
+    parser.add_argument("--variant", choices=VARIANTS, required=True)
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     require_clean()

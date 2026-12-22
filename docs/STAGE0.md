@@ -133,6 +133,7 @@ lab-run 0 python scripts/diagnose.py --data "$GNN2SNN_DATA" --output "$OUT" \
 
 - `readout_l2` 只在读出头的每个隐藏层 ReLU 后加 L2 归一化。按任务 02 §10，先核对同种子的验证分差。这个版本仅用于查因，因为归一化的分母随图而变。
 - `positive_neighbors` 是 D15 的 GIN+ 备选对照，在原版基础上只对发送给邻居的特征做 ReLU，自己这一项保持原值。单元测试用全零边特征的 GINEConv 独立核对前向和输入梯度。
+- `loss_homogeneous` 只在训练时将包含偏置的输出分数除以 `sqrt(1 + ||h||²)`，`h` 为最后一个隐藏层激活。验证时为原结构。只做单独的验证诊断，调用配对脚本时单给 `--variants loss_homogeneous` 并指定新的报告路径。
 - 每个对照的结果与断点分开保存在 `$OUT/diagnostics/<变体>/<数据集>/<网络>/seed<种子>/`。确认原进程已退出后，在原命令加 `--resume` 续跑。只取回 `result.json`。验证对照不参与正式四种子均值，也不能代替 G0。
 
 完整四个种子结束后，用同一批验证图在 CPU 双精度下逐图配对。下面的 `TRAIN` 是正式训练副本根目录。
