@@ -120,6 +120,19 @@ lab-run 0 python scripts/timing.py --data "$GNN2SNN_DATA"
 python -m gnn2snn.stage0
 ```
 
+## 强档未达标时的对照
+
+使用独立、干净的诊断副本，环境与正式版本相同。正式训练副本、测试标记和结果都不改。每次按原配方从相同种子训练 200 轮，比较验证集最佳轮；不加载测试集。以下为已确认卡 0 可用时的例子。
+
+```bash
+lab-run 0 python scripts/diagnose.py --data "$GNN2SNN_DATA" --output "$OUT" \
+  --config configs/cifar10-sp/gin_plus.json --seed 0 --variant readout_l2
+```
+
+- `readout_l2` 只在读出头的每个隐藏层 ReLU 后加 L2 归一化。按任务 02 §10，先核对同种子的验证分差。这个版本仅用于查因，因为归一化的分母随图而变。
+- `positive_neighbors` 是 D15 的 GIN+ 备选对照，在原版基础上只对发送给邻居的特征做 ReLU，自己这一项保持原值。单元测试用全零边特征的 GINEConv 独立核对前向和输入梯度。
+- 每个对照的结果与断点分开保存在 `$OUT/diagnostics/<变体>/<数据集>/<网络>/seed<种子>/`。确认原进程已退出后，在原命令加 `--resume` 续跑。只取回 `result.json`。验证对照不参与正式四种子均值，也不能代替 G0。
+
 ## 核验选中的教师与重算预算
 
 核验在服务器运行。保留原训练副本不动，使用含下列工具的独立分析副本，激活同一环境并将 `PYTHONPATH` 指向分析副本的 `src`。下例中 `TRAIN` 指向训练副本根目录，`OUT` 与训练时相同，`TRAIN_COMMIT` 取开跑前记录的完整提交号。本轮为 `0c695b57189e743a52334c3b32369fbbf9796e5e`。
