@@ -42,6 +42,12 @@
 
 ## 工作记录
 
+### 2026-12-22 · Codex · 完成 GIN+ 的两组四种子对照
+
+- 已核验 61/64 份正式记录。[CIFAR10-SP 的 GCN+](../results/stage0/teachers/cifar10-sp/gcn_plus/) 平均测试准确率 68.87%，通过。剩余三份均为 MNIST-SP 的 GCN+。
+- [GIN+ 诊断](STAGE0-GINPLUS.md)仅在验证集比较。原版 69.39%，读出加 L2 为 69.58%，D15 邻居消息加 ReLU 为 70.11%。D15 备选在三个种子提高，一个下降，四份权重在固定合成小图的拆分与收敛复查中均达标。尚未用测试集评价备选。
+- 原结果和下限不变。优先核验 D15 的预设备选。验证结果不替代 G0 的正式数字。
+
 ### 2026-12-22 · Codex · 固定种子复查两种 GIN+ 改动
 
 - 已核验 58 份正式结果。[MNIST-SP 的 GIN+](../results/stage0/teachers/mnist-sp/gin_plus/) 四种子均值 97.775%，[MNIST-75 的 GIN+](../results/stage0/teachers/mnist-75/gin_plus/) 为 98.47%。后者只报告，没有下限。
