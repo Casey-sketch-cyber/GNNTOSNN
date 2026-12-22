@@ -15,6 +15,8 @@ GNNTOSNN/
 │   ├── reviews/               # 审阅意见，例如 gemini-review-paper1-v0.2.md
 │   ├── archive/               # 已归档方案（dynamic-graph-v0.1/）
 │   ├── PROGRESS.md            # 进度与交接
+│   ├── STAGE0.md              # 阶段 0 环境、数据、小批量验证与参考值复现
+│   ├── THIRD_PARTY.md         # 两个官方仓库的提交与许可
 │   ├── DECISIONS.md           # 已定决策；文末是论文一冻结的判断标准
 │   └── ARCHITECTURE.md        # 本文件
 └── tasks/
@@ -33,21 +35,23 @@ tasks/02 ──► Codex 写代码、跑实验（PR）──► Claude 审查并
       └──── 关口没过：Claude 按方案 §12.3 改计划，改动记进 DECISIONS，由负责人拍板 ◄────┘
 ```
 
-## 代码目录（由阶段 0 建立）
+## 代码目录（阶段 0）
 
 ```
 src/gnn2snn/
 ├── graphs/        # 读数据、拼输入、统计核对
 ├── teachers/      # 要转换的网络：GCN、GIN、MoNet、GCN+、GIN+，以及 MLP 对照；训练入口
-├── neurons/       # IF 神经元；消融用的三值神经元等
-├── convert/       # 静态—动态拆分、我们的方法、现有转换方法
-├── metrics/       # 掉点、输出误差、按入度分组的误差、发放率、运算量与能耗
-└── direct_train/  # 同结构直接训练的脉冲网络
-configs/           # 每个实验一个配置文件
-scripts/           # 命令行入口、汇总脚本
+├── neurons/       # 单极性 IF，供 U7 使用
+├── convert/       # U6 拆分与 U7 收敛检查，不含阶段 1 的方法
+├── metrics/       # 冻结的输出误差
+└── direct_train/  # SpikingJelly T=4 计时原型
+configs/           # 每个数据集、网络一个 JSON，公共配方在 src/gnn2snn/config.py
+requirements/      # Linux CUDA、Windows CPU、独立 DGL 参考环境锁定文件
+scripts/           # prepare.py、train.py、smoke.py
 tests/             # 单元测试和参考数据（存 JSON）
 results/           # 每次运行一个 JSON（含提交号、配置、种子、权重哈希）
 ```
 
 - 源码目录不要叫 `data/`、`datasets/`、`weights/`、`checkpoints/`、`runs/`、`logs/`、`tmp/`：`.gitignore` 会忽略任何一层的这些名字，代码会漏提交。
 - 数据集与权重放本地或网盘，不入库。
+- 运行及复现命令见 [STAGE0.md](STAGE0.md)。全量统计在 [data_stats.json](../results/stage0/data_stats.json)。真实训练结果和计时表在第二个 PR 中交付。

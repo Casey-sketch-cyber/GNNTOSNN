@@ -17,11 +17,15 @@
 ## 技术栈
 
 - Python 3.11+、PyTorch、PyTorch Geometric；直接训练的脉冲网络用 SpikingJelly（D4、D13）。具体版本以阶段 0 的锁定文件为准。
-- 实验在单张 RTX A6000 上运行。
+- 按负责人要求使用 [ServerConfig](https://github.com/Casey-sketch-cyber/ServerConfig) 对应的实验室服务器，单次实验用一张卡。设备型号按实测记录。方案中的 A6000 预算仅供参考。
 
 ## 环境与命令
 
-- 安装依赖、运行测试：由任务 02 的第一个 PR 补上。
+- 详细流程、数据与验证范围见 [阶段 0 复现说明](docs/STAGE0.md)。在本仓库根目录和个人 Python 3.12 环境执行，训练前按 ServerConfig 复核身份、挂载、额度和 GPU 占用。
+- Linux 安装用 `python -m pip install -r requirements/linux-cu128.lock`，再运行 `python -m pip check`。Windows CPU 锁定文件和 DGL 参考环境另见复现说明。
+- Linux 下设置 `export PYTHONPATH="$PWD/src"`，将 `GNN2SNN_DATA` 和 `CACHE` 指向个人数据及缓存目录。运行 `python scripts/prepare.py --data "$GNN2SNN_DATA" --archives "$CACHE/archives" --download --output "$CACHE/data_stats.json"`。已有四个归档时可省略 `--download`。
+- 测试用 `python -m pytest -q`。未设置 `GNN2SNN_DATA` 时跳过 U1 的四次全量重算。小批量验证用 `python scripts/smoke.py --data "$GNN2SNN_DATA" --output "$OUT" --device cpu`，其中 `OUT` 是新的仓库外目录。GPU 版本按复现说明选卡。
+- 第一个代码 PR 合并前不做完整训练、不评估真实测试集，也不进入阶段 1。
 - 提交文档前人工检查：
   - 链接能打开；
   - 表格能正常显示；

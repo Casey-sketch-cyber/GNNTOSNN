@@ -7,7 +7,7 @@
 **论文一方案 v1.0 已定稿（2026-12-22），进入阶段 0**：
 - 内容：固定拓扑 + 加权求和（A 类），即 GCN、GIN、MoNet，以及强档的 GCN+、GIN+；数据是超像素图；
 - 决定：D1–D17 已全部拍板，判断标准已冻结在 [`docs/DECISIONS.md`](docs/DECISIONS.md)；
-- 下一步：Codex 按 [`tasks/02-codex-stage0.md`](tasks/02-codex-stage0.md) 搭代码框架、复现要转换的网络。
+- 已按[任务 02](tasks/02-codex-stage0.md)完成代码、[四套数据统计](results/stage0/data_stats.json)和 16 个组合的小批量验证。代码 PR 合并并落实正式存储位置后，再训练完整教师、计时并判断 G0。
 
 ## 先读哪些
 
@@ -19,6 +19,7 @@
 | [`docs/DISCUSSION.md`](docs/DISCUSSION.md) | 17 个决策的讨论过程和决定；开头有一张“拍板速览”表 |
 | [`docs/INNOVATION.md`](docs/INNOVATION.md) | 论文一的创新点评估 |
 | [`tasks/02-codex-stage0.md`](tasks/02-codex-stage0.md) | **当前任务**，给 Codex：搭代码框架，复现要转换的网络 |
+| [`docs/STAGE0.md`](docs/STAGE0.md) | 阶段 0 环境、数据准备、测试、断点续跑和参考实现 |
 | [`tasks/01-gemini-proposal-review.md`](tasks/01-gemini-proposal-review.md) | 已完成，给 Gemini：审阅方案、核实 9 项事实 |
 | [`AGENTS.md`](AGENTS.md) | 所有 AI 的工作规则 |
 
@@ -35,7 +36,7 @@
   4. 运行更省，同时以 FP32 和 INT8 为参照，如实报告。
 - **要回应的观点**：SpikingGCN（IJCAI 2022）断言转换路线不可行。
 
-## 交给 Codex 时可以直接发这段话
+## 阶段 0 首个 PR 的原始任务说明（已执行）
 
 ```
 请 clone https://github.com/Casey-sketch-cyber/GNNTOSNN ，先读 AGENTS.md，

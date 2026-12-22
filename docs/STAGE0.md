@@ -1,0 +1,114 @@
+# 阶段 0 复现说明
+
+执行范围按 [任务 02](../tasks/02-codex-stage0.md) 和[冻结口径](DECISIONS.md)确定。本次交付到第一个 PR。当前可运行数据核对、单元测试和小批量续跑验证。正式的 64 次训练、独占计时及 G0 判断等这个 PR 合并后再做。
+
+## 从空环境开始
+
+主环境为 Linux x86-64、Python 3.12 和支持 CUDA 12.8 的驱动。只用 PyTorch 和 PyG 内建图算子，无需 torch-scatter。实验室服务器须先按 [ServerConfig](https://github.com/Casey-sketch-cyber/ServerConfig/blob/main/docs/training.md) 检查本人目录、配额、约定时段和卡上计算进程。不要改公共 base、驱动或已发布数据。
+
+以下命令从本仓库根目录执行。首次创建环境时执行 `conda create`，复用时跳过。每次非交互 SSH 都要在同一个 shell 里加载 Conda、激活环境并切换到仓库。
+
+```bash
+lab-check --quiet
+source /opt/miniforge3/etc/profile.d/lab-conda.sh
+conda create -y -n gnntosnn-s0 python=3.12 pip
+conda activate gnntosnn-s0
+export CACHE="/mnt/lab/users/$USER/cache/gnntosnn-stage0"
+export TMPDIR="$CACHE/tmp" PIP_CACHE_DIR="$CACHE/pip" XDG_CACHE_HOME="$CACHE/xdg"
+export UV_CACHE_DIR="$CACHE/uv" TORCH_HOME="$CACHE/torch" MPLCONFIGDIR="$CACHE/matplotlib"
+export GNN2SNN_DATA="$CACHE/graphs" PYTHONPATH="$PWD/src"
+mkdir -p "$TMPDIR"
+python -m pip install -r requirements/linux-cu128.lock
+python -m pip check
+```
+
+服务器验证使用 Python 3.12、PyTorch 2.10.0+cu128、PyG 2.8.1、SpikingJelly 2.1.0。试装 PyTorch 2.16.0 时，PyG 导入所需的 `torch.jit.script` 不可用。服务器访问 PyPI 不稳定，实际安装用清华镜像。另在一个全新虚拟环境中从同一份锁定文件复验，执行了以下命令。仅对新建的专用环境执行 `sync`。
+
+```bash
+uv venv --python "$CONDA_PREFIX/bin/python" .venv
+uv pip sync --python .venv/bin/python --index-url https://pypi.tuna.tsinghua.edu.cn/simple requirements/linux-cu128.lock
+uv pip check --python .venv/bin/python
+```
+
+如使用这个复验环境，以下命令中的 `python` 改用 `.venv/bin/python`。
+
+本地 Windows CPU 核对也用 Python 3.12。项目和外部缓存均放 D 盘。未设置 `GNN2SNN_DATA` 时，pytest 仍检查归档的统计表，只跳过 U1 对四个数据集的现场重算。
+
+```powershell
+$work = 'D:\CodexData\gnntoSnn'
+$env:TEMP = "$work\tmp"
+$env:TMP = $env:TEMP
+$env:TMPDIR = $env:TEMP
+$env:PIP_CACHE_DIR = "$work\cache\pip"
+$env:XDG_CACHE_HOME = "$work\cache"
+$env:TORCH_HOME = "$work\cache\torch"
+$env:MPLCONFIGDIR = "$work\cache\matplotlib"
+$env:PYTHONPYCACHEPREFIX = "$work\cache\pycache"
+$env:PYTHONPATH = "$PWD\src"
+New-Item -ItemType Directory -Force -Path $env:TEMP | Out-Null
+python -m venv "$work\cpu"
+$py = "$work\cpu\Scripts\python.exe"
+& $py -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements/windows-cpu.lock
+& $py -m pytest -q
+```
+
+## 数据与测试
+
+```bash
+python scripts/prepare.py --data "$GNN2SNN_DATA" --archives "$CACHE/archives" --download --output "$CACHE/data_stats.json"
+python -m pytest -q
+```
+
+- 省略 `--download` 时使用已有的四个 ZIP。先验证[固定 SHA-256](../src/gnn2snn/graphs/archives.py)，再解出指定原始文件，用 PyG 2.8.1 的 `GNNBenchmarkDataset`、`MNISTSuperpixels` 和 `LRGBDataset` 处理。应在专用空目录首次准备，不混用其他版本或预处理缓存。
+- 默认统计输出路径是 `results/stage0/data_stats.json`。复验时如上指定 `--output`，避免因当前提交号不同而修改仓库中的原始统计。U1 会对每个数据集逐项重算并与入库值核对。
+- PascalVOC-SP 使用 LRGB 的 `edge_wt_region_boundary`。脚本先请求 PyG 的 Dropbox 地址，连接失败或内容不符时自动改用 [LRGB 作者的 Zenodo 归档](https://zenodo.org/records/6975830)中的 `voc_superpixels_edge_wt_region_boundary.zip`。该条目公布的 MD5 为 `9a535cb17ab5c6ca94d0b93f0b5293e7`，已与实际文件核对。两个来源须匹配同一 SHA-256 才会保存为 `pascalvocsp.zip`。两处均失败时，可将同一归档放入服务器个人缓存后重跑。
+- [统计表](../results/stage0/data_stats.json) 覆盖全部图。图大小按图加权，度数按节点加权，标准差用总体定义。单向边比例按缺少反向边的有向边数除以总边数。自环比例按带自环的节点数除以总节点数。统计不使用标签评估模型。
+- MNIST-75 使用 NumPy PCG64、种子 42，对 60,000 个下标排列，前 5,000 个作验证集。两个子集各自按原下标排序，按小端 int64 连续字节算 SHA-256。原始图的自环保留。所有图分类输入均为 `[x, pos]`，仅 MNIST-75 的坐标除以 28。PascalVOC-SP 用[官方编码器](https://github.com/LUOyk1999/GNNPlus/blob/0e02ad9acc2f1e54b5ad71c051bf5dfb1fcb4f28/GNNPlus/encoder/voc_superpixels_encoder.py)的 14 维常数标准化。
+
+下表由[全量统计](../results/stage0/data_stats.json)四舍五入得到，覆盖 211,355 张图。前三个数据集的入度极值比任务 02 §2 的抽样范围更宽，均值和标准差均满足事先规定的 2% 容差。MNIST-75 的原始坐标范围为 0–27。
+
+| 数据集 | 训练 / 验证 / 测试 | 入度均值 ± 标准差 | 入度范围 | 单向边比例 | 带自环节点比例 |
+| --- | --- | --- | --- | --- | --- |
+| MNIST-SP | 55,000 / 5,000 / 10,000 | 8.0000 ± 2.0452 | 0–18 | 21.23% | 0 |
+| CIFAR10-SP | 45,000 / 5,000 / 10,000 | 8.0000 ± 1.9229 | 0–19 | 20.05% | 0 |
+| MNIST-75 | 55,000 / 5,000 / 10,000 | 18.5737 ± 6.7840 | 2–40 | 0 | 4.85% |
+| PascalVOC-SP | 8,498 / 1,428 / 1,429 | 5.6539 ± 1.2038 | 1–32 | 0 | 0 |
+
+## 用小批量验证训练与恢复
+
+确认预约卡空闲后，在 GPU 上用 `lab-run` 选一张物理卡，进程内部只看到这张卡。下面的 0 是示例。用 `tmux` 保持会话，个人输出目录每次取新名字。没有 GPU 时可去掉 `lab-run 0` 并加 `--device cpu`。
+
+```bash
+OUT="$CACHE/check-$(date +%Y%m%d-%H%M%S)"
+lab-run 0 python scripts/smoke.py --data "$GNN2SNN_DATA" --output "$OUT"
+```
+
+每个配置用配方中第一个种子。用种子 42 从训练集抽两个互斥的小批次，分别用于一次参数更新和一次核对。第一轮保存断点，重建模型和优化器，再从断点完成第二轮。`smoke.json` 中的 `val_score` 只代表第二个训练子批的分数，不能用于 G0。CPU 上的固定合成图测试逐项比较连续运行和恢复后的损失、学习率及权重哈希。GPU 的并行归约可能有浮点差异，恢复随机状态不保证 GPU 逐位一致。
+
+单独验证一个组合时，第一条命令用新输出目录，第二条复用它。
+
+```bash
+OUT="$CACHE/check-one-$(date +%Y%m%d-%H%M%S)"
+args=(--data "$GNN2SNN_DATA" --output "$OUT" --config configs/mnist-sp/gin.json --seed 41)
+lab-run 0 python scripts/train.py "${args[@]}" --stop-after 1
+lab-run 0 python scripts/train.py "${args[@]}" --resume
+```
+
+- 断点包含模型、优化器、调度器、随机状态、打乱顺序生成器、当前选中权重和每轮曲线。保留原提交、配置、环境和运行模式才能续跑。输出文件名相对 `--output` 记录，权重和断点不入库。
+- 仅在代码 PR 合并、正式数据和成果区落实后，才用 `--full` 训练完整轮次。每个组合先跑一个种子，按任务 02 §7 检查精度后才安排其余三个。标准档与 MLP 用最后一轮。强档用验证精度或宏 F1 最高的一轮，并列时保留较早者。
+- 正式模式只在训练结束后加载测试集，评估选中权重。结果按 `results/stage0/teachers/<数据集>/<模型>/seed<种子>.json` 写入。已有结果或测试中断标记时不重复评估。保留中断现场，在 PR 记录原因及已执行次数。
+- 图分类分数为百分数。节点任务将所有批次的混淆矩阵相加后计算宏 F1，计入真值或预测出现的类别。训练时 PascalVOC-SP 的损失按批计算类别权重。训练计时与正式独占计时分别记录。
+
+## 参考实现与核对深度
+
+查阅了 [Benchmarking GNNs 的超像素网络与配置](https://github.com/graphdeeplearning/benchmarking-gnns/tree/b6c407712fa576e9699555e1e035d1e327ccae6c/nets/superpixels_graph_classification)、[GNNPlus 的层](https://github.com/LUOyk1999/GNNPlus/tree/0e02ad9acc2f1e54b5ad71c051bf5dfb1fcb4f28/GNNPlus/layer)、对应训练脚本和配置。许可见[第三方说明](THIRD_PARTY.md)。公开精度与判断标准沿用任务文件，此处未重新审阅论文全文。
+
+- U2 逐一核对参数量。U3 在独立环境运行官方四个完整网络。DGL 0.6.1 内部度数归一化使用 float32，官方 MoNet 也将伪坐标转为 float32。对照保留这两处行为，仅在进入 MoNet 的双精度投影层前将伪坐标转回 float64。
+- U4 从原文件提取并运行未改动的 `GCNConvLayer`，用 ReLU 配置替代 GraphGym 全局注册，跳过未使用的扩展库导入。所有强档配置还与独立稠密矩阵前向比较。GIN+ 没有对应的官方无边特征层，只能做稠密对照。相对误差为输出差的二范数除以参考输出二范数。
+- U5 检查零入度。U6 在评估模式逐个放回 ReLU 的真实输出，重建所有 ReLU 输入和得分。U7 用固定小图的逐通道最大激活作为阈值，比较 64、256、1024 步的平方相对误差。U3–U7 使用合成图，只验证实现。
+- 复验无需安装 DGL，参考输出已在 [tests/reference](../tests/reference/) 中。重新生成时使用 `generate.py` 指定的两个仓库提交。标准档在独立的 Python 3.8 环境安装 `requirements/reference-dgl.lock`，附加 `--find-links https://download.pytorch.org/whl/torch_stable.html`，设置 `DGLBACKEND=pytorch`。强档使用主环境。两条命令分别执行如下。
+
+```bash
+python tests/reference/generate.py standard /path/to/benchmarking-gnns
+python tests/reference/generate.py plus /path/to/GNNPlus
+```
