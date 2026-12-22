@@ -1,0 +1,57 @@
+{
+  "config_path": "configs/mnist-75/gin_plus.json",
+  "variant": "positive_neighbors",
+  "commit": "e38ad098d95c549cb629eac29e02932ac4d542f5",
+  "check_commit": "c75369d6b58a234d34df494540c78d581a0151aa",
+  "input_seed": 73,
+  "rows": [
+    {
+      "seed": 0,
+      "weights_sha256": "fcf04b6528c460cb26322d710206e4ae44ad5ee8c822dfe70d59927fe6249e86",
+      "max_relu_error": 1.1368683772161603e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -29.515208638769415,
+      "output_error": {
+        "64": 0.003805227717156931,
+        "256": 0.0003581923762418114,
+        "1024": 2.503262622275117e-05
+      }
+    },
+    {
+      "seed": 1,
+      "weights_sha256": "46f379f9e672b4656841b9ced88588941219e79cb98da1e952165071f438b6cb",
+      "max_relu_error": 1.7053025658242404e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -24.77366639306918,
+      "output_error": {
+        "64": 0.0013561454907559808,
+        "256": 0.00010662558422503276,
+        "1024": 9.369549520627749e-06
+      }
+    },
+    {
+      "seed": 2,
+      "weights_sha256": "9b86025b2ad2b1f477d58fd534970cee7bb2d36a4415f85903ae070d450e9836",
+      "max_relu_error": 2.8421709430404007e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -31.36241417596086,
+      "output_error": {
+        "64": 0.025023477689347824,
+        "256": 0.0030225824501360576,
+        "1024": 0.0002607619380529182
+      }
+    },
+    {
+      "seed": 3,
+      "weights_sha256": "f06d46cc6d5e9e541a7eb533c71f6988cb223dd0c18643b48810aea6c3bed0c2",
+      "max_relu_error": 8.526512829121202e-14,
+      "logit_error": 0.0,
+      "min_dynamic": -24.89700666968349,
+      "output_error": {
+        "64": 0.0020523750407454465,
+        "256": 0.0002648438312781875,
+        "1024": 2.0976861307964235e-05
+      }
+    }
+  ]
+}

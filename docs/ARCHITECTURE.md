@@ -16,7 +16,7 @@ GNNTOSNN/
 │   ├── archive/               # 已归档方案（dynamic-graph-v0.1/）
 │   ├── PROGRESS.md            # 进度与交接
 │   ├── STAGE0.md              # 阶段 0 环境、数据、小批量验证与参考值复现
-│   ├── STAGE0-GINPLUS.md      # CIFAR10-SP 的 GIN+ 复现诊断与证据
+│   ├── STAGE0-GINPLUS.md      # GIN+ 复现诊断与三套数据的验证证据
 │   ├── THIRD_PARTY.md         # 两个官方仓库的提交与许可
 │   ├── DECISIONS.md           # 已定决策；文末是论文一冻结的判断标准
 │   └── ARCHITECTURE.md        # 本文件

@@ -122,7 +122,7 @@ python -m gnn2snn.stage0
 
 ## 强档未达标时的对照
 
-本轮 GIN+ 两项对照的分数、来源和解释见[复现诊断](STAGE0-GINPLUS.md)。
+本轮 GIN+ 在三套数据的验证记录、对照分数及来源见[复现诊断](STAGE0-GINPLUS.md)。
 
 使用独立、干净的诊断副本，环境与正式版本相同。正式训练副本、测试标记和结果都不改。每次按原配方从相同种子训练 200 轮，比较验证集最佳轮；不加载测试集。以下为已确认卡 0 可用时的例子。
 
@@ -144,6 +144,7 @@ python -m scripts.paired_validation --data "$GNN2SNN_DATA" --output "$OUT" \
   --variants readout_l2 positive_neighbors --report "$OUT/paired_validation.json"
 ```
 
+- 在 MNIST-SP 和 MNIST-75 重做 D15 配对时，分别改用 `configs/mnist-sp/gin_plus.json` 和 `configs/mnist-75/gin_plus.json`，只传 `--variants positive_neighbors`，分别输出到新的 `paired_mnistsp.json` 和 `paired_mnist75.json`。均只使用验证集。
 - 先核对配置、种子、数据、学习率序列、选轮及服务器权重哈希。每种对照与正式版本单独比较。保留原记录和本次复算的验证准确率，配对计数采用复算的预测。
 - `gained` 和 `lost` 分别计原版答错、对照答对的图和反向变化的图。`delta_pp` 为净增答对数除以验证集大小再乘 100。`correct_count_changes` 在同一张图上先汇总四个种子答对次数的差，再统计每种差值的图数。四个种子共享同一验证集，不能按四倍独立样本推断。这些图参与过选轮，配对差只供查因。
 
