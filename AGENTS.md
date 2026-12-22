@@ -8,7 +8,7 @@
 
 **当前在做论文一**：固定拓扑 + 加权求和（A 类）的视觉 GNN，即 GCN、GIN、MoNet，数据是超像素图像分类（`docs/PROPOSAL.md`）。论文一是开创性工作，不预设具体期刊。
 
-现阶段只有方案和讨论文档（`docs/`），还没有代码。
+方案 v1.0 已定稿（2026-12-22）。现在是阶段 0：搭代码框架，复现要转换的网络，任务见 `tasks/02-codex-stage0.md`。
 
 相关仓库：
 - 文献与讲解：[Casey-sketch-cyber/gnn2gsnn](https://github.com/Casey-sketch-cyber/gnn2gsnn)，其中文献树 v2 是本方案的依据；
@@ -16,13 +16,13 @@
 
 ## 技术栈
 
-- 现阶段：Markdown 文档。
-- 计划（待 D11 确认）：Python 3.10+、PyTorch、PyTorch Geometric、timm。实验在单张 RTX A6000 上运行。
+- Python 3.11+、PyTorch、PyTorch Geometric；直接训练的脉冲网络用 SpikingJelly（D4、D13）。具体版本以阶段 0 的锁定文件为准。
+- 实验在单张 RTX A6000 上运行。
 
 ## 环境与命令
 
-- 安装依赖：暂无（代码阶段开始时补上）。
-- 运行测试：暂无。提交文档前改为人工检查：
+- 安装依赖、运行测试：由任务 02 的第一个 PR 补上。
+- 提交文档前人工检查：
   - 链接能打开；
   - 表格能正常显示；
   - 事实带出处；
@@ -33,12 +33,12 @@
 - `docs/ROADMAP.md`：系列路线图（按拓扑 × 聚合方式拆成多篇论文）。
 - `docs/PROPOSAL.md`：当前论文（论文一）的方案，按版本升级。
 - `docs/INNOVATION.md`：论文一的创新点评估。
-- `docs/DISCUSSION.md`：论文一的待定决策与各方意见。
+- `docs/DISCUSSION.md`：论文一 D1–D17 的讨论过程与决定（已全部拍板）。
 - `docs/archive/`：已归档的方案（动态图方向 v0.1），当前不执行。
 - `docs/reviews/`：审阅意见，一个审阅者一个版本一个文件。
-- `docs/PROGRESS.md`、`docs/DECISIONS.md`、`docs/ARCHITECTURE.md`：进度、决策、结构。
+- `docs/PROGRESS.md`、`docs/DECISIONS.md`、`docs/ARCHITECTURE.md`：进度、决策（文末是冻结的判断标准）、结构。
 - `tasks/`：任务说明，每个任务一个文件。
-- 以后的 `src/`、`configs/`、`results/`：代码、配置、结果 JSON（数据集与权重不入库）。
+- `src/`、`tests/`、`configs/`、`scripts/`、`results/`：代码、测试、配置、脚本、结果 JSON，由阶段 0 建立（数据集与权重不入库）。
 
 ## 内容规范
 
@@ -52,11 +52,11 @@
 - 写论文时，遵守 [paperwrite](https://github.com/Casey-sketch-cyber/paperwrite) 的方法。
 - 论文的框架图、示意图用 PowerPoint 画，配色参照顶会论文，图上几乎不放文字和数字。
 
-## 实验规范（代码阶段开始后生效）
+## 实验规范
 
 - 每次运行记录：提交号、配置、随机种子、教师权重的哈希。
 - 校准与开发只用训练集里固定种子抽出的子集；测试集在配置冻结后每个设置只跑一次。
-- 判据阈值在阶段 1 开跑前写进 `docs/DECISIONS.md`，之后不改；要改就新增一条并写明原因。
+- 判据阈值已冻结在 `docs/DECISIONS.md` 文末，不看结果改数值；确需修改时新增一条，写明原因和当时已看到哪些结果。
 - 论文里的每个数字都要能追溯到 `results/` 里的一个文件。
 
 ## 工作规则（所有 AI 必须遵守）
@@ -77,5 +77,6 @@
 
 ## 当前注意事项
 
-- 论文一方案处于 v0.2 讨论阶段；在负责人拍板 `docs/DISCUSSION.md` 的 D1–D11、方案升到 v1.0 之前，不要开始写实验代码。
+- 论文一按阶段推进，每个阶段结束先过关口（方案 §12.2）再往下走。现在只做阶段 0，不要提前写转换方法。
+- `.gitignore` 会忽略任何一层叫 `data/`、`datasets/`、`weights/`、`checkpoints/`、`runs/`、`logs/`、`tmp/` 的目录，源码目录不要用这些名字。
 - `docs/archive/` 里的动态图方案只作参考，不要按它干活。
