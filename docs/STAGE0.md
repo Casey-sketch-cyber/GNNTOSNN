@@ -149,6 +149,8 @@ python -m scripts.paired_validation --data "$GNN2SNN_DATA" --output "$OUT" \
 
 ## 核验选中的教师与重算预算
 
+原版 [64 份教师记录](../results/stage0/teachers/)、[按配置汇总的 G0 判断](../results/stage0/summary.md)与[固定小图复查](../results/stage0/trained_checks.json)均可按提交和权重哈希回查。诊断分数单列。
+
 核验在服务器运行。保留原训练副本不动，使用含下列工具的独立分析副本，激活同一环境并将 `PYTHONPATH` 指向分析副本的 `src`。下例中 `TRAIN` 指向训练副本根目录，`OUT` 与训练时相同，`TRAIN_COMMIT` 取开跑前记录的完整提交号。本轮为 `0c695b57189e743a52334c3b32369fbbf9796e5e`。
 
 ```bash
