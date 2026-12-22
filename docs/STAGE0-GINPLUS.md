@@ -30,7 +30,7 @@
 2. 按公开层的构造顺序改用 PyG Linear 对照了初始参数。核对了每轮学习率、验证最高轮、断点选中张量及权重 SHA-256。没有发现偏离项目配方的地方。查阅了 [GNN+ 网络入口](https://github.com/LUOyk1999/GNNPlus/blob/0e02ad9acc2f1e54b5ad71c051bf5dfb1fcb4f28/GNNPlus/network/custom_gnn.py)、[GINE 层](https://github.com/LUOyk1999/GNNPlus/blob/0e02ad9acc2f1e54b5ad71c051bf5dfb1fcb4f28/GNNPlus/layer/gine_conv_layer.py)和 [PyG 2.3.1 的 GraphGym 读出实现](https://github.com/pyg-team/pytorch_geometric/blob/2.3.1/torch_geometric/graphgym/models/layer.py)。未找到作者去掉边特征后的专用 GIN+ 代码，无法认定论文实际使用了哪种写法。
 3. [单元测试](../tests/test_diagnose.py)确认 D15 备选与输入全零边向量的 GINEConv 前向及输入梯度一致。将四份选中权重传给 [probe](../tests/verify_trained.py)，在[固定小图](../tests/reference/fixed.py)上重做 U6、U7。[复查结果](../results/stage0/diagnostics/positive_neighbors_checks.json)显示，拆分最大绝对误差低于 2×10⁻¹³，T=1024 的输出误差低于 8.2×10⁻⁵。这里只验证数值实现。
 
-## 另一个待验证的问题
+## 训练时缩放分数的补充诊断
 
 前两组结果已知后，再单独问一个问题。读出头恢复 L2 后有小幅的平均增益，能否在推理仍为原始线性层时，仅改变训练损失里的尺度？
 
@@ -38,6 +38,10 @@
 - 记最后一个 ReLU 的输出为 `h`。将交叉熵的输入改成 `(W h + b) / sqrt(1 + ||h||²)`。等价于把常数 1 拼在 `h` 末尾、对整个向量归一化，再左乘 `[W, b]`。分母严格为正，固定权重时不改变类别排序。训练梯度会改变，不能由此推断精度会提高。
 - 验证时沿用 `W h + b`。原作的读出归一化在偏置之前，这里连同偏置一起缩放，两者对损失和预测的作用有区别。此项只用于诊断，不对它使用测试集，不据此更换 D15 的四份已选权重。
 
+[训练缩放的四份记录](../results/stage0/diagnostics/loss_homogeneous/cifar10-sp/gin_plus/)和[逐图复核](../results/stage0/diagnostics/paired_scale.json)显示，验证准确率依次为 69.54%、69.22%、69.98%、68.44%，平均 **69.295%**。相对原版为 +0.76、−0.66、+0.28、−0.76 个百分点，平均 **−0.095** 个百分点。该项是看过前两组结果后提出的训练配方探索，按 [PR #7 审查意见](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/7)只存档，不作正式候选。
+
 ## 判断和边界
 
-优先核验 D15 备选。它与原方案的固定拓扑、按节点激活和线性聚合相容，四种子均值和末段曲线都支持继续查证。现有数据不能证明真实测试精度也会提升。原来 64 次的配置、成绩和验收线不变。复算命令与结果位置见[阶段 0 说明](STAGE0.md)。
+[PR #7 的审查意见](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/7)在两组跑完之前提出按四种子验证均值之差判断。绝对差小于 0.35 个百分点看不出区别，达到 0.7 个百分点有较明确的证据，中间区间不确定。这是本轮诊断的经验口径，与 G0 的测试下限分开。实际执行先跑完 L2 种子 0，随后补齐另三个种子，同时跑四次邻居对照。未对候选使用测试集。
+
+按这个口径，恢复 L2 的 +0.19 看不出区别，不能把原始差距归因于省略归一化。D15 的 +0.72 刚过判断线，值得核验。它与原方案的固定拓扑、按节点激活和线性聚合相容，四种子均值和末段曲线都支持继续查证。现有数据不能证明真实测试精度也会提升。原来 64 次的配置、成绩和验收线不变。Claude 建议更改 GIN+ 时在三个数据集上统一使用 D15，重新训练全部 12 个设置。当前只保存验证对照，正式更改待负责人确认。复算命令与结果位置见[阶段 0 说明](STAGE0.md)。

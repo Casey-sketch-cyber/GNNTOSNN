@@ -163,6 +163,8 @@ python scripts/budget.py --root "$TRAIN/results/stage0"
 - 不带 `--report` 时只做一致性核验。指定新的 JSON 路径后，另按 D12 用选中的教师在[固定合成小图](../tests/reference/fixed.py)上复查拆分与长时间步误差。记录实际数值，和 U6、U7 的单测结果分开报告。这不能用于判断真实图上的转换掉点。
 - 预算按方案 §8、§13.1 计算。教师用独占训练均时乘各自实际轮数。直接训练沿用对应教师的平均轮数，T=4 用原型均时，T=8 暂估两倍。三种建图共 12 次，暂用两套 SP 的 GIN 平均耗时。转换与评测沿用原预算上限。结果是净训练成本估算，不能把共卡进程的墙钟时间相加当作 GPU 小时。
 
+本轮[计时原始记录](../results/stage0/timing.json)与 64 份教师记录来自同一提交。16 项教师和 8 项直接训练原型的明细、预算及尚未实测的部分见 [PR #7](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/7)。
+
 ## 参考实现与核对深度
 
 查阅了 [Benchmarking GNNs 的超像素网络与配置](https://github.com/graphdeeplearning/benchmarking-gnns/tree/b6c407712fa576e9699555e1e035d1e327ccae6c/nets/superpixels_graph_classification)、[GNNPlus 的层](https://github.com/LUOyk1999/GNNPlus/tree/0e02ad9acc2f1e54b5ad71c051bf5dfb1fcb4f28/GNNPlus/layer)、对应训练脚本和配置。许可见[第三方说明](THIRD_PARTY.md)。公开精度与判断标准沿用任务文件，此处未重新审阅论文全文。
