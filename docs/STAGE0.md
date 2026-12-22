@@ -1,6 +1,6 @@
 # 阶段 0 复现说明
 
-执行范围按 [任务 02](../tasks/02-codex-stage0.md) 和[冻结口径](DECISIONS.md)确定。本次交付到第一个 PR。当前可运行数据核对、单元测试和小批量续跑验证。正式的 64 次训练、独占计时及 G0 判断等这个 PR 合并后再做。
+执行范围按 [任务 02](../tasks/02-codex-stage0.md) 和[冻结口径](DECISIONS.md)确定。第一个 PR 已合并。正式训练期间保持训练目录的版本不变。
 
 ## 从空环境开始
 
@@ -98,6 +98,25 @@ lab-run 0 python scripts/train.py "${args[@]}" --resume
 - 仅在代码 PR 合并、正式数据和成果区落实后，才用 `--full` 训练完整轮次。每个组合先跑一个种子，按任务 02 §7 检查精度后才安排其余三个。标准档与 MLP 用最后一轮。强档用验证精度或宏 F1 最高的一轮，并列时保留较早者。
 - 正式模式只在训练结束后加载测试集，评估选中权重。结果按 `results/stage0/teachers/<数据集>/<模型>/seed<种子>.json` 写入。已有结果或测试中断标记时不重复评估。保留中断现场，在 PR 记录原因及已执行次数。
 - 图分类分数为百分数。节点任务将所有批次的混淆矩阵相加后计算宏 F1，计入真值或预测出现的类别。训练时 PascalVOC-SP 的损失按批计算类别权重。训练计时与正式独占计时分别记录。
+
+## 正式队列与计时
+
+从独立、干净的训练副本根目录运行，环境变量同上。先在 tmux 中检查两卡占用，确认授权后启动。每个组合先跑一个种子，按任务 02 §7 放行其余三个。修改训练代码、配置或依赖后，完整训练入口会拒绝运行。
+
+```bash
+export OUT="/mnt/lab/users/$USER/gnntosnn-stage0"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python scripts/teachers.py --data "$GNN2SNN_DATA" --output "$OUT"
+```
+
+查看 `$OUT/status.json` 和同目录的分项日志。队列退出后，先核对仍在运行的进程，等旧进程结束，再用原提交、原输出目录和同一命令重启。子进程继承队列锁。正式 JSON 已存在就跳过，有断点自动续跑。遇到 `test-interrupted` 保留现场并人工核查，禁止重评。遇到 `blocked` 按任务 02 §10 诊断。
+
+全部训练完成并确认独占卡后执行下列命令（示例用卡 0）。计时只跑训练集，教师共四轮、直接训练原型共三轮，均去掉首轮后算均值。峰值为预热后 PyTorch 分配的显存字节数。汇总要求 64 份同提交的正式记录齐全。
+
+```bash
+lab-run 0 python scripts/timing.py --data "$GNN2SNN_DATA"
+python -m gnn2snn.stage0
+```
 
 ## 参考实现与核对深度
 
