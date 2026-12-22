@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-论文一方案已升到 v0.3（v1.0 候选稿，2026-12-22）：数据集、要转换的网络、对比对象、指标、消融、目标、流程与算力都已写定默认值。等负责人拍板 `docs/DISCUSSION.md` 的 D1–D17，再升 v1.0 开跑。还没有代码。
+论文一方案 **v1.0 已定稿**（2026-12-22）：D1–D17 全部拍板，判断标准已冻结在 `docs/DECISIONS.md` 文末。现在进入阶段 0，等 Codex 按 `tasks/02-codex-stage0.md` 搭代码框架、复现要转换的网络。还没有代码。
 
 ## 待办
 
@@ -13,22 +13,45 @@
 - [x] Claude：审查 PR #1、#2。
 - [x] Claude：补齐 D12–D14 的建议，对 D3、D7、D8、D9 写第二轮回应（2026-12-11，分支 `claude/d12-d14-suggestions`）。
 - [x] Claude：写方案 v0.3（v1.0 候选稿），新增 D15–D17（2026-12-22，分支 `claude/paper1-research-flow`）。
-- [ ] 负责人：在 `docs/DISCUSSION.md` 里拍板 D1–D17。开头有“拍板速览”表；重点看 D3（数据集）、D15（强档教师）、D16（主方法）、D17（目标）。
-- [ ] 负责人：定对 INT8 量化网络的能耗比较放在哪里。v0.3 的默认做法是放正文表 4，如实报告。
-- [ ] Gemini：对 D15–D17 填写意见。
-- [ ] Claude：拍板后升方案 v1.0，把决定和冻结的阈值抄进 `docs/DECISIONS.md`，写阶段 0 的任务文件（交给 Codex）。
-- [ ] Gemini：方案定稿后更新 Notion 通俗版和 `notion/paper1-explained.md`（目前对应 v0.2）。
+- [x] 负责人：拍板 D1–D17（2026-12-22，全部按推荐）。与 INT8 量化的能耗比较放正文表 4，也按默认定下。
+- [x] Claude：方案升 v1.0，决定和冻结的数值抄进 `docs/DECISIONS.md`，写阶段 0 的任务文件（2026-12-22，分支 `claude/paper1-research-flow`）。
+- [ ] 负责人：把任务 02 交给 Codex（README 里有可以直接发的一段话），并给它能用 A6000 的环境。
+- [ ] Codex：任务 02 第一个 PR——代码框架、数据核对、单元测试（`codex/stage0-code`）。
+- [ ] Codex：任务 02 第二个 PR——训练 64 个教师、计时、G0 验收（`codex/stage0-teachers`），要等第一个 PR 合并。
+- [ ] Gemini：阶段 0 结束后独立复核教师实现与精度。D15–D17 当时没有征求意见，如有异议也在这时提出。
+- [ ] Gemini：更新 Notion 通俗版和 `notion/paper1-explained.md`（目前对应 v0.2）。
+- [ ] Claude：G0 通过后，写阶段 1（体检）和直接训练的任务文件。
 
 ## 已知问题
 
 - MNIST 75（SpikingGCN 用的）与 Benchmarking 的 MNIST 超像素构造不同，数字不可混比（V2 已核实）；且 SpikingGCN `94.50%` 位于 Table 6（非 Table 5），其开源 notebook 仅加载预提取的 64 维 SplineCNN 嵌入。
-- `benchmarking-gnns` 中 GCN、GIN、MoNet 的首层均无 ReLU，且全部采用 ReLU 后残差（MoNet 另含残差后置 bias），存在跨层有符号负激活，阶段 0 前必须通过 D12 定下脉冲化协议（V1 已核实）。
-- Benchmarking Table 7 中图盲 MLP（`95.340% / 56.340%`）高于 GCN 与 MoNet（`90.805% / 54.655%`），v0.3 的应对办法是加强档教师（D15）和 `PascalVOC-SP`（D3），不再考虑 `MoNet-Geo`（V1/V8 已核实）。
+- `benchmarking-gnns` 中 GCN、GIN、MoNet 的首层均无 ReLU，且全部采用 ReLU 后残差（MoNet 另含残差后置 bias），存在跨层有符号负激活。D12 已定：静态—动态拆分，只用 0/1 脉冲。
+- Benchmarking Table 7 中图盲 MLP（`95.340% / 56.340%`）高于 GCN 与 MoNet（`90.805% / 54.655%`），应对办法是加强档教师（D15）和 `PascalVOC-SP`（D3），不再考虑 `MoNet-Geo`（V1/V8 已核实）。
 - V5 核查的多数 2023–2026 免训练转换仓库均无开源 LICENSE，代码阶段须按论文公式洁净重实现，不可直接复用无许可代码。
+- GNN+ 的公开代码没有“不用边特征的 GIN”层，GIN+ 要自己实现，能不能复现到公开精度要看阶段 0（备选写法见 D15）。
 
 ---
 
 ## 工作记录
+
+### 2026-12-22 · claude · claude/paper1-research-flow（v1.0 定稿）
+
+- **起因**：负责人回复“全部按推荐，授权 Claude 代填”。
+- **完成**：
+  - `docs/DISCUSSION.md`：代填 D1–D17 的“决定”栏，每条都注明是负责人授权代填；
+  - `docs/PROPOSAL.md` 升 v1.0，改动见 §15。数值都没有改，只补清了原来没写明的计算口径，主要是：G1 用哪两个数据集，G2 的“最强基线”怎么取，MNIST-75 在 G0 里怎么算；
+  - `docs/DECISIONS.md`：新增 10 行决策；文末新增“论文一冻结的判断标准”；
+  - 新增 `tasks/02-codex-stage0.md`；
+  - INNOVATION、README、AGENTS、ARCHITECTURE、GEMINI 同步到 v1.0。
+- **核实**（2026-12-22，读两个官方仓库的源码和配置）：
+  - 标准档和 MLP 的结构、训练设置、种子、取哪一轮的权重；CIFAR10 与 MNIST 的配置结构相同（D12 遗留的一项）；
+  - 手算参数量：标准档和 MLP 的 8 个数与 Table 7 完全一致；强档加回边编码层后，5 个数与 GNN+ 论文完全一致；
+  - 两个仓库都是 MIT 许可；PyG 的 PascalVOC-SP 与 GNN+ 用的是同一个版本（`edge_wt_region_boundary`）。
+- **小检查**（随机权重的网络，不用数据，脚本没有入库）：静态—动态拆分在 GCN、GIN、MoNet、GCN+、GIN+ 上都精确；T 加大时脉冲网络收敛到原网络。任务 02 的单元测试容差据此设定。
+- **没做**：没有写任何实验代码，也没有用真实数据跑转换。
+- **注意 / 坑**：
+  - `.gitignore` 会忽略任何一层叫 `data/`、`datasets/` 等的目录，源码目录不要用这些名字；
+  - 标准档的公开精度是**最后一轮**的，强档是**验证集最好一轮**的，两档不能混用一种规则。
 
 ### 2026-12-22 · claude · claude/paper1-research-flow
 

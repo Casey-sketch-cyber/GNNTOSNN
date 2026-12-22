@@ -1,1 +1,1 @@
-请先阅读并遵守本项目根目录的 `AGENTS.md`，所有项目说明和工作规则都在那里。当前给 Gemini 的任务见 `tasks/01-gemini-proposal-review.md`。
+请先阅读并遵守本项目根目录的 `AGENTS.md`，所有项目说明和工作规则都在那里。当前任务见 `docs/PROGRESS.md` 的“待办”（任务 01 已完成）。

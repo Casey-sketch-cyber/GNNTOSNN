@@ -1,6 +1,6 @@
 # 论文一：创新点评估
 
-- 版本：v0.3（Claude，2026-12-22），讨论稿，对应 `docs/PROPOSAL.md` v0.3。动态图方向的 v0.1 已归档到 `docs/archive/dynamic-graph-v0.1/INNOVATION.md`。
+- 版本：v1.0（Claude，2026-12-22），随 `docs/PROPOSAL.md` v1.0 定稿；贡献清单在体检（G1）之后再修订。动态图方向的 v0.1 已归档到 `docs/archive/dynamic-graph-v0.1/INNOVATION.md`。
 - 方法：[findInnovation / research-innovation-points](https://github.com/Casey-sketch-cyber/findInnovation/blob/main/skills/research-innovation-points/SKILL.md)
 - 约束：
   - 时间：没有硬截稿；
