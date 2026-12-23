@@ -25,6 +25,7 @@ GNNTOSNN/
     ├── 02-codex-stage0.md             # 已完成
     ├── 03-codex-stage1.md             # 原始体检，判 G1
     ├── 03a-codex-stage1-attribution.md # 三方共识，归因与 C2 排错
+    ├── 03b-codex-if-threshold.md       # 误差选阈值，仅用训练图
     └── 04-codex-direct-training.md    # 当前任务：直接训练的对照组
 ```
 

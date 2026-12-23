@@ -1,0 +1,22 @@
+{
+  "mnist-sp": {
+    "100": "285b2486fa1de3de2f3f55820f0beb55b16f6e5340021f56fffee841ebce6677",
+    "101": "b5b63ec30397499722f8aaa946f927980ade251fa1bd05a62f2da184502e071a",
+    "train": 55000,
+    "calibration_sha256": [
+      "fdaf2fa7d5901623fc60d1edebd8d029d9b9e9def4883934dc40911fef329468",
+      "b4509bdeec9748c6d6a0503adbe70bdb82233fd44c74a503143e641d9610c5c3",
+      "37fdd91555de71723e2fef093b9314922159b806d69af478b59b4bfd3486ca2e"
+    ]
+  },
+  "cifar10-sp": {
+    "100": "5e0e3cfb01dd780a1eea46833f0eceea10ba815a92bc935524083d680d67df42",
+    "101": "ebba11a5a97fcdffcf43c019b511d95dd4edf1be46bacdd4936b6827f36d87b9",
+    "train": 45000,
+    "calibration_sha256": [
+      "499dc661d1ba822cbd55b06d7a6e4196e6e8c973ab5cbf5060fe112691e9b989",
+      "50a281ed612d8f66062635a35ec9ded889f1787add9be06412d56d0574193881",
+      "8e7475d40838235eba078c6d6ddf10dee9d6fd0fb570c6ca5bd90a4dff6bcab4"
+    ]
+  }
+}
