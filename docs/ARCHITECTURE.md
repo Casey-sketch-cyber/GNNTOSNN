@@ -35,7 +35,8 @@ GNNTOSNN/
     ├── 03f-codex-output-calibration.md # 类别分差与激活重建的对照草案，待决定
     ├── 04-codex-direct-training.md    # 当前任务：直接训练的对照组
     ├── 04a-codex-bn-check.md          # 首个脉冲前后 BN 的统计范围
-    └── 04b-codex-direct-integrity.md  # 正式计时、单次评测与教师参照
+    ├── 04b-codex-direct-integrity.md  # 正式计时、单次评测与教师参照
+    └── 04c-codex-batch-throughput.md  # 独立测量合成图的 CPU 供图耗时
 ```
 
 文档之间的流转：
@@ -61,6 +62,7 @@ tasks/   ──► Codex 写代码、跑实验（PR）──► Claude 审查并
 
 ## 直接训练的对照组
 
+- [任务 04c 工程测量](DIRECT-BATCH.md)用[合成图](../scripts/batch_packed.py)核对[批次和更新](../scripts/batch_parity.py)。[计时与复核](../scripts/batch_probe.py)只读写[合成结果](../results/direct/batch-synthetic.json)，不改变正式加载器。
 - [复现与复查](DIRECT.md)。跨时间步网络在 `src/gnn2snn/direct_train/network.py`，调参与首次独占计时用 `scripts/direct.py`。
 - `scripts/direct_export.py` 与 `src/gnn2snn/direct_train/records.py` 按记录核验 8 个组合，结果见[调参记录](../results/direct/tuning.json)与[计时对比](../results/direct/speed.json)。
 - [八组冻结配置](../configs/direct/)由全部候选核验通过后导出。正式训练的 T=8 仅改变步数。
