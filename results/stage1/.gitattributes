@@ -12,3 +12,6 @@ static-bias/summary.md text eol=lf
 # 03e 的公开摘要按原始字节核对，私有表不入库。
 receiver-timing/**/*.json text eol=lf
 receiver-timing/summary.md text eol=lf
+# 03f 的队列、选择和结果按 LF 原字节发布。
+output-calibration/**/*.json text eol=lf
+output-calibration/*.md text eol=lf

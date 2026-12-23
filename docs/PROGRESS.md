@@ -8,7 +8,7 @@
 - **阶段 0 已完成，G0 通过**（2026-12-23，PR #7 已合并）。后面固定用[这 64 份教师](../results/stage0/d15/summary.md)，不重训，测试集不重评。复现命令见 [STAGE0.md](STAGE0.md)。
 - **阶段 1 体检记录已合入 [PR #11](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/11)，关口仍未通过**。[原判定](../results/stage1/summary.md)中 G1、C2、P1 未过，C1、P2、P3 通过。暂不进入阶段 2、3。
 - **2026-12-23 · Codex · 负责人确定后续攻关流程**。每遇实验卡点，由 Codex、Claude、Gemini 先独立分析、再讨论，三方达成共识并写好方案后由 Codex 执行，见 [工作规则第 10 条](../AGENTS.md)。
-- [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。[第三轮](../results/stage1/pool-threshold/summary.md)在排除校准图的种子 100 训练图上，入度降幅为 15.814%，未过线。[第四轮](STAGE1-STATIC-BIAS.md)按登记方案仅用训练图，入度降幅 14.246%，强参照 7.927%，未达标。已报告 G1 后第 4 次未获支持。三方已完成[低步数讨论](research/stage1-low-step.md)，[第五轮](../results/stage1/receiver-timing/summary.md)首批分类和对照增量未通过，未启动 101。三方均判为 G1 后第 5 次未获支持。经[三方讨论与旧记录复算](research/stage1-output-audit.md)，负责人同意单独做一次[四步输出校准诊断](../tasks/03f-codex-output-calibration.md)。当前仅完成合成计时，待登记稿审签。
+- [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。[第三轮](../results/stage1/pool-threshold/summary.md)在排除校准图的种子 100 训练图上，入度降幅为 15.814%，未过线。[第四轮](STAGE1-STATIC-BIAS.md)按登记方案仅用训练图，入度降幅 14.246%，强参照 7.927%，未达标。已报告 G1 后第 4 次未获支持。三方已完成[低步数讨论](research/stage1-low-step.md)，[第五轮](../results/stage1/receiver-timing/summary.md)首批分类和对照增量未通过，未启动 101。三方均判为 G1 后第 5 次未获支持。经[三方讨论与旧记录复算](research/stage1-output-audit.md)，负责人同意单独做一次[四步输出校准诊断](../tasks/03f-codex-output-calibration.md)。[登记审签](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/20#pullrequestreview-6481751394)已完成。已提交[执行与复核实现](STAGE1-OUTPUT.md)，待两位审查者核对后先运行 CPU。
 - [任务 04](../tasks/04-codex-direct-training.md) 已完成八组选参，63 份候选、8,250 轮均已核对。[设置](../configs/direct/)已冻结，[调参用时与限制](DIRECT.md)另列。[第一份 PR](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/10) 已合并，[正式入口](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/18)按 [04b](../tasks/04b-codex-direct-integrity.md) 完成开跑前审查，执行版本锁定为 `42eaf7f`。
 - 方案是 v1.1，目标和判断标准的数值没有改，冻结在 `docs/DECISIONS.md` 文末。
 - **负责人的两条要求**（已写进方案 §12.3 和决策记录）：
@@ -42,7 +42,8 @@
 - [x] Codex、Claude、Gemini 独立分析、相互质疑并同意接收端发放时机草案。没有改原判定。
 - [x] Codex、Claude、Gemini：按 [03e 记录](STAGE1-RECEIVER.md)复核首批、三种旧 A 参照和停止条件，未触发 101。
 - [x] 负责人批准[单次输出校准诊断](../tasks/03f-codex-output-calibration.md)，包含同一协议内的单因素与联合对照。
-- [ ] 三方核对登记稿、审签、实现与复核。全部锁表和 CPU 核验后才评估 100。
+- [x] 三方核对 03f 登记稿，Claude 已审签 18ed42c，Codex 完成实现和合成验证。
+- [ ] 03f 复核实现，通过后先在 CPU 双精度核验，再在空闲卡校准并封存全部 24 组表，最后评估 100。
 - [x] 三方已在直接训练测试前登记[任务 04b](../tasks/04b-codex-direct-integrity.md)，统一四份教师参照，核验独占计时、版本与中断保护。
 - [x] Codex：任务 04 第一个 PR，直接训练的代码、测试和调参。八组参数均已冻结。
 - [ ] Codex：任务 04 第二个 PR，32 次正式训练和计时。第一个 PR 合并后才能开始。
@@ -63,6 +64,11 @@
 ---
 
 ## 工作记录
+
+### 2026-12-23 · Codex · 03f 登记通过，提交四步选档与核验实现
+
+- [登记稿](../tasks/03f-codex-output-calibration.md)经 Claude、Gemini 核对。按 18ed42c 实现[双路坐标搜索、误差分解、封表与确认限制](STAGE1-OUTPUT.md)。原判据不变。
+- 在合成图上两路各自完成七组搜索，档位与发放次数一致。合成凭证中所有臂取同一成绩时，更换历史 A 会翻转部分严格条件，程序据此记未定并拒绝确认。未用真实图执行本轮诊断。后续等待实现审查，任务 04 独立继续。
 
 ### 2026-12-23 · Codex · 获准一次输出校准诊断，锁定完整 CPU 复核
 
