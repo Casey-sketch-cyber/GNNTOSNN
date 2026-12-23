@@ -8,7 +8,7 @@
 - **阶段 0 已完成，G0 通过**（2026-12-23，PR #7 已合并）。后面固定用[这 64 份教师](../results/stage0/d15/summary.md)，不重训，测试集不重评。复现命令见 [STAGE0.md](STAGE0.md)。
 - **阶段 1 体检记录已合入 [PR #11](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/11)，关口仍未通过**。[原判定](../results/stage1/summary.md)中 G1、C2、P1 未过，C1、P2、P3 通过。暂不进入阶段 2、3。
 - **2026-12-23 · Codex · 负责人确定后续攻关流程**。每遇实验卡点，由 Codex、Claude、Gemini 先独立分析、再讨论，三方达成共识并写好方案后由 Codex 执行，见 [工作规则第 10 条](../AGENTS.md)。
-- [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮方案](../tasks/03b-codex-if-threshold.md)只在训练图上按发放误差选择阈值，不改冻结判据。
+- [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。
 - [任务 04](../tasks/04-codex-direct-training.md) 的直接训练对照组继续按原计划推进。
 - 方案是 v1.1，目标和判断标准的数值没有改，冻结在 `docs/DECISIONS.md` 文末。
 - **负责人的两条要求**（已写进方案 §12.3 和决策记录）：
@@ -36,7 +36,7 @@
 - [x] Codex：任务 03，阶段 1 体检（一个 PR）。
 - [x] Codex、Claude、Gemini 已形成[阶段 1 归因方案](../tasks/03a-codex-stage1-attribution.md)。
 - [x] [任务 03a 已执行](STAGE1-ATTRIBUTION.md)，甲乙丙均未放行 T=4 验证。原 C3 单列，首轮新假设未获支持。C2 两个单独诊断均通过三份验证，原 C2 仍未通过。
-- [ ] 三方已同意[任务 03b](../tasks/03b-codex-if-threshold.md)。Claude 已在 [PR #13](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/13) 书面同意登记版 7864180。Codex 先做独立核验，再做训练调试。
+- [x] 三方已同意[任务 03b](../tasks/03b-codex-if-threshold.md)。Claude 已在 [PR #13](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/13) 书面同意登记版 7864180。Codex 先做独立核验，再做训练调试。
 - [ ] Codex：任务 04 第一个 PR，直接训练的代码、测试和调参。
 - [ ] Codex：任务 04 第二个 PR，32 次正式训练和计时。第一个 PR 合并后才能开始。
 - [x] Codex：把服务器上的 96 份权重（含诊断，约 50 MB）在另一块盘上再放一份，核对 SHA-256。原件在机械盘，个人主目录在 SSD。
@@ -56,6 +56,12 @@
 ---
 
 ## 工作记录
+
+### 2026-12-23 · Codex · 任务 03b 在训练图未过线
+
+- 执行提交 e8d47d5。本机 148 通过、4 项跳过，服务器 152 通过。CPU 档位和阈值逐位相同，6 项误差最大绝对差 5.55×10⁻¹⁷，见[独立复核](../results/stage1/if-threshold/check-gin.json)。
+- [32 份种子 100 记录](../results/stage1/if-threshold/summary.md)覆盖 96 个校准设置。原图 R 为 15.22%，R* 为 9.02%，主判定和 P1 未过，P2 通过。未触发 101，也未进验证或测试。服务器逐个复查了 96 个锁定文件的哈希，判定、清单和摘要两端逐字节一致。
+- G1 之后第 2 次攻关未获支持，连同原 C3 已有三条负结果，已向负责人报告。三方继续复核与讨论，保留全部原始结果和口径。
 
 ### 2026-12-23 · Codex · 实现 03b 的选档、锁表与独立核验
 
