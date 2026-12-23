@@ -9,3 +9,6 @@ pool-threshold/summary.md text eol=lf
 # 03d 校正表留在服务器，逐次记录按原始字节发布。
 static-bias/**/*.json text eol=lf
 static-bias/summary.md text eol=lf
+# 03e 的公开摘要按原始字节核对，私有表不入库。
+receiver-timing/**/*.json text eol=lf
+receiver-timing/summary.md text eol=lf
