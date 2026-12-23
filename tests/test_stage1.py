@@ -88,3 +88,29 @@ def test_plan():
         m = row["methods"]
         assert m["channel"][t]["q"] == m["degree"][t]["q"] == m["random"][t]["q"]
         assert sum(row["parts"][t]) == pytest.approx(m["channel"][t]["error"])
+
+
+def test_build_training_never_opens_test(monkeypatch, tmp_path):
+    from conftest import ROOT
+    from test_training import toy_data
+    from gnn2snn import stage1
+    from gnn2snn.teachers import train
+    from gnn2snn.teachers.state import sha256
+    ds = toy_data()[:8]
+    calls = []
+    def load(root, dataset, split):
+        assert split in ("train", "val")
+        calls.append(split)
+        return ds
+    monkeypatch.setattr(stage1, "load_split", load)
+    monkeypatch.setattr(train, "load_split", load)
+    monkeypatch.setattr(train, "should_stop", lambda *args: True)
+    stats = {}
+    for split in ("train", "val"):
+        path = tmp_path / f"{split}.pt"
+        torch.save((torch.cat([g.edge_index for g in ds], 1), torch.arange(9)*3), path)
+        stats[split] = {"sha256": sha256(path)}
+    row = train.fit(ROOT/"configs/mnist-sp/gin.json", tmp_path, tmp_path, 41,
+                    torch.device("cpu"), full=True, results=tmp_path/"reports", build=stats)
+    assert calls == ["train", "val"]
+    assert "test_score" not in row and row["selection"] == "last"
