@@ -26,7 +26,10 @@ def test_u9_and_prefix(name):
     ref, values = trace(net, b, True)
     theta = quantiles(values, None, (1.,))[1.]
     result = simulate(net, b, theta, [64, 256, 1024], True)
-    assert output_error(ref, result[1024]) < 1e-3
+    errors = {t: output_error(ref, value) for t, value in result.items()}
+    assert errors[256] <= errors[64] / 4
+    assert errors[1024] <= errors[256] / 4
+    assert errors[1024] < 1e-3
     for copy in (False, True):
         out = simulate(net, b, theta, range(1, 33), copy)
         for t in out:

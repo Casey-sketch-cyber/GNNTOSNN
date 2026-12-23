@@ -79,3 +79,8 @@
 负责人已确认三套 GIN+ 统一使用 D15，并明确从头重训 12 次。历史诊断权重继续保留，不作正式测试。上面的原版结果和全部对照均不覆盖。固定取新版 GIN+ 的四种子均值，不按数据集或种子在两个版本之间择优。
 
 [跨版本测试](../tests/test_d15.py)直接从原训练提交和诊断提交读取代码。三套配置在固定合成数据上用 CPU 分别训练两轮，逐张量核对末轮及选中权重。另对照原版其余五个网络的 13 个配置，固定小图输出逐位一致。[U4](../tests/test_teachers.py) 用全零边特征的官方层组装五层网络，验证 D15 输出和梯度。原作论文中无边特征消融的实际代码仍未核实。
+
+### 正式重训后的验证差异
+
+CIFAR10-SP 的 [D15](../results/stage0/d15/teachers/cifar10-sp/gin_plus/) 验证均值为 69.93%，比[原版](../results/stage0/teachers/cifar10-sp/gin_plus/)高 0.54 个百分点（两组各四次，按独立样本计算的标准误为 0.30 个百分点），不足以断言 D15 显著提高精度。
+GPU 上同种子重训未得到相同权重，种子 0 的最佳验证精度分别为 [70.56%](../results/stage0/diagnostics/positive_neighbors/cifar10-sp/gin_plus/seed0.json) 和 [69.60%](../results/stage0/d15/teachers/cifar10-sp/gin_plus/seed0.json)。
