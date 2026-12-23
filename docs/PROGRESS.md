@@ -8,7 +8,7 @@
 - **阶段 0 已完成，G0 通过**（2026-12-23，PR #7 已合并）。后面固定用[这 64 份教师](../results/stage0/d15/summary.md)，不重训，测试集不重评。复现命令见 [STAGE0.md](STAGE0.md)。
 - **阶段 1 体检记录已合入 [PR #11](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/11)，关口仍未通过**。[原判定](../results/stage1/summary.md)中 G1、C2、P1 未过，C1、P2、P3 通过。暂不进入阶段 2、3。
 - **2026-12-23 · Codex · 负责人确定后续攻关流程**。每遇实验卡点，由 Codex、Claude、Gemini 先独立分析、再讨论，三方达成共识并写好方案后由 Codex 执行，见 [工作规则第 10 条](../AGENTS.md)。
-- [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。
+- [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。[第三轮](../results/stage1/pool-threshold/summary.md)在排除校准图的种子 100 训练图上，入度降幅为 15.814%，未过线。已按停止条件汇报，负责人仅批准单列逐层偏置校正训练图诊断，待三方讨论登记。
 - [任务 04](../tasks/04-codex-direct-training.md) 的直接训练对照组继续按原计划推进。
 - 方案是 v1.1，目标和判断标准的数值没有改，冻结在 `docs/DECISIONS.md` 文末。
 - **负责人的两条要求**（已写进方案 §12.3 和决策记录）：
@@ -37,6 +37,7 @@
 - [x] Codex、Claude、Gemini 已形成[阶段 1 归因方案](../tasks/03a-codex-stage1-attribution.md)。
 - [x] [任务 03a 已执行](STAGE1-ATTRIBUTION.md)，甲乙丙均未放行 T=4 验证。原 C3 单列，首轮新假设未获支持。C2 两个单独诊断均通过三份验证，原 C2 仍未通过。
 - [x] 三方已同意[任务 03b](../tasks/03b-codex-if-threshold.md)。Claude 已在 [PR #13](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/13) 书面同意登记版 7864180。Codex 已完成[独立核验与训练调试](STAGE1-IF-THRESHOLD.md)，未达门槛。
+- [x] 三方已经同意[任务 03c](../tasks/03c-codex-pool-threshold.md)联合选档。Claude 已在 [PR #14](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/14) 书面同意登记提交 c3b2b47 的训练图范围，由 Codex 执行。
 - [ ] Codex：任务 04 第一个 PR，直接训练的代码、测试和调参。
 - [ ] Codex：任务 04 第二个 PR，32 次正式训练和计时。第一个 PR 合并后才能开始。
 - [x] Codex：把服务器上的 96 份权重（含诊断，约 50 MB）在另一块盘上再放一份，核对 SHA-256。原件在机械盘，个人主目录在 SSD。
@@ -56,6 +57,19 @@
 ---
 
 ## 工作记录
+
+### 2026-12-23 · Codex · 第三轮联合选档仍未过线，已汇报负责人
+
+- 执行提交 4c079bd。本机 162 项通过，4 项全量统计跳过，服务器 166 项通过。三份双精度核验的档位、阈值和前缀逐位一致，九项 E 的最大绝对差为 1.11×10⁻¹⁶。
+- [种子 100 汇总](../results/stage1/pool-threshold/summary.md)覆盖 32 份记录与 96 份锁表。原图 GIN 入度 R 为 15.814%，三版强参照为 11.968%。P1 及机制预期未达标，P2 通过。[单卡队列](../results/stage1/pool-threshold/runtime-100.json)共 538 秒，无重试。独立重算与服务器一致。
+- G1 后已连续三个假设未过，[三份独立核验与种子敏感性](STAGE1-POOL-THRESHOLD.md)已归档。已向负责人汇报并请其决定范围。未触发 101，未读取验证或测试集。原 G1、P1、C2 的判定保留。已按约定暂停新实验并交三方复核。负责人随后选择第 1 条路线，仅同意单列逐层偏置校正的训练图诊断。仍须三方讨论、写好方案并经 Claude 书面核准。不得自行正式复判，任务 04 不受影响。
+
+### 2026-12-23 · Codex · 登记图读出位置的联合选档假设
+
+- [PR #13](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/13) 已由 Claude 审查合并。Gemini 和 Claude 分别从原始记录复算，判定一致。仅归档负结果。
+- 三方讨论后只改进入求和或均值池化的激活位置。四组要联合最小化同一张图的合计误差，避免漏掉组间交叉项。逐层偏置校准留待负责人决定。三版逐通道取逐格最小误差做额外强参照。
+- 已实现精确枚举和独立复算。内积筛选用教师池化能量的 1e−10 作为直接复算余量，最终仍按 1e−12 判并列。按同一 GPU 实际用于本轮的运行时段并集累计，含中断、重试与队列间隙，最多 3 小时。
+- 登记时尚未运行 03c 真实图。约定若连续三次新假设未获支持，先请负责人决定方向。任务 04 继续。
 
 ### 2026-12-23 · Codex · 任务 03b 在训练图未过线
 

@@ -92,7 +92,7 @@ def metrics(ref, labels, z):
 
 
 @torch.no_grad()
-def measure(model, batches, split, plan, modes):
+def measure(model, batches, split, plan, modes, *, channel_observer=None):
     if split not in ("train", "val"):
         raise ValueError(split)
     scores, layers, by_degree = defaultdict(list), defaultdict(dict), {}
@@ -107,7 +107,11 @@ def measure(model, batches, split, plan, modes):
             theta = resolve(plan.tables[group], labels[group])
             events = {}
             monitor = {4: lambda _, flags: events.update(flags)} if gin and mode == "A" else None
-            z, values = observe(model, batch, theta, mode, capture=gin, monitor=monitor)
+            watch = channel_observer if key == ("A", "channel") else None
+            z, values = observe(model, batch, theta, mode, capture=gin or watch is not None,
+                                monitor=monitor)
+            if watch is not None:
+                watch(batch, targets, values)
             scores[key].append(z + plan.offsets[key])
             if gin:
                 activation_totals(targets, values, events, layers[key])

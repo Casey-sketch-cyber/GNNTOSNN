@@ -70,7 +70,7 @@ def choose(currents, target, group):
     return candidates.gather(0, k), k
 
 
-def _fit(model, batch, targets, group):
+def _fit(model, batch, targets, group, *, selector=None):
     table, choices = {}, {}
 
     def sequential(layers, prefix, xs, labels):
@@ -79,7 +79,10 @@ def _fit(model, batch, targets, group):
                 xs = [module(x) for x in xs]
                 continue
             name = f"{prefix}.{i}"
-            theta, k = choose(xs, targets[name], labels)
+            if selector is None:
+                theta, k = choose(xs, targets[name], labels)
+            else:
+                theta, k = selector(name, xs, targets[name], labels)
             table[name], choices[name] = theta, k
             level = theta if labels is None else theta[labels]
             cell = IntegrateAndFire(level)
