@@ -27,6 +27,8 @@ GNNTOSNN/
     ├── 03a-codex-stage1-attribution.md # 三方共识，归因与 C2 排错
     ├── 03b-codex-if-threshold.md       # 误差选阈值，仅用训练图
     ├── 03c-codex-pool-threshold.md     # 直接进入池化的激活处联合选阈值
+    ├── 03d-codex-static-bias.md       # 锁定阈值后的逐层偏置诊断，仅用训练图
+    ├── 03d-cpu-groups.md              # 校验 CPU 与原 GPU 组界的工程补遗
     └── 04-codex-direct-training.md    # 当前任务：直接训练的对照组
 ```
 
@@ -48,6 +50,7 @@ tasks/   ──► Codex 写代码、跑实验（PR）──► Claude 审查并
 - [任务 03a](../tasks/03a-codex-stage1-attribution.md)入口为 `scripts/attribution.py`，同目录的 `attribution_io.py` 和 `attribution_reference.py` 分别核验输入及独立复算。前向干预与指标在 `src/gnn2snn/convert/intervene.py` 和 `convert/attribution.py`。预先登记的判定由 `src/gnn2snn/attribution_gate.py` 执行，`scripts/report_attribution.py` 重建[报告](../results/stage1/attribution/summary.md)，[复核说明](STAGE1-ATTRIBUTION.md)列出数据范围与命令。
 - [任务 03b](../tasks/03b-codex-if-threshold.md)用 `scripts/if_threshold.py` 执行训练图检查，`if_threshold_io.py` 核对旧表来源与新表哈希，`if_threshold_reference.py` 独立复算。选择器在 `src/gnn2snn/convert/if_threshold.py`。由 `src/gnn2snn/if_threshold_gate.py` 判定，`scripts/report_if_threshold.py` 重建[报告](../results/stage1/if-threshold/summary.md)。[复核说明](STAGE1-IF-THRESHOLD.md)列出适用范围和命令。
 - [任务 03c](../tasks/03c-codex-pool-threshold.md)的四组联合选档在 `src/gnn2snn/convert/pool_search.py`，前向校准和池化误差在 `convert/pool_threshold.py`，三版强参照判定在 `src/gnn2snn/pool_threshold_gate.py`。入口为 `scripts/pool_threshold.py`，同目录 `pool_threshold_io.py` 核对锁表，`pool_threshold_reference.py` 做独立复算，`report_pool_threshold.py` 重建[报告](../results/stage1/pool-threshold/summary.md)。[复核说明](STAGE1-POOL-THRESHOLD.md)含运行时段和种子敏感性，事后复查用 [audit_pool_threshold.py](../scripts/audit_pool_threshold.py)。
+- [任务 03d](../tasks/03d-codex-static-bias.md)的静态校正和只改变读出的对照在 [convert/static_bias.py](../src/gnn2snn/convert/static_bias.py)，六版逐通道强参照和主判定在 [static_bias_gate.py](../src/gnn2snn/static_bias_gate.py)。[执行入口](../scripts/static_bias.py)仅接受训练图，[锁表核验](../scripts/static_bias_io.py)保留 θ、逐层偏置和逐类平移的来源，[独立复算](../scripts/static_bias_reference.py)直接读取网络参数，[汇总程序](../scripts/report_static_bias.py)检查 33 版双精度对照和全部训练记录。[工程补遗](../tasks/03d-cpu-groups.md)限定跨设备边界检查。[独立算术核查](../scripts/audit_static_bias.py)由各轮原始 JSON 复算[教师与四轮对照](STAGE1-STATIC-BIAS.md)。
 
 ## 代码目录（阶段 0）
 
