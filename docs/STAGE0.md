@@ -97,11 +97,38 @@ lab-run 0 python scripts/train.py "${args[@]}" --resume
 ```
 
 - 断点包含模型、优化器、调度器、随机状态、打乱顺序生成器、当前选中权重和每轮曲线。保留原提交、配置、环境和运行模式才能续跑。输出文件名相对 `--output` 记录，权重和断点不入库。
-- 仅在代码 PR 合并、正式数据和成果区落实后，才用 `--full` 训练完整轮次。每个组合先跑一个种子，按任务 02 §7 检查精度后才安排其余三个。标准档与 MLP 用最后一轮。强档用验证精度或宏 F1 最高的一轮，并列时保留较早者。
-- 正式模式只在训练结束后加载测试集，评估选中权重。结果按 `results/stage0/teachers/<数据集>/<模型>/seed<种子>.json` 写入。已有结果或测试中断标记时不重复评估。保留中断现场，在 PR 记录原因及已执行次数。
+- 仅在代码 PR 合并、正式数据和成果区落实后，才用 `--full` 训练完整轮次。原版每个组合先跑一个种子，按任务 02 §7 检查精度后才安排其余三个。D15 采用该节单列的重训规则。标准档与 MLP 用最后一轮。强档用验证精度或宏 F1 最高的一轮，并列时保留较早者。
+- 正式模式只在训练结束后加载测试集，评估选中权重。原版结果按 `results/stage0/teachers/<数据集>/<模型>/seed<种子>.json` 写入。D15 改用 `results/stage0/d15/teachers/`。已有结果或测试中断标记时不重复评估。保留中断现场，在 PR 记录原因及已执行次数。
 - 图分类分数为百分数。节点任务将所有批次的混淆矩阵相加后计算宏 F1，计入真值或预测出现的类别。训练时 PascalVOC-SP 的损失按批计算类别权重。训练计时与正式独占计时分别记录。
 
-## 正式队列与计时
+## D15 正式队列与计时
+
+负责人按 [PR #7](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/7) 确认三套 GIN+ 一起改成 D15，要求从头训练 12 次。每套均用种子 0～3、原配方、200 轮，按原验证规则选轮。原版和诊断权重不作为起点。三个数据集统一采用新提交的结果。
+
+以下为这批实验的运行记录。使用已推送训练提交的干净副本，检查 GPU 占用，在 tmux 中执行。每次实验只占用一张物理卡，12 次可同时入队。已有正式结果时只需核验。
+
+```bash
+export OUT="/mnt/lab/users/$USER/gnntosnn-stage0"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export D15_COMMIT="$(git rev-parse HEAD)"
+python scripts/teachers.py --d15 --data "$GNN2SNN_DATA" --output "$OUT"
+```
+
+进度和日志在 `$OUT/d15/`。权重和轮末断点在 `$OUT/d15/<数据集>/gin_plus/seed<种子>/`。该目录中独占创建的 `test-claim.json` 将测试机会与提交、种子、变体和权重 SHA-256 绑定。即使更换代码副本，也不得删除凭据重跑。若队列中断，先确认旧进程已结束，用同一提交和输出目录执行原命令。若状态为 `test-interrupted`，保留现场，先核查。
+
+训练结束后，在空闲的独占卡上重测这三个教师和 CIFAR10-SP 的 T=4 原型。下列汇总只取 12 次新版和其余 52 次原版，不按分数挑选。核验脚本在服务器逐份读取选中权重和末轮断点，只用固定合成图，不评测试集。`--report` 只接受新文件。
+
+```bash
+lab-run 0 python scripts/timing.py --d15 --data "$GNN2SNN_DATA"
+python -m gnn2snn.stage0 --d15-commit "$D15_COMMIT"
+python tests/verify_trained.py --output "$OUT" --commit 0c695b57189e743a52334c3b32369fbbf9796e5e \
+  --d15-commit "$D15_COMMIT" --report "$OUT/d15/trained_checks.json"
+python scripts/budget.py --d15-commit "$D15_COMMIT"
+```
+
+## 原版队列与计时（已归档）
+
+以下训练和计时命令仅适用于原训练提交 `0c695b5`。当前分支的队列和计时入口专用于 D15。
 
 从独立、干净的训练副本根目录运行，环境变量同上。先在 tmux 中检查两卡占用，确认授权后启动。每个组合先跑一个种子，按任务 02 §7 放行其余三个。修改训练代码、配置或依赖后，完整训练入口会拒绝运行。
 
@@ -171,11 +198,13 @@ python scripts/budget.py --root "$TRAIN/results/stage0"
 查阅了 [Benchmarking GNNs 的超像素网络与配置](https://github.com/graphdeeplearning/benchmarking-gnns/tree/b6c407712fa576e9699555e1e035d1e327ccae6c/nets/superpixels_graph_classification)、[GNNPlus 的层](https://github.com/LUOyk1999/GNNPlus/tree/0e02ad9acc2f1e54b5ad71c051bf5dfb1fcb4f28/GNNPlus/layer)、对应训练脚本和配置。许可见[第三方说明](THIRD_PARTY.md)。公开精度与判断标准沿用任务文件，此处未重新审阅论文全文。
 
 - U2 逐一核对参数量。U3 在独立环境运行官方四个完整网络。DGL 0.6.1 内部度数归一化使用 float32，官方 MoNet 也将伪坐标转为 float32。对照保留这两处行为，仅在进入 MoNet 的双精度投影层前将伪坐标转回 float64。
-- U4 从原文件提取并运行未改动的 `GCNConvLayer`，用 ReLU 配置替代 GraphGym 全局注册，跳过未使用的扩展库导入。所有强档配置还与独立稠密矩阵前向比较。GIN+ 没有对应的官方无边特征层，只能做稠密对照。相对误差为输出差的二范数除以参考输出二范数。
+- U4 从原文件提取并运行未改动的 `GCNConvLayer`，用 ReLU 配置替代 GraphGym 全局注册，跳过未使用的扩展库导入。所有强档配置还与独立稠密矩阵前向比较。D15 另用未修改的 [GINEConvLayer](https://github.com/LUOyk1999/GNNPlus/blob/0e02ad9acc2f1e54b5ad71c051bf5dfb1fcb4f28/GNNPlus/layer/gine_conv_layer.py) 和全零边特征搭建三套完整网络，核对输出和输入梯度。设定 `GNNPLUS_REPO` 时还直接逐位比较参数梯度。相对误差为输出差的二范数除以参考输出二范数。
 - U5 检查零入度。U6 在评估模式逐个放回 ReLU 的真实输出，重建所有 ReLU 输入和得分。U7 用固定小图的逐通道最大激活作为阈值，比较 64、256、1024 步的平方相对误差。U3–U7 使用合成图，只验证实现。
-- 复验无需安装 DGL，参考输出已在 [tests/reference](../tests/reference/) 中。重新生成时使用 `generate.py` 指定的两个仓库提交。标准档在独立的 Python 3.8 环境安装 `requirements/reference-dgl.lock`，附加 `--find-links https://download.pytorch.org/whl/torch_stable.html`，设置 `DGLBACKEND=pytorch`。强档使用主环境。两条命令分别执行如下。
+- 复验无需安装 DGL，参考输出已在 [tests/reference](../tests/reference/) 中。重新生成时使用 `generate.py` 指定的两个仓库提交。标准档在独立的 Python 3.8 环境安装 `requirements/reference-dgl.lock`，附加 `--find-links https://download.pytorch.org/whl/torch_stable.html`，设置 `DGLBACKEND=pytorch`。强档使用主环境，生成时检查官方层文件的 Git 对象哈希。保留完整 Git 历史，`tests/test_d15.py` 会加载 `0c695b5` 和 `e38ad09` 的原始源码做跨提交测试。浅克隆缺少这些提交时会标明跳过。
 
 ```bash
 python tests/reference/generate.py standard /path/to/benchmarking-gnns
 python tests/reference/generate.py plus /path/to/GNNPlus
+python tests/reference/generate.py gine /path/to/GNNPlus
+GNNPLUS_REPO=/path/to/GNNPlus python -m pytest -q tests/test_teachers.py tests/test_d15.py
 ```

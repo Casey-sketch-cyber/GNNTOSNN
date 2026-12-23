@@ -6,7 +6,8 @@ import torch
 from test_training import toy_data
 
 from gnn2snn.teachers import train
-from scripts import diagnose, paired_validation as pv
+from scripts import diagnose
+from scripts import paired_validation as pv
 
 
 def test_direction_and_denominator():
@@ -23,7 +24,10 @@ def test_direction_and_denominator():
 
 def test_validate_whole_seed_group(monkeypatch, tmp_path):
     graphs = toy_data()[:32]
-    cfg = Path("configs/mnist-sp/gin_plus.json")
+    # 用读出层数为 2 且结构未改的 GCN+ 构造历史配对数据。
+    cfg = Path("configs/cifar10-sp/gcn_plus.json")
+    for graph in graphs:
+        graph.x = torch.nn.functional.pad(graph.x, (0, 2))
     monkeypatch.setattr(pv.Config, "epochs", property(lambda self: 1))
     monkeypatch.setattr(train, "load_split", lambda *args: graphs)
     monkeypatch.setattr(diagnose, "load_split", lambda *args: graphs)
@@ -54,7 +58,7 @@ def test_validate_whole_seed_group(monkeypatch, tmp_path):
         net += change["gained"] - change["lost"]
         assert change["cpu64_percent"] - row["baseline"]["cpu64_percent"] == change["delta_pp"]
     assert net == sum(int(k) * v for k, v in counts.items())
-    file = tmp_path / "diagnostics/readout_l2/mnist-sp/gin_plus/seed0/result.json"
+    file = tmp_path / "diagnostics/readout_l2/cifar10-sp/gcn_plus/seed0/result.json"
     doc = json.loads(file.read_bytes())
     doc["history"][0]["lr"] *= 2
     file.write_text(json.dumps(doc), encoding="utf-8")

@@ -40,7 +40,7 @@ tasks/02 ──► Codex 写代码、跑实验（PR）──► Claude 审查并
 
 ```
 src/gnn2snn/
-├── stage0.py      # 正式训练护栏、首种子门槛与 G0 汇总
+├── stage0.py      # 正式训练护栏、原版首种子门槛与两批次 G0 汇总
 ├── graphs/        # 读数据、拼输入、统计核对
 ├── teachers/      # 要转换的网络：GCN、GIN、MoNet、GCN+、GIN+，以及 MLP 对照；训练入口
 ├── neurons/       # 单极性 IF，供 U7 使用
@@ -49,10 +49,11 @@ src/gnn2snn/
 └── direct_train/  # SpikingJelly T=4 计时原型
 configs/           # 每个数据集、网络一个 JSON，公共配方在 src/gnn2snn/config.py
 requirements/      # Linux CUDA、Windows CPU、独立 DGL 参考环境锁定文件
-scripts/           # prepare.py、train.py、smoke.py、teachers.py（队列）、timing.py（独占计时）
+scripts/           # prepare.py、train.py、smoke.py、teachers.py（D15 队列）、timing.py（独占计时）
                    # diagnose.py（对照）、paired_validation.py（逐图复核）、budget.py（预算）
 tests/             # 单元测试、参考数据和 verify_trained.py（服务器权重与固定小图复查）
-results/           # 每次运行一个 JSON（含提交号、配置、种子、权重哈希）
+results/stage0/    # 原版 teachers/ 保留 64 份，diagnostics/ 单列仅看验证集的对照
+└── d15/           # GIN+ 重训 12 份、独占计时、52 + 12 的汇总与权重复查
 ```
 
 - 源码目录不要叫 `data/`、`datasets/`、`weights/`、`checkpoints/`、`runs/`、`logs/`、`tmp/`：`.gitignore` 会忽略任何一层的这些名字，代码会漏提交。

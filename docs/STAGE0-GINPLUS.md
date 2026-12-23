@@ -1,6 +1,6 @@
 # GIN+ 的复现诊断与三套数据的验证结果
 
-## 为什么还没有通过
+## 原版为何未过 G0
 
 [原论文表 5](https://arxiv.org/html/2502.09263v2) 报告 GIN+ 去掉边特征后在 CIFAR10 上的准确率为 68.196% ± 0.107%。本次直接核对了该表和消融说明。原版使用边特征的分数属于另一个设置。
 
@@ -56,8 +56,10 @@
 | [MNIST-SP](../results/stage0/diagnostics/paired_mnistsp.json) | 98.145 | 98.190 | +0.045 | 98.10、98.22、98.20、98.24 |
 | [MNIST-75](../results/stage0/diagnostics/paired_mnist75.json) | 98.545 | 98.665 | +0.120 | 98.72、98.50、98.74、98.70 |
 
-[12 份诊断记录](../results/stage0/diagnostics/positive_neighbors/)分别核对了配置、种子、权重哈希、断点、学习率、验证选轮和复算分数。另在固定合成图上复查 [CIFAR10-SP](../results/stage0/diagnostics/positive_neighbors_checks.json)、[MNIST-SP](../results/stage0/diagnostics/positive_mnistsp_checks.json)、[MNIST-75](../results/stage0/diagnostics/positive_mnist75_checks.json) 的 U6、U7。最大拆分误差低于 6.83×10⁻¹³，T=1024 最大输出误差低于 2.61×10⁻⁴，每次增加四倍时间步后误差比均低于 0.173。手写数字的对照只为统一准备候选权重，不设置筛选门槛。三个数据集上的新写法均未使用测试集。
+[12 份诊断记录](../results/stage0/diagnostics/positive_neighbors/)分别核对了配置、种子、权重哈希、断点、学习率、验证选轮和复算分数。另在固定合成图上复查 [CIFAR10-SP](../results/stage0/diagnostics/positive_neighbors_checks.json)、[MNIST-SP](../results/stage0/diagnostics/positive_mnistsp_checks.json)、[MNIST-75](../results/stage0/diagnostics/positive_mnist75_checks.json) 的 U6、U7。最大拆分误差低于 6.83×10⁻¹³，T=1024 最大输出误差低于 2.61×10⁻⁴，每次增加四倍时间步后误差比均低于 0.173。手写数字的对照只为统一准备候选权重，不设置筛选门槛。这 12 份诊断权重均未使用测试集。
 
-### 如果批准统一采用 D15
+### 正式重训采用的写法
 
-按最新审查意见，先在固定合成数据上让新的正式入口和诊断入口用 CPU 各训练两轮，验证权重逐位一致。还需核对原作全零边特征的 GINEConvLayer、U2、U4、U6、U7 和其余五个网络的不变性。通过后复用现有 D15 权重，单独记录训练和评测的提交号及变体，每份只评价一次测试集。保留原版 64 份和旧版计时，重测三个 GIN+ 教师及 CIFAR10-SP 上的 T=4 原型。所有改动以负责人确认和核验结果为前提。
+负责人已确认三套 GIN+ 统一使用 D15，并明确从头重训 12 次。历史诊断权重继续保留，不作正式测试。上面的原版结果和全部对照均不覆盖。固定取新版 GIN+ 的四种子均值，不按数据集或种子在两个版本之间择优。
+
+[跨版本测试](../tests/test_d15.py)直接从原训练提交和诊断提交读取代码。三套配置在固定合成数据上用 CPU 分别训练两轮，逐张量核对末轮及选中权重。另对照原版其余五个网络的 13 个配置，固定小图输出逐位一致。[U4](../tests/test_teachers.py) 用全零边特征的官方层组装五层网络，验证 D15 输出和梯度。原作论文中无边特征消融的实际代码仍未核实。

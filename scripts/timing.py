@@ -8,16 +8,16 @@ from pathlib import Path
 from statistics import mean
 
 import torch
+from teachers import gpu_pids
 from torch_geometric.loader import DataLoader
 
 from gnn2snn.direct_train import TimingPrototype
 from gnn2snn.graphs import load_split
-from gnn2snn.stage0 import ROOT, configurations, require_clean
+from gnn2snn.stage0 import D15_VARIANT, ROOT, d15_configurations, require_clean
 from gnn2snn.teachers import Teacher
 from gnn2snn.teachers.engine import epoch_pass, optimization
 from gnn2snn.teachers.state import seed_all
 from gnn2snn.teachers.train import identity
-from teachers import gpu_pids
 
 
 def direct_case(cfg):
@@ -56,15 +56,19 @@ def measure(cfg, train, direct, device):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", required=True, type=Path)
+    parser.add_argument("--d15", action="store_true", required=True, help="只重测 GIN+")
     args = parser.parse_args()
     require_clean()
+    dest = ROOT / "d15" / "timing.json"
+    if dest.exists():
+        raise FileExistsError(dest)
     exclusive()
     device = torch.device("cuda")
     rows = []
-    for path, cfg in configurations():
+    for path, cfg in d15_configurations():
         train = load_split(args.data, cfg.dataset, "train")
         row = identity(path, cfg, cfg.seeds[0], device, True)
-        row.update(mode="timing", teacher=measure(cfg, train, False, device))
+        row.update(mode="timing", variant=D15_VARIANT, teacher=measure(cfg, train, False, device))
         if direct_case(cfg):
             gc.collect()
             direct = measure(cfg, train, True, device)
@@ -73,8 +77,9 @@ def main():
         print(path, row["teacher"], flush=True)
         del train
         gc.collect()
-    (ROOT / "timing.json").write_text(json.dumps(rows, indent=2, allow_nan=False) + "\n",
-                                      encoding="utf-8")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with dest.open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps(rows, indent=2, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":

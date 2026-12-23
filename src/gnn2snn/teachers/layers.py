@@ -76,6 +76,18 @@ class MoNetBlock(nn.Module):
         return x + self.relu(self.bn(agg)) + self.bias
 
 
+class PositiveNeighbors(nn.Module):
+    """不改变自己这一项，邻居消息等价于所有边特征为零的 GINEConv。"""
+
+    def __init__(self, conv):
+        super().__init__()
+        self.conv = conv
+        self.gate = nn.ReLU()
+
+    def forward(self, x, edge_index):
+        return self.conv((self.gate(x), x), edge_index)
+
+
 class PlusBlock(nn.Module):
     """GNN+ 无边特征版，注意 GIN+ 的外层 ReLU 前没有 BN。"""
 
@@ -86,7 +98,7 @@ class PlusBlock(nn.Module):
             self.pre = nn.BatchNorm1d(d)
         elif model == "gin_plus":
             mlp = nn.Sequential(nn.Linear(d, d), nn.ReLU(), nn.Linear(d, d))
-            self.conv = GINConv(mlp, eps=0, train_eps=False)
+            self.conv = PositiveNeighbors(GINConv(mlp, eps=0, train_eps=False))
             self.pre = nn.Identity()
         else:
             raise ValueError(model)

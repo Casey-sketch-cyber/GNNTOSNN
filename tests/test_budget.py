@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from gnn2snn.stage0 import configurations
+from gnn2snn.stage0 import D15_VARIANT, ORIGINAL_COMMIT, configurations
 from scripts.budget import budget, measured
 
 
@@ -19,7 +19,7 @@ def test_budget_uses_all_seeds_and_matches_training(tmp_path):
     # 人造计时让每个教师种子的净训练平均为 1 小时，T=4 的原型为 3 小时。
     timing = []
     for path, cfg in configurations():
-        meta = dict(commit="abc", gpu="gpu", versions={}, config_sha256="cfg",
+        meta = dict(commit=ORIGINAL_COMMIT, gpu="gpu", versions={}, config_sha256="cfg",
                     archive_sha256="data", config_path=path.as_posix(), config=vars(cfg))
         folder = tmp_path / "teachers" / cfg.dataset / cfg.model
         folder.mkdir(parents=True)
@@ -46,6 +46,35 @@ def test_budget_uses_all_seeds_and_matches_training(tmp_path):
     assert hours["直接训练 GCN、GIN"] == 96
     assert hours["直接训练 MoNet"] == hours["直接训练 GCN+、GIN+"] == 12
     assert sum(hours.values()) == 64 + 12 + 120 + 50
+    # 新版只重测 3 个教师和 1 个 T=4，设这四项的耗时都翻倍。
+    new = []
+    for row in timing:
+        if row["config"]["model"] != "gin_plus":
+            continue
+        item = {**row, "commit": "new", "variant": D15_VARIANT}
+        for kind in ("teacher", "direct_t4"):
+            if kind in item:
+                item[kind] = {**item[kind], "seconds": [2 * s for s in row[kind]["seconds"]],
+                              "mean_seconds": 2 * row[kind]["mean_seconds"]}
+        new.append(item)
+        src = tmp_path / "teachers" / row["config"]["dataset"] / "gin_plus"
+        dest = tmp_path / "d15/teachers" / row["config"]["dataset"] / "gin_plus"
+        dest.mkdir(parents=True)
+        for old in src.glob("*.json"):
+            report = json.loads(old.read_bytes())
+            report.update(commit="new", training_commit="new", evaluation_commit="new",
+                          variant=D15_VARIANT, test_evaluations=1)
+            (dest / old.name).write_text(json.dumps(report), encoding="utf-8")
+    new_file = tmp_path / "d15/timing.json"
+    new_file.write_text(json.dumps(new), encoding="utf-8")
+    updated = budget(tmp_path, "new")
+    assert updated["强档教师"] == 24 and updated["MNIST-75 教师"] == 16
+    assert updated["直接训练 GCN+、GIN+"] == 18
+    assert sum(updated.values()) == sum(hours.values()) + 18
+    for invalid in [new[:-1], new + [new[0]], [{**new[0], "commit": ORIGINAL_COMMIT}, *new[1:]]]:
+        new_file.write_text(json.dumps(invalid), encoding="utf-8")
+        with pytest.raises(ValueError):
+            budget(tmp_path, "new")
     timing[0]["commit"] = "other"
     file.write_text(json.dumps(timing), encoding="utf-8")
     with pytest.raises(ValueError):

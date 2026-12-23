@@ -7,7 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import mean
 
-from gnn2snn.stage0 import ROOT, configurations, read_score
+from gnn2snn.stage0 import D15_VARIANT, ORIGINAL_COMMIT, ROOT, configurations, read_score, source
 
 
 def measured(part, count):
@@ -29,25 +29,39 @@ def teacher_group(cfg):
     return "MLP 对照" if cfg.model == "mlp" else "标准档教师"
 
 
-def budget(root):
+def timing_rows(root, cases, commit, *, d15=False):
     timing = json.loads((root / "timing.json").read_text(encoding="utf-8"))
     rows = {item["config_path"]: item for item in timing}
-    cases = list(configurations())
     if len(timing) != len(rows) or set(rows) != {path.as_posix() for path, _ in cases}:
         raise ValueError("计时中有多余、重复或缺失的组合")
+    for row in timing:
+        if row["commit"] != commit or (d15 and row.get("variant") != D15_VARIANT):
+            raise ValueError("计时身份不符")
+    return rows
+
+
+def budget(root, d15_commit=None):
+    cases = list(configurations())
+    original = ORIGINAL_COMMIT if d15_commit is not None else json.loads(
+        (root / "timing.json").read_text(encoding="utf-8"))[0]["commit"]
+    rows = timing_rows(root, cases, original)
+    first = rows[cases[0][0].as_posix()]
+    if d15_commit is not None:
+        new_cases = [(p, c) for p, c in cases if c.model == "gin_plus"]
+        rows.update(timing_rows(root / "d15", new_cases, d15_commit, d15=True))
     hours = defaultdict(float)
     gin = []
-    first = timing[0]
     for path, cfg in cases:
+        base, commit = source(root, cfg, original, d15_commit)
         row = rows[path.as_posix()]
         if (row["mode"] != "timing" or row["config"] != vars(cfg) or row["seed"] != cfg.seeds[0]
-                or any(row[field] != first[field] for field in ("commit", "gpu", "versions"))):
+                or any(row[field] != first[field] for field in ("gpu", "versions"))):
             raise ValueError(f"{path} 的计时身份不符")
         teacher = measured(row["teacher"], 4)
         epochs = []
         for seed in cfg.seeds:
-            file = root / "teachers" / cfg.dataset / cfg.model / f"seed{seed}.json"
-            read_score(file, cfg, seed, first["commit"])
+            file = base / "teachers" / cfg.dataset / cfg.model / f"seed{seed}.json"
+            read_score(file, cfg, seed, commit, d15=base != root)
             run = json.loads(file.read_text(encoding="utf-8"))
             if (any(run[k] != row[k] for k in ("gpu", "versions", "config_sha256", "archive_sha256"))
                     or not 0 < run["epochs"] <= cfg.epochs or run["epochs"] != len(run["history"])):
@@ -81,8 +95,9 @@ def budget(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--d15-commit", help="按 52 份原版和 12 份 D15 重新估算")
     args = parser.parse_args()
-    hours = budget(args.root)
+    hours = budget(args.root, args.d15_commit)
     print("| 项目 | 预计 GPU 小时 |\n| --- | ---: |")
     for item, value in hours.items():
         print(f"| {item} | {value:.2f} |")

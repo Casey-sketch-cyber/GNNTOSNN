@@ -9,11 +9,17 @@ from torch import nn
 from torch.nn import functional as F
 from torch_geometric.nn import GINEConv
 
+from gnn2snn.config import Config
+from gnn2snn.teachers.model import original_teacher
 from scripts import diagnose as diag
 
 
+def baseline(dataset):
+    return original_teacher(Config.load(Path("configs") / dataset / "gin_plus.json"))
+
+
 def test_l2_after_each_hidden_only():
-    model = make_model("mnist-sp", "gin_plus")
+    model = baseline("mnist-sp")
     head = deepcopy(model.head)
     x = torch.randn((8, model.cfg.width))
     expected = x
@@ -29,7 +35,7 @@ def test_l2_after_each_hidden_only():
 
 
 def test_neighbors_match_zero_edge_gine():
-    model = make_model("cifar10-sp", "gin_plus").double()
+    model = baseline("cifar10-sp").double()
     conv = model.blocks[0].conv
     reference = GINEConv(deepcopy(conv.nn))
     reference.load_state_dict(conv.state_dict())
@@ -37,6 +43,8 @@ def test_neighbors_match_zero_edge_gine():
     edges = torch.tensor([[0, 2, 2, 3], [1, 0, 2, 0]])
     target = reference(x, edges, x.new_zeros(4, model.cfg.width))
     diag.change_one(model, "positive_neighbors")
+    with pytest.raises(ValueError, match="原版"):
+        diag.change_one(model, "positive_neighbors")
     output = model.blocks[0].conv(x, edges)
     torch.testing.assert_close(output, target)
     torch.testing.assert_close(
@@ -45,7 +53,7 @@ def test_neighbors_match_zero_edge_gine():
 
 
 def test_training_scale_includes_bias_and_keeps_eval_exact():
-    model = make_model("cifar10-sp", "gin_plus").double()
+    model = baseline("cifar10-sp").double()
     reference = deepcopy(model)
     diag.change_one(model, "loss_homogeneous")
     assert model.state_dict().keys() == reference.state_dict().keys()
@@ -71,7 +79,7 @@ def test_training_scale_includes_bias_and_keeps_eval_exact():
     assert torch.equal(raw.argmax(dim=1), logits.argmax(dim=1))
     assert not torch.allclose(logits, raw)
     with pytest.raises(ValueError):
-        diag.change_one(make_model("mnist-sp", "gin_plus"), "loss_homogeneous")
+        diag.change_one(baseline("mnist-sp"), "loss_homogeneous")
 
 
 @pytest.mark.parametrize("variant", diag.VARIANTS)

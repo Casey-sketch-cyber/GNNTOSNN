@@ -10,8 +10,12 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import torch
-from fixed import fill, inputs
 from torch import nn
+
+if __package__:
+    from .fixed import fill, inputs
+else:
+    from fixed import fill, inputs
 
 DGL_REPO = "b6c407712fa576e9699555e1e035d1e327ccae6c"
 PLUS_REPO = "0e02ad9acc2f1e54b5ad71c051bf5dfb1fcb4f28"
@@ -83,23 +87,37 @@ def plus_key(name):
     return f"{mapping[prefix]}.{rest}"
 
 
-def plus(root):
-    import torch_geometric
+def official_layer(root, name):
     from torch_geometric import nn as pyg_nn
-    from torch_geometric.data import Batch, Data
 
     # 只加载目标类，跳过未使用的 torch_scatter 导入与 GraphGym 全局注册。
-    path = root / "GNNPlus/layer/gcn_conv_layer.py"
-    tree = ast.parse(path.read_text(encoding="utf-8"))
-    tree.body = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "GCNConvLayer"]
+    file, blob = {
+        "GCNConvLayer": ("gcn", "c707e8b0820bafd0952e83ffd862633329d0baff"),
+        "GINEConvLayer": ("gine", "90dafe8e9e0f40999a4bbcf2649189ed53311e7e"),
+    }[name]
+    path = root / f"GNNPlus/layer/{file}_conv_layer.py"
+    source = path.read_text(encoding="utf-8")
+    digest = subprocess.check_output(["git", "hash-object", "--stdin"], input=source.encode())
+    if digest.strip().decode() != blob:
+        raise ValueError(f"{path} 与 {PLUS_REPO} 中的源码不符")
+    tree = ast.parse(source)
+    tree.body = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == name]
     ns = {
         "nn": nn,
+        "F": nn.functional,
         "pyg_nn": pyg_nn,
         "register": SimpleNamespace(act_dict={"relu": nn.ReLU}),
         "cfg": SimpleNamespace(gnn=SimpleNamespace(act="relu")),
     }
     exec(compile(tree, str(path), "exec"), ns)
-    layer = ns["GCNConvLayer"](60, 60, 0.15, True, True).double().eval()
+    return ns[name]
+
+
+def plus(root):
+    import torch_geometric
+    from torch_geometric.data import Batch, Data
+
+    layer = official_layer(root, "GCNConvLayer")(60, 60, 0.15, True, True).double().eval()
     fill(layer, plus_key)
     batch = Batch.from_data_list([Data(x=x, edge_index=e) for x, e in inputs(60)])
     return {
@@ -110,18 +128,72 @@ def plus(root):
     }
 
 
+def gine_key(key):
+    if not key.startswith("blocks."):
+        return key
+    index, name = key.split(".", 2)[1:]
+    name = plus_key(name).replace("conv.", "conv.conv.")
+    return f"blocks.{index}.{name}"
+
+
+def gine_reference(root, cfg):
+    """用未修改的官方层加零边特征，独立搭建五层网络，返回输出、输入与参数梯度。"""
+    from torch_geometric.data import Batch, Data
+    from torch_geometric.nn import global_mean_pool
+
+    from gnn2snn.config import INPUT_DIMS
+
+    layer = official_layer(root, "GINEConvLayer")
+    width, dim = cfg.width, INPUT_DIMS[cfg.dataset]
+    ref = nn.Module()
+    ref.embed = nn.Linear(dim, width)
+    ref.blocks = nn.ModuleList(
+        layer(width, width, cfg.dropout, True, True) for _ in range(cfg.layers)
+    )
+    head = []
+    for _ in range(cfg.readout_layers - 1):
+        head.extend([nn.Linear(width, width), nn.ReLU()])
+    ref.head = nn.Sequential(*head, nn.Linear(width, cfg.classes))
+    ref.double().eval()
+    fill(ref, lambda key: None if key.endswith(".eps") else gine_key(key))
+    batch = Batch.from_data_list([Data(x=x, edge_index=e) for x, e in inputs(dim)])
+    x = batch.x.requires_grad_()
+    batch.x = ref.embed(x)
+    batch.edge_attr = x.new_zeros(batch.edge_index.size(1), width)
+    for block in ref.blocks:
+        batch = block(batch)
+    logits = ref.head(global_mean_pool(batch.x, batch.batch, batch.num_graphs))
+    logits.square().sum().backward()
+    return logits, x.grad, {gine_key(k): p.grad for k, p in ref.named_parameters()}
+
+
+def gine(root):
+    import torch_geometric
+
+    from gnn2snn.config import Config
+
+    cases = {}
+    for path in sorted(Path("configs").glob("*/gin_plus.json")):
+        cfg = Config.load(path)
+        logits, grad, _ = gine_reference(root, cfg)
+        cases[cfg.dataset] = dict(output=logits.tolist(), input_gradient=grad.tolist())
+    return dict(torch=str(torch.__version__), pyg=torch_geometric.__version__,
+                commit=PLUS_REPO, layer="GINEConvLayer", edge_features="zero", cases=cases)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("kind", choices=["standard", "plus"])
+    parser.add_argument("kind", choices=["standard", "plus", "gine"])
     parser.add_argument("repo", type=Path)
     args = parser.parse_args()
     root = args.repo.resolve()
-    commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True)
-    if commit.strip() != (DGL_REPO if args.kind == "standard" else PLUS_REPO):
-        raise ValueError("官方源码版本不符")
+    if args.kind == "standard":
+        commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True)
+        if commit.strip() != DGL_REPO:
+            raise ValueError("官方源码版本不符")
     torch.set_num_threads(1)
-    with torch.no_grad():
-        result = (standard if args.kind == "standard" else plus)(root)
+    with torch.set_grad_enabled(args.kind == "gine"):
+        result = {"standard": standard, "plus": plus, "gine": gine}[args.kind](root)
     Path(__file__).with_name(args.kind + ".json").write_text(
         json.dumps(result, indent=2) + "\n", encoding="utf-8"
     )

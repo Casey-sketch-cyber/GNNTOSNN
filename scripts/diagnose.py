@@ -12,11 +12,11 @@ from torch_geometric.loader import DataLoader
 from gnn2snn.config import Config
 from gnn2snn.graphs import load_split
 from gnn2snn.stage0 import require_clean
-from gnn2snn.teachers import Teacher
 from gnn2snn.teachers.engine import epoch_pass, optimization
+from gnn2snn.teachers.layers import PositiveNeighbors
+from gnn2snn.teachers.model import original_teacher
 from gnn2snn.teachers.state import atomic_save, restore_rng, rng_state, seed_all, sha256
 from gnn2snn.teachers.train import identity
-
 
 VARIANTS = ("readout_l2", "positive_neighbors", "loss_homogeneous")
 
@@ -26,18 +26,6 @@ class ReadoutReLU(nn.ReLU):
 
     def forward(self, x):
         return F.normalize(super().forward(x), p=2, dim=1)
-
-
-class PositiveNeighbors(nn.Module):
-    """不改变自己这一项，邻居消息等价于所有边特征为零的 GINEConv。"""
-
-    def __init__(self, conv):
-        super().__init__()
-        self.conv = conv
-        self.gate = nn.ReLU()
-
-    def forward(self, x, edge_index):
-        return self.conv((self.gate(x), x), edge_index)
 
 
 def scale_loss_logits(layer, args, logits):
@@ -50,6 +38,8 @@ def scale_loss_logits(layer, args, logits):
 
 def change_one(model, variant):
     cfg = model.cfg
+    if any(isinstance(layer, PositiveNeighbors) for layer in model.modules()):
+        raise ValueError("历史对照必须从原版教师开始")
     if not cfg.plus or cfg.node_task:
         raise ValueError("只诊断图分类强档")
     if variant == "readout_l2" and cfg.readout_layers > 1:
@@ -84,7 +74,7 @@ def run(path, data, output, seed, variant, device, resume=False):
     val = load_split(data, cfg.dataset, "val")
     training = DataLoader(train, shuffle=True, generator=generator, **kwargs)
     validation = DataLoader(val, **kwargs)
-    model = Teacher(cfg)
+    model = original_teacher(cfg)
     change_one(model, variant)
     model.to(device)
     opt, scheduler = optimization(model, cfg)

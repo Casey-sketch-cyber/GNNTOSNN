@@ -25,7 +25,7 @@
 - Linux 安装用 `python -m pip install -r requirements/linux-cu128.lock`，再运行 `python -m pip check`。Windows CPU 锁定文件和 DGL 参考环境另见复现说明。
 - Linux 下设置 `export PYTHONPATH="$PWD/src"`，将 `GNN2SNN_DATA` 和 `CACHE` 指向个人数据及缓存目录。运行 `python scripts/prepare.py --data "$GNN2SNN_DATA" --archives "$CACHE/archives" --download --output "$CACHE/data_stats.json"`。已有四个归档时可省略 `--download`。
 - 测试用 `python -m pytest -q`。未设置 `GNN2SNN_DATA` 时跳过 U1 的四次全量重算。小批量验证用 `python scripts/smoke.py --data "$GNN2SNN_DATA" --output "$OUT" --device cpu`，其中 `OUT` 是新的仓库外目录。GPU 版本按复现说明选卡。
-- 完整训练（`--full`）只在任务 02 的第二个 PR 里做，64 次用同一个已推送的提交。G0 通过前不进入阶段 1。
+- 完整训练（`--full`）只在任务 02 的第二个 PR 里做。原版 64 次锁定 `0c695b5`。负责人另批准三套 GIN+ 用同一个新提交按 D15 从头训练 12 次，单独归档。汇总固定采用 52 份原版和 12 份新版。G0 通过前不进入阶段 1。
 - 提交文档前人工检查：
   - 链接能打开；
   - 表格能正常显示；

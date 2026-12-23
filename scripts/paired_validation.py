@@ -13,7 +13,7 @@ from gnn2snn.graphs import load_split
 from gnn2snn.graphs.archives import ARCHIVES
 from gnn2snn.graphs.datasets import SPLIT_SEED
 from gnn2snn.stage0 import require_clean
-from gnn2snn.teachers import Teacher
+from gnn2snn.teachers.model import original_teacher
 from gnn2snn.teachers.state import revision, sha256
 from scripts.diagnose import VARIANTS, change_one
 
@@ -44,7 +44,7 @@ def selected(path, cfg, seed, variant, results, output):
     best = max(doc["history"], key=lambda r: r["val_score"])
     if (best["epoch"], best["val_score"]) != (doc["selected_epoch"], doc["val_score"]):
         raise ValueError(f"{file} 选轮错误")
-    model = Teacher(cfg)
+    model = original_teacher(cfg)
     if variant:
         change_one(model, variant)
     model.load_state_dict(torch.load(output / weights, map_location="cpu", weights_only=True))
