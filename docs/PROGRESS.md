@@ -8,8 +8,8 @@
 - **阶段 0 已完成，G0 通过**（2026-12-23，PR #7 已合并）。后面固定用[这 64 份教师](../results/stage0/d15/summary.md)，不重训，测试集不重评。复现命令见 [STAGE0.md](STAGE0.md)。
 - **阶段 1 体检记录已合入 [PR #11](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/11)，关口仍未通过**。[原判定](../results/stage1/summary.md)中 G1、C2、P1 未过，C1、P2、P3 通过。暂不进入阶段 2、3。
 - **2026-12-23 · Codex · 负责人确定后续攻关流程**。每遇实验卡点，由 Codex、Claude、Gemini 先独立分析、再讨论，三方达成共识并写好方案后由 Codex 执行，见 [工作规则第 10 条](../AGENTS.md)。
-- [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。[第三轮](../results/stage1/pool-threshold/summary.md)在排除校准图的种子 100 训练图上，入度降幅为 15.814%，未过线。[第四轮](STAGE1-STATIC-BIAS.md)按登记方案仅用训练图，入度降幅 14.246%，强参照 7.927%，未达标。已报告 G1 后第 4 次未获支持。三方已完成[低步数讨论](research/stage1-low-step.md)，[接收端发放时机草案](../tasks/03e-codex-receiver-timing.md)待负责人决定，暂停阶段 1 新实验。
-- [任务 04](../tasks/04-codex-direct-training.md) 的[直接训练调参快照](../results/direct/tuning.json)已核验 57 个候选、7,717 轮，八组中六组选定。彩色 MoNet、GCN+ 尚未选定。无正式计时或测试。
+- [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。[第三轮](../results/stage1/pool-threshold/summary.md)在排除校准图的种子 100 训练图上，入度降幅为 15.814%，未过线。[第四轮](STAGE1-STATIC-BIAS.md)按登记方案仅用训练图，入度降幅 14.246%，强参照 7.927%，未达标。已报告 G1 后第 4 次未获支持。三方已完成[低步数讨论](research/stage1-low-step.md)，负责人已同意单独做一次接收端发放时机诊断，登记与执行记录见 [PR #17](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/17)。
+- [任务 04](../tasks/04-codex-direct-training.md) 已完成八组选参，63 份候选、8,250 轮均已核对。[设置](../configs/direct/)已冻结，[调参用时与限制](DIRECT.md)另列。等待第一份 PR 合并，未启动正式计时、训练或测试。
 - 方案是 v1.1，目标和判断标准的数值没有改，冻结在 `docs/DECISIONS.md` 文末。
 - **负责人的两条要求**（已写进方案 §12.3 和决策记录）：
   - 没达到目标就继续攻关，不降目标、不删困难组合、不靠改写论文过关；
@@ -41,7 +41,7 @@
 - [x] Codex：按[任务 03d](../tasks/03d-codex-static-bias.md)完成训练图核验、96 次校准和[四轮同图对照](STAGE1-STATIC-BIAS.md)，三方独立复算结论相同。
 - [x] Codex、Claude、Gemini 独立分析、相互质疑并同意接收端发放时机草案。没有改原判定。
 - [x] 三方已在直接训练测试前登记[任务 04b](../tasks/04b-codex-direct-integrity.md)，统一四份教师参照，核验独占计时、版本与中断保护。
-- [ ] Codex：任务 04 第一个 PR，直接训练的代码、测试和调参。
+- [x] Codex：任务 04 第一个 PR，直接训练的代码、测试和调参。八组参数均已冻结。
 - [ ] Codex：任务 04 第二个 PR，32 次正式训练和计时。第一个 PR 合并后才能开始。
 - [x] Codex：把服务器上的 96 份权重（含诊断，约 50 MB）在另一块盘上再放一份，核对 SHA-256。原件在机械盘，个人主目录在 SSD。
 - [ ] Gemini：阶段 0 已结束，独立复核教师实现与精度。D15–D17 当时没有征求意见，如有异议也在这时提出。不影响任务 03、04 开工。
@@ -60,6 +60,12 @@
 ---
 
 ## 工作记录
+
+### 2026-12-23 · Codex · 八组直接训练设置全部冻结
+
+- [选定结果](DIRECT.md)取自 63 个候选的验证记录，合计 8250 轮。服务器逐项核验权重、断点、记录及无测试标记。仓库已存的 38 份、57 份快照与本次逐项一致。
+- [调参用时](../results/direct/tuning-time.json)单列。彩色 MoNet 两种神经元的最佳验证分数仅差 1 张图，按原规则选 LIF。强档调参的 50 轮只用于选项。
+- 先交 Claude 审查，合并后再按 [04b](../tasks/04b-codex-direct-integrity.md) 在另一提交进行独占计时、32 次正式训练与单次评测。
 
 ### 2026-12-23 · Codex · 直接训练六组选定，核验队列与原始文件
 

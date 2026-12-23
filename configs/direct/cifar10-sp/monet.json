@@ -1,0 +1,6 @@
+{
+  "factor": 2.0,
+  "threshold": 2.0,
+  "kind": "LIF",
+  "steps": 4
+}

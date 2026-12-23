@@ -61,6 +61,7 @@ tasks/   ──► Codex 写代码、跑实验（PR）──► Claude 审查并
 
 - [复现与复查](DIRECT.md)。跨时间步网络在 `src/gnn2snn/direct_train/network.py`，调参与首次独占计时用 `scripts/direct.py`。
 - `scripts/direct_export.py` 与 `src/gnn2snn/direct_train/records.py` 按记录核验 8 个组合，结果见[调参记录](../results/direct/tuning.json)与[计时对比](../results/direct/speed.json)。
+- [八组冻结配置](../configs/direct/)由全部候选核验通过后导出。正式训练的 T=8 仅改变步数。
 - [调参用时核算](../scripts/direct_usage.py)按卡取占用时段的并集，并单列按独占 IF 每轮速度折算的训练量。
 
 ## 代码目录（阶段 0）
