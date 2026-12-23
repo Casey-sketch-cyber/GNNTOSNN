@@ -8,7 +8,7 @@
 
 **当前在做论文一**：固定拓扑 + 加权求和（A 类）的视觉 GNN，即 GCN、GIN、MoNet，数据是超像素图像分类（`docs/PROPOSAL.md`）。论文一是开创性工作，不预设具体期刊。
 
-方案 v1.0 已定稿（2026-12-22）。目前在阶段 0 复核教师结果，任务见 `tasks/02-codex-stage0.md`。当前 64 份教师以 [52 份原版和 12 份 D15 的汇总](results/stage0/d15/summary.md)为准，历史结果保留原位。
+方案现在是 v1.1。阶段 0 已通过关口 G0（2026-12-23）。现在并行做两件事：阶段 1 体检（`tasks/03-codex-stage1.md`）和直接训练的对照组（`tasks/04-codex-direct-training.md`）。教师固定用 [52 份原版和 12 份 D15 的汇总](results/stage0/d15/summary.md)里的 64 份，不重训；历史结果保留原位。
 
 相关仓库：
 - 文献与讲解：[Casey-sketch-cyber/gnn2gsnn](https://github.com/Casey-sketch-cyber/gnn2gsnn)，其中文献树 v2 是本方案的依据；
@@ -25,7 +25,7 @@
 - Linux 安装用 `python -m pip install -r requirements/linux-cu128.lock`，再运行 `python -m pip check`。Windows CPU 锁定文件和 DGL 参考环境另见复现说明。
 - Linux 下设置 `export PYTHONPATH="$PWD/src"`，将 `GNN2SNN_DATA` 和 `CACHE` 指向个人数据及缓存目录。运行 `python scripts/prepare.py --data "$GNN2SNN_DATA" --archives "$CACHE/archives" --download --output "$CACHE/data_stats.json"`。已有四个归档时可省略 `--download`。
 - 测试用 `python -m pytest -q`。未设置 `GNN2SNN_DATA` 时跳过 U1 的四次全量重算。小批量验证用 `python scripts/smoke.py --data "$GNN2SNN_DATA" --output "$OUT" --device cpu`，其中 `OUT` 是新的仓库外目录。GPU 版本按复现说明选卡。
-- 完整训练（`--full`）只在任务 02 的第二个 PR 里做。原版 64 次锁定 `0c695b5`。负责人另批准三套 GIN+ 用同一个新提交按 D15 从头训练 12 次，单独归档。汇总固定采用 52 份原版和 12 份新版。G0 通过前不进入阶段 1。
+- 教师的完整训练已经结束，不要再跑：原版 64 次锁定提交 `0c695b5`，三套 GIN+ 按 D15 重训的 12 次锁定 `14e6e3f`。每个设置的测试集都已评过，不能重评。
 - 提交文档前人工检查：
   - 链接能打开；
   - 表格能正常显示；
@@ -61,6 +61,8 @@
 - 每次运行记录：提交号、配置、随机种子、教师权重的哈希。
 - 校准与开发只用训练集里固定种子抽出的子集；测试集在配置冻结后每个设置只跑一次。
 - 判据阈值已冻结在 `docs/DECISIONS.md` 文末，不看结果改数值；确需修改时新增一条，写明原因和当时已看到哪些结果。
+- 没达到目标时继续攻关，不降目标、不删组合、不改口径（方案 §12.3，负责人 2026-12-22 的要求）。
+- 权重和断点只放服务器，不回传本机。GPU 上重训得不到相同的权重，不要删。
 - 论文里的每个数字都要能追溯到 `results/` 里的一个文件。
 
 ## 工作规则（所有 AI 必须遵守）
@@ -81,6 +83,7 @@
 
 ## 当前注意事项
 
-- 论文一按阶段推进，每个阶段结束先过关口（方案 §12.2）再往下走。现在只做阶段 0，不要提前写转换方法。
+- 论文一按阶段推进，每个阶段结束先过关口（方案 §12.2）再往下走。现在只做任务 03 和 04，不要提前做阶段 2 的方法和阶段 3 的基线。
+- 任务 03 的口径在看到结果之前就写定了。觉得不合理，先在 PR 里提，不要自己改。
 - `.gitignore` 会忽略任何一层叫 `data/`、`datasets/`、`weights/`、`checkpoints/`、`runs/`、`logs/`、`tmp/` 的目录，源码目录不要用这些名字。
 - `docs/archive/` 里的动态图方案只作参考，不要按它干活。

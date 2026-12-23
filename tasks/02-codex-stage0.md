@@ -239,6 +239,8 @@ results/stage0/
 
 ## 10. 第二个 PR 的验收标准（关口 G0）
 
+**结果**：PR #7，2026-12-23 由 Claude 审查通过，13 个有下限的组合全部达标，见[汇总](../results/stage0/d15/summary.md)。本任务到此结束。
+
 4 个种子的**测试精度均值**不低于：
 
 | 网络 | MNIST-SP | CIFAR10-SP |

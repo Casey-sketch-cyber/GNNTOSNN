@@ -4,10 +4,11 @@
 
 ## 当前阶段
 
-**论文一方案 v1.0 已定稿（2026-12-22），目前在阶段 0 复核教师结果。**
+**阶段 0 已完成：要转换的原网络都复现到位，关口 G0 通过（2026-12-23）。现在做阶段 1（体检），同时在后台直接训练对照组。**
 - 内容：固定拓扑 + 加权求和（A 类），即 GCN、GIN、MoNet，以及强档的 GCN+、GIN+；数据是超像素图；
 - 决定：D1–D17 已全部拍板，判断标准已冻结在 [`docs/DECISIONS.md`](docs/DECISIONS.md)；
-- [任务 02](tasks/02-codex-stage0.md) 已完成代码、[四套数据统计](results/stage0/data_stats.json)和教师训练。[当前 64 份教师汇总](results/stage0/d15/summary.md)采用原版 52 份与 [D15 重训的 12 份 GIN+](docs/STAGE0-GINPLUS.md)。13 个有下限组合全部达标，另 3 个按原协议报告。结果见 [PR #7](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/7)。
+- 阶段 0 的结果：[64 份教师汇总](results/stage0/d15/summary.md)，13 个有下限的组合全部达标。其中 GIN+ 换过一次写法，经过见 [GIN+ 说明](docs/STAGE0-GINPLUS.md)；
+- 下一步：[任务 03](tasks/03-codex-stage1.md) 查清照搬为什么失效、误差从哪里来，判关口 G1；[任务 04](tasks/04-codex-direct-training.md) 训练同结构的脉冲网络，作为对照。
 
 ## 先读哪些
 
@@ -18,7 +19,9 @@
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | 已定的决策；文末是论文一冻结的判断标准 |
 | [`docs/DISCUSSION.md`](docs/DISCUSSION.md) | 17 个决策的讨论过程和决定；开头有一张“拍板速览”表 |
 | [`docs/INNOVATION.md`](docs/INNOVATION.md) | 论文一的创新点评估 |
-| [`tasks/02-codex-stage0.md`](tasks/02-codex-stage0.md) | **当前任务**，给 Codex：搭代码框架，复现要转换的网络 |
+| [`tasks/03-codex-stage1.md`](tasks/03-codex-stage1.md) | **当前任务**，给 Codex：阶段 1 体检 |
+| [`tasks/04-codex-direct-training.md`](tasks/04-codex-direct-training.md) | **当前任务**，给 Codex：直接训练的对照组 |
+| [`tasks/02-codex-stage0.md`](tasks/02-codex-stage0.md) | 已完成，给 Codex：搭代码框架，复现要转换的网络 |
 | [`docs/STAGE0.md`](docs/STAGE0.md) | 阶段 0 环境、数据准备、测试、断点续跑和参考实现 |
 | [`tasks/01-gemini-proposal-review.md`](tasks/01-gemini-proposal-review.md) | 已完成，给 Gemini：审阅方案、核实 9 项事实 |
 | [`AGENTS.md`](AGENTS.md) | 所有 AI 的工作规则 |
@@ -35,15 +38,6 @@
   3. 获得成本低，比直接训练的脉冲网络，并用同结构直接训练做同条件实测；
   4. 运行更省，同时以 FP32 和 INT8 为参照，如实报告。
 - **要回应的观点**：SpikingGCN（IJCAI 2022）断言转换路线不可行。
-
-## 阶段 0 首个 PR 的原始任务说明（已执行）
-
-```
-请 clone https://github.com/Casey-sketch-cyber/GNNTOSNN ，先读 AGENTS.md，
-然后按 tasks/02-codex-stage0.md 完成任务 02 的第一个 PR：代码框架、数据核对、单元测试。
-在分支 codex/stage0-code 上工作，做完推送并创建 PR，不要合并到 main。
-第一个 PR 合并之前，不要开始大规模训练。全程用中文。
-```
 
 ## 相关仓库
 
