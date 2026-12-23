@@ -40,4 +40,4 @@ python scripts/check_gin.py "$DATA" "$TEACHERS" > results/stage1/independent.jso
 python scripts/report_stage1.py
 ```
 
-[精度曲线](../results/stage1/figures/accuracy.png) · [入度误差](../results/stage1/figures/degree.png) · [分组降幅](../results/stage1/figures/reduction.png)。未通过的判据保留，后续假设待审查。
+[精度曲线](../results/stage1/figures/accuracy.png) · [入度误差](../results/stage1/figures/degree.png) · [分组降幅](../results/stage1/figures/reduction.png)。未通过的判据保留。另见[首轮归因结果](STAGE1-ATTRIBUTION.md)。
