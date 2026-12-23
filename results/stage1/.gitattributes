@@ -6,3 +6,6 @@ if-threshold/summary.md text eol=lf
 # 03c 的原始记录同样按字节发布。
 pool-threshold/**/*.json text eol=lf
 pool-threshold/summary.md text eol=lf
+# 03d 校正表留在服务器，逐次记录按原始字节发布。
+static-bias/**/*.json text eol=lf
+static-bias/summary.md text eol=lf
