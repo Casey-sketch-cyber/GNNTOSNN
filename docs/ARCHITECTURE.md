@@ -23,7 +23,8 @@ GNNTOSNN/
 └── tasks/
     ├── 01-gemini-proposal-review.md   # 已完成
     ├── 02-codex-stage0.md             # 已完成
-    ├── 03-codex-stage1.md             # 当前任务：体检，判 G1
+    ├── 03-codex-stage1.md             # 原始体检，判 G1
+    ├── 03a-codex-stage1-attribution.md # 三方共识，归因与 C2 排错
     └── 04-codex-direct-training.md    # 当前任务：直接训练的对照组
 ```
 
@@ -42,6 +43,7 @@ tasks/   ──► Codex 写代码、跑实验（PR）──► Claude 审查并
 
 - [复现与结论](STAGE1.md)。图与划分在 `src/gnn2snn/stage1.py`，仿真和指标在 `convert/diagnosis.py`、`convert/measure.py`。
 - `scripts/stage1_queue.py` 调用 `build_gin.py` 与 `stage1.py`。独立检查用 `check_gin.py`，公开结果由 `report_stage1.py` 汇总到 [results/stage1](../results/stage1/summary.md)。
+- [任务 03a](../tasks/03a-codex-stage1-attribution.md)入口为 `scripts/attribution.py`，同目录的 `attribution_io.py` 和 `attribution_reference.py` 分别核验输入及独立复算。前向干预与指标在 `src/gnn2snn/convert/intervene.py` 和 `convert/attribution.py`。预先登记的判定由 `src/gnn2snn/attribution_gate.py` 执行，`scripts/report_attribution.py` 重建[报告](../results/stage1/attribution/summary.md)，[复核说明](STAGE1-ATTRIBUTION.md)列出数据范围与命令。
 
 ## 代码目录（阶段 0）
 
