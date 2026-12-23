@@ -31,7 +31,7 @@ GNNTOSNN/
     ├── 03c-codex-pool-threshold.md     # 直接进入池化的激活处联合选阈值
     ├── 03d-codex-static-bias.md       # 锁定阈值后的逐层偏置诊断，仅用训练图
     ├── 03d-cpu-groups.md              # 校验 CPU 与原 GPU 组界的工程补遗
-    ├── 03e-codex-receiver-timing.md   # 接收端发放时机诊断草案，尚未执行
+    ├── 03e-codex-receiver-timing.md   # 接收端发放时机单次诊断，已获授权
     └── 04-codex-direct-training.md    # 当前任务：直接训练的对照组
 ```
 
