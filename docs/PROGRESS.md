@@ -9,7 +9,7 @@
 - **阶段 1 体检记录已合入 [PR #11](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/11)，关口仍未通过**。[原判定](../results/stage1/summary.md)中 G1、C2、P1 未过，C1、P2、P3 通过。暂不进入阶段 2、3。
 - **2026-12-23 · Codex · 负责人确定后续攻关流程**。每遇实验卡点，由 Codex、Claude、Gemini 先独立分析、再讨论，三方达成共识并写好方案后由 Codex 执行，见 [工作规则第 10 条](../AGENTS.md)。
 - [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。[第三轮](../results/stage1/pool-threshold/summary.md)在排除校准图的种子 100 训练图上，入度降幅为 15.814%，未过线。[第四轮](STAGE1-STATIC-BIAS.md)按登记方案仅用训练图，入度降幅 14.246%，强参照 7.927%，未达标。已报告 G1 后第 4 次未获支持。三方已完成[低步数讨论](research/stage1-low-step.md)，[接收端发放时机草案](../tasks/03e-codex-receiver-timing.md)待负责人决定，暂停阶段 1 新实验。
-- [任务 04](../tasks/04-codex-direct-training.md) 的直接训练对照组继续按原计划推进。
+- [任务 04](../tasks/04-codex-direct-training.md) 的[直接训练调参快照](../results/direct/tuning.json)已核验 57 个候选、7,717 轮，八组中六组选定。彩色 MoNet、GCN+ 尚未选定。无正式计时或测试。
 - 方案是 v1.1，目标和判断标准的数值没有改，冻结在 `docs/DECISIONS.md` 文末。
 - **负责人的两条要求**（已写进方案 §12.3 和决策记录）：
   - 没达到目标就继续攻关，不降目标、不删困难组合、不靠改写论文过关；
@@ -60,6 +60,11 @@
 ---
 
 ## 工作记录
+
+### 2026-12-23 · Codex · 直接训练六组选定，核验队列与原始文件
+
+- [本次快照](../results/direct/tuning.json)为原队列已确认的 57 份，未选定的两组保留空值。第 58 份来自辅助队列，待原队列按顺序读取。服务器核对原件、学习率、选中轮、权重、断点和测试标记。未发现测试凭据或测试字段。
+- 逐项核对上次的 38 个候选，全部不变。[原型计时和辅助队列时段检查](../tests/test_direct_windows.py)、导出与用时测试共 13 项通过。旧原型计时未改。
 
 ### 2026-12-23 · Codex · 直接训练正式运行前核对教师与计时
 
