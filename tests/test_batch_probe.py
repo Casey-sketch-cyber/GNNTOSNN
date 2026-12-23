@@ -130,3 +130,27 @@ def test_probe_and_record_checks(api, monkeypatch):
         target[path[-1]] = value
         with pytest.raises(ValueError):
             probe.check(corrupted)
+
+
+@pytest.mark.parametrize("model", ["gcn_plus", "gin_plus"])
+def test_full_rate_updates_are_observable(api, model, monkeypatch):
+    """另测正常步长，避免三次微小的预热更新掩盖参数差异。"""
+    _, parity, _ = api
+    original = parity.optimization
+    copies = []
+
+    def full_rate(network, cfg):
+        opt, scheduler = original(network, cfg)
+        assert cfg.lr == .001
+        for group in opt.param_groups:
+            assert group["lr"] == pytest.approx(1e-9, rel=1e-12, abs=0.)
+            group["lr"] = cfg.lr
+        copies.append([(p, p.detach().clone()) for p in network.parameters()])
+        return opt, scheduler
+
+    monkeypatch.setattr(parity, "optimization", full_rate)
+    row = parity.check_updates(model, True, 7)
+    assert row["equal"] and row["dropout"] == .05 and row["gradients"] == 66
+    assert len(copies) == 3
+    for pairs in copies:
+        assert max((p.detach()-before).abs().max().item() for p, before in pairs) > .0001

@@ -67,7 +67,7 @@
 
 - 三方同意保持运行中的 04 和 03f 的执行版本不变。[任务 04c](../tasks/04c-codex-batch-throughput.md)登记于 `3a81199`，执行于 `26ff871`，只使用合成图、随机权重和单线程 CPU。
 - [六轮耗时](DIRECT-BATCH.md)中，整批索引的供图吞吐量为逐图 PyG 的 2.73 倍。5,180 次批次核对和 GCN+、GIN+ 的梯度与多步更新核对均通过。暂未测 GPU 端到端训练收益，未接入正式任务。
-- [原始记录](../results/direct/batch-synthetic.json)已核对哈希并复算。Windows、Linux 各 255 项通过，跳过需要真实图的 4 项 U1。
+- [原始记录](../results/direct/batch-synthetic.json)已核对哈希并复算。执行提交在 Windows、Linux 各 255 项通过，跳过需要真实图的 4 项 U1。按审查意见补充正常学习率下的两个合成单测，Windows 复查共 257 项通过，仍跳过 4 项 U1。
 
 ### 2026-12-23 · Codex · 复算五轮的输出误差与正确次数，提出同预算对照
 
