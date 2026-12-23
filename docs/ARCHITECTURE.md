@@ -31,7 +31,7 @@ GNNTOSNN/
     ├── 03c-codex-pool-threshold.md     # 直接进入池化的激活处联合选阈值
     ├── 03d-codex-static-bias.md       # 锁定阈值后的逐层偏置诊断，仅用训练图
     ├── 03d-cpu-groups.md              # 校验 CPU 与原 GPU 组界的工程补遗
-    ├── 03e-codex-receiver-timing.md   # 接收端发放时机诊断草案，尚未执行
+    ├── 03e-codex-receiver-timing.md   # 接收端发放时机单次诊断，首批已停止
     ├── 04-codex-direct-training.md    # 当前任务：直接训练的对照组
     ├── 04a-codex-bn-check.md          # 首个脉冲前后 BN 的统计范围
     └── 04b-codex-direct-integrity.md  # 正式计时、单次评测与教师参照
@@ -56,6 +56,7 @@ tasks/   ──► Codex 写代码、跑实验（PR）──► Claude 审查并
 - [任务 03b](../tasks/03b-codex-if-threshold.md)用 `scripts/if_threshold.py` 执行训练图检查，`if_threshold_io.py` 核对旧表来源与新表哈希，`if_threshold_reference.py` 独立复算。选择器在 `src/gnn2snn/convert/if_threshold.py`。由 `src/gnn2snn/if_threshold_gate.py` 判定，`scripts/report_if_threshold.py` 重建[报告](../results/stage1/if-threshold/summary.md)。[复核说明](STAGE1-IF-THRESHOLD.md)列出适用范围和命令。
 - [任务 03c](../tasks/03c-codex-pool-threshold.md)的四组联合选档在 `src/gnn2snn/convert/pool_search.py`，前向校准和池化误差在 `convert/pool_threshold.py`，三版强参照判定在 `src/gnn2snn/pool_threshold_gate.py`。入口为 `scripts/pool_threshold.py`，同目录 `pool_threshold_io.py` 核对锁表，`pool_threshold_reference.py` 做独立复算，`report_pool_threshold.py` 重建[报告](../results/stage1/pool-threshold/summary.md)。[复核说明](STAGE1-POOL-THRESHOLD.md)含运行时段和种子敏感性，事后复查用 [audit_pool_threshold.py](../scripts/audit_pool_threshold.py)。
 - [任务 03d](../tasks/03d-codex-static-bias.md)的静态校正和只改变读出的对照在 [convert/static_bias.py](../src/gnn2snn/convert/static_bias.py)，六版逐通道强参照和主判定在 [static_bias_gate.py](../src/gnn2snn/static_bias_gate.py)。[执行入口](../scripts/static_bias.py)仅接受训练图，[锁表核验](../scripts/static_bias_io.py)保留 θ、逐层偏置和逐类平移的来源，[独立复算](../scripts/static_bias_reference.py)直接读取网络参数，[汇总程序](../scripts/report_static_bias.py)检查 33 版双精度对照和全部训练记录。[工程补遗](../tasks/03d-cpu-groups.md)限定跨设备边界检查。[独立算术核查](../scripts/audit_static_bias.py)由各轮原始 JSON 复算[教师与四轮对照](STAGE1-STATIC-BIAS.md)。
+- [任务 03e](../tasks/03e-codex-receiver-timing.md)用[逐步因果前向](../src/gnn2snn/convert/receiver_timing.py)、[逐层读数](../src/gnn2snn/convert/receiver_metrics.py)、[直接读参数的独立实现](../scripts/receiver_reference.py)和[整数判据](../src/gnn2snn/receiver_gate.py)。[执行说明](STAGE1-RECEIVER.md)列出一次性队列、服务器锁表与离线复算方法。[差异复核](../scripts/receiver_evidence.py)和[结果汇总](../results/stage1/receiver-timing/summary.md)只读公开记录。
 
 ## 直接训练的对照组
 
