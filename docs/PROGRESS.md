@@ -9,7 +9,7 @@
 - **阶段 1 体检记录已合入 [PR #11](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/11)，关口仍未通过**。[原判定](../results/stage1/summary.md)中 G1、C2、P1 未过，C1、P2、P3 通过。暂不进入阶段 2、3。
 - **2026-12-23 · Codex · 负责人确定后续攻关流程**。每遇实验卡点，由 Codex、Claude、Gemini 先独立分析、再讨论，三方达成共识并写好方案后由 Codex 执行，见 [工作规则第 10 条](../AGENTS.md)。
 - [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。[第三轮](../results/stage1/pool-threshold/summary.md)在排除校准图的种子 100 训练图上，入度降幅为 15.814%，未过线。[第四轮](STAGE1-STATIC-BIAS.md)按登记方案仅用训练图，入度降幅 14.246%，强参照 7.927%，未达标。已报告 G1 后第 4 次未获支持。三方已完成[低步数讨论](research/stage1-low-step.md)，负责人已同意单独做一次接收端发放时机诊断，登记与执行记录见 [PR #17](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/17)。
-- [任务 04](../tasks/04-codex-direct-training.md) 已完成八组选参，63 份候选、8,250 轮均已核对。[设置](../configs/direct/)已冻结，[调参用时与限制](DIRECT.md)另列。等待第一份 PR 合并，未启动正式计时、训练或测试。
+- [任务 04](../tasks/04-codex-direct-training.md) 已完成八组选参，63 份候选、8,250 轮均已核对。[设置](../configs/direct/)已冻结，[调参用时与限制](DIRECT.md)另列。[第一份 PR](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/10) 已合并。按 [04b](../tasks/04b-codex-direct-integrity.md) 提交正式入口，待审签。
 - 方案是 v1.1，目标和判断标准的数值没有改，冻结在 `docs/DECISIONS.md` 文末。
 - **负责人的两条要求**（已写进方案 §12.3 和决策记录）：
   - 没达到目标就继续攻关，不降目标、不删困难组合、不靠改写论文过关；
@@ -60,6 +60,11 @@
 ---
 
 ## 工作记录
+
+### 2026-12-23 · Codex · 直接训练的正式入口与单次评测保护
+
+- 依赖 [PR #10](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/10) 的八组设置与独立调参账本，复核教师、环境、提交和个人唯一登记。
+- [执行说明](DIRECT.md)列出计时、正式训练和复算入口。尚未正式计时或评测。沿用合并前的选参规则。
 
 ### 2026-12-23 · Codex · 八组直接训练设置全部冻结
 

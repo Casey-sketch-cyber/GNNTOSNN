@@ -69,3 +69,50 @@ T=4，标准档用种子 41，强档用 0。按任务书 §4 依次选学习率�
 [调参用时](../results/direct/tuning-time.json)按同卡区间合并，卡 0 和卡 1 分别为 3.697 与 9.147 小时，合计 12.844 卡小时，自开始经过 9.147 小时。以独占 IF 每轮速度折算为 37.552 GPU 小时。两种口径均有局限，见调参用时一节。
 
 已逐项比对早期快照收录的 38 份和 57 份记录及原型计时，均未改写。首个手写数字 GCN 候选超过任务 04 的 86.76% 核查线。彩色 MoNet 在 2 倍学习率、阈值 2 下，LIF 为 54.18%，IF 为 54.16%，相差仅为[验证集](../results/stage0/data_stats.json)的 1 张图。按规则选 LIF，这个结果不足以说明哪种神经元普遍更好。
+
+## 正式训练和计时
+
+[04b 登记](../tasks/04b-codex-direct-integrity.md)在任何直接训练测试前确定了比较对象与异常处理。正式代码在合并第一份 PR 后另行提交。命令只适用于该次实验的个人工作区，不能用新目录重复测试。下述单次登记与 GPU 命令由执行者完成。复算公开结果只使用最后一条检查命令。
+
+MNIST-SP 的 GIN 在[调参记录](../results/direct/tuning.json)中以学习率倍数 8 达到本次搜索的最高验证分数。它也是[规定](../tasks/04-codex-direct-training.md)的两次外扩上限。该结果仅对已试候选有效，不能推断更大倍数的表现。
+
+### 准备与登记
+
+先用 Git 核对已推送提交、本机远端跟踪分支与第一份 PR 的合并提交，核验交付包的 SHA-256。在服务器使用该提交的干净副本，保留交付时的远端跟踪分支。检查身份、挂载、额度、卡上进程和个人路径所有权。`BASE` 为实验室系统分配的个人数据根目录，`GNN2SNN_DATA` 沿用阶段 0。
+
+```bash
+export PYTHONPATH="$PWD/src"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export OMP_WAIT_POLICY=PASSIVE
+python scripts/direct_formal.py list
+key=$(sha256sum results/direct/tuning-time.json | cut -c1-9)
+F="$BASE/gnntosnn-formal-$key"
+mkdir "$F" && mkdir "$F/logs" && git rev-parse HEAD > "$F/commit"
+python scripts/direct_formal.py register --root "$F"
+```
+
+账本全哈希同时绑定调参记录、原型计时和八组设置。首次登记写入固定个人位置，重复创建、换上级目录、换提交或换账本都拒绝。现场包含数据路径和进程信息的材料不入库。真实权重和断点一直留在个人空间。
+
+### 运行边界
+
+- 依次对计时编号 0 到 11 在 0 号卡运行下列第一条命令。每次一个全新进程。计时排他锁覆盖全部设置，记录每轮前后的卡状态。尝试记录在个人目录的 `attempts/`，有效轮次和作废记录都汇入公开计时表。不得因计时波动删除原件或重测。
+- 全部计时核对通过后才按正式编号 0 到 31 各调用一次第二条命令。每张卡同时最多 6 个训练进程，每进程只使用一张卡，标准档与强档任务在两卡间均分。此处 `i` 取对应命令的编号，`card` 是选定的空闲卡。脚本不会凭编号重开已评测的设置。
+
+```bash
+lab-run 0 python scripts/direct_formal.py timing "$i" --data "$GNN2SNN_DATA" --root "$F"
+lab-run "$card" python scripts/direct_formal.py train "$i" --data "$GNN2SNN_DATA" --root "$F"
+```
+
+[运行保护](../scripts/direct_guard.py)在加载数据前核对来源、版本、线程、登记和文件元数据。写凭据前通过[训练入口](../src/gnn2snn/teachers/train.py)的可选回调再次检查路径与存储，持久化权重、断点及目录。凭据在加载测试集之前写入，开始标记在评测前写入，报告同步到磁盘后才移除开始标记。断线先检查原件。有评测证据时停止，禁止重评。初始中断、断点损坏、计时硬异常和缺失结果按 04b 交叉核验。
+
+### 导出与复算
+
+在同一训练提交上核验服务器原件，使用仓库外的 `F`。检查 12 个计时、32 份报告与全部评测凭据、断点、选中权重和训练轨迹，核对[教师版本与四份参照](../scripts/direct_reference.py)。完整核验通过后才写汇总，已有不同内容会报错。只回传计时和正式报告共 33 份 JSON，逐份核对哈希。以下命令依次用于服务器导出、本地生成和公开记录复查。
+
+```bash
+python scripts/report_direct.py --server "$F"
+python scripts/report_direct.py
+python scripts/report_direct.py --check
+```
+
+本机无需下载图或权重。`--check` 从已归档的每轮 JSON 和冻结设置重新生成报表并比对。权重、断点与凭据的一致性只在服务器核实。四步和八步的直接训练独立计成本，共用的四份教师只计一次。不以本表推断免训练转换的测试精度。
