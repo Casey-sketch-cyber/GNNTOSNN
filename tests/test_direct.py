@@ -57,3 +57,22 @@ def test_u18_u19(tmp_path, monkeypatch):
     with pytest.raises(FileExistsError):
         train.fit(**args, output=tmp_path/"c", results=tmp_path/"elsewhere", resume=True)
     assert calls.count("test") == 1
+
+
+def test_search(monkeypatch):
+    from conftest import ROOT
+    monkeypatch.syspath_prepend(str(ROOT/"scripts"))
+    from direct import choose
+    assert choose(lambda f,t,k: 1) == dict(factor=1., threshold=1., kind="IF", steps=4)
+    assert choose(lambda f,t,k: f-t+(k=="LIF")) == dict(factor=8., threshold=.125, kind="LIF", steps=4)
+
+
+def test_batch_statistics_and_shared_mask():
+    from gnn2snn.direct_train.network import JointBN, layer
+    x = torch.randn(4, 64, 32, dtype=torch.double)
+    bn = JointBN(32).double()
+    y = bn(x)
+    assert torch.allclose(y.mean((0,1)), torch.zeros(32, dtype=x.dtype), atol=1e-12)
+    net = Direct(make_model("cifar10-sp","gin_plus").cfg)
+    mask = next(m for m in net.modules() if isinstance(m, layer.Dropout))(torch.ones_like(x))
+    assert torch.equal(mask, mask[0].expand_as(mask))

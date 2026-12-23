@@ -48,7 +48,7 @@ src/gnn2snn/
 ├── neurons/       # 单极性 IF，供 U7 使用
 ├── convert/       # U6 拆分与 U7 收敛检查，不含阶段 1 的方法
 ├── metrics/       # 冻结的输出误差
-└── direct_train/  # SpikingJelly T=4 计时原型
+└── direct_train/  # SpikingJelly 计时原型和 network.py 跨时间步直接训练网络
 configs/           # 每个数据集、网络一个 JSON，公共配方在 src/gnn2snn/config.py
 requirements/      # Linux CUDA、Windows CPU、独立 DGL 参考环境锁定文件
 scripts/           # prepare.py、train.py、smoke.py、teachers.py（D15 队列）、timing.py（独占计时）
