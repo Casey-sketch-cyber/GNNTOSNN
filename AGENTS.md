@@ -8,7 +8,7 @@
 
 **当前在做论文一**：固定拓扑 + 加权求和（A 类）的视觉 GNN，即 GCN、GIN、MoNet，数据是超像素图像分类（`docs/PROPOSAL.md`）。论文一是开创性工作，不预设具体期刊。
 
-方案 v1.0 已定稿（2026-12-22）。现在是阶段 0：搭代码框架，复现要转换的网络，任务见 `tasks/02-codex-stage0.md`。
+方案 v1.0 已定稿（2026-12-22）。目前在阶段 0 复核教师结果，任务见 `tasks/02-codex-stage0.md`。当前 64 份教师以 [52 份原版和 12 份 D15 的汇总](results/stage0/d15/summary.md)为准，历史结果保留原位。
 
 相关仓库：
 - 文献与讲解：[Casey-sketch-cyber/gnn2gsnn](https://github.com/Casey-sketch-cyber/gnn2gsnn)，其中文献树 v2 是本方案的依据；

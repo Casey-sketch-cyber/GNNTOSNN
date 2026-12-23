@@ -16,7 +16,7 @@ GNNTOSNN/
 │   ├── archive/               # 已归档方案（dynamic-graph-v0.1/）
 │   ├── PROGRESS.md            # 进度与交接
 │   ├── STAGE0.md              # 阶段 0 环境、数据、小批量验证与参考值复现
-│   ├── STAGE0-GINPLUS.md      # GIN+ 复现诊断与三套数据的验证证据
+│   ├── STAGE0-GINPLUS.md      # GIN+ 重训结果、复现诊断与三套数据的验证证据
 │   ├── THIRD_PARTY.md         # 两个官方仓库的提交与许可
 │   ├── DECISIONS.md           # 已定决策；文末是论文一冻结的判断标准
 │   └── ARCHITECTURE.md        # 本文件
@@ -58,4 +58,4 @@ results/stage0/    # 原版 teachers/ 保留 64 份，diagnostics/ 单列仅看�
 
 - 源码目录不要叫 `data/`、`datasets/`、`weights/`、`checkpoints/`、`runs/`、`logs/`、`tmp/`：`.gitignore` 会忽略任何一层的这些名字，代码会漏提交。
 - 数据集、权重和断点放在服务器个人目录，不入库。中转数据核验后从本机删除，权重和断点不回传本机。
-- 运行及复现命令见 [STAGE0.md](STAGE0.md)。全量统计在 [data_stats.json](../results/stage0/data_stats.json)。真实训练结果和计时表在第二个 PR 中交付。
+- 运行及复现命令见 [STAGE0.md](STAGE0.md)。全量统计在 [data_stats.json](../results/stage0/data_stats.json)。当前选用的 64 份教师见 [D15 汇总](../results/stage0/d15/summary.md)，[原版汇总](../results/stage0/summary.md)保留用于复核。

@@ -4,10 +4,10 @@
 
 ## 当前阶段
 
-**论文一方案 v1.0 已定稿（2026-12-22），进入阶段 0**：
+**论文一方案 v1.0 已定稿（2026-12-22），目前在阶段 0 复核教师结果。**
 - 内容：固定拓扑 + 加权求和（A 类），即 GCN、GIN、MoNet，以及强档的 GCN+、GIN+；数据是超像素图；
 - 决定：D1–D17 已全部拍板，判断标准已冻结在 [`docs/DECISIONS.md`](docs/DECISIONS.md)；
-- 进度：[任务 02](tasks/02-codex-stage0.md) 的第一个 PR（代码、[四套数据统计](results/stage0/data_stats.json)、单元测试）已审查通过。下一步由 Codex 在实验室服务器上训练 64 个教师、计时、判断 G0。
+- [任务 02](tasks/02-codex-stage0.md) 已完成代码、[四套数据统计](results/stage0/data_stats.json)和教师训练。[当前 64 份教师汇总](results/stage0/d15/summary.md)采用原版 52 份与 [D15 重训的 12 份 GIN+](docs/STAGE0-GINPLUS.md)。13 个有下限组合全部达标，另 3 个按原协议报告。结果见 [PR #7](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/7)。
 
 ## 先读哪些
 

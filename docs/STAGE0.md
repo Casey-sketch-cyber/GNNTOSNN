@@ -103,6 +103,23 @@ lab-run 0 python scripts/train.py "${args[@]}" --resume
 
 ## D15 正式队列与计时
 
+正式选用的 64 份教师见 [52 + 12 汇总](../results/stage0/d15/summary.md)。三套 GIN+ 的逐种子分数、原版和诊断证据见 [D15 复现记录](STAGE0-GINPLUS.md)。选中教师的原始 JSON 由下表定位。所有权重相对同一个服务器个人目录 `$OUT` 保存，读取时按记录中的 `weights_file` 和 `weights_sha256` 核对。
+
+| 选用范围 | 数量 | 训练提交 | JSON 目录 | 权重所在目录 |
+| --- | ---: | --- | --- | --- |
+| GCN、GIN、MoNet、MLP、GCN+ | 52 | `0c695b5` | [原版](../results/stage0/teachers/)中对应五个网络 | `$OUT/full/` |
+| 三套 GIN+ | 12 | `14e6e3f` | [D15](../results/stage0/d15/teachers/) | `$OUT/d15/` |
+
+[服务器核验报告](../results/stage0/d15/trained_checks.json)列出每个种子的来源提交、变体、权重哈希和固定小图误差。[D15 验证集复算](../results/stage0/d15/validation_checks.json)记录官方层与当前实现的得分差、核对图数和学习率轮数。
+
+原版目录还含 12 份旧 GIN+，仅用于历史核对。在含结果的副本中可直接运行以下命令。第一条从已有 JSON 生成 D15 汇总，第二条打印预算。两条命令均不训练或评测网络。
+
+```bash
+export D15_COMMIT="14e6e3ff76b7c12e1aa77e0511c18a5182302e6a"
+python -m gnn2snn.stage0 --d15-commit "$D15_COMMIT"
+python scripts/budget.py --d15-commit "$D15_COMMIT"
+```
+
 负责人按 [PR #7](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/7) 确认三套 GIN+ 一起改成 D15，要求从头训练 12 次。每套均用种子 0～3、原配方、200 轮，按原验证规则选轮。原版和诊断权重不作为起点。三个数据集统一采用新提交的结果。
 
 以下为这批实验的运行记录。使用已推送训练提交 `14e6e3ff76b7c12e1aa77e0511c18a5182302e6a` 的干净副本，检查 GPU 占用，在 tmux 中执行。每次实验只占用一张物理卡，12 次可同时入队。已有正式结果时只需核验。
@@ -127,7 +144,7 @@ python tests/verify_trained.py --output "$OUT" --commit 0c695b57189e743a52334c3b
 python scripts/budget.py --d15-commit "$D15_COMMIT"
 ```
 
-另在独立核验副本里用官方 `GINEConvLayer` 加全零边特征加载这 12 份选中权重，按原配方检查全部学习率，再以 CPU 双精度逐图核对完整**验证集**的分类得分和预测。下例的 `TRAIN_D15` 指向新训练副本，`GNNPLUS_REPO` 指向[固定版本的 GNNPlus](THIRD_PARTY.md)。仅向两种实现提供同一组验证图，输出只记录汇总及哈希。历史测试分数仅从已有 JSON 核对身份，不运行测试集。
+另在独立核验副本里用官方 `GINEConvLayer` 加全零边特征加载这 12 份选中权重，按原配方检查全部学习率，再以 CPU 双精度逐图核对完整**验证集**的分类得分和预测。核验工具提交为 `a92d1c73398466115042371a1b6d21ceb12d4c7f`。下例的 `TRAIN_D15` 指向新训练副本，`GNNPLUS_REPO` 指向[固定版本的 GNNPlus](THIRD_PARTY.md)。仅向两种实现提供同一组验证图，输出只记录汇总及哈希。历史测试分数仅从已有 JSON 核对身份，不运行测试集。
 
 ```bash
 python tests/verify_d15.py --root "$TRAIN_D15/results/stage0" --data "$GNN2SNN_DATA" \
@@ -181,7 +198,7 @@ python -m scripts.paired_validation --data "$GNN2SNN_DATA" --output "$OUT" \
 ```
 
 - 在 MNIST-SP 和 MNIST-75 重做 D15 配对时，分别改用 `configs/mnist-sp/gin_plus.json` 和 `configs/mnist-75/gin_plus.json`，只传 `--variants positive_neighbors`，分别输出到新的 `paired_mnistsp.json` 和 `paired_mnist75.json`。均只使用验证集。
-- 先核对配置、种子、数据、学习率序列、选轮及服务器权重哈希。每种对照与正式版本单独比较。保留原记录和本次复算的验证准确率，配对计数采用复算的预测。
+- 先核对配置、种子、数据、学习率序列、选轮及服务器权重哈希。每种对照与原版单独比较。保留原记录和本次复算的验证准确率，配对计数采用复算的预测。
 - `gained` 和 `lost` 分别计原版答错、对照答对的图和反向变化的图。`delta_pp` 为净增答对数除以验证集大小再乘 100。`correct_count_changes` 在同一张图上先汇总四个种子答对次数的差，再统计每种差值的图数。四个种子共享同一验证集，不能按四倍独立样本推断。这些图参与过选轮，配对差只供查因。
 
 ## 核验选中的教师与重算预算
@@ -200,7 +217,7 @@ python scripts/budget.py --root "$TRAIN/results/stage0"
 - 不带 `--report` 时只做一致性核验。指定新的 JSON 路径后，另按 D12 用选中的教师在[固定合成小图](../tests/reference/fixed.py)上复查拆分与长时间步误差。记录实际数值，和 U6、U7 的单测结果分开报告。这不能用于判断真实图上的转换掉点。
 - 预算按方案 §8、§13.1 计算。教师用独占训练均时乘各自实际轮数。直接训练沿用对应教师的平均轮数，T=4 用原型均时，T=8 暂估两倍。三种建图共 12 次，暂用两套 SP 的 GIN 平均耗时。转换与评测沿用原预算上限。结果是净训练成本估算，不能把共卡进程的墙钟时间相加当作 GPU 小时。
 
-本轮[计时原始记录](../results/stage0/timing.json)与 64 份教师记录来自同一提交。16 项教师和 8 项直接训练原型的明细、预算及尚未实测的部分见 [PR #7](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/7)。
+[原版计时](../results/stage0/timing.json)与原版 64 份记录来自同一提交。以 [D15 计时](../results/stage0/d15/timing.json)替换三个 GIN+ 教师及一个 GIN+ 原型后，合计仍为 16 项教师、8 项直接训练原型。按未舍入数据估算，选用的 64 份教师净训练约 44.53 GPU 小时，方案 §13.1 总预算约 153.22 GPU 小时。这项估计不含历史诊断和旧版 GIN+ 的训练成本。明细、预算及尚未实测的部分见 [PR #7](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/7)。
 
 ## 参考实现与核对深度
 
