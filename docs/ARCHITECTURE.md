@@ -33,7 +33,8 @@ GNNTOSNN/
     ├── 03d-cpu-groups.md              # 校验 CPU 与原 GPU 组界的工程补遗
     ├── 03e-codex-receiver-timing.md   # 接收端发放时机诊断草案，尚未执行
     ├── 04-codex-direct-training.md    # 当前任务：直接训练的对照组
-    └── 04a-codex-bn-check.md          # 首个脉冲前后 BN 的统计范围
+    ├── 04a-codex-bn-check.md          # 首个脉冲前后 BN 的统计范围
+    └── 04b-codex-direct-integrity.md  # 正式计时、单次评测与教师参照
 ```
 
 文档之间的流转：
