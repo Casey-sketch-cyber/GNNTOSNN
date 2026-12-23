@@ -148,3 +148,18 @@ def test_full_summary_and_pair_order(tmp_path):
     rec["arms"]["A"]["layers"][SITES[3]]["prefix4_sse16"] += 1
     with pytest.raises(ValueError):
         check_layers(rec["arms"]["A"], rec["shape"])
+
+
+def test_released_evidence():
+    from receiver_evidence import ROOT as results, derive, read
+
+    data = derive()
+    assert read(results/"evidence.json") == data
+    assert data["confirmation"] is None
+    m, c = (data["cells"][key] for key in ("mnist-sp/gin", "cifar10-sp/gin"))
+    assert [x["replay"]["rows_with_layer_difference"] for x in (m, c)] == [12, 12]
+    assert [x["replay"]["same_source"]["same_sign"] for x in (m, c)] == [10, 12]
+    assert [x["replay"]["same_source"]["first_events_changed"] for x in (m, c)] == [1, 4]
+    assert [x["replay"]["correct"]["offset_changed"] for x in (m, c)] == [0, 0]
+    assert [x["lower"] for x in c["node_objective_J_vs_M"].values()] == [12]+[0]*6
+    assert [x["higher"] for x in c["node_objective_J_vs_M"].values()] == [0]+[12]*6
