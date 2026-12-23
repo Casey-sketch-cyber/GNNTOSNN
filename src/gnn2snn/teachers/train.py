@@ -1,6 +1,7 @@
 """单个教师的训练入口。默认只抽取训练集做两轮单批核验。"""
 
 import json
+import os
 from dataclasses import asdict
 from pathlib import Path
 from time import perf_counter
@@ -55,6 +56,19 @@ def identity(config_path, cfg, seed, device, full):
     }
 
 
+def _durable(path: Path) -> None:
+    if path.is_file():
+        with path.open("r+b") as f:
+            os.fsync(f.fileno())
+    if os.name == "posix":
+        parent = path if path.is_dir() else path.parent
+        fd = os.open(parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+
 def fit(
     config_path: Path,
     data: Path,
@@ -69,6 +83,7 @@ def fit(
     build=None,
     direct=None,
     tuning=False,
+    before_test=None,
 ) -> dict | None:
     """stop_after 只在轮末中断并留断点，绝不把提前中断当成训练结束。"""
     cfg = Config.load(config_path)
@@ -81,6 +96,8 @@ def fit(
     if direct is not None and not direct:
         raise ValueError("直接训练配置不能为空")
     evaluate_test = full and build is None and not tuning
+    if before_test is not None and not (direct and evaluate_test):
+        raise ValueError("正式评测检查仅适用于完整直接训练")
     meta = identity(config_path, cfg, seed, device, full)
     if build is not None:
         if cfg.model != "gin" or not full or results is None:
@@ -113,7 +130,8 @@ def fit(
     marker = result.with_suffix(".test-started.tmp")
     # D15 与直接训练的评测凭据随权重保存，切换代码副本也不能重评。
     claim = folder / "test-claim.json"
-    if result.exists() or marker.exists() or ((d15 or direct) and claim.exists()):
+    if (result.exists() or marker.exists() or ((d15 or direct) and claim.exists())
+            or (before_test is not None and result.with_suffix(".json.tmp").exists())):
         raise FileExistsError(f"本设置已经评估或开始评估，拒绝重复执行 {key}")
     if resume and not checkpoint.is_file():
         raise FileNotFoundError(checkpoint)
@@ -221,12 +239,20 @@ def fit(
     if evaluate_test:
         # 只从已保存的选中权重评估一次。若评估中断，保留标记供人工复核。
         model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
+        if before_test is not None:
+            before_test()
+            _durable(checkpoint)
+            _durable(weights)
         if d15 or direct:
             with claim.open("x", encoding="utf-8") as stream:
                 json.dump({"commit": meta["commit"], "seed": seed, "variant": D15_VARIANT if d15 else direct,
                            "weights_sha256": report["weights_sha256"]}, stream)
+        if before_test is not None:
+            _durable(claim)
         test_loader = DataLoader(load_split(data, cfg.dataset, "test"), **kwargs)
         marker.touch(exist_ok=False)
+        if before_test is not None:
+            _durable(marker)
         # 另一个进程可能已在本次训练期间结束评估并释放标记。
         if result.exists():
             marker.unlink()
@@ -237,7 +263,13 @@ def fit(
             report["test_evaluations"] = 1
     tmp = result.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    if before_test is not None:
+        _durable(tmp)
     tmp.replace(result)
+    if before_test is not None:
+        _durable(result)
     if evaluate_test:
         marker.unlink()
+        if before_test is not None:
+            _durable(result.parent)
     return report

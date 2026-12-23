@@ -9,7 +9,7 @@
 - **阶段 1 体检记录已合入 [PR #11](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/11)，关口仍未通过**。[原判定](../results/stage1/summary.md)中 G1、C2、P1 未过，C1、P2、P3 通过。暂不进入阶段 2、3。
 - **2026-12-23 · Codex · 负责人确定后续攻关流程**。每遇实验卡点，由 Codex、Claude、Gemini 先独立分析、再讨论，三方达成共识并写好方案后由 Codex 执行，见 [工作规则第 10 条](../AGENTS.md)。
 - [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。[第三轮](../results/stage1/pool-threshold/summary.md)在排除校准图的种子 100 训练图上，入度降幅为 15.814%，未过线。[第四轮](STAGE1-STATIC-BIAS.md)按登记方案仅用训练图，入度降幅 14.246%，强参照 7.927%，未达标。已报告 G1 后第 4 次未获支持。三方已完成[低步数讨论](research/stage1-low-step.md)，[第五轮](../results/stage1/receiver-timing/summary.md)首批分类和对照增量未通过，未启动 101。三方均判为 G1 后第 5 次未获支持。经[三方讨论与旧记录复算](research/stage1-output-audit.md)，负责人同意单独做一次[四步输出校准诊断](../tasks/03f-codex-output-calibration.md)。[第六轮](STAGE1-OUTPUT.md)在彩色训练图上得到 42.925%，未达到 46.325% 的首批门槛。未启动 101，停止这类四步标量搜索。
-- [任务 04](../tasks/04-codex-direct-training.md) 已完成八组选参，63 份候选、8,250 轮均已核对。[设置](../configs/direct/)已冻结，[调参用时与限制](DIRECT.md)另列。[第一份 PR](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/10) 已合并，[正式入口](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/18)按 [04b](../tasks/04b-codex-direct-integrity.md) 完成开跑前审查，执行版本锁定为 `42eaf7f`。
+- [任务 04](../tasks/04-codex-direct-training.md) 已完成 63 个候选、8,250 轮选参和[八组冻结](../configs/direct/)。[正式训练](../results/direct/summary.md)按 [04b](../tasks/04b-codex-direct-integrity.md) 在 `42eaf7f` 完成 12 项独占计时、32 次训练与单次评测。[PR #18](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/18)归档结果，[复核说明](DIRECT.md)列明计时限制。
 - 方案是 v1.1，目标和判断标准的数值没有改，冻结在 `docs/DECISIONS.md` 文末。
 - **负责人的两条要求**（已写进方案 §12.3 和决策记录）：
   - 没达到目标就继续攻关，不降目标、不删困难组合、不靠改写论文过关；
@@ -47,7 +47,7 @@
 - [ ] 第六轮后按方案 §12.3 汇报和讨论下一方向，等待负责人决定。
 - [x] 三方已在直接训练测试前登记[任务 04b](../tasks/04b-codex-direct-integrity.md)，统一四份教师参照，核验独占计时、版本与中断保护。
 - [x] Codex：任务 04 第一个 PR，直接训练的代码、测试和调参。八组参数均已冻结。
-- [ ] Codex：任务 04 第二个 PR，32 次正式训练和计时。第一个 PR 合并后才能开始。
+- [x] Codex：[任务 04 第二个 PR](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/18) 已完成 12 项计时及 32 次正式训练的核对和归档。
 - [x] Codex：把服务器上的 96 份权重（含诊断，约 50 MB）在另一块盘上再放一份，核对 SHA-256。原件在机械盘，个人主目录在 SSD。
 - [ ] Gemini：阶段 0 已结束，独立复核教师实现与精度。D15–D17 当时没有征求意见，如有异议也在这时提出。不影响任务 03、04 开工。
 - [ ] Gemini：更新 Notion 通俗版和 `notion/paper1-explained.md`（目前对应 v0.2）。
@@ -82,6 +82,18 @@
 - 依据[合并的讨论稿](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/19)和负责人本次明确同意，补齐[03f 登记稿](../tasks/03f-codex-output-calibration.md)。保留全部门槛与单因素对照。
 - 用随机初始化网络与环图跑了[成本估算](../scripts/output_cpu_estimate.py)，[未舍入用时](../results/stage1/output-calibration/cpu-estimate.json)折算约 3.32 小时，锁定两套完整 256 张 CPU 双精度搜索复核。未加载真实图或原教师。直接训练独立继续。
 
+### 2026-12-23 · Codex · 直接训练 32 份正式结果与单次评测复核
+
+- [12 项计时](../results/direct/timing.json)全部一次完成，随后运行四步 24 次和八步 8 次，共 4,881 轮。服务器核验 32 份权重、断点、单次凭据和报告。本地只取回 33 份 JSON，[汇总](../results/direct/summary.md)与服务器的 LF 哈希相同。
+- 独立复算 32 份直接训练和 32 份教师，逐项核对验证选轮、测试正确数、样本标准差、成本和五点标记。没有触发五点标记的设置，4 份训练的中位每轮用时低于独占均值，保留原值，见[限制说明](DIRECT.md)。
+- Claude 和 Gemini 独立复算通过。按审查意见补充跨进程计时限制，不能从三轮用时推断八步一定比四步快。不按测试结果回调设置，不与转换调试图比较。参数、教师与阶段 1 判据保持原样，历史结果保留。
+
+### 2026-12-23 · Codex · 核对合成图拼批与单线程吞吐量
+
+- 三方同意保持运行中的 04 和 03f 的执行版本不变。[任务 04c](../tasks/04c-codex-batch-throughput.md)登记于 `3a81199`，执行于 `26ff871`，只使用合成图、随机权重和单线程 CPU。
+- [六轮耗时](DIRECT-BATCH.md)中，整批索引的供图吞吐量为逐图 PyG 的 2.73 倍。5,180 次批次核对和 GCN+、GIN+ 的梯度与多步更新核对均通过。暂未测 GPU 端到端训练收益，未接入正式任务。
+- [原始记录](../results/direct/batch-synthetic.json)已核对哈希并复算。执行提交在 Windows、Linux 各 255 项通过，跳过需要真实图的 4 项 U1。按审查意见补充正常学习率下的两个合成单测，Windows 复查共 257 项通过，仍跳过 4 项 U1。
+
 ### 2026-12-23 · Codex · 复算五轮的输出误差与正确次数，提出同预算对照
 
 - [03e 已合并](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/17)。用现有 JSON 做[只读复算](research/stage1-output-audit.md)。彩色图固定分组比较三种阈值时，去类均得分误差与正确数同向 93/108，八层激活误差为 43/108。存在教师差异和反例。
@@ -102,6 +114,11 @@
 
 - [任务 03e](../tasks/03e-codex-receiver-timing.md)补齐运行顺序、算术验证、计时上限、运算口径和配对重采样。只测两套原图 GIN，限训练图，3 GPU 小时封顶。未见本次新读数。
 - 先由三方核对登记稿，Claude 书面确认后实施。种子 100 全部条件通过且归档后，才可重放至 101。原 G1、P1、C2 结论不动，任务 04 独立继续。
+
+### 2026-12-23 · Codex · 直接训练的正式入口与单次评测保护
+
+- 依赖 [PR #10](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/10) 的八组设置与独立调参账本，复核教师、环境、提交和个人唯一登记。
+- [执行说明](DIRECT.md)列出计时、正式训练和复算入口。尚未正式计时或评测。沿用合并前的选参规则。
 
 ### 2026-12-23 · Codex · 八组直接训练设置全部冻结
 
