@@ -1,0 +1,87 @@
+import pytest
+import torch
+from conftest import make_model, small_batch
+from gnn2snn.config import MODELS
+from gnn2snn.convert.diagnosis import trace, simulate, quantiles, bias
+from gnn2snn.metrics import output_error
+from gnn2snn.neurons import IntegrateAndFire
+from gnn2snn.stage1 import groups, degree, limits, edges, noise, batch_of, graphs, indices
+
+
+def test_u8():
+    x = torch.randn(200, 4, dtype=torch.double)
+    v = torch.rand(4, dtype=torch.double)
+    cell = IntegrateAndFire(v)
+    n = 0
+    for t in range(1, 33):
+        n = n + cell.step(x).long()
+        assert torch.equal(n, (t*x/v+.5).floor().clamp(0, t))
+
+
+@pytest.mark.parametrize("name", MODELS)
+@torch.no_grad()
+def test_u9_and_prefix(name):
+    net = make_model("mnist-sp", name).double().eval()
+    b = small_batch("mnist-sp")
+    ref, values = trace(net, b, True)
+    theta = quantiles(values, None, (1.,))[1.]
+    result = simulate(net, b, theta, [64, 256, 1024], True)
+    assert output_error(ref, result[1024]) < 1e-3
+    for copy in (False, True):
+        out = simulate(net, b, theta, range(1, 33), copy)
+        for t in out:
+            assert torch.equal(out[t], simulate(net, b, theta, [t], copy)[t])
+
+
+def test_u10():
+    v = {"a": torch.arange(1, 9, dtype=torch.double)[:, None]}
+    q = lambda g: quantiles(v, g, (.5,))[.5]["a"]
+    assert torch.equal(q(None), q(torch.zeros(8, dtype=torch.long)))
+    assert q(torch.arange(4).repeat_interleave(2)).flatten().tolist() == [1.5, 3.5, 5.5, 7.5]
+    b = small_batch("mnist-sp")
+    g = groups(b, limits(degree(b)), 1, "train", range(b.num_graphs))
+    for i in range(b.num_graphs):
+        assert torch.equal(*(torch.bincount(g[k][b.batch == i]) for k in ("degree", "random")))
+
+
+def test_u11():
+    a, b = torch.randn(2, 20, 10, dtype=torch.double)
+    assert (a - (b + bias(a, b))).mean(0).abs().max() <= 1e-10
+
+
+@pytest.mark.parametrize("s", [0, 2, 4])
+def test_u12(s):
+    pos = torch.randint(5, (32, 2)).double()
+    src, dst = edges(pos, "train", 7, s)
+    assert torch.equal(torch.stack((src, dst)), edges(pos, "train", 7, s))
+    for i, z in enumerate(noise(32, "train", 7)):
+        k = min(20, max(0, round(8 + s*float(z))))
+        nearest = sorted([j for j in range(32) if j != i], key=lambda j: (pos[i]-pos[j]).norm())
+        assert src[dst == i].tolist() == nearest[:k]
+
+
+def test_u13():
+    with pytest.raises(ValueError):
+        graphs(None, "mnist-sp", "test")
+    ds = small_batch("mnist-sp").to_data_list()
+    for g in ds:
+        g.y = torch.tensor([1])
+    assert "y" not in batch_of(ds, range(len(ds)), "cpu", torch.double)
+    cal, debug = indices(5000)
+    assert len(debug) == 1000 and not torch.isin(debug, torch.cat(cal)).any()
+
+
+@torch.no_grad()
+def test_plan():
+    from gnn2snn.convert.measure import calibrate, evaluate
+    net = make_model("mnist-sp", "gin").double().eval()
+    b = small_batch("mnist-sp")
+    ids = torch.arange(b.num_graphs)
+    plan = calibrate(net, b, 0, ids, [1, 4], True, True)
+    b.y = ids
+    row = evaluate(net, [(ids, b)], "val", 0, plan)
+    assert len(row["degree"]["channel"]) == 9
+    for t in [1, 4]:
+        m = row["methods"]
+        assert m["channel"][t]["q"] == m["degree"][t]["q"] == m["random"][t]["q"]
+        assert sum(row["parts"][t]) == pytest.approx(m["channel"][t]["error"])
