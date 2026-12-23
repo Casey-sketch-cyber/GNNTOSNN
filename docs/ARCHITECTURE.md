@@ -22,16 +22,18 @@ GNNTOSNN/
 │   └── ARCHITECTURE.md        # 本文件
 └── tasks/
     ├── 01-gemini-proposal-review.md   # 已完成
-    └── 02-codex-stage0.md             # 当前任务
+    ├── 02-codex-stage0.md             # 已完成
+    ├── 03-codex-stage1.md             # 当前任务：体检，判 G1
+    └── 04-codex-direct-training.md    # 当前任务：直接训练的对照组
 ```
 
 文档之间的流转：
 
 ```
-PROPOSAL v1.0（已定稿）+ DECISIONS（判断标准已冻结）
+PROPOSAL v1.1 + DECISIONS（判断标准已冻结）
       │
       ▼
-tasks/02 ──► Codex 写代码、跑实验（PR）──► Claude 审查并合并 ──► Gemini 独立复核 ──► 下一阶段的 tasks/
+tasks/   ──► Codex 写代码、跑实验（PR）──► Claude 审查并合并 ──► Gemini 独立复核 ──► 下一阶段的 tasks/
       ▲                                                                                  │
       └──── 关口没过：保留目标和原结果，定位差距、做对照、验证改进，再按原口径复核 ◄────┘
 ```
