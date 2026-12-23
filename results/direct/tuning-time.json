@@ -1,0 +1,198 @@
+{
+  "training_commit": "c10dca2ca601277ec264184b390c317d8640969c",
+  "sources": {
+    "tuning.json": "f9c0e23e04cc8debaec1e3a94220d31c39a47a07aea21f36134019a869018f8e",
+    "speed.json": "de56d7eb0ceac3c5e04a4834ba3f5f3d598e73f2452960e66b391adbaf9050f2"
+  },
+  "windows": [
+    {
+      "queue": "mnist-sp/gcn",
+      "card": 1,
+      "begin": 0,
+      "end": 13340
+    },
+    {
+      "queue": "mnist-sp/gin",
+      "card": 1,
+      "begin": 0,
+      "end": 15977
+    },
+    {
+      "queue": "mnist-sp/monet",
+      "card": 1,
+      "begin": 0,
+      "end": 24923
+    },
+    {
+      "queue": "cifar10-sp/gcn",
+      "card": 1,
+      "begin": 0,
+      "end": 24112
+    },
+    {
+      "queue": "cifar10-sp/gin",
+      "card": 1,
+      "begin": 0,
+      "end": 23616
+    },
+    {
+      "queue": "cifar10-sp/monet",
+      "card": 1,
+      "begin": 0,
+      "end": 28332
+    },
+    {
+      "queue": "cifar10-sp/gcn_plus",
+      "card": 1,
+      "begin": 0,
+      "end": 32928
+    },
+    {
+      "queue": "cifar10-sp/gin_plus",
+      "card": 1,
+      "begin": 0,
+      "end": 17260
+    },
+    {
+      "queue": "extra",
+      "card": 0,
+      "begin": 8009,
+      "end": 12838
+    },
+    {
+      "queue": "assist1",
+      "card": 0,
+      "begin": 8909,
+      "end": 12108
+    },
+    {
+      "queue": "assist10",
+      "card": 0,
+      "begin": 20663,
+      "end": 22395
+    },
+    {
+      "queue": "assist2",
+      "card": 0,
+      "begin": 10446,
+      "end": 13387
+    },
+    {
+      "queue": "assist3",
+      "card": 0,
+      "begin": 12202,
+      "end": 13512
+    },
+    {
+      "queue": "assist4",
+      "card": 0,
+      "begin": 14269,
+      "end": 15257
+    },
+    {
+      "queue": "assist5",
+      "card": 0,
+      "begin": 14937,
+      "end": 16120
+    },
+    {
+      "queue": "assist6",
+      "card": 0,
+      "begin": 15392,
+      "end": 17059
+    },
+    {
+      "queue": "assist7",
+      "card": 0,
+      "begin": 17517,
+      "end": 19215
+    },
+    {
+      "queue": "assist8",
+      "card": 0,
+      "begin": 18368,
+      "end": 18952
+    },
+    {
+      "queue": "assist9",
+      "card": 0,
+      "begin": 18939,
+      "end": 22533
+    }
+  ],
+  "cards": {
+    "0": {
+      "spans": [
+        [
+          8009,
+          13512
+        ],
+        [
+          14269,
+          17059
+        ],
+        [
+          17517,
+          22533
+        ]
+      ],
+      "seconds": 13309
+    },
+    "1": {
+      "spans": [
+        [
+          0,
+          32928
+        ]
+      ],
+      "seconds": 32928
+    }
+  },
+  "occupied_seconds": 46237,
+  "wall_seconds": 32928,
+  "settings": {
+    "mnist-sp/gcn": {
+      "candidates": 6,
+      "epochs": 811,
+      "if_equivalent_seconds": 10071.61237423902
+    },
+    "mnist-sp/gin": {
+      "candidates": 8,
+      "epochs": 1116,
+      "if_equivalent_seconds": 16841.170541984495
+    },
+    "mnist-sp/monet": {
+      "candidates": 8,
+      "epochs": 1246,
+      "if_equivalent_seconds": 22958.50746624032
+    },
+    "cifar10-sp/gcn": {
+      "candidates": 10,
+      "epochs": 1580,
+      "if_equivalent_seconds": 15171.830996826757
+    },
+    "cifar10-sp/gin": {
+      "candidates": 10,
+      "epochs": 1608,
+      "if_equivalent_seconds": 22295.897592432797
+    },
+    "cifar10-sp/monet": {
+      "candidates": 8,
+      "epochs": 1239,
+      "if_equivalent_seconds": 13150.31345950038
+    },
+    "cifar10-sp/gcn_plus": {
+      "candidates": 7,
+      "epochs": 350,
+      "if_equivalent_seconds": 16876.857176370686
+    },
+    "cifar10-sp/gin_plus": {
+      "candidates": 6,
+      "epochs": 300,
+      "if_equivalent_seconds": 17819.695490406593
+    }
+  },
+  "candidates": 63,
+  "epochs": 8250,
+  "if_equivalent_seconds": 135185.88509800105
+}

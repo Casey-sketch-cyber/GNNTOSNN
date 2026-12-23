@@ -1,0 +1,378 @@
+[
+  {
+    "mode": "timing",
+    "commit": "c10dca2ca601277ec264184b390c317d8640969c",
+    "config_path": "configs/cifar10-sp/gcn.json",
+    "config_sha256": "aaded3332831f6f573335d06b3d7144f5a518df52de62f6f27a16e1f143b6622",
+    "config": {
+      "dataset": "cifar10-sp",
+      "model": "gcn",
+      "layers": 4,
+      "width": 146,
+      "dropout": 0,
+      "lr": 0.001,
+      "readout_layers": 3
+    },
+    "batch_size": 128,
+    "archive_sha256": "00e4892cc799a383b91bdbe08fe4c10eec88113db9a7e754ff38df3f9fb7d273",
+    "split_seed": 42,
+    "seed": 41,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "last",
+    "prototype": {
+      "seconds": [
+        16.960095182992518,
+        12.689245539018884,
+        12.90823240892496
+      ],
+      "mean_seconds": 12.798738973971922,
+      "peak_allocated_bytes": 1965562880
+    },
+    "joint": {
+      "seconds": [
+        23.88943444401957,
+        11.14318416803144,
+        8.061665195040405
+      ],
+      "mean_seconds": 9.602424681535922,
+      "peak_allocated_bytes": 1715666432
+    },
+    "speedup": 1.3328653333341995
+  },
+  {
+    "mode": "timing",
+    "commit": "c10dca2ca601277ec264184b390c317d8640969c",
+    "config_path": "configs/cifar10-sp/gcn_plus.json",
+    "config_sha256": "a9097f9f7a4f4812e7a0936a51282faeef334ef3ec939a65af061a63b18044b3",
+    "config": {
+      "dataset": "cifar10-sp",
+      "model": "gcn_plus",
+      "layers": 5,
+      "width": 65,
+      "dropout": 0.05,
+      "lr": 0.001,
+      "readout_layers": 2
+    },
+    "batch_size": 16,
+    "archive_sha256": "00e4892cc799a383b91bdbe08fe4c10eec88113db9a7e754ff38df3f9fb7d273",
+    "split_seed": 42,
+    "seed": 0,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "best_validation",
+    "prototype": {
+      "seconds": [
+        154.67886976595037,
+        152.64974374498706,
+        162.05604224500712
+      ],
+      "mean_seconds": 157.3528929949971,
+      "peak_allocated_bytes": 209291776
+    },
+    "joint": {
+      "seconds": [
+        59.233039847924374,
+        49.18994643294718,
+        47.24923743202817
+      ],
+      "mean_seconds": 48.219591932487674,
+      "peak_allocated_bytes": 190347264
+    },
+    "speedup": 3.2632564210685797
+  },
+  {
+    "mode": "timing",
+    "commit": "c10dca2ca601277ec264184b390c317d8640969c",
+    "config_path": "configs/cifar10-sp/gin.json",
+    "config_sha256": "c968e4a436eabd519b1bba2d6814315291643893405d2ab03513992a19bfe6ab",
+    "config": {
+      "dataset": "cifar10-sp",
+      "model": "gin",
+      "layers": 4,
+      "width": 110,
+      "dropout": 0,
+      "lr": 0.001,
+      "readout_layers": 1
+    },
+    "batch_size": 128,
+    "archive_sha256": "00e4892cc799a383b91bdbe08fe4c10eec88113db9a7e754ff38df3f9fb7d273",
+    "split_seed": 42,
+    "seed": 41,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "last",
+    "prototype": {
+      "seconds": [
+        20.279871153994463,
+        15.84090945404023,
+        16.345127205946483
+      ],
+      "mean_seconds": 16.093018329993356,
+      "peak_allocated_bytes": 2215642624
+    },
+    "joint": {
+      "seconds": [
+        27.208973487024195,
+        15.927366814925335,
+        11.80384909606073
+      ],
+      "mean_seconds": 13.865607955493033,
+      "peak_allocated_bytes": 1799894528
+    },
+    "speedup": 1.1606428208305073
+  },
+  {
+    "mode": "timing",
+    "commit": "c10dca2ca601277ec264184b390c317d8640969c",
+    "config_path": "configs/cifar10-sp/gin_plus.json",
+    "config_sha256": "5380171378ead3432b789f0da1fd9271d6e3458e1029e0b1c00bcca155352e07",
+    "config": {
+      "dataset": "cifar10-sp",
+      "model": "gin_plus",
+      "layers": 5,
+      "width": 60,
+      "dropout": 0.05,
+      "lr": 0.001,
+      "readout_layers": 2
+    },
+    "batch_size": 16,
+    "archive_sha256": "00e4892cc799a383b91bdbe08fe4c10eec88113db9a7e754ff38df3f9fb7d273",
+    "split_seed": 42,
+    "seed": 0,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "best_validation",
+    "prototype": {
+      "seconds": [
+        196.43847065698355,
+        178.02890266291797,
+        170.67973729304504
+      ],
+      "mean_seconds": 174.3543199779815,
+      "peak_allocated_bytes": 248413184
+    },
+    "joint": {
+      "seconds": [
+        70.72303391003516,
+        62.60764054697938,
+        56.19032938906457
+      ],
+      "mean_seconds": 59.39898496802198,
+      "peak_allocated_bytes": 217902592
+    },
+    "speedup": 2.935308070867656
+  },
+  {
+    "mode": "timing",
+    "commit": "c10dca2ca601277ec264184b390c317d8640969c",
+    "config_path": "configs/cifar10-sp/monet.json",
+    "config_sha256": "83ae3b6e34ee9801d43ae84f87c240a18408bde43bf9e0742d92992db6de0c32",
+    "config": {
+      "dataset": "cifar10-sp",
+      "model": "monet",
+      "layers": 4,
+      "width": 90,
+      "dropout": 0,
+      "lr": 0.001,
+      "readout_layers": 3
+    },
+    "batch_size": 128,
+    "archive_sha256": "00e4892cc799a383b91bdbe08fe4c10eec88113db9a7e754ff38df3f9fb7d273",
+    "split_seed": 42,
+    "seed": 41,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "last",
+    "prototype": {
+      "seconds": [
+        22.38128387904726,
+        17.549150900915265,
+        17.467858527088538
+      ],
+      "mean_seconds": 17.5085047140019,
+      "peak_allocated_bytes": 5119187968
+    },
+    "joint": {
+      "seconds": [
+        26.695823970017955,
+        12.174934483016841,
+        9.052367307944223
+      ],
+      "mean_seconds": 10.613650895480532,
+      "peak_allocated_bytes": 4833055744
+    },
+    "speedup": 1.649621311876511
+  },
+  {
+    "mode": "timing",
+    "commit": "c10dca2ca601277ec264184b390c317d8640969c",
+    "config_path": "configs/mnist-sp/gcn.json",
+    "config_sha256": "f147e2952281cecbcdacf73c95f643d7fa5fc2fd766c386da0cfb79cfb4e23cb",
+    "config": {
+      "dataset": "mnist-sp",
+      "model": "gcn",
+      "layers": 4,
+      "width": 146,
+      "dropout": 0,
+      "lr": 0.001,
+      "readout_layers": 3
+    },
+    "batch_size": 128,
+    "archive_sha256": "fb8285ddade5578cd8676b6c537803cc9afa6fae68582970f0e3e507211cd482",
+    "split_seed": 42,
+    "seed": 41,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "last",
+    "prototype": {
+      "seconds": [
+        19.156283946009353,
+        13.724217356997542,
+        14.05889407498762
+      ],
+      "mean_seconds": 13.891555715992581,
+      "peak_allocated_bytes": 1215032832
+    },
+    "joint": {
+      "seconds": [
+        32.438971489085816,
+        13.622061843983829,
+        11.2154532589484
+      ],
+      "mean_seconds": 12.418757551466115,
+      "peak_allocated_bytes": 1047726080
+    },
+    "speedup": 1.1185946467207255
+  },
+  {
+    "mode": "timing",
+    "commit": "c10dca2ca601277ec264184b390c317d8640969c",
+    "config_path": "configs/mnist-sp/gin.json",
+    "config_sha256": "8cbc99abf7441c3bb00529bf4d29c471e56147201f5356f31b09cbcdbe28c878",
+    "config": {
+      "dataset": "mnist-sp",
+      "model": "gin",
+      "layers": 4,
+      "width": 110,
+      "dropout": 0,
+      "lr": 0.001,
+      "readout_layers": 1
+    },
+    "batch_size": 128,
+    "archive_sha256": "fb8285ddade5578cd8676b6c537803cc9afa6fae68582970f0e3e507211cd482",
+    "split_seed": 42,
+    "seed": 41,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "last",
+    "prototype": {
+      "seconds": [
+        23.459487000014633,
+        18.42048774799332,
+        18.436729752924293
+      ],
+      "mean_seconds": 18.428608750458807,
+      "peak_allocated_bytes": 1334485504
+    },
+    "joint": {
+      "seconds": [
+        32.7543333430076,
+        15.32287127408199,
+        14.858437940943986
+      ],
+      "mean_seconds": 15.090654607512988,
+      "peak_allocated_bytes": 1098523648
+    },
+    "speedup": 1.2211934624283294
+  },
+  {
+    "mode": "timing",
+    "commit": "c10dca2ca601277ec264184b390c317d8640969c",
+    "config_path": "configs/mnist-sp/monet.json",
+    "config_sha256": "0b76341277e13c75714f091b2d9c1e2aa13d7adc5bc5a09e6740c1e79a4e9bd3",
+    "config": {
+      "dataset": "mnist-sp",
+      "model": "monet",
+      "layers": 4,
+      "width": 90,
+      "dropout": 0,
+      "lr": 0.001,
+      "readout_layers": 3
+    },
+    "batch_size": 128,
+    "archive_sha256": "fb8285ddade5578cd8676b6c537803cc9afa6fae68582970f0e3e507211cd482",
+    "split_seed": 42,
+    "seed": 41,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "last",
+    "prototype": {
+      "seconds": [
+        23.935049334075302,
+        17.695747900987044,
+        19.36370760202408
+      ],
+      "mean_seconds": 18.52972775150556,
+      "peak_allocated_bytes": 3104957952
+    },
+    "joint": {
+      "seconds": [
+        42.083815663005225,
+        20.38457605696749,
+        16.46696080698166
+      ],
+      "mean_seconds": 18.425768431974575,
+      "peak_allocated_bytes": 2935589888
+    },
+    "speedup": 1.0056420615462953
+  }
+]

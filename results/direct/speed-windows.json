@@ -1,0 +1,86 @@
+{
+  "commit": "c10dca2ca601277ec264184b390c317d8640969c",
+  "unit": "relative_seconds",
+  "speed_windows": [
+    {
+      "case": "mnist-sp/gcn",
+      "index": 0,
+      "begin": 0,
+      "end": 108,
+      "sha256": "abca8852e3eb1d432dadd5a51982a68c7eaffea7a552269be533b1f80c3cd756"
+    },
+    {
+      "case": "mnist-sp/gin",
+      "index": 1,
+      "begin": 0,
+      "end": 127,
+      "sha256": "49921d28467b13a74ca0d388720db118391d56518aa9bca985a09e4425c5baee"
+    },
+    {
+      "case": "mnist-sp/monet",
+      "index": 2,
+      "begin": 109,
+      "end": 252,
+      "sha256": "7dd93ff2a1f4cc205e4de3170ed7c04dcb415bf593353e1ace4ac3f13f087528"
+    },
+    {
+      "case": "cifar10-sp/gcn",
+      "index": 3,
+      "begin": 128,
+      "end": 217,
+      "sha256": "af37fbba1cbc6b4f44e3fb5fdae981a4526bc8afe84f393a3c6b801fd48f3da1"
+    },
+    {
+      "case": "cifar10-sp/gin",
+      "index": 4,
+      "begin": 253,
+      "end": 364,
+      "sha256": "4cbd387da5f750205660e91546c31ae540f83567447b528a2c8edbcd9e8ed2d5"
+    },
+    {
+      "case": "cifar10-sp/monet",
+      "index": 5,
+      "begin": 218,
+      "end": 327,
+      "sha256": "3d550635f2cadec142384d6bc6e46e01da423542687c594694516b4c852f0297"
+    },
+    {
+      "case": "cifar10-sp/gcn_plus",
+      "index": 6,
+      "begin": 365,
+      "end": 994,
+      "sha256": "b997558583c00d9df1745bc21bb93450c4dc391dba4765b97e426bf6b80e26fc"
+    },
+    {
+      "case": "cifar10-sp/gin_plus",
+      "index": 7,
+      "begin": 328,
+      "end": 1066,
+      "sha256": "6a1da0fb7a943a19fc3c3be090585772e7df5e5769fa8bcf2cf16a40ad4e7500"
+    }
+  ],
+  "auxiliary_windows": [
+    {
+      "case": "cifar10-sp/gcn",
+      "queue": "assist4",
+      "trial": "4.0-2.0-IF",
+      "processes_launched": 1,
+      "begin": 15380,
+      "end": 16368,
+      "launcher_sha256": "8ad4424038f24edeb4f78bdbed97e1cba295354ba2fafd67abf5d6339becf016",
+      "report_sha256": "a60ad9dc45de63a4cdef274fc63492c92819de0c9c25d503fb440f6e2dd1102a",
+      "median_train_seconds": 5.709091875934973
+    },
+    {
+      "case": "cifar10-sp/gin",
+      "queue": "assist5",
+      "trial": "4.0-2.0-IF",
+      "processes_launched": 1,
+      "begin": 16048,
+      "end": 17231,
+      "launcher_sha256": "bef3ca842aec04b1947e2b8f640aef4e855bca7240f7d7b8f1a49bd3ad44de0d",
+      "report_sha256": "f54fa7763cff189607668555e876dc37f73fe00a28245fef483cbabc82f68e55",
+      "median_train_seconds": 7.090774354466703
+    }
+  ]
+}

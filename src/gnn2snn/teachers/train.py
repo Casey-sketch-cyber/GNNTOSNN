@@ -67,6 +67,8 @@ def fit(
     stop_after: int | None = None,
     results: Path | None = None,
     build=None,
+    direct=None,
+    tuning=False,
 ) -> dict | None:
     """stop_after 只在轮末中断并留断点，绝不把提前中断当成训练结束。"""
     cfg = Config.load(config_path)
@@ -74,25 +76,44 @@ def fit(
         raise ValueError(f"该配方的种子应为 {cfg.seeds}")
     if stop_after is not None and stop_after < 1:
         raise ValueError("中断轮数必须为正")
+    if build is not None and direct is not None:
+        raise ValueError("建图实验与直接训练不能同时启用")
+    if direct is not None and not direct:
+        raise ValueError("直接训练配置不能为空")
+    evaluate_test = full and build is None and not tuning
     meta = identity(config_path, cfg, seed, device, full)
     if build is not None:
         if cfg.model != "gin" or not full or results is None:
             raise ValueError("建图实验仅训练 GIN，结果单独保存")
         meta.update(build=build, mode="build")
+    if tuning and (not direct or not full):
+        raise ValueError("调参需要直接训练配置")
+    if direct:
+        from gnn2snn.direct_train.network import Direct, TuneConfig
+        if results is None:
+            raise ValueError("直接训练必须单列结果目录")
+        if tuning:
+            cfg = TuneConfig(**asdict(cfg))
+        from dataclasses import replace
+        cfg = replace(cfg, lr=cfg.lr * direct["factor"])
+        meta.update(direct=direct, tuning=tuning, selection="best_validation",
+                    config=asdict(cfg), epochs_limit=cfg.epochs, warmup=cfg.warmup)
     key = Path(cfg.dataset) / cfg.model / f"seed{seed}"
-    d15 = full and cfg.model == "gin_plus"
+    d15 = not direct and full and cfg.model == "gin_plus"
     if d15:
         meta.update(variant=D15_VARIANT, training_commit=meta["commit"],
                     evaluation_commit=meta["commit"])
     if results is None:
         results = (ROOT / "d15" if d15 else ROOT) / "teachers"
+    if direct:
+        key = key / ("T%d" % direct["steps"])
     folder = output / ("d15" if d15 else meta["mode"]) / key
     checkpoint = folder / "checkpoint.pt"
     result = (results / key).with_suffix(".json") if full else folder / "smoke.json"
     marker = result.with_suffix(".test-started.tmp")
-    # 不同代码副本共用同一权重根目录，D15 的一次性评测凭据留在服务器。
+    # D15 与直接训练的评测凭据随权重保存，切换代码副本也不能重评。
     claim = folder / "test-claim.json"
-    if result.exists() or marker.exists() or (d15 and claim.exists()):
+    if result.exists() or marker.exists() or ((d15 or direct) and claim.exists()):
         raise FileExistsError(f"本设置已经评估或开始评估，拒绝重复执行 {key}")
     if resume and not checkpoint.is_file():
         raise FileNotFoundError(checkpoint)
@@ -111,7 +132,8 @@ def fit(
     kwargs = {"batch_size": cfg.batch_size, "pin_memory": cuda}
     train_loader = DataLoader(train, shuffle=True, generator=generator, **kwargs)
     val_loader = DataLoader(val, **kwargs)
-    model = Teacher(cfg).to(device)
+    model = (Direct(cfg, direct["steps"], direct["threshold"], direct["kind"])
+             if direct else Teacher(cfg)).to(device)
     opt, scheduler = optimization(model, cfg)
     history = []
     selected, selected_epoch = None, 0
@@ -140,7 +162,7 @@ def fit(
         else:
             scheduler.step(va["loss"])
         if (
-            not cfg.plus
+            (not cfg.plus and not direct)
             or selected is None
             or va["score"] > history[selected_epoch - 1]["val_score"]
         ):
@@ -196,12 +218,12 @@ def fit(
         "history": history,
     }
     result.parent.mkdir(parents=True, exist_ok=True)
-    if full and build is None:
+    if evaluate_test:
         # 只从已保存的选中权重评估一次。若评估中断，保留标记供人工复核。
         model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
-        if d15:
+        if d15 or direct:
             with claim.open("x", encoding="utf-8") as stream:
-                json.dump({"commit": meta["commit"], "seed": seed, "variant": D15_VARIANT,
+                json.dump({"commit": meta["commit"], "seed": seed, "variant": D15_VARIANT if d15 else direct,
                            "weights_sha256": report["weights_sha256"]}, stream)
         test_loader = DataLoader(load_split(data, cfg.dataset, "test"), **kwargs)
         marker.touch(exist_ok=False)
@@ -211,11 +233,11 @@ def fit(
             raise FileExistsError(f"已有测试结果，拒绝再次评估 {key}")
         test = epoch_pass(model, test_loader, cfg, device)
         report.update(test_score=test["score"], test_loss=test["loss"])
-        if d15:
+        if d15 or direct:
             report["test_evaluations"] = 1
     tmp = result.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     tmp.replace(result)
-    if full and build is None:
+    if evaluate_test:
         marker.unlink()
     return report

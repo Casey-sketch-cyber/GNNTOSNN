@@ -36,7 +36,11 @@ def measure(cfg, train, direct, device):
     loader = DataLoader(train, batch_size=cfg.batch_size, shuffle=True,
                         generator=torch.Generator().manual_seed(seed), pin_memory=True)
     model = Teacher(cfg)
-    if direct:
+    if direct == "joint":
+        from gnn2snn.direct_train.network import Direct
+        seed_all(seed)
+        model = Direct(cfg)
+    elif direct:
         model = TimingPrototype(model)
     model.to(device)
     opt, scheduler = optimization(model, cfg)
