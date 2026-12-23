@@ -36,7 +36,7 @@
 - [x] Codex：任务 03，阶段 1 体检（一个 PR）。
 - [x] Codex、Claude、Gemini 已形成[阶段 1 归因方案](../tasks/03a-codex-stage1-attribution.md)。
 - [x] [任务 03a 已执行](STAGE1-ATTRIBUTION.md)，甲乙丙均未放行 T=4 验证。原 C3 单列，首轮新假设未获支持。C2 两个单独诊断均通过三份验证，原 C2 仍未通过。
-- [x] 三方已同意[任务 03b](../tasks/03b-codex-if-threshold.md)。Claude 已在 [PR #13](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/13) 书面同意登记版 7864180。Codex 先做独立核验，再做训练调试。
+- [x] 三方已同意[任务 03b](../tasks/03b-codex-if-threshold.md)。Claude 已在 [PR #13](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/13) 书面同意登记版 7864180。Codex 已完成[独立核验与训练调试](STAGE1-IF-THRESHOLD.md)，未达门槛。
 - [ ] Codex：任务 04 第一个 PR，直接训练的代码、测试和调参。
 - [ ] Codex：任务 04 第二个 PR，32 次正式训练和计时。第一个 PR 合并后才能开始。
 - [x] Codex：把服务器上的 96 份权重（含诊断，约 50 MB）在另一块盘上再放一份，核对 SHA-256。原件在机械盘，个人主目录在 SSD。
@@ -61,6 +61,7 @@
 
 - 执行提交 e8d47d5。本机 148 通过、4 项跳过，服务器 152 通过。CPU 档位和阈值逐位相同，6 项误差最大绝对差 5.55×10⁻¹⁷，见[独立复核](../results/stage1/if-threshold/check-gin.json)。
 - [32 份种子 100 记录](../results/stage1/if-threshold/summary.md)覆盖 96 个校准设置。原图 R 为 15.22%，R* 为 9.02%，主判定和 P1 未过，P2 通过。未触发 101，也未进验证或测试。服务器逐个复查了 96 个锁定文件的哈希，判定、清单和摘要两端逐字节一致。
+- 在 Windows 强制开启自动换行转换后，三个抽查文件曾出现 SHA-256 偏差。已仅对 03b 引用的旧 A、双精度记录与本轮结果指定 LF，按 Windows 自动换行模式重新检出后 69 份文件的 SHA-256 一致，原始记录未改。
 - G1 之后第 2 次攻关未获支持，连同原 C3 已有三条负结果，已向负责人报告。三方继续复核与讨论，保留全部原始结果和口径。
 
 ### 2026-12-23 · Codex · 实现 03b 的选档、锁表与独立核验
