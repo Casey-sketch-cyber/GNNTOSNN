@@ -24,7 +24,8 @@ GNNTOSNN/
     ├── 01-gemini-proposal-review.md   # 已完成
     ├── 02-codex-stage0.md             # 已完成
     ├── 03-codex-stage1.md             # 当前任务：体检，判 G1
-    └── 04-codex-direct-training.md    # 当前任务：直接训练的对照组
+    ├── 04-codex-direct-training.md    # 当前任务：直接训练的对照组
+    └── 04a-codex-bn-check.md          # 首个脉冲前后 BN 的统计范围
 ```
 
 文档之间的流转：
