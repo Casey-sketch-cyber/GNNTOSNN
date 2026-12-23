@@ -6,7 +6,7 @@ Codex，2026-12-23。范围见[检索记录](literature/search-log.md)。这是�
 
 ## 范围和方法
 
-按[彭思达的科研经验](https://github.com/pengsida/learning_research)、[选题课件第 21 页](https://pengsida.net/files/research_topic_selection.pdf)和 [findInnovation](https://github.com/Casey-sketch-cyber/findInnovation/blob/main/skills/research-innovation-points/SKILL.md) 的文献树模板整理。长远目标是让已有视觉 GNN 权重的使用者，在少量无标签图和很短的决策时间内，保住分类精度。以下「里程碑」指本问题借鉴的技术节点。所列原文均已打开，逐项注明读到的部分，未整篇复现。年份按列明的论文版本。肩负的三个任务分别是校准、发放与图上的传递。
+按[彭思达的科研经验](https://github.com/pengsida/learning_research)、[选题课件第 21 页](https://pengsida.net/files/research_topic_selection.pdf)和 [findInnovation](https://github.com/Casey-sketch-cyber/findInnovation/blob/main/skills/research-innovation-points/SKILL.md) 的文献树模板整理。长远目标是让已有视觉 GNN 权重的使用者，在少量无标签图和很短的决策时间内，保住分类精度。以下「里程碑」指本问题借鉴的技术节点。所列原文均已打开，逐项注明读到的部分，未整篇复现。年份按列明的论文版本。下文分别讨论校准、发放与图上的传递。
 
 | 里程碑任务 | 代表流程 | 现状与判断 |
 | --- | --- | --- |
