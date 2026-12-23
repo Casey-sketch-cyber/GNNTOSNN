@@ -66,6 +66,7 @@ def fit(
     resume: bool = False,
     stop_after: int | None = None,
     results: Path | None = None,
+    build=None,
     direct=None,
     tuning=False,
 ) -> dict | None:
@@ -75,8 +76,17 @@ def fit(
         raise ValueError(f"该配方的种子应为 {cfg.seeds}")
     if stop_after is not None and stop_after < 1:
         raise ValueError("中断轮数必须为正")
+    if build is not None and direct is not None:
+        raise ValueError("建图实验与直接训练不能同时启用")
+    if direct is not None and not direct:
+        raise ValueError("直接训练配置不能为空")
+    evaluate_test = full and build is None and not tuning
     meta = identity(config_path, cfg, seed, device, full)
-    if tuning and not direct:
+    if build is not None:
+        if cfg.model != "gin" or not full or results is None:
+            raise ValueError("建图实验仅训练 GIN，结果单独保存")
+        meta.update(build=build, mode="build")
+    if tuning and (not direct or not full):
         raise ValueError("调参需要直接训练配置")
     if direct:
         from gnn2snn.direct_train.network import Direct, TuneConfig
@@ -101,7 +111,7 @@ def fit(
     checkpoint = folder / "checkpoint.pt"
     result = (results / key).with_suffix(".json") if full else folder / "smoke.json"
     marker = result.with_suffix(".test-started.tmp")
-    # 不同代码副本共用同一权重根目录，D15 的一次性评测凭据留在服务器。
+    # D15 与直接训练的评测凭据随权重保存，切换代码副本也不能重评。
     claim = folder / "test-claim.json"
     if result.exists() or marker.exists() or ((d15 or direct) and claim.exists()):
         raise FileExistsError(f"本设置已经评估或开始评估，拒绝重复执行 {key}")
@@ -113,7 +123,12 @@ def fit(
     if cuda:
         torch.cuda.reset_peak_memory_stats(device)
     generator = torch.Generator().manual_seed(seed)
-    train, val = datasets(data, cfg, full)
+    if build is None:
+        train, val = datasets(data, cfg, full)
+    else:
+        from gnn2snn.stage1 import Built, graphs
+        train, val = (Built(graphs(data, cfg.dataset, split), output / f"{split}.pt",
+                            build[split]["sha256"]) for split in ("train", "val"))
     kwargs = {"batch_size": cfg.batch_size, "pin_memory": cuda}
     train_loader = DataLoader(train, shuffle=True, generator=generator, **kwargs)
     val_loader = DataLoader(val, **kwargs)
@@ -203,7 +218,7 @@ def fit(
         "history": history,
     }
     result.parent.mkdir(parents=True, exist_ok=True)
-    if full and not tuning:
+    if evaluate_test:
         # 只从已保存的选中权重评估一次。若评估中断，保留标记供人工复核。
         model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
         if d15 or direct:
@@ -223,6 +238,6 @@ def fit(
     tmp = result.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     tmp.replace(result)
-    if full and not tuning:
+    if evaluate_test:
         marker.unlink()
     return report

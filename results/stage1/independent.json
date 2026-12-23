@@ -1,0 +1,32 @@
+{
+  "commit": "6d2f4d56690dbcb0ee599c0fcb7a0c4d386d075f",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "torch_geometric": "2.8.1",
+    "spikingjelly": "2.1.0",
+    "cuda": "12.8"
+  },
+  "gpu": null,
+  "seed": 41,
+  "c": 0,
+  "weights_sha256": "3591338a95f5f6d9098e03a3e29b51645eec70eb9b8580ddc7df4fcc54136ea3",
+  "calibration_sha256": "fdaf2fa7d5901623fc60d1edebd8d029d9b9e9def4883934dc40911fef329468",
+  "q": 0.99,
+  "errors": {
+    "channel": 0.3313423563426675,
+    "degree": 0.29302686013917045,
+    "random": 0.3333025616074579
+  },
+  "c2": [
+    {
+      "seed": 41,
+      "weights_sha256": "c9abd026b09afb725d9c5b67797fc7dac096fe6729be8bcee86244ca3b1e7b7a",
+      "error": 0.0015540252905628595
+    },
+    {
+      "seed": 12,
+      "weights_sha256": "ce4d1b228d29c34f1d5df47285f16114ad41ee3320d2f4d4b71afaa73bc81b5f",
+      "error": 0.0014156377735037667
+    }
+  ]
+}

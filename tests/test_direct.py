@@ -76,3 +76,25 @@ def test_batch_statistics_and_shared_mask():
     net = Direct(make_model("cifar10-sp","gin_plus").cfg)
     mask = next(m for m in net.modules() if isinstance(m, layer.Dropout))(torch.ones_like(x))
     assert torch.equal(mask, mask[0].expand_as(mask))
+
+
+@pytest.mark.parametrize("settings", [
+    {"build": {}, "direct": {"steps": 4}},
+    {"build": {}, "direct": {}, "tuning": True},
+    {"tuning": True},
+    {"direct": {}},
+])
+def test_invalid_modes_rejected_before_reading_data(tmp_path, monkeypatch, settings):
+    from conftest import ROOT
+    from gnn2snn.teachers import train
+    from gnn2snn import stage1
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("冲突参数不应触发任何数据访问")
+
+    monkeypatch.setattr(train, "load_split", forbidden)
+    monkeypatch.setattr(stage1, "load_split", forbidden)
+    with pytest.raises(ValueError):
+        train.fit(ROOT / "configs/mnist-sp/gin.json", tmp_path, tmp_path, 41,
+                  torch.device("cpu"), full=True, results=tmp_path / "reports", **settings)
+    assert not any(tmp_path.iterdir())
