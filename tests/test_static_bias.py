@@ -296,13 +296,17 @@ def test_all_33_checks_must_be_present_and_finite(tmp_path):
         path = tmp_path / f"check-{i}.json"
         r = io.read(io.POOL / path.name)
         r.update(commit=commit, spec=io.PLAN, sources=io.source(cell, 41)[0], max_difference=1e-10)
+        bounds = io.source(cell, 41)[2]["rows"][0]["bounds"]
+        r.update(supplement=io.SUPPLEMENT, group_check=dict(bounds=bounds, recomputed=bounds,
+                 floors=[6, 8, 10], max_difference=0, different_nodes=0, nodes=1))
         r["checks"] = {k: dict(actual=.1, independent=.1, error=0., beta=1e-10, offset=0.)
                        for k in variants(r["model"])}
         r["locked"] = dict(file_sha256="0"*64, versions={
             k: dict(beta_sha256="1"*64, offset_sha256="2"*64) for k in r["checks"]})
         path.write_text(json.dumps(r), encoding="utf8")
     assert len(io.prerequisites(tmp_path, commit)) == 3
-    for bad in (dict(max_difference=0.), dict(input_sha256=[]), dict(c=1), dict(validation=True),
+    for bad in (dict(supplement="a"*40), dict(group_check={**r["group_check"], "different_nodes": 2}),
+                dict(max_difference=0.), dict(input_sha256=[]), dict(c=1), dict(validation=True),
                 dict(commit="c"*40), dict(checks={}), dict(checks={**r["checks"], "CC": {
                     **r["checks"]["CC"], "offset": 1.01e-10}}, max_difference=1.01e-10)):
         path.write_text(json.dumps({**r, **bad}), encoding="utf8")
@@ -326,3 +330,42 @@ def test_batching_preserves_full_graph_energy():
             assert full[k][field] == pytest.approx(split[k][field], abs=1e-10)
         for layer in full[k]["pool"]:
             assert full[k]["pool"][layer] == pytest.approx(split[k]["pool"][layer], abs=1e-10)
+
+
+def test_cpu_cross_device_bounds_and_fail_closed(monkeypatch):
+    import gnn2snn.convert.static_bias as convert
+    import static_bias_io as io
+
+    _, b, _, bases = inputs("gin")
+    bases = {k: copy.copy(v) for k, v in bases.items()}
+    v = torch.tensor([6.1, 8., 10.5], dtype=torch.double)
+    for p in bases.values():
+        p.bounds = v.clone()
+    now = v.clone()
+    monkeypatch.setattr(convert, "limits", lambda _: now)
+    convert.locked_groups(b, bases)
+    now[1] += 1e-14
+    check = {}
+    convert.locked_groups(b, bases, check)
+    assert check["different_nodes"] == 0 and 0 < check["max_difference"] < 1e-10
+    assert check["nodes"] == b.num_nodes and check["floors"] == [6, 8, 10]
+    io.verify_groups(check, v.tolist())
+    for override in (dict(floors=[6, 7, 10]), dict(different_nodes=1), dict(max_difference=0.),
+                     dict(bounds=[]), dict(nodes=0), dict(recomputed=[6.1, 8.-1e-14, 10.5])):
+        with pytest.raises(ValueError):
+            io.verify_groups({**check, **override}, v.tolist())
+    with pytest.raises(ValueError):
+        convert.locked_groups(b, bases)
+    narrow = b.clone()
+    narrow.x = narrow.x.float()
+    with pytest.raises(ValueError):
+        convert.locked_groups(narrow, bases, {})
+    for values in ([6.1, 8.-1e-14, 10.5], [6.9, 8., 10.5], [6.1, 8., 10.5+1.1e-10],
+                   [6.1, float("nan"), 10.5], [6.1, 8.]):
+        now = v.new_tensor(values)
+        with pytest.raises(ValueError):
+            convert.locked_groups(b, bases, {})
+    now = v
+    bases["old"].bounds[0] += 1e-14
+    with pytest.raises(ValueError, match="锁表"):
+        convert.locked_groups(b, bases, {})

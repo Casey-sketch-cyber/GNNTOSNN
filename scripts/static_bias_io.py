@@ -15,6 +15,7 @@ from gnn2snn.static_bias_gate import assess
 from gnn2snn.teachers.state import sha256
 
 PLAN = "c4c631d095e68993c1d6ff2bb5eb105e705a8bfa"
+SUPPLEMENT = "b6d84a07d8fa9df6a066de9da17842915e0680fa"
 POOL = Path("results/stage1/pool-threshold")
 POOL_COMMIT = "4c079bd0270f8af04057a173dca892976be78673"
 CHECKS = pool.CHECKS
@@ -115,11 +116,26 @@ def max_difference(first, second):
                 offset=(first["offset"].double()-second["offset"].double()).abs().max().item())
 
 
+def verify_groups(check, bounds):
+    a, b = check["bounds"], check["recomputed"]
+    if (a != bounds or len(a) != 3 or len(b) != 3
+            or not all(math.isfinite(x) for x in a+b)
+            or check["floors"] != [6, 8, 10]
+            or any([math.floor(v) for v in values] != check["floors"] for values in (a, b))
+            or max(abs(x-y) for x, y in zip(a, b, strict=True)) != check["max_difference"]
+            or not 0 <= check["max_difference"] <= 1e-10
+            or check["nodes"] <= 0 or check["different_nodes"] != 0):
+        raise ValueError("CPU 跨设备入度分组核验失败")
+
+
 def prerequisites(root, commit):
     diffs = {}
     for i, cell in enumerate(CHECKS):
         r = read(root / f"check-{i}.json")
-        metadata(r, commit, "check-gin", cell, 41)
+        _, pool_record = metadata(r, commit, "check-gin", cell, 41)
+        if r["supplement"] != SUPPLEMENT:
+            raise ValueError("跨设备核验补遗不符")
+        verify_groups(r["group_check"], pool_record["rows"][0]["bounds"])
         original = read(POOL / f"check-{i}.json")
         if any(r[k] != original[k] for k in ("input_sha256", "cal_graph_sha256", *node.SCOPE)):
             raise ValueError("核验图或执行环境不符")

@@ -35,7 +35,8 @@ def independent(args):
         raise ValueError("独立重算使用的训练图不符")
     bases = io.inputs(args.node, args.pool, cell, 41, 0, node[0], pool["rows"][0],
                       "cpu", double=True)
-    plans, _ = calibrate(model, b, ids, bases)
+    group_check = {}
+    plans, _ = calibrate(model, b, ids, bases, cpu_check=group_check)
     metrics = evaluate(model, b, ids, batches, bases, plans)
     expected = check(model.state_dict(), row["model"], train, ids, selected, bases)
     checks, gaps = {}, []
@@ -49,6 +50,7 @@ def independent(args):
         gaps.extend([diff["offset"], diff["beta"], abs(x-y)])
     sig = io.freeze(out.with_suffix(".pt"), plans)
     row.update(spec=io.PLAN, sources=sources, c=0, cal_graph_sha256=graph_hash(b),
+               supplement=io.SUPPLEMENT, group_check=group_check,
                checks=checks, max_difference=max(gaps), locked=sig)
     finish(out, row)
     if any(not 0 <= x <= 1e-10 for x in gaps):

@@ -158,14 +158,42 @@ def execute(model, batch, key, theta, bins, beta):
     return out, actual
 
 
+def locked_groups(batch, bases, cpu_check=None):
+    """仅跨设备独立复算时同时检查数值误差和所有整数入度的分组。"""
+    base = bases["node"]
+    locked = base.bounds
+    if any(p.c != base.c or p.bounds.dtype != locked.dtype
+           or not torch.equal(p.bounds, locked) for p in bases.values()):
+        raise ValueError("校准种子或锁表组界不一致")
+    d = degree(batch)
+    current = limits(d)
+    if (locked.shape != current.shape or not torch.isfinite(locked).all()
+            or not torch.isfinite(current).all()):
+        raise ValueError("组界形状或数值异常")
+    if cpu_check is None:
+        if not torch.equal(locked, current):
+            raise ValueError("同设备校准组界与原表不一致")
+        return
+    if (batch.x.device.type != "cpu" or batch.x.dtype != torch.double or d.device.type != "cpu"
+            or locked.device.type != "cpu" or locked.dtype != torch.double or locked.shape != (3,)
+            or base.c != 0 or cpu_check != {}):
+        raise ValueError("跨设备检查仅限 CPU 双精度独立复算")
+    delta = (locked-current).abs().max().item()
+    changed = (torch.bucketize(d, locked) != torch.bucketize(d, current)).sum().item()
+    if (delta > 1e-10 or not torch.equal(locked.floor(), current.floor())
+            or locked.floor().tolist() != [6, 8, 10] or changed != 0):
+        raise ValueError("跨设备的入度组界或分组不符")
+    cpu_check.update(bounds=locked.tolist(), recomputed=current.tolist(),
+                     floors=locked.floor().long().tolist(), max_difference=delta,
+                     different_nodes=int(changed), nodes=d.numel())
+
+
 @torch.no_grad()
-def calibrate(model, b, ids, bases):
+def calibrate(model, b, ids, bases, *, cpu_check=None):
     if model.training or "y" in b or set(bases) != set(BASES):
         raise ValueError("要求评估模式、三份锁表和无标签训练图")
     base = bases["node"]
-    bounds = limits(degree(b))
-    if any(p.c != base.c or not torch.equal(p.bounds, bounds) for p in bases.values()):
-        raise ValueError("校准种子或组界有误")
+    locked_groups(b, bases, cpu_check)
     labels = labels_for(b, base, ids)
     ref, targets = trace(model, b)
     out, cal = {}, {}
