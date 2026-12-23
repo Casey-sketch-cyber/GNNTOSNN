@@ -9,7 +9,7 @@ from gnn2snn.stage1 import graphs
 from gnn2snn.teachers.state import sha256, revision, versions
 
 
-def infer(w, batch, theta=None, group=None):
+def infer(w, batch, theta=None, group=None, steps=4):
     def fc(x, key):
         return linear(x, w[key+".weight"], w[key+".bias"])
     src, dst = batch.edge_index
@@ -18,7 +18,7 @@ def infer(w, batch, theta=None, group=None):
         pooled = x.new_zeros(batch.num_graphs, x.shape[1]).index_add_(0, batch.batch, x)
         return fc(pooled, f"heads.{j}")
     membrane, acts, outputs = {}, {}, []
-    for _ in range(4 if theta else 1):
+    for _ in range(steps if theta else 1):
         x = x0
         out = score(x, 0)
         for j in range(4):
@@ -89,6 +89,21 @@ def run(a):
             diff = target - infer(w,b,tables[i],groups[i])[0] - shifts[i]
             num[i] += diff.square().sum()
     result["errors"] = dict(zip(["channel","degree","random"],(num/denom).tolist()))
+    # 独立重算 C2 的两份超限 GIN。按原 U7 处理激活全零的通道。
+    ds = graphs(a.data, "cifar10-sp", "val")
+    batch, _ = make(ds, range(64), 0)
+    result["c2"] = []
+    for seed in (41, 12):
+        p = Path(f"results/stage0/teachers/cifar10-sp/gin/seed{seed}.json")
+        teacher = json.loads(p.read_text())
+        file = a.teachers / teacher["weights_file"]
+        assert sha256(file) == teacher["weights_sha256"]
+        w = {k:v.double() for k,v in torch.load(file,map_location="cpu",weights_only=True).items()}
+        ref, acts = infer(w, batch)
+        theta = {k:torch.where(x.amax(0)>0, x.amax(0), .001) for k,x in acts.items()}
+        z = infer(w, batch, theta, steps=1024)[0]
+        result["c2"].append(dict(seed=seed, weights_sha256=teacher["weights_sha256"],
+                                 error=((z-ref).square().sum()/ref.square().sum()).item()))
     print(json.dumps(result,indent=2))
 
 
