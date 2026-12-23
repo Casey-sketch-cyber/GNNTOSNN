@@ -136,11 +136,8 @@ def gine_key(key):
     return f"blocks.{index}.{name}"
 
 
-def gine_reference(root, cfg):
-    """用未修改的官方层加零边特征，独立搭建五层网络，返回输出、输入与参数梯度。"""
-    from torch_geometric.data import Batch, Data
-    from torch_geometric.nn import global_mean_pool
-
+def gine_model(root, cfg):
+    """用固定版本的官方层独立搭建五层参考网络。"""
     from gnn2snn.config import INPUT_DIMS
 
     layer = official_layer(root, "GINEConvLayer")
@@ -154,15 +151,31 @@ def gine_reference(root, cfg):
     for _ in range(cfg.readout_layers - 1):
         head.extend([nn.Linear(width, width), nn.ReLU()])
     ref.head = nn.Sequential(*head, nn.Linear(width, cfg.classes))
-    ref.double().eval()
+    return ref.double().eval()
+
+
+def gine_forward(ref, batch):
+    from torch_geometric.nn import global_mean_pool
+
+    x = ref.embed(batch.x)
+    graph = SimpleNamespace(x=x, edge_index=batch.edge_index,
+                            edge_attr=x.new_zeros(batch.edge_index.size(1), x.size(1)))
+    for block in ref.blocks:
+        graph = block(graph)
+    return ref.head(global_mean_pool(graph.x, batch.batch, batch.num_graphs))
+
+
+def gine_reference(root, cfg):
+    from torch_geometric.data import Batch, Data
+
+    from gnn2snn.config import INPUT_DIMS
+
+    ref = gine_model(root, cfg)
     fill(ref, lambda key: None if key.endswith(".eps") else gine_key(key))
+    dim = INPUT_DIMS[cfg.dataset]
     batch = Batch.from_data_list([Data(x=x, edge_index=e) for x, e in inputs(dim)])
     x = batch.x.requires_grad_()
-    batch.x = ref.embed(x)
-    batch.edge_attr = x.new_zeros(batch.edge_index.size(1), width)
-    for block in ref.blocks:
-        batch = block(batch)
-    logits = ref.head(global_mean_pool(batch.x, batch.batch, batch.num_graphs))
+    logits = gine_forward(ref, batch)
     logits.square().sum().backward()
     return logits, x.grad, {gine_key(k): p.grad for k, p in ref.named_parameters()}
 

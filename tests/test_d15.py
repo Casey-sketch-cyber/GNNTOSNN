@@ -6,18 +6,53 @@ import os
 import subprocess
 import sys
 import zipfile
+from pathlib import Path
 
 import pytest
 import torch
 from conftest import small_batch
+from reference.generate import gine_model
 from test_training import toy_data
+from torch_geometric.loader import DataLoader
+from verify_d15 import check_recipe, compare
 
 from gnn2snn.config import Config
 from gnn2snn.stage0 import D15_VARIANT, ORIGINAL_COMMIT, configurations, d15_configurations
 from gnn2snn.teachers import Teacher, train
+from gnn2snn.teachers.engine import optimization
 from gnn2snn.teachers.model import original_teacher
 
 DIAGNOSTIC_COMMIT = "e38ad098d95c549cb629eac29e02932ac4d542f5"
+
+
+def test_replay_and_validate_d15():
+    cfg = Config.load(Path("configs/mnist-sp/gin_plus.json"))
+    model = Teacher(cfg)
+    optimizer, scheduler = optimization(model, cfg)
+    rows = []
+    for epoch in range(1, cfg.epochs + 1):
+        rows.append(dict(epoch=epoch, lr=optimizer.param_groups[0]["lr"]))
+        optimizer.step()
+        scheduler.step()
+    report = dict(history=rows, config_sha256="cfg", archive_sha256="data", gpu=None, versions={},
+                  batch_size=cfg.batch_size, parameters=118870, selection="best_validation",
+                  split_seed=42, seed=0)
+    check_recipe(cfg, report, report)
+    with pytest.raises(ValueError, match="配方"):
+        check_recipe(cfg, report, {**report, "batch_size": 42})
+    with pytest.raises(ValueError, match="轮次"):
+        check_recipe(cfg, report, {**report, "history": rows[1:]})
+    rows[10]["lr"] *= 0.5
+    with pytest.raises(ValueError, match="学习率"):
+        check_recipe(cfg, report, report)
+    if repo := os.getenv("GNNPLUS_REPO"):
+        loader = DataLoader(toy_data()[:19], batch_size=cfg.batch_size)
+        ref = gine_model(Path(repo), cfg)
+        row = compare(model, ref, loader)
+        assert row["graphs"] == 19 and row["max_abs_logit_error"] == 0
+        assert row["cpu64_percent"] == 100 * row["correct"] / 19
+        with pytest.raises(ValueError, match="一一对应"):
+            compare(original_teacher(cfg), ref, loader)
 
 
 def snapshot(tmp_path, commit):

@@ -105,12 +105,13 @@ lab-run 0 python scripts/train.py "${args[@]}" --resume
 
 负责人按 [PR #7](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/7) 确认三套 GIN+ 一起改成 D15，要求从头训练 12 次。每套均用种子 0～3、原配方、200 轮，按原验证规则选轮。原版和诊断权重不作为起点。三个数据集统一采用新提交的结果。
 
-以下为这批实验的运行记录。使用已推送训练提交的干净副本，检查 GPU 占用，在 tmux 中执行。每次实验只占用一张物理卡，12 次可同时入队。已有正式结果时只需核验。
+以下为这批实验的运行记录。使用已推送训练提交 `14e6e3ff76b7c12e1aa77e0511c18a5182302e6a` 的干净副本，检查 GPU 占用，在 tmux 中执行。每次实验只占用一张物理卡，12 次可同时入队。已有正式结果时只需核验。
 
 ```bash
 export OUT="/mnt/lab/users/$USER/gnntosnn-stage0"
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-export D15_COMMIT="$(git rev-parse HEAD)"
+export D15_COMMIT="14e6e3ff76b7c12e1aa77e0511c18a5182302e6a"
+test "$(git rev-parse HEAD)" = "$D15_COMMIT" || exit 1
 python scripts/teachers.py --d15 --data "$GNN2SNN_DATA" --output "$OUT"
 ```
 
@@ -124,6 +125,14 @@ python -m gnn2snn.stage0 --d15-commit "$D15_COMMIT"
 python tests/verify_trained.py --output "$OUT" --commit 0c695b57189e743a52334c3b32369fbbf9796e5e \
   --d15-commit "$D15_COMMIT" --report "$OUT/d15/trained_checks.json"
 python scripts/budget.py --d15-commit "$D15_COMMIT"
+```
+
+另在独立核验副本里用官方 `GINEConvLayer` 加全零边特征加载这 12 份选中权重，按原配方检查全部学习率，再以 CPU 双精度逐图核对完整**验证集**的分类得分和预测。下例的 `TRAIN_D15` 指向新训练副本，`GNNPLUS_REPO` 指向[固定版本的 GNNPlus](THIRD_PARTY.md)。仅向两种实现提供同一组验证图，输出只记录汇总及哈希。历史测试分数仅从已有 JSON 核对身份，不运行测试集。
+
+```bash
+python tests/verify_d15.py --root "$TRAIN_D15/results/stage0" --data "$GNN2SNN_DATA" \
+  --repo "$GNNPLUS_REPO" --output "$OUT" --d15-commit "$D15_COMMIT" \
+  --report "$OUT/d15/validation_checks.json"
 ```
 
 ## 原版队列与计时（已归档）

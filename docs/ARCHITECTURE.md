@@ -51,7 +51,7 @@ configs/           # 每个数据集、网络一个 JSON，公共配方在 src/g
 requirements/      # Linux CUDA、Windows CPU、独立 DGL 参考环境锁定文件
 scripts/           # prepare.py、train.py、smoke.py、teachers.py（D15 队列）、timing.py（独占计时）
                    # diagnose.py（对照）、paired_validation.py（逐图复核）、budget.py（预算）
-tests/             # 单元测试、参考数据和 verify_trained.py（服务器权重与固定小图复查）
+tests/             # 单元测试、参考数据、verify_trained.py（权重与小图）、verify_d15.py（验证集对齐）
 results/stage0/    # 原版 teachers/ 保留 64 份，diagnostics/ 单列仅看验证集的对照
 └── d15/           # GIN+ 重训 12 份、独占计时、52 + 12 的汇总与权重复查
 ```
