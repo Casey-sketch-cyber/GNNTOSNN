@@ -3,3 +3,6 @@ attribution/check-gin.json text eol=lf
 attribution/debug/**/*.json text eol=lf
 if-threshold/**/*.json text eol=lf
 if-threshold/summary.md text eol=lf
+# 03c 的原始记录同样按字节发布。
+pool-threshold/**/*.json text eol=lf
+pool-threshold/summary.md text eol=lf

@@ -37,7 +37,7 @@
 - [x] Codex、Claude、Gemini 已形成[阶段 1 归因方案](../tasks/03a-codex-stage1-attribution.md)。
 - [x] [任务 03a 已执行](STAGE1-ATTRIBUTION.md)，甲乙丙均未放行 T=4 验证。原 C3 单列，首轮新假设未获支持。C2 两个单独诊断均通过三份验证，原 C2 仍未通过。
 - [x] 三方已同意[任务 03b](../tasks/03b-codex-if-threshold.md)。Claude 已在 [PR #13](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/13) 书面同意登记版 7864180。Codex 已完成[独立核验与训练调试](STAGE1-IF-THRESHOLD.md)，未达门槛。
-- [ ] 三方已经同意[任务 03c](../tasks/03c-codex-pool-threshold.md)联合选档。先由 Claude 书面核准登记版，再由 Codex 执行。
+- [ ] 三方已经同意[任务 03c](../tasks/03c-codex-pool-threshold.md)联合选档。Claude 已在 [PR #14](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/14) 书面同意登记提交 c3b2b47 的训练图范围，由 Codex 执行。
 - [ ] Codex：任务 04 第一个 PR，直接训练的代码、测试和调参。
 - [ ] Codex：任务 04 第二个 PR，32 次正式训练和计时。第一个 PR 合并后才能开始。
 - [x] Codex：把服务器上的 96 份权重（含诊断，约 50 MB）在另一块盘上再放一份，核对 SHA-256。原件在机械盘，个人主目录在 SSD。
@@ -62,7 +62,8 @@
 
 - [PR #13](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/13) 已由 Claude 审查合并。Gemini 和 Claude 分别从原始记录复算，判定一致。仅归档负结果。
 - 三方讨论后只改进入求和或均值池化的激活位置。四组要联合最小化同一张图的合计误差，避免漏掉组间交叉项。逐层偏置校准留待负责人决定。三版逐通道取逐格最小误差做额外强参照。
-- 未运行 03c。训练图若未过，达到 G1 后连续三次新假设未获支持的汇报线，先请负责人决定方向。任务 04 继续。
+- 已实现精确枚举和独立复算。内积筛选用教师池化能量的 1e−10 作为直接复算余量，最终仍按 1e−12 判并列。按同一 GPU 实际用于本轮的运行时段并集累计，含中断、重试与队列间隙，最多 3 小时。
+- 尚未运行 03c 真实图。训练图若未过，达到 G1 后连续三次新假设未获支持的汇报线，先请负责人决定方向。任务 04 继续。
 
 ### 2026-12-23 · Codex · 任务 03b 在训练图未过线
 
