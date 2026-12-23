@@ -43,6 +43,7 @@ tasks/   ──► Codex 写代码、跑实验（PR）──► Claude 审查并
 
 - [复现与结论](STAGE1.md)。图与划分在 `src/gnn2snn/stage1.py`，仿真和指标在 `convert/diagnosis.py`、`convert/measure.py`。
 - `scripts/stage1_queue.py` 调用 `build_gin.py` 与 `stage1.py`。独立检查用 `check_gin.py`，公开结果由 `report_stage1.py` 汇总到 [results/stage1](../results/stage1/summary.md)。
+- [任务 03a](../tasks/03a-codex-stage1-attribution.md)入口为 `scripts/attribution.py`，同目录的 `attribution_io.py` 和 `attribution_reference.py` 分别核验输入及独立复算。前向干预与指标在 `src/gnn2snn/convert/intervene.py` 和 `convert/attribution.py`。预先登记的判定由 `src/gnn2snn/attribution_gate.py` 执行，`scripts/report_attribution.py` 重建报告。
 
 ## 代码目录（阶段 0）
 
