@@ -43,7 +43,7 @@ python scripts/report_receiver.py 100 "$ROOT" "$COMMIT"
 
 ## 本次执行记录
 
-执行版本 `94511ec74158475c2fb87e7ee05999d31d811392`。首批运行结束。只读 [100 的判定](../results/stage1/receiver-timing/gate-100.json)、[文件与表摘要](../results/stage1/receiver-timing/published-100.json)和[按图配对的差值](../results/stage1/receiver-timing/paired-100.json)，三种 A 参照下均不触发 101。第二批未运行，保留空值。重放差异与复核过程见下文。未动旧结果。
+执行版本 `94511ec74158475c2fb87e7ee05999d31d811392`。首批运行结束。只读 [100 的判定](../results/stage1/receiver-timing/gate-100.json)、[文件与表摘要](../results/stage1/receiver-timing/published-100.json)和[按图配对的差值](../results/stage1/receiver-timing/paired-100.json)，三种 A 参照下均不触发 101。第二批未运行，保留空值。重放差异与复核过程见下文。三方独立复核后同意按第 5 次未获支持记录，不改写旧结果。
 
 - 本地回归 200 项通过、4 项按环境跳过。服务器对同一执行版本运行仓库全套回归，204 项通过。里面的 [U1 旧检查](../tests/test_graphs.py)另对各划分运行[数据结构统计](../src/gnn2snn/graphs/stats.py)，批次排除标签和边属性，无模型预测或分类结果。03e 实验程序仅按训练划分装入数据。随后常规回归不再启用 U1。
 - [CPU 核验](../results/stage1/receiver-timing/queue-check-gin.json)分别检查[手写数字](../results/stage1/receiver-timing/check-0.json)和[彩色图](../results/stage1/receiver-timing/check-1.json)，程序独立计算的选档、逐位置次数、读出、平移和 E 均相同。CPU 4 线程，耗时约 161.74 秒。

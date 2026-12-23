@@ -8,7 +8,7 @@
 - **阶段 0 已完成，G0 通过**（2026-12-23，PR #7 已合并）。后面固定用[这 64 份教师](../results/stage0/d15/summary.md)，不重训，测试集不重评。复现命令见 [STAGE0.md](STAGE0.md)。
 - **阶段 1 体检记录已合入 [PR #11](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/11)，关口仍未通过**。[原判定](../results/stage1/summary.md)中 G1、C2、P1 未过，C1、P2、P3 通过。暂不进入阶段 2、3。
 - **2026-12-23 · Codex · 负责人确定后续攻关流程**。每遇实验卡点，由 Codex、Claude、Gemini 先独立分析、再讨论，三方达成共识并写好方案后由 Codex 执行，见 [工作规则第 10 条](../AGENTS.md)。
-- [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。[第三轮](../results/stage1/pool-threshold/summary.md)在排除校准图的种子 100 训练图上，入度降幅为 15.814%，未过线。[第四轮](STAGE1-STATIC-BIAS.md)按登记方案仅用训练图，入度降幅 14.246%，强参照 7.927%，未达标。已报告 G1 后第 4 次未获支持。三方已完成[低步数讨论](research/stage1-low-step.md)，[第五轮](../results/stage1/receiver-timing/summary.md)首批分类和对照增量未通过，未启动 101。
+- [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。[第三轮](../results/stage1/pool-threshold/summary.md)在排除校准图的种子 100 训练图上，入度降幅为 15.814%，未过线。[第四轮](STAGE1-STATIC-BIAS.md)按登记方案仅用训练图，入度降幅 14.246%，强参照 7.927%，未达标。已报告 G1 后第 4 次未获支持。三方已完成[低步数讨论](research/stage1-low-step.md)，[第五轮](../results/stage1/receiver-timing/summary.md)首批分类和对照增量未通过，未启动 101。三方均判为 G1 后第 5 次未获支持。暂停新实验，下一方向由负责人决定。
 - [任务 04](../tasks/04-codex-direct-training.md) 已完成八组选参，63 份候选、8,250 轮均已核对。[设置](../configs/direct/)已冻结，[调参用时与限制](DIRECT.md)另列。[第一份 PR](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/10) 已合并，正式入口按 [04b](../tasks/04b-codex-direct-integrity.md) 另行审查。
 - 方案是 v1.1，目标和判断标准的数值没有改，冻结在 `docs/DECISIONS.md` 文末。
 - **负责人的两条要求**（已写进方案 §12.3 和决策记录）：
@@ -40,7 +40,7 @@
 - [x] 三方已经同意[任务 03c](../tasks/03c-codex-pool-threshold.md)联合选档。Claude 已在 [PR #14](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/14) 书面同意登记提交 c3b2b47 的训练图范围，由 Codex 执行。
 - [x] Codex：按[任务 03d](../tasks/03d-codex-static-bias.md)完成训练图核验、96 次校准和[四轮同图对照](STAGE1-STATIC-BIAS.md)，三方独立复算结论相同。
 - [x] Codex、Claude、Gemini 独立分析、相互质疑并同意接收端发放时机草案。没有改原判定。
-- [ ] Codex：03e 的[首批记录](STAGE1-RECEIVER.md)已收到，分类和两项对照的要求未满足。未启动 101，等待交叉复核旧 A 的微小差异和读数。
+- [x] Codex、Claude、Gemini：按 [03e 记录](STAGE1-RECEIVER.md)复核首批、三种旧 A 参照和停止条件，未触发 101。
 - [x] 三方已在直接训练测试前登记[任务 04b](../tasks/04b-codex-direct-integrity.md)，统一四份教师参照，核验独占计时、版本与中断保护。
 - [x] Codex：任务 04 第一个 PR，直接训练的代码、测试和调参。八组参数均已冻结。
 - [ ] Codex：任务 04 第二个 PR，32 次正式训练和计时。第一个 PR 合并后才能开始。
@@ -66,6 +66,7 @@
 
 - [第一批汇总](../results/stage1/receiver-timing/summary.md)及[逐项核验](STAGE1-RECEIVER.md)已归档。彩色 J 为 40.033%，M 为 43.325%，同轮 A 为 37.275%。分类和对照增量未过，七处机制通过。未触发种子 101，G1 不变。
 - 两套双精度独立核验全等。三种 A 不改任何判定。重放差异能定位到读出之前，不能由公开记录锁定单个运算。合成与离线读数核验共 19 项通过。真实图未重跑。
+- Claude 与 Gemini 均从原始记录独立复算同意计为第五次未获支持。同步 [PR #10](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/10) 后，本地与服务器回归各 246 项通过、4 项全量图统计跳过。
 
 ### 2026-12-23 · Codex · 登记稿 3bec38e 通过三方核对，提交 03e 实现
 
