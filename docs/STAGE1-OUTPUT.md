@@ -1,6 +1,40 @@
 # 03f 执行与复核
 
-本次只执行[登记稿 18ed42c](../tasks/03f-codex-output-calibration.md)所定义的一次训练图诊断。负责人同意本次范围，Claude 已在 [PR #20](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/20#pullrequestreview-6481751394)审签登记稿，Gemini 已独立核对。正式运行前另审实现提交。原 [G1、P1、C2](../results/stage1/summary.md)未通过，不能用本轮结果改写。任务 04 优先，不与其共用正在训练的卡。
+本次只执行[登记稿 18ed42c](../tasks/03f-codex-output-calibration.md)所定义的一次训练图诊断。负责人同意本次范围，Claude 已在 [PR #20](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/20#pullrequestreview-6481751394)审签登记稿，Gemini 已独立核对。Claude 在[执行审签](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/20#pullrequestreview-6482476926)中同意执行，Gemini 已独立复核。原 [G1、P1、C2](../results/stage1/summary.md)未通过，不能用本轮结果改写。任务 04 优先，不与其共用正在训练的卡。
+
+## 第六轮首批结果
+
+**停止本类四步标量搜索。** [首批汇总](../results/stage1/output-calibration/summary.md)和[原始判据](../results/stage1/output-calibration/gate-100.json)显示，12 项检查中有 11 项通过。彩色图 S 答对 5,151 次，低于规定的 5,559 次。换用其他三种 A 参照没有翻转任何判定。首批记录有效，按[原方案](../tasks/03f-codex-output-calibration.md)计为 G1 后第 6 次未获支持。没有运行 101，没有重新评估验证集或测试集，也没有修改阶段 1 的原始结论。
+
+### 改善和不足
+
+- 仅用既有训练图。两套图各有 1,000 张，四份教师各配三组校准，分母均为 12,000 次判断。每 120 次相当于 1 个百分点。已经多次使用同一批图，不能把 12,000 次当成 12,000 个独立样本。
+- 彩色 S 为 42.925%，同批普通 GIN 为 80.575%，相差 37.650 个百分点。与原始 A 比，S 答对数增加 678 次，四份教师都提高。与同等搜索次数的 H 比，S 多答对 230 次，增加 1.9167 点，按图配对的 95% 重采样区间为 [0.6500, 3.2167]。这只涉及本次八处激活重建对照。
+- [上轮的 M](../results/stage1/receiver-timing/gate-100.json)在相同彩色训练图上答对 5,199 次，准确率 43.325%。S 少答对 48 次。首批要求超过 M 至少 360 次，即 46.325%，还差 408 次。手写 S 为 89.058%，普通 GIN 为 100.000%，两项手写保护均通过。
+- S 和 E 在彩色图上只差 25 次，差值为 +0.2083 点，区间为 [−0.6583, 1.0917]。只有教师 95 的 S 答对数高于 E。不能归因于去掉类别均值，也不能据此改推 E。
+
+以下为结果出来后的分项复算。四份教师全部保留，按相同权重、图和校准种子取 `rows[].arms` 中的 `score.correct`，每位教师合计三次校准。S、E、H 取本轮，M 取上轮，已核对教师哈希、调试和校准索引、输入及校准图摘要。差值单位为答对次数。
+
+| 彩色图教师 | 本轮 S | 上轮 M | S 减 M | S 减 E | S 减 H |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 41 | [1354](../results/stage1/output-calibration/100/cifar10-sp/gin/seed41.json) | [1409](../results/stage1/receiver-timing/100/cifar10-sp/gin/seed41.json) | -55 | -39 | 49 |
+| 95 | [958](../results/stage1/output-calibration/100/cifar10-sp/gin/seed95.json) | [906](../results/stage1/receiver-timing/100/cifar10-sp/gin/seed95.json) | 52 | 127 | -16 |
+| 12 | [1439](../results/stage1/output-calibration/100/cifar10-sp/gin/seed12.json) | [1447](../results/stage1/receiver-timing/100/cifar10-sp/gin/seed12.json) | -8 | -49 | 106 |
+| 35 | [1400](../results/stage1/output-calibration/100/cifar10-sp/gin/seed35.json) | [1437](../results/stage1/receiver-timing/100/cifar10-sp/gin/seed35.json) | -37 | -14 | 91 |
+| 合计 | 5151 | 5199 | −48 | 25 | 230 |
+
+### 执行证据与复算
+
+- 执行版本为 [46cc3bb](https://github.com/Casey-sketch-cyber/GNNTOSNN/commit/46cc3bb6e91cf05104569ae3bf8954ba55aea65a)。[双精度队列](../results/stage1/output-calibration/queue-check-gin.json)用时 5,902.118 秒。教师 41、校准 0 的双路独立选择在两套图上的所有候选轨迹、最终档位及发放次数一致。两路双精度读数的最大绝对差小于 2.23 × 10⁻¹⁶。另比 GPU 单精度与 CPU 双精度，手写 E 有两处档位不同，主方法 S 在这两组核验中没有档位差。完整读数见[手写](../results/stage1/output-calibration/check-0.json)和[彩色](../results/stage1/output-calibration/check-1.json)。
+- [首批队列](../results/stage1/output-calibration/queue-100.json)占用一张空闲 RTX 6000D，完成 40,584 次候选前向。[24 组校准表](../results/stage1/output-calibration/sealed.json)全部锁定后才评分。队列内计时 485.591 秒。另计外围进程，从启动至退出共 485.735 秒。两项均在登记预算内。
+- [公开清单](../results/stage1/output-calibration/published-100.json)、原始汇总和全部公开 JSON 已核对。独立从 8 份记录复算准确率、教师匹配、分差比、三版本敏感性及按图重采样区间。汇总 LF 字节 SHA-256 为 `0a364921d6036ae4d52ba9ae45f8c6101c26f5d66d75d5a8ace91ef27fb90303`。
+
+以下命令只读已发布的文件，无需服务器、原图、私有表或教师权重。不要重新执行后面的真实队列命令。
+
+```bash
+export PYTHONPATH="$PWD/src"
+python -B scripts/report_output.py results/stage1/output-calibration 100 46cc3bb6e91cf05104569ae3bf8954ba55aea65a
+```
 
 ## 怎么判断
 
