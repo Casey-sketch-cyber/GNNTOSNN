@@ -13,7 +13,7 @@ GNNTOSNN/
 │   ├── INNOVATION.md          # 论文一创新点评估（findInnovation 模板）
 │   ├── DISCUSSION.md          # 论文一 D1–D17 的讨论过程与决定（已全部拍板）
 │   ├── reviews/               # 审阅意见，例如 gemini-review-paper1-v0.2.md
-│   ├── research/              # 专题调研，含四轮后低步数讨论及只读复算
+│   ├── research/              # 专题调研，含低步数讨论、输出误差与分类复算
 │   ├── literature-tree/       # 低步数转换专题文献树和可追溯的检索记录
 │   ├── archive/               # 已归档方案（dynamic-graph-v0.1/）
 │   ├── PROGRESS.md            # 进度与交接
@@ -32,6 +32,7 @@ GNNTOSNN/
     ├── 03d-codex-static-bias.md       # 锁定阈值后的逐层偏置诊断，仅用训练图
     ├── 03d-cpu-groups.md              # 校验 CPU 与原 GPU 组界的工程补遗
     ├── 03e-codex-receiver-timing.md   # 接收端发放时机单次诊断，首批已停止
+    ├── 03f-codex-output-calibration.md # 类别分差与激活重建的对照草案，待决定
     ├── 04-codex-direct-training.md    # 当前任务：直接训练的对照组
     ├── 04a-codex-bn-check.md          # 首个脉冲前后 BN 的统计范围
     └── 04b-codex-direct-integrity.md  # 正式计时、单次评测与教师参照
