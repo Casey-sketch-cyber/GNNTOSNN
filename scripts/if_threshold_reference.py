@@ -41,7 +41,7 @@ def search(steps, target, bins):
     return tuple(torch.stack(items) for items in zip(*rows, strict=True))
 
 
-def independent_table(w, batch, acts, bins):
+def independent_table(w, batch, acts, bins, *, selector=None):
     # 独立的逐步前缀重放。已选层在每个前缀内从半阈值重新开始。
     src, dst = batch.edge_index
     h0 = affine(w, "embed", batch.x.double())
@@ -70,7 +70,10 @@ def independent_table(w, batch, acts, bins):
     for site in acts:
         membrane = {}
         currents = [prefix(site, membrane) for _ in range(4)]
-        theta[site], chosen[site] = search(currents, acts[site], bins)
+        if selector is None:
+            theta[site], chosen[site] = search(currents, acts[site], bins)
+        else:
+            theta[site], chosen[site] = selector(site, currents, acts[site], bins)
     return theta, chosen
 
 
