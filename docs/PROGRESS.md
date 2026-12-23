@@ -8,7 +8,7 @@
 - **阶段 0 已完成，G0 通过**（2026-12-23，PR #7 已合并）。后面固定用[这 64 份教师](../results/stage0/d15/summary.md)，不重训，测试集不重评。复现命令见 [STAGE0.md](STAGE0.md)。
 - **阶段 1 体检记录已合入 [PR #11](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/11)，关口仍未通过**。[原判定](../results/stage1/summary.md)中 G1、C2、P1 未过，C1、P2、P3 通过。暂不进入阶段 2、3。
 - **2026-12-23 · Codex · 负责人确定后续攻关流程**。每遇实验卡点，由 Codex、Claude、Gemini 先独立分析、再讨论，三方达成共识并写好方案后由 Codex 执行，见 [工作规则第 10 条](../AGENTS.md)。
-- [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。[第三轮](../results/stage1/pool-threshold/summary.md)在排除校准图的种子 100 训练图上，入度降幅为 15.814%，未过线。[第四轮](STAGE1-STATIC-BIAS.md)按登记方案仅用训练图，入度降幅 14.246%，强参照 7.927%，未达标。已报告 G1 后第 4 次未获支持。三方已完成[低步数讨论](research/stage1-low-step.md)，[第五轮](../results/stage1/receiver-timing/summary.md)首批分类和对照增量未通过，未启动 101。三方均判为 G1 后第 5 次未获支持。三方交换意见，形成[输出校准草案](../tasks/03f-codex-output-calibration.md)与[旧记录复算](research/stage1-output-audit.md)。暂停新实验，下一方向由负责人决定。
+- [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。[第三轮](../results/stage1/pool-threshold/summary.md)在排除校准图的种子 100 训练图上，入度降幅为 15.814%，未过线。[第四轮](STAGE1-STATIC-BIAS.md)按登记方案仅用训练图，入度降幅 14.246%，强参照 7.927%，未达标。已报告 G1 后第 4 次未获支持。三方已完成[低步数讨论](research/stage1-low-step.md)，[第五轮](../results/stage1/receiver-timing/summary.md)首批分类和对照增量未通过，未启动 101。三方均判为 G1 后第 5 次未获支持。经[三方讨论与旧记录复算](research/stage1-output-audit.md)，负责人同意单独做一次[四步输出校准诊断](../tasks/03f-codex-output-calibration.md)。[第六轮](STAGE1-OUTPUT.md)在彩色训练图上得到 42.925%，未达到 46.325% 的首批门槛。未启动 101，停止这类四步标量搜索。
 - [任务 04](../tasks/04-codex-direct-training.md) 已完成 63 个候选、8,250 轮选参和[八组冻结](../configs/direct/)。[正式训练](../results/direct/summary.md)按 [04b](../tasks/04b-codex-direct-integrity.md) 在 `42eaf7f` 完成 12 项独占计时、32 次训练与单次评测。[PR #18](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/18)归档结果，[复核说明](DIRECT.md)列明计时限制。
 - 方案是 v1.1，目标和判断标准的数值没有改，冻结在 `docs/DECISIONS.md` 文末。
 - **负责人的两条要求**（已写进方案 §12.3 和决策记录）：
@@ -41,7 +41,10 @@
 - [x] Codex：按[任务 03d](../tasks/03d-codex-static-bias.md)完成训练图核验、96 次校准和[四轮同图对照](STAGE1-STATIC-BIAS.md)，三方独立复算结论相同。
 - [x] Codex、Claude、Gemini 独立分析、相互质疑并同意接收端发放时机草案。没有改原判定。
 - [x] Codex、Claude、Gemini：按 [03e 记录](STAGE1-RECEIVER.md)复核首批、三种旧 A 参照和停止条件，未触发 101。
-- [ ] 负责人决定是否批准[一次训练图输出校准诊断](../tasks/03f-codex-output-calibration.md)，包含同一协议内的单因素与联合对照。
+- [x] 负责人批准[单次输出校准诊断](../tasks/03f-codex-output-calibration.md)，包含同一协议内的单因素与联合对照。
+- [x] 三方核对 03f 登记稿，Claude 已审签 18ed42c，Codex 完成实现和合成验证。
+- [x] 03f 通过实现审签、双精度核验和 24 组锁表，完成[首批 100](../results/stage1/output-calibration/summary.md)，未触发 101。
+- [ ] 第六轮后按方案 §12.3 汇报和讨论下一方向，等待负责人决定。
 - [x] 三方已在直接训练测试前登记[任务 04b](../tasks/04b-codex-direct-integrity.md)，统一四份教师参照，核验独占计时、版本与中断保护。
 - [x] Codex：任务 04 第一个 PR，直接训练的代码、测试和调参。八组参数均已冻结。
 - [x] Codex：[任务 04 第二个 PR](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/18) 已完成 12 项计时及 32 次正式训练的核对和归档。
@@ -62,6 +65,22 @@
 ---
 
 ## 工作记录
+
+### 2026-12-23 · Codex · 四步输出校准首批未过，未启 101
+
+- Claude、Gemini 核对执行提交 `46cc3bb`。CPU 双路逐档和发放次数一致。首批完成 40,584 次候选前向，24 组表全部封存后才评分。[原始清单](../results/stage1/output-calibration/published-100.json)与[汇总](../results/stage1/output-calibration/summary.md)已复算。
+- 彩色 S 为 42.925%，比同轮原转换 A 高 5.650 点、比 H 高 1.9167 点，比上轮 M 低 0.400 点。规定至少 46.325%，其余 11 项均通过。S 与 E 差异仅在教师 95 为正，不能归因于去均，详见[逐教师复核](STAGE1-OUTPUT.md)。
+- 全部参照对应的判定一致，记 G1 后第 6 次未获支持。没有运行 101，未重评验证集或测试集。停止该类四步标量搜索。原 G1、P1、C2 未过，不放行后续阶段。
+
+### 2026-12-23 · Codex · 03f 登记通过，提交四步选档与核验实现
+
+- [登记稿](../tasks/03f-codex-output-calibration.md)经 Claude、Gemini 核对。按 18ed42c 实现[双路坐标搜索、误差分解、封表与确认限制](STAGE1-OUTPUT.md)。原判据不变。
+- 在合成图上两路各自完成七组搜索，档位与发放次数一致。合成凭证中所有臂取同一成绩时，更换历史 A 会翻转部分严格条件，程序据此记未定并拒绝确认。未用真实图执行本轮诊断。后续等待实现审查，任务 04 独立继续。
+
+### 2026-12-23 · Codex · 获准一次输出校准诊断，锁定完整 CPU 复核
+
+- 依据[合并的讨论稿](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/19)和负责人本次明确同意，补齐[03f 登记稿](../tasks/03f-codex-output-calibration.md)。保留全部门槛与单因素对照。
+- 用随机初始化网络与环图跑了[成本估算](../scripts/output_cpu_estimate.py)，[未舍入用时](../results/stage1/output-calibration/cpu-estimate.json)折算约 3.32 小时，锁定两套完整 256 张 CPU 双精度搜索复核。未加载真实图或原教师。直接训练独立继续。
 
 ### 2026-12-23 · Codex · 直接训练 32 份正式结果与单次评测复核
 
