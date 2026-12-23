@@ -8,7 +8,7 @@
 - **阶段 0 已完成，G0 通过**（2026-12-23，PR #7 已合并）。后面固定用[这 64 份教师](../results/stage0/d15/summary.md)，不重训，测试集不重评。复现命令见 [STAGE0.md](STAGE0.md)。
 - **阶段 1 体检记录已合入 [PR #11](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/11)，关口仍未通过**。[原判定](../results/stage1/summary.md)中 G1、C2、P1 未过，C1、P2、P3 通过。暂不进入阶段 2、3。
 - **2026-12-23 · Codex · 负责人确定后续攻关流程**。每遇实验卡点，由 Codex、Claude、Gemini 先独立分析、再讨论，三方达成共识并写好方案后由 Codex 执行，见 [工作规则第 10 条](../AGENTS.md)。
-- [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。[第三轮](../results/stage1/pool-threshold/summary.md)在排除校准图的种子 100 训练图上，入度降幅为 15.814%，未过线。已按停止条件汇报，负责人仅批准单列训练图的[逐层偏置校正诊断](../tasks/03d-codex-static-bias.md)，三方已同意方案，Claude 已在 [PR #15](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/15) 书面核准登记提交 c4c631d。
+- [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。[第三轮](../results/stage1/pool-threshold/summary.md)在排除校准图的种子 100 训练图上，入度降幅为 15.814%，未过线。[第四轮](STAGE1-STATIC-BIAS.md)按登记方案仅用训练图，入度降幅 14.246%，强参照 7.927%，未达标。已报告 G1 后第 4 次未获支持，暂停阶段 1 新实验，待负责人确定下一步。
 - [任务 04](../tasks/04-codex-direct-training.md) 的直接训练对照组继续按原计划推进。
 - 方案是 v1.1，目标和判断标准的数值没有改，冻结在 `docs/DECISIONS.md` 文末。
 - **负责人的两条要求**（已写进方案 §12.3 和决策记录）：
@@ -38,7 +38,7 @@
 - [x] [任务 03a 已执行](STAGE1-ATTRIBUTION.md)，甲乙丙均未放行 T=4 验证。原 C3 单列，首轮新假设未获支持。C2 两个单独诊断均通过三份验证，原 C2 仍未通过。
 - [x] 三方已同意[任务 03b](../tasks/03b-codex-if-threshold.md)。Claude 已在 [PR #13](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/13) 书面同意登记版 7864180。Codex 已完成[独立核验与训练调试](STAGE1-IF-THRESHOLD.md)，未达门槛。
 - [x] 三方已经同意[任务 03c](../tasks/03c-codex-pool-threshold.md)联合选档。Claude 已在 [PR #14](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/14) 书面同意登记提交 c3b2b47 的训练图范围，由 Codex 执行。
-- [ ] Codex：按[任务 03d](../tasks/03d-codex-static-bias.md)推进。仅限已获准的训练图诊断，原判定不变。
+- [x] Codex：按[任务 03d](../tasks/03d-codex-static-bias.md)完成训练图核验、96 次校准和[四轮同图对照](STAGE1-STATIC-BIAS.md)，三方独立复算结论相同。
 - [ ] Codex：任务 04 第一个 PR，直接训练的代码、测试和调参。
 - [ ] Codex：任务 04 第二个 PR，32 次正式训练和计时。第一个 PR 合并后才能开始。
 - [x] Codex：把服务器上的 96 份权重（含诊断，约 50 MB）在另一块盘上再放一份，核对 SHA-256。原件在机械盘，个人主目录在 SSD。
@@ -59,11 +59,17 @@
 
 ## 工作记录
 
+### 2026-12-23 · Codex · 03d 平均偏置接近零，入度收益仍未过线
+
+- [PR #15](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/15) 中，Claude 书面核准 c4c631d。三方同意工程补遗 b6d84a0 后，执行提交 552669d 的 33 版 CPU 独立核验全部通过。GPU 的 96 个设置完成，未重跑，见[复核说明](STAGE1-STATIC-BIAS.md)。
+- [主判定](../results/stage1/static-bias/summary.md)、P1 和下游机制未过，P2 过。主判定未过计 G1 后第 4 次假设未获支持，已立即报告并停下新实验。未启用 101，未读验证集或测试集。原关口、目标与数据完整保留。
+- [四轮同图对照](../results/stage1/static-bias/sensitivity.json)中，第三轮误差最低。第四轮主版本在两套训练图上的分类准确率最高，仍比原教师低 13.225 和 37.933 个百分点。三方均建议不再把入度当主因，下一项诊断优先研究分类掉点。建议尚不构成实验授权。
+
 ### 2026-12-23 · Codex · 三方登记 03d 逐层静态偏置诊断
 
 - [PR #14](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/14) 已审查合并。Claude 与 Gemini 独立复算一致。按未舍入数据修正[敏感性表](STAGE1-POOL-THRESHOLD.md)的一个显示值，强参照下限为 11.58%，未改数据或结论。
 - 负责人只授权训练图的逐层偏置诊断。三方均明确同意保留已锁阈值，主比较只差阈值分组，增加只对读出纠偏的对照，比较六个逐通道参照。分组偏置只作附加分析，不得代替主比较。
-- Claude 已书面同意按 c4c631d 执行。Codex 实现静态偏置、只校正读出的独立对照和锁表复算。合成测试发现旧 A 的阈值文件还包含嵌入层和残差输出统计，已核对服务器原表，只在真正发放的 ReLU 校准。首次三份 CPU 组界逐位检查中止，未产生校正表或 E。三方核准[跨设备核验补遗](../tasks/03d-cpu-groups.md)，保留原始启动标记，用新目录各复核一次。若再失败，计为 G1 后第 4 次并暂停上报。无权自行复判或进入下一阶段。
+- Claude 已书面同意按 c4c631d 执行。Codex 实现静态偏置、只校正读出的独立对照和锁表复算。合成测试发现旧 A 的阈值文件还包含嵌入层和残差输出统计，已核对服务器原表，只在真正发放的 ReLU 校准。首次三份 CPU 组界逐位检查中止，未产生校正表或 E。三方核准[跨设备核验补遗](../tasks/03d-cpu-groups.md)，保留原始启动标记，用新目录各复核一次。工程中止本身不算假设失败。
 
 ### 2026-12-23 · Codex · 第三轮联合选档仍未过线，已汇报负责人
 

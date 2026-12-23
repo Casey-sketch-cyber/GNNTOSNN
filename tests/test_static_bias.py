@@ -369,3 +369,42 @@ def test_cpu_cross_device_bounds_and_fail_closed(monkeypatch):
     bases["old"].bounds[0] += 1e-14
     with pytest.raises(ValueError, match="锁表"):
         convert.locked_groups(b, bases, {})
+
+
+def test_published_reduction_and_shared_teacher_accuracy():
+    import audit_static_bias as audit
+
+    data = audit.compute(audit.ROOT)
+    assert data == audit.read(audit.ROOT / "sensitivity.json")
+    assert data["101"] is None
+    tables = data["rounds"]
+    for key, cases_by_name in tables["datasets"].items():
+        assert len(cases_by_name) == 4
+        teachers = tables["teachers"][key]
+        assert set(teachers) == {str(i) for i in SEEDS}
+        for row in cases_by_name.values():
+            assert row["drop"]+row["accuracy"] == pytest.approx(sum(teachers.values()) / 4)
+    groups = audit.read(audit.ROOT / "assessment.json")["debug"]
+    for key in ("mnist-sp", "cifar10-sp"):
+        z = tables["datasets"][key]["03d"]
+        cell = groups["cells"][key+"/gin"]
+        assert z["accuracy"] == pytest.approx(cell["scores"]["DC.accuracy"])
+        assert z["drop"] == pytest.approx(cell["scores"]["DC.drop"])
+    assert tables["overall"]["03d"]["reduction"] == pytest.approx(groups["families"]["original"]["R.degree"])
+
+
+@pytest.mark.parametrize("increment, expected", [(-.1, "准确率不一致"), (.1, "无法还原")])
+def test_different_teacher_counts_rejected(monkeypatch, increment, expected):
+    import audit_static_bias as audit
+
+    read = audit.read
+
+    def modified(path):
+        row = read(path)
+        if "static-bias" in path.parts:
+            row["rows"][1]["metrics"]["DC"]["drop"] += increment
+        return row
+
+    monkeypatch.setattr(audit, "read", modified)
+    with pytest.raises(ValueError, match=expected):
+        audit.compare_rounds(audit.ROOT)
