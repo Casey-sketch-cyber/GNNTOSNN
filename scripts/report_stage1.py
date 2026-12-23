@@ -110,10 +110,29 @@ def report():
     for d in DS:
         for m in ("s0","s2","s4"):
             records[d,m] = read(ROOT/"builds"/d/m/"conversion.json")
+    if len(names) != 15 or len(records) != 21:
+        raise ValueError("组合不齐")
+    for (d,m), record in records.items():
+        seeds = {item["seed"] for item in record["meta"]}
+        precision = [False, True] if d in DS and m == "gin" else [False]
+        expected = {(s,c,p) for s in seeds for c in range(3) for p in precision}
+        identities = [(r["seed"],r["c"],r["double"]) for r in record["rows"]]
+        if len(seeds) != 4 or set(identities) != expected or len(identities) != len(expected):
+            raise ValueError(f"种子或精度不齐 {d}/{m}")
+        for r in record["rows"]:
+            steps = {"4"} if r["double"] else {"1","2","4","8","16","32"}
+            if d == "mnist-75":
+                steps.add("20")
+            if any(set(r["methods"][k]) != steps for k in METHODS):
+                raise ValueError("时间步不齐")
+            if any(len({r["methods"][k][t]["q"] for k in METHODS}) != 1 for t in steps):
+                raise ValueError("三种分组没有共用 q")
     gates = decide(records)
     meta = [i for r in records.values() for i in r["meta"]]
     save(ROOT/"g1.json",dict(**gates,meta=meta))
-    lines = ["# 阶段 1 验证集体检", "", "| 判据 | 实测 | 结论 |", "|---|---|---|"]
+    lines = ["# 阶段 1 验证集体检", "",
+             "G1、P1、P2 报入度和随机分组的误差下降比例（小数），C1 报照搬和截负值掉点，"
+             "C2 报最大前激活差和 T=1024 最大误差，P3 报两种建图的输出误差。", "", "| 判据 | 实测 | 结论 |", "|---|---|---|"]
     for name,g in gates.items():
         keys = {"C1":["copy","negative"],"C2":["relu","error"],"P3":["s0","s4"]}.get(name,["degree","random"])
         detail = "，".join(f"{k} {g[k]:.6g}" for k in keys)
