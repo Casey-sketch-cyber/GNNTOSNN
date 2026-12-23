@@ -8,7 +8,7 @@
 - **阶段 0 已完成，G0 通过**（2026-12-23，PR #7 已合并）。后面固定用[这 64 份教师](../results/stage0/d15/summary.md)，不重训，测试集不重评。复现命令见 [STAGE0.md](STAGE0.md)。
 - **阶段 1 体检记录已合入 [PR #11](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/11)，关口仍未通过**。[原判定](../results/stage1/summary.md)中 G1、C2、P1 未过，C1、P2、P3 通过。暂不进入阶段 2、3。
 - **2026-12-23 · Codex · 负责人确定后续攻关流程**。每遇实验卡点，由 Codex、Claude、Gemini 先独立分析、再讨论，三方达成共识并写好方案后由 Codex 执行，见 [工作规则第 10 条](../AGENTS.md)。
-- [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。[第三轮](../results/stage1/pool-threshold/summary.md)在排除校准图的种子 100 训练图上，入度降幅为 15.814%，未过线。[第四轮](STAGE1-STATIC-BIAS.md)按登记方案仅用训练图，入度降幅 14.246%，强参照 7.927%，未达标。已报告 G1 后第 4 次未获支持。三方已完成[低步数讨论](research/stage1-low-step.md)，[第五轮](../results/stage1/receiver-timing/summary.md)首批分类和对照增量未通过，未启动 101。三方均判为 G1 后第 5 次未获支持。经[三方讨论与旧记录复算](research/stage1-output-audit.md)，负责人同意单独做一次[四步输出校准诊断](../tasks/03f-codex-output-calibration.md)。[第六轮](STAGE1-OUTPUT.md)在彩色训练图上得到 42.925%，未达到 46.325% 的首批门槛。未启动 101，停止这类四步标量搜索。
+- [首轮归因](STAGE1-ATTRIBUTION.md)显示，去掉时序不足以恢复入度收益。[第二轮](../results/stage1/if-threshold/summary.md)按脉冲误差选阈值仍未达标。未运行 101，原验证判定不动。[第三轮](../results/stage1/pool-threshold/summary.md)在排除校准图的种子 100 训练图上，入度降幅为 15.814%，未过线。[第四轮](STAGE1-STATIC-BIAS.md)按登记方案仅用训练图，入度降幅 14.246%，强参照 7.927%，未达标。已报告 G1 后第 4 次未获支持。三方已完成[低步数讨论](research/stage1-low-step.md)，[第五轮](../results/stage1/receiver-timing/summary.md)首批分类和对照增量未通过，未启动 101。三方均判为 G1 后第 5 次未获支持。经[三方讨论与旧记录复算](research/stage1-output-audit.md)，负责人同意单独做一次[四步输出校准诊断](../tasks/03f-codex-output-calibration.md)。[第六轮](STAGE1-OUTPUT.md)在彩色训练图上得到 42.925%，未达到 46.325% 的首批门槛。未启动 101，停止这类四步标量搜索。[六轮记录复算](research/stage1-after-output.md)和[有符号纠错消融草案](../tasks/03g-codex-signed-correction.md)已提交讨论，尚未获准执行。
 - [任务 04](../tasks/04-codex-direct-training.md) 已完成 63 个候选、8,250 轮选参和[八组冻结](../configs/direct/)。[正式训练](../results/direct/summary.md)按 [04b](../tasks/04b-codex-direct-integrity.md) 在 `42eaf7f` 完成 12 项独占计时、32 次训练与单次评测。[PR #18](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/18)归档结果，[复核说明](DIRECT.md)列明计时限制。
 - 方案是 v1.1，目标和判断标准的数值没有改，冻结在 `docs/DECISIONS.md` 文末。
 - **负责人的两条要求**（已写进方案 §12.3 和决策记录）：
@@ -44,7 +44,8 @@
 - [x] 负责人批准[单次输出校准诊断](../tasks/03f-codex-output-calibration.md)，包含同一协议内的单因素与联合对照。
 - [x] 三方核对 03f 登记稿，Claude 已审签 18ed42c，Codex 完成实现和合成验证。
 - [x] 03f 通过实现审签、双精度核验和 24 组锁表，完成[首批 100](../results/stage1/output-calibration/summary.md)，未触发 101。
-- [ ] 第六轮后按方案 §12.3 汇报和讨论下一方向，等待负责人决定。
+- [x] 复核 [PR #20](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/20) 与六轮存档。三方同意单独提交一次 16 步撤回诊断的草案。
+- [ ] 负责人按方案 §12.3 决定是否批准 [03g](../tasks/03g-codex-signed-correction.md) 在 D12 主方法范围之外做一次消融。未批准前不实现、不运行。
 - [x] 三方已在直接训练测试前登记[任务 04b](../tasks/04b-codex-direct-integrity.md)，统一四份教师参照，核验独占计时、版本与中断保护。
 - [x] Codex：任务 04 第一个 PR，直接训练的代码、测试和调参。八组参数均已冻结。
 - [x] Codex：[任务 04 第二个 PR](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/18) 已完成 12 项计时及 32 次正式训练的核对和归档。
@@ -65,6 +66,12 @@
 ---
 
 ## 工作记录
+
+### 2026-12-23 · Codex · 复算六轮可选结果，三方提出一次 16 步有符号纠错诊断草案
+
+- [档案复算](research/stage1-after-output.md)只读已公开的结果。在相同训练图上，每个教师和校准整批事后从 31 项任选一种，彩色最多答对 5,478 次，仍低于 5,559 次。允许选五套完整的入度与随机对照时，训练图最高平均降幅为 17.0802%。这些事后上限不替代原 G1。
+- 对[四步时机记录](../results/stage1/output-calibration/summary.md)复算发现，延后减少多发但增加少发，彩色两类位置的误差大小顺序会随汇总方式翻转。[测试](../tests/test_stage1_choices.py)核对整数、精确分数最优性、滞后与撤回反例。
+- Codex、Claude、Gemini 同意提交[单次消融草案](../tasks/03g-codex-signed-correction.md)。拟用标准 GIN 比较有符号 16 步、普通 16/32 步和两个非负延后对照。只用公开样本量推导预留索引的摘要，未读取图或教师，未提交执行实现。原门槛、负结果和 D12 均不变。Gemini 逐项同意方案，因额度限制未完成对草案提交的复核。Claude 已独立核对[草案及算术](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/22)，同意提交负责人讨论。
 
 ### 2026-12-23 · Codex · 四步输出校准首批未过，未启 101
 
