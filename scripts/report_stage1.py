@@ -142,6 +142,25 @@ def report():
     for k,x in [*gates["G1"]["seeds"].items(),("整体",gates["G1"]),("双精度",gates["G1"]["double"])]:
         values = [v["degree"] for v in x["values"].values()] + [x["degree"],x["random"]]
         lines.append(f"| {k} | " + " | ".join(f"{v:.3%}" for v in values)+" |")
+    lines += ["", "## 拆分版逐通道验证精度（%）", "",
+              "仅含 13 个主组合，末列为 T=32 相对原网络掉点。", "",
+              "| 数据集 | 网络 | 原网络 | T=4 | T=8 | T=16 | T=32 | 掉点 |",
+              "|---|---|---|---|---|---|---|---|"]
+    scores = []
+    for d,m in names:
+        if m == "mlp":
+            continue
+        rows = [r for r in records[d,m]["rows"] if not r["double"]]
+        values = [avg(rows, lambda r:r["accuracy"])]
+        for t in ("4","8","16","32"):
+            values.append(avg(rows, lambda r:r["methods"]["channel"][t]["accuracy"]))
+        values.append(values[0]-values[-1])
+        scores.append(values)
+        lines.append(f"| {d} | {m} | "+" | ".join(f"{v:.3f}" for v in values)+" |")
+    lines.append("| 等权平均 | 全部 | "+" | ".join(f"{mean(v):.3f}" for v in zip(*scores))+" |")
+    counts = [sum(v[0]-v[j] <= 1 for v in scores) for j in range(1,5)]
+    lines += ["", "按上表时间步顺序，掉点不超过 1 的组合数分别为 " +
+              "、".join(map(str,counts)) + "。"]
     lines += ["", "## T=4 输出误差分解", "", "| 数据集 | 网络 | 截断 | 量化 | 时序 |","|---|---|---|---|---|"]
     parts = []
     for d,m in names:
