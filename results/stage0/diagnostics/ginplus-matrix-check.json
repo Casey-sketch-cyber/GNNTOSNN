@@ -1,0 +1,64 @@
+{
+  "commit": "0c695b57189e743a52334c3b32369fbbf9796e5e",
+  "config": "configs/cifar10-sp/gin_plus.json",
+  "config_sha256": "5380171378ead3432b789f0da1fd9271d6e3458e1029e0b1c00bcca155352e07",
+  "split": "train",
+  "index_seed": 42,
+  "graphs": 256,
+  "nodes": 30109,
+  "indices_sha256": "5c6c221d79da41036dd5dcf55993024b3c4b7988d33c74f1f7b1dd0854ac34a5",
+  "rows": [
+    {
+      "seed": 0,
+      "weights_sha256": "c32542b8726b1914a613371a5f1313ef880649765748ce933a66fe9d24689c30",
+      "forward_relative": 4.462186000303826e-16,
+      "reversed_edges_relative": 0.1811841208910503,
+      "sum_pool_relative": 130.31825735003494,
+      "positive_message_relative": 1.842802105266315,
+      "max_init_error": 0.0,
+      "epochs": 200,
+      "selected_epoch": 174,
+      "best_validation": 68.78,
+      "last_20_val_mean": 68.312
+    },
+    {
+      "seed": 1,
+      "weights_sha256": "21f59e7b7a71702fc9d07d6d0771e863bb4bccebd53f9399bf66715bac986c67",
+      "forward_relative": 4.38856503163328e-16,
+      "reversed_edges_relative": 0.17964082546816212,
+      "sum_pool_relative": 127.74123036972551,
+      "positive_message_relative": 0.8583918588319411,
+      "max_init_error": 0.0,
+      "epochs": 200,
+      "selected_epoch": 179,
+      "best_validation": 69.88,
+      "last_20_val_mean": 69.314
+    },
+    {
+      "seed": 2,
+      "weights_sha256": "1d69e6d73a03a9f41682c5bdaef2e69352920709f548604a7d4530bd2400e689",
+      "forward_relative": 4.360578775107011e-16,
+      "reversed_edges_relative": 0.16935964635651782,
+      "sum_pool_relative": 126.53513729234407,
+      "positive_message_relative": 0.8959784762692349,
+      "max_init_error": 0.0,
+      "epochs": 200,
+      "selected_epoch": 191,
+      "best_validation": 69.7,
+      "last_20_val_mean": 69.287
+    },
+    {
+      "seed": 3,
+      "weights_sha256": "fb8a3d0c2c66b1ee209e4012e6bfa7cf95a247f2c0a165437ce3e2d5ff64aaef",
+      "forward_relative": 4.092982768094348e-16,
+      "reversed_edges_relative": 0.17997220090534274,
+      "sum_pool_relative": 125.48744881648324,
+      "positive_message_relative": 0.8566030820330587,
+      "max_init_error": 0.0,
+      "epochs": 200,
+      "selected_epoch": 185,
+      "best_validation": 69.2,
+      "last_20_val_mean": 68.812
+    }
+  ]
+}

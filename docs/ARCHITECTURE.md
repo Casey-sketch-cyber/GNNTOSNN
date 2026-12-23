@@ -16,6 +16,7 @@ GNNTOSNN/
 │   ├── archive/               # 已归档方案（dynamic-graph-v0.1/）
 │   ├── PROGRESS.md            # 进度与交接
 │   ├── STAGE0.md              # 阶段 0 环境、数据、小批量验证与参考值复现
+│   ├── STAGE0-GINPLUS.md      # GIN+ 重训结果、复现诊断与三套数据的验证证据
 │   ├── THIRD_PARTY.md         # 两个官方仓库的提交与许可
 │   ├── DECISIONS.md           # 已定决策；文末是论文一冻结的判断标准
 │   └── ARCHITECTURE.md        # 本文件
@@ -32,13 +33,14 @@ PROPOSAL v1.0（已定稿）+ DECISIONS（判断标准已冻结）
       ▼
 tasks/02 ──► Codex 写代码、跑实验（PR）──► Claude 审查并合并 ──► Gemini 独立复核 ──► 下一阶段的 tasks/
       ▲                                                                                  │
-      └──── 关口没过：Claude 按方案 §12.3 改计划，改动记进 DECISIONS，由负责人拍板 ◄────┘
+      └──── 关口没过：保留目标和原结果，定位差距、做对照、验证改进，再按原口径复核 ◄────┘
 ```
 
 ## 代码目录（阶段 0）
 
 ```
 src/gnn2snn/
+├── stage0.py      # 正式训练护栏、原版首种子门槛与两批次 G0 汇总
 ├── graphs/        # 读数据、拼输入、统计核对
 ├── teachers/      # 要转换的网络：GCN、GIN、MoNet、GCN+、GIN+，以及 MLP 对照；训练入口
 ├── neurons/       # 单极性 IF，供 U7 使用
@@ -47,11 +49,13 @@ src/gnn2snn/
 └── direct_train/  # SpikingJelly T=4 计时原型
 configs/           # 每个数据集、网络一个 JSON，公共配方在 src/gnn2snn/config.py
 requirements/      # Linux CUDA、Windows CPU、独立 DGL 参考环境锁定文件
-scripts/           # prepare.py、train.py、smoke.py
-tests/             # 单元测试和参考数据（存 JSON）
-results/           # 每次运行一个 JSON（含提交号、配置、种子、权重哈希）
+scripts/           # prepare.py、train.py、smoke.py、teachers.py（D15 队列）、timing.py（独占计时）
+                   # diagnose.py（对照）、paired_validation.py（逐图复核）、budget.py（预算）
+tests/             # 单元测试、参考数据、verify_trained.py（权重与小图）、verify_d15.py（验证集对齐）
+results/stage0/    # 原版 teachers/ 保留 64 份，diagnostics/ 单列仅看验证集的对照
+└── d15/           # GIN+ 重训 12 份、独占计时、52 + 12 的汇总与权重复查
 ```
 
 - 源码目录不要叫 `data/`、`datasets/`、`weights/`、`checkpoints/`、`runs/`、`logs/`、`tmp/`：`.gitignore` 会忽略任何一层的这些名字，代码会漏提交。
-- 数据集与权重放本地或网盘，不入库。
-- 运行及复现命令见 [STAGE0.md](STAGE0.md)。全量统计在 [data_stats.json](../results/stage0/data_stats.json)。真实训练结果和计时表在第二个 PR 中交付。
+- 数据集、权重和断点放在服务器个人目录，不入库。中转数据核验后从本机删除，权重和断点不回传本机。
+- 运行及复现命令见 [STAGE0.md](STAGE0.md)。全量统计在 [data_stats.json](../results/stage0/data_stats.json)。当前选用的 64 份教师见 [D15 汇总](../results/stage0/d15/summary.md)，[原版汇总](../results/stage0/summary.md)保留用于复核。

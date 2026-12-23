@@ -1,0 +1,839 @@
+{
+  "commit": "0c695b57189e743a52334c3b32369fbbf9796e5e",
+  "check_commit": "e38ad098d95c549cb629eac29e02932ac4d542f5",
+  "input_seed": 73,
+  "rows": [
+    {
+      "config_path": "configs/mnist-sp/gcn.json",
+      "seed": 41,
+      "weights_sha256": "3a609e06faaa9b0cebdf4bb7a621afb06aa00173d3dd04a1da6d3c40fcd6c1aa",
+      "max_relu_error": 1.2789769243681803e-13,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0024355949283586535,
+        "256": 0.0002511615152277739,
+        "1024": 1.9632682397128385e-05
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/gcn.json",
+      "seed": 95,
+      "weights_sha256": "d8269f42f4990020c45c0f6e65365c4c72f326330bdc769e5e307d49c290a417",
+      "max_relu_error": 1.2789769243681803e-13,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0008057599311469692,
+        "256": 9.917358415727815e-05,
+        "1024": 7.3468987885262634e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/gcn.json",
+      "seed": 12,
+      "weights_sha256": "5f162dd2b8838602f268b0a0fa95e583261dd99950772cf4343de37f410b0aa5",
+      "max_relu_error": 8.526512829121202e-14,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0013795038430272342,
+        "256": 0.00010927870051877215,
+        "1024": 8.812156200158508e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/gcn.json",
+      "seed": 35,
+      "weights_sha256": "0e55853b7f0ecd8500893f8359465d0399cc58bf2027d9bedaed72dbc3ba135d",
+      "max_relu_error": 1.2789769243681803e-13,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0021369824298800555,
+        "256": 0.00022249246489468562,
+        "1024": 1.552173757025422e-05
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/gin.json",
+      "seed": 41,
+      "weights_sha256": "3591338a95f5f6d9098e03a3e29b51645eec70eb9b8580ddc7df4fcc54136ea3",
+      "max_relu_error": 1.0658141036401503e-14,
+      "logit_error": 4.440892098500626e-15,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0010081879558598806,
+        "256": 7.798256379611036e-05,
+        "1024": 6.8869935660471146e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/gin.json",
+      "seed": 95,
+      "weights_sha256": "6bfa608552d15d93cab4d123d43beac99365b6749fe3b24d1dda57b08b4cb28e",
+      "max_relu_error": 1.2434497875801753e-14,
+      "logit_error": 7.549516567451064e-15,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.00022400440697813883,
+        "256": 2.2289903056557423e-05,
+        "1024": 1.7190247338801816e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/gin.json",
+      "seed": 12,
+      "weights_sha256": "4f48e4306c85bf3bf5f2fc8e23ddd52997e1424b9ed918615830634e3b7be38c",
+      "max_relu_error": 5.329070518200751e-15,
+      "logit_error": 5.329070518200751e-15,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 7.243170347832931e-05,
+        "256": 4.289942073640942e-06,
+        "1024": 5.29070953520717e-07
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/gin.json",
+      "seed": 35,
+      "weights_sha256": "808f789ec7606129884024862bc03de3f17730845937658b88f8fe78a9cb42ea",
+      "max_relu_error": 1.0658141036401503e-14,
+      "logit_error": 6.217248937900877e-15,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.000525761105393538,
+        "256": 3.959270097308239e-05,
+        "1024": 3.498818543748257e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/monet.json",
+      "seed": 41,
+      "weights_sha256": "e3aeee442f81e28153b739894c445f5bdf511cd0d751a41f50cdb8c195ecfe4d",
+      "max_relu_error": 5.329070518200751e-15,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0001214323240311136,
+        "256": 1.281649850150579e-05,
+        "1024": 7.06310341251684e-07
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/monet.json",
+      "seed": 95,
+      "weights_sha256": "5db894c01278998e90bd573cafb8358f5ca8589e935c59cea920c5cd090d0153",
+      "max_relu_error": 2.6645352591003757e-15,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0003292216077537959,
+        "256": 2.6781058072190834e-05,
+        "1024": 2.1555260922266725e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/monet.json",
+      "seed": 12,
+      "weights_sha256": "749d5fb7c3a3f666779d7c383fc699febc7708327542ca5c1df2e3f845e2df48",
+      "max_relu_error": 2.220446049250313e-15,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0002812634627799625,
+        "256": 2.1172886686497917e-05,
+        "1024": 1.509125572096061e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/monet.json",
+      "seed": 35,
+      "weights_sha256": "21a8a10361cf17b7fa73a2fda2b4f3950b89bbb2a6c25369012556c0700f4824",
+      "max_relu_error": 2.6645352591003757e-15,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0002536023620620078,
+        "256": 2.7381743620764274e-05,
+        "1024": 2.533508650568764e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/mlp.json",
+      "seed": 41,
+      "weights_sha256": "f411fd1e920b44ae81ef24d1011c86dbd2081725dc5089f60eb2e102426f2fd0",
+      "max_relu_error": 0.0,
+      "logit_error": 0.0,
+      "min_dynamic": null,
+      "output_error": {
+        "64": 0.00153012444910996,
+        "256": 0.00015218694654075486,
+        "1024": 1.0130303651576454e-05
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/mlp.json",
+      "seed": 95,
+      "weights_sha256": "e592de83a6d17fd4de2288ffe4bc0c9ddbb26563234b93d56e0c0c8a80d15231",
+      "max_relu_error": 0.0,
+      "logit_error": 0.0,
+      "min_dynamic": null,
+      "output_error": {
+        "64": 0.0015104798559658374,
+        "256": 0.00012168972666986358,
+        "1024": 1.3127486099061165e-05
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/mlp.json",
+      "seed": 12,
+      "weights_sha256": "4cf4167dd79a312931d2eb8f7a24375bfc8a6aad4ea0d3e5fe34c02f05aa0100",
+      "max_relu_error": 0.0,
+      "logit_error": 0.0,
+      "min_dynamic": null,
+      "output_error": {
+        "64": 0.004360509245239589,
+        "256": 0.0003408451682303532,
+        "1024": 3.429113549393091e-05
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/mlp.json",
+      "seed": 35,
+      "weights_sha256": "3a9555f8cdf5499fd1a058f13bca3f90e49761db238c42cbcee0bfc05d8683da",
+      "max_relu_error": 0.0,
+      "logit_error": 0.0,
+      "min_dynamic": null,
+      "output_error": {
+        "64": 0.0005022370533661215,
+        "256": 5.932444466278158e-05,
+        "1024": 4.996031173261927e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/gcn_plus.json",
+      "seed": 0,
+      "weights_sha256": "89a4917fb5b02f4d5f227675fdc4cd1a5ad06ff9f619b066570d0920ecf90d1a",
+      "max_relu_error": 4.547473508864641e-13,
+      "logit_error": 5.684341886080802e-14,
+      "min_dynamic": -116.13352250553199,
+      "output_error": {
+        "64": 0.0026843988582121395,
+        "256": 0.0002397799977553007,
+        "1024": 1.8502031898642507e-05
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/gcn_plus.json",
+      "seed": 1,
+      "weights_sha256": "c717725327f2a4681ad7abc22e96ad7bb0248caa3b5236def555a73036a4bc17",
+      "max_relu_error": 1.7053025658242404e-13,
+      "logit_error": 1.4210854715202004e-14,
+      "min_dynamic": -65.3146962482021,
+      "output_error": {
+        "64": 0.004685758776902765,
+        "256": 0.00033520910915389214,
+        "1024": 2.860058685179749e-05
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/gcn_plus.json",
+      "seed": 2,
+      "weights_sha256": "216c30deb65c7fa2330214e724554e45c8041c000dc9ea8106ceb9ff5f67409a",
+      "max_relu_error": 4.547473508864641e-13,
+      "logit_error": 5.684341886080802e-14,
+      "min_dynamic": -169.14546427144234,
+      "output_error": {
+        "64": 0.003270656745849322,
+        "256": 0.0002924627720211069,
+        "1024": 2.535703668291097e-05
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/gcn_plus.json",
+      "seed": 3,
+      "weights_sha256": "66d992df3e260705456effeb5187c8c84b82edd99b0e2f457ef218a9b3b6702d",
+      "max_relu_error": 2.8421709430404007e-13,
+      "logit_error": 2.842170943040401e-14,
+      "min_dynamic": -82.94526247699099,
+      "output_error": {
+        "64": 0.008567617609575855,
+        "256": 0.0005486792619896756,
+        "1024": 4.174823460882067e-05
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/gin_plus.json",
+      "seed": 0,
+      "weights_sha256": "66a862d4c6c8911d43d476a0f56a61c7cd372ffce9c3e102e4b049843d156dbf",
+      "max_relu_error": 6.821210263296962e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -179.6213718992192,
+      "output_error": {
+        "64": 0.0010720060309956055,
+        "256": 0.00010561434222194159,
+        "1024": 8.961458591107677e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/gin_plus.json",
+      "seed": 1,
+      "weights_sha256": "b14de0c8372cd1cf05f9001ae98a9a18a33d08b52a05545f0df32f4f44471eb0",
+      "max_relu_error": 4.547473508864641e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -88.73965388999336,
+      "output_error": {
+        "64": 0.001088044178934035,
+        "256": 0.00011772968997054403,
+        "1024": 9.429847706139871e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/gin_plus.json",
+      "seed": 2,
+      "weights_sha256": "63ed7ff500a3b49ae8f9f16f49b817f31d45bb1b095181ca23ff3f33b58f7e52",
+      "max_relu_error": 4.547473508864641e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -146.1011929571759,
+      "output_error": {
+        "64": 0.0009245623776404801,
+        "256": 8.981682982900083e-05,
+        "1024": 7.542390395336828e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-sp/gin_plus.json",
+      "seed": 3,
+      "weights_sha256": "d0e32e69199c0e46634607dee9ff35e5451d8c0c967f4a7d06f5fa45026b7456",
+      "max_relu_error": 9.094947017729282e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -78.26857374035369,
+      "output_error": {
+        "64": 0.0027167924509165745,
+        "256": 0.0003337421885200503,
+        "1024": 2.880979880164386e-05
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/gcn.json",
+      "seed": 41,
+      "weights_sha256": "4e8d733fe4de3ea326028fd5c60b53ca3c20d70ccf1bff3f9c8ff46c5af544fc",
+      "max_relu_error": 7.105427357601002e-14,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0012398721584406447,
+        "256": 0.00011049143418995622,
+        "1024": 8.629776894512985e-06
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/gcn.json",
+      "seed": 95,
+      "weights_sha256": "9e91205327b8a3a16905d45cd82a877ac1250d1bc56c980c0667e37cc26b0ad3",
+      "max_relu_error": 9.237055564881302e-14,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0009595263896116565,
+        "256": 8.820131837127733e-05,
+        "1024": 6.929429362420545e-06
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/gcn.json",
+      "seed": 12,
+      "weights_sha256": "98ce94c272559ac1d8aaacaf312d743ccb9c30dbd686c37404cbbeb5866acd71",
+      "max_relu_error": 4.973799150320701e-14,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.00040679163242246703,
+        "256": 5.189726593105971e-05,
+        "1024": 4.5377510623158905e-06
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/gcn.json",
+      "seed": 35,
+      "weights_sha256": "3be5c871a5966ead48c7a90db6851f5ce88e702d7aa7621fd91bffa8037d8f5a",
+      "max_relu_error": 9.947598300641403e-14,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0022214748346131527,
+        "256": 0.00026747199207519345,
+        "1024": 2.1150814813000745e-05
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/gin.json",
+      "seed": 41,
+      "weights_sha256": "c9abd026b09afb725d9c5b67797fc7dac096fe6729be8bcee86244ca3b1e7b7a",
+      "max_relu_error": 1.7763568394002505e-14,
+      "logit_error": 5.329070518200751e-15,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0006365467399789754,
+        "256": 4.736423965250727e-05,
+        "1024": 4.398783602393409e-06
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/gin.json",
+      "seed": 95,
+      "weights_sha256": "057e0cd37fb678545792491b57f573c1f8a0c72f48f02b5336aa8423fcea7e1e",
+      "max_relu_error": 3.552713678800501e-15,
+      "logit_error": 1.7763568394002505e-15,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 1.2542232852880869e-05,
+        "256": 6.03504558642174e-07,
+        "1024": 6.00556155221132e-08
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/gin.json",
+      "seed": 12,
+      "weights_sha256": "ce4d1b228d29c34f1d5df47285f16114ad41ee3320d2f4d4b71afaa73bc81b5f",
+      "max_relu_error": 1.4210854715202004e-14,
+      "logit_error": 5.329070518200751e-15,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0006173794716620028,
+        "256": 7.40125541111275e-05,
+        "1024": 7.535045504828157e-06
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/gin.json",
+      "seed": 35,
+      "weights_sha256": "39091f7e45b4994b245f42717d789a0315c3c431f8f217d7c7fc60dac54d7a95",
+      "max_relu_error": 1.5987211554602254e-14,
+      "logit_error": 1.0658141036401503e-14,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0003527185020730633,
+        "256": 3.534727530688103e-05,
+        "1024": 2.2801207198587354e-06
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/monet.json",
+      "seed": 41,
+      "weights_sha256": "03c73c07faa1df1ab1f210b4aa54f8b11018c9cf7ae73aa12b268d4a9d9f72d2",
+      "max_relu_error": 5.329070518200751e-15,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.00016955710587385152,
+        "256": 1.5018377873610065e-05,
+        "1024": 1.0497466336624689e-06
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/monet.json",
+      "seed": 95,
+      "weights_sha256": "492fbf98afc41f19ab3f8c751cda7b17ccb1428302371777f47f1b7c4f08b1d8",
+      "max_relu_error": 5.329070518200751e-15,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.00032988872482609956,
+        "256": 2.178674034184671e-05,
+        "1024": 2.9127184934194314e-06
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/monet.json",
+      "seed": 12,
+      "weights_sha256": "ee5a63da8b32554bb66c109c609e1def12917b195a1395e46f56330f46adfe9a",
+      "max_relu_error": 3.9968028886505635e-15,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.00028982361169913837,
+        "256": 3.317257613745522e-05,
+        "1024": 2.0956070314826255e-06
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/monet.json",
+      "seed": 35,
+      "weights_sha256": "f77f0c5a48fc704e0759d257344b3b19e3e016f0a05fd33aae2cc64bccd7c874",
+      "max_relu_error": 4.440892098500626e-15,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0005490168055578505,
+        "256": 3.452002429741069e-05,
+        "1024": 2.5940557791868416e-06
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/mlp.json",
+      "seed": 41,
+      "weights_sha256": "1c011cb9782fb105784fd6fb4f561aafb4029d0eed8a1bee72968d7934f1c37c",
+      "max_relu_error": 0.0,
+      "logit_error": 0.0,
+      "min_dynamic": null,
+      "output_error": {
+        "64": 0.0031588685860013356,
+        "256": 0.0003006942987321597,
+        "1024": 2.1566667079350617e-05
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/mlp.json",
+      "seed": 95,
+      "weights_sha256": "e8d5945660b1a314da96a3cd184d7682f318440b0e84e50d0c97724302d8fee5",
+      "max_relu_error": 0.0,
+      "logit_error": 0.0,
+      "min_dynamic": null,
+      "output_error": {
+        "64": 0.0018910035694444441,
+        "256": 0.00018884051323522205,
+        "1024": 1.348644524397943e-05
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/mlp.json",
+      "seed": 12,
+      "weights_sha256": "2b3322f47c3d1838b1f24748ffa74b68dc19511df21bfd4a4a96612dbe63246d",
+      "max_relu_error": 0.0,
+      "logit_error": 0.0,
+      "min_dynamic": null,
+      "output_error": {
+        "64": 0.0004415626835771093,
+        "256": 4.051944971089087e-05,
+        "1024": 3.035509444246333e-06
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/mlp.json",
+      "seed": 35,
+      "weights_sha256": "caee32a3f9daa1de2ba1738ba21dccf23dd6c5962b885c299e19f2809b76da21",
+      "max_relu_error": 0.0,
+      "logit_error": 0.0,
+      "min_dynamic": null,
+      "output_error": {
+        "64": 0.0006550674756978932,
+        "256": 9.163348984043365e-05,
+        "1024": 5.68166984201112e-06
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/gcn_plus.json",
+      "seed": 0,
+      "weights_sha256": "0203110c63e9ed288fe04459f1ea8b9fc92a0439652c8be0702fc282d2e524e4",
+      "max_relu_error": 1.4210854715202004e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -42.53033571154599,
+      "output_error": {
+        "64": 0.0005121933359583757,
+        "256": 3.19934921952154e-05,
+        "1024": 3.677356764948837e-06
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/gcn_plus.json",
+      "seed": 1,
+      "weights_sha256": "c1e91859922816464cb77eb5230f4e220e9a86ca01f1f0593f572d72e5808c63",
+      "max_relu_error": 1.4210854715202004e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -35.57519366195506,
+      "output_error": {
+        "64": 0.001797070165731141,
+        "256": 0.0001692945438862806,
+        "1024": 1.4485179190779515e-05
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/gcn_plus.json",
+      "seed": 2,
+      "weights_sha256": "af8529e70132f45b1f6c8cf9eda8305e57d49fa795a81d5df174af79b8a2bb3a",
+      "max_relu_error": 1.7053025658242404e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -27.112658826373494,
+      "output_error": {
+        "64": 0.0020704218142552403,
+        "256": 0.00022010353277162586,
+        "1024": 1.981769416865038e-05
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/gcn_plus.json",
+      "seed": 3,
+      "weights_sha256": "c5f2f3670a9910405fe86fc38796157d6ab260b1988607b746c4d2148529bdb9",
+      "max_relu_error": 1.1368683772161603e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -45.3264655814652,
+      "output_error": {
+        "64": 0.0006453764820675276,
+        "256": 7.697369561689863e-05,
+        "1024": 6.64455511662975e-06
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/gin_plus.json",
+      "seed": 0,
+      "weights_sha256": "c32542b8726b1914a613371a5f1313ef880649765748ce933a66fe9d24689c30",
+      "max_relu_error": 3.410605131648481e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -66.64781144726072,
+      "output_error": {
+        "64": 0.00461186734063595,
+        "256": 0.0004359301356459643,
+        "1024": 3.593292820644484e-05
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/gin_plus.json",
+      "seed": 1,
+      "weights_sha256": "21f59e7b7a71702fc9d07d6d0771e863bb4bccebd53f9399bf66715bac986c67",
+      "max_relu_error": 2.8421709430404007e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -57.87779236878447,
+      "output_error": {
+        "64": 0.003680019283309584,
+        "256": 0.0004864345524284146,
+        "1024": 4.217751411990477e-05
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/gin_plus.json",
+      "seed": 2,
+      "weights_sha256": "1d69e6d73a03a9f41682c5bdaef2e69352920709f548604a7d4530bd2400e689",
+      "max_relu_error": 2.8421709430404007e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -74.10568343211636,
+      "output_error": {
+        "64": 0.0010992447054409635,
+        "256": 0.00012735218418958474,
+        "1024": 1.1820744694532045e-05
+      }
+    },
+    {
+      "config_path": "configs/cifar10-sp/gin_plus.json",
+      "seed": 3,
+      "weights_sha256": "fb8a3d0c2c66b1ee209e4012e6bfa7cf95a247f2c0a165437ce3e2d5ff64aaef",
+      "max_relu_error": 2.2737367544323206e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -42.81191211477614,
+      "output_error": {
+        "64": 0.0010434687188326582,
+        "256": 0.00010509105209063011,
+        "1024": 8.099267364169664e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-75/gcn.json",
+      "seed": 41,
+      "weights_sha256": "d303136e46d3c3829aa6bfe765c40bf95c75c1bc9e8e1783c9648b9de4cf24f9",
+      "max_relu_error": 2.2737367544323206e-13,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0013710470340418583,
+        "256": 0.00014148573924774064,
+        "1024": 1.2422603798245025e-05
+      }
+    },
+    {
+      "config_path": "configs/mnist-75/gcn.json",
+      "seed": 95,
+      "weights_sha256": "86260df8be78077e4ca4a7eeb5de67ffae14a390c34944eb9c7527df74acf1e7",
+      "max_relu_error": 2.2737367544323206e-13,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0005169730524596954,
+        "256": 3.522084247451786e-05,
+        "1024": 2.618617874005209e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-75/gcn.json",
+      "seed": 12,
+      "weights_sha256": "a5fd1cf8552bfc81cea92ebaca9dcffe4a97170dded5ea5d9aa717c1b24be11d",
+      "max_relu_error": 2.2737367544323206e-13,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0009436289799633506,
+        "256": 9.109210080380767e-05,
+        "1024": 7.187218168609108e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-75/gcn.json",
+      "seed": 35,
+      "weights_sha256": "018439e3ca1e7dd1f8cc9c37cc154bbe79f6db8e8c95fafc64336e8f44be7006",
+      "max_relu_error": 2.1316282072803006e-13,
+      "logit_error": 0.0,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0005949070959817911,
+        "256": 3.736608639992894e-05,
+        "1024": 3.317944553768902e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-75/gin.json",
+      "seed": 41,
+      "weights_sha256": "ec7dca271793c597a537ec0f069235cd8f33c9c365f2f530640a126bc3ca8c1f",
+      "max_relu_error": 1.5543122344752192e-15,
+      "logit_error": 2.220446049250313e-15,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 0.0001473500564265539,
+        "256": 1.3704619389581094e-05,
+        "1024": 1.082851814092562e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-75/gin.json",
+      "seed": 95,
+      "weights_sha256": "4585163dcf301ce3bd7d43de3eba491e85d9034465163e097f4a8fee0779942c",
+      "max_relu_error": 2.220446049250313e-15,
+      "logit_error": 5.329070518200751e-15,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 2.5085269091136155e-05,
+        "256": 3.0739359248338343e-06,
+        "1024": 1.9674943778161655e-07
+      }
+    },
+    {
+      "config_path": "configs/mnist-75/gin.json",
+      "seed": 12,
+      "weights_sha256": "3fdeeb7d39e37dee7d4093aa9f82e6e781ec97922d1abd85300ba52970906981",
+      "max_relu_error": 1.5543122344752192e-15,
+      "logit_error": 3.3306690738754696e-15,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 3.2792523281816946e-05,
+        "256": 2.7544487432907603e-06,
+        "1024": 1.755909406291861e-07
+      }
+    },
+    {
+      "config_path": "configs/mnist-75/gin.json",
+      "seed": 35,
+      "weights_sha256": "4c61740711a8968390d6803d858d03096a29dd4950d009cd8aee997ff7aea366",
+      "max_relu_error": 1.7763568394002505e-15,
+      "logit_error": 2.6645352591003757e-15,
+      "min_dynamic": 0.0,
+      "output_error": {
+        "64": 5.106284107317929e-05,
+        "256": 3.520081709438073e-06,
+        "1024": 3.1610398123677114e-07
+      }
+    },
+    {
+      "config_path": "configs/mnist-75/gin_plus.json",
+      "seed": 0,
+      "weights_sha256": "f0213bf311ee12ff378309719ca419c1789e8f33c6bd89bb1ca2906d432661e0",
+      "max_relu_error": 2.8421709430404007e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -24.90125197682258,
+      "output_error": {
+        "64": 0.0035657617398918836,
+        "256": 0.00034789697266211756,
+        "1024": 2.7177102380590667e-05
+      }
+    },
+    {
+      "config_path": "configs/mnist-75/gin_plus.json",
+      "seed": 1,
+      "weights_sha256": "5a468f64b2cea9712d4de8bdb17b38e334cbc2c7e7d4efa87661b56376bcb482",
+      "max_relu_error": 1.4210854715202004e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -26.80303490150285,
+      "output_error": {
+        "64": 0.0015553375602078703,
+        "256": 0.00012577674000680008,
+        "1024": 8.12803048603798e-06
+      }
+    },
+    {
+      "config_path": "configs/mnist-75/gin_plus.json",
+      "seed": 2,
+      "weights_sha256": "475d4e953e042f2e3c77bc414ddffd7c15a9f3daa51da67876781e70f56f3f97",
+      "max_relu_error": 9.947598300641403e-14,
+      "logit_error": 0.0,
+      "min_dynamic": -21.958019666676332,
+      "output_error": {
+        "64": 0.0017757932354450759,
+        "256": 0.00018015998205072519,
+        "1024": 1.4556491550461448e-05
+      }
+    },
+    {
+      "config_path": "configs/mnist-75/gin_plus.json",
+      "seed": 3,
+      "weights_sha256": "cea009c5a3fab8ffeb1fe320021adc25dab1b464674cb293e2d1b0070e8a5373",
+      "max_relu_error": 1.1368683772161603e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -33.35281949785435,
+      "output_error": {
+        "64": 0.002120448119082227,
+        "256": 0.0002289223641850063,
+        "1024": 2.005204266238471e-05
+      }
+    },
+    {
+      "config_path": "configs/pascalvoc-sp/gcn_plus.json",
+      "seed": 0,
+      "weights_sha256": "30eae946a0b074e4dc8631bf445f75eefeee14fe90f5b439c5ffc77d00d838bf",
+      "max_relu_error": 8.43769498715119e-14,
+      "logit_error": 5.1514348342607263e-14,
+      "min_dynamic": -8.78666813124999,
+      "output_error": {
+        "64": 0.028096884640514914,
+        "256": 0.0032041848864403067,
+        "1024": 0.00028584971554001707
+      }
+    },
+    {
+      "config_path": "configs/pascalvoc-sp/gcn_plus.json",
+      "seed": 1,
+      "weights_sha256": "b815cd1c51afe93d5171dea40074375019a8340794a91f634842b9dbe1b3b56d",
+      "max_relu_error": 7.72715225139109e-14,
+      "logit_error": 3.5083047578154947e-14,
+      "min_dynamic": -10.26067502128809,
+      "output_error": {
+        "64": 0.003991502145774519,
+        "256": 0.0004813513299841418,
+        "1024": 4.157923414450102e-05
+      }
+    },
+    {
+      "config_path": "configs/pascalvoc-sp/gcn_plus.json",
+      "seed": 2,
+      "weights_sha256": "71605bf02dbff6582438ca18ddbf45d63e149cd9325124a702717e73e3f1762e",
+      "max_relu_error": 5.639932965095795e-14,
+      "logit_error": 2.0872192862952943e-14,
+      "min_dynamic": -5.935787862415626,
+      "output_error": {
+        "64": 0.010061714023095823,
+        "256": 0.0009625186696665643,
+        "1024": 7.893921572904467e-05
+      }
+    },
+    {
+      "config_path": "configs/pascalvoc-sp/gcn_plus.json",
+      "seed": 3,
+      "weights_sha256": "c5e028e1b8cb04a696692c36553f426ab5d5f7ec4916dd7a50cf38157329cf49",
+      "max_relu_error": 7.105427357601002e-14,
+      "logit_error": 4.440892098500626e-14,
+      "min_dynamic": -8.809307459969908,
+      "output_error": {
+        "64": 0.010108542425492988,
+        "256": 0.001009953620712212,
+        "1024": 8.322678255349929e-05
+      }
+    }
+  ]
+}

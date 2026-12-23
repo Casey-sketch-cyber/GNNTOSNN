@@ -1,0 +1,57 @@
+{
+  "config_path": "configs/cifar10-sp/gin_plus.json",
+  "variant": "positive_neighbors",
+  "commit": "e38ad098d95c549cb629eac29e02932ac4d542f5",
+  "check_commit": "c75369d6b58a234d34df494540c78d581a0151aa",
+  "input_seed": 73,
+  "rows": [
+    {
+      "seed": 0,
+      "weights_sha256": "49550612a23051b4e846cb86b3b27e4a6424c2125402c20121098d3477ead3be",
+      "max_relu_error": 1.7053025658242404e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -57.25795848003094,
+      "output_error": {
+        "64": 0.011965058402724514,
+        "256": 0.0010407489277457814,
+        "1024": 8.139511585932185e-05
+      }
+    },
+    {
+      "seed": 1,
+      "weights_sha256": "59a2b10e560cc3de013844d6802581a28b1d29cde308d1343a5f8331d23dadd1",
+      "max_relu_error": 1.4210854715202004e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -34.666215647699254,
+      "output_error": {
+        "64": 0.004595435170930909,
+        "256": 0.00042631097964751226,
+        "1024": 3.453424186251787e-05
+      }
+    },
+    {
+      "seed": 2,
+      "weights_sha256": "3707f5f8b887c7ff3a9bba00b9788b57c6158a35badf8a94288e348c9b3ab293",
+      "max_relu_error": 1.4210854715202004e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -42.89185780136843,
+      "output_error": {
+        "64": 0.002435999248671223,
+        "256": 0.0002837867764382463,
+        "1024": 2.4967901652482935e-05
+      }
+    },
+    {
+      "seed": 3,
+      "weights_sha256": "b2dc88f93ea1b552ac4972b0ffdc180eff98e45799e9459e55fd4d973fbcc893",
+      "max_relu_error": 1.7053025658242404e-13,
+      "logit_error": 0.0,
+      "min_dynamic": -38.34805645244273,
+      "output_error": {
+        "64": 0.004223762667033739,
+        "256": 0.0004969573035240745,
+        "1024": 3.881087277014404e-05
+      }
+    }
+  ]
+}

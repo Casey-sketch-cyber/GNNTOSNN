@@ -1,9 +1,12 @@
 import json
+import os
+from pathlib import Path
 
 import pytest
 import torch
 from conftest import ROOT, make_model, small_batch
 from reference.fixed import fill, inputs
+from reference.generate import PLUS_REPO, gine_reference
 from torch_geometric.data import Batch, Data
 
 from gnn2snn.config import COMBINATIONS, MODELS, Config
@@ -60,6 +63,27 @@ def test_u4_official_gcn_plus_layer():
     )
 
 
+@pytest.mark.parametrize("dataset", [ds for ds, model in CASES if model == "gin_plus"])
+def test_u4_official_zero_edge_gine(dataset):
+    model = make_model(dataset, "gin_plus").double().eval()
+    fill(model, lambda k: None if k.endswith("conv.eps") else k)
+    batch = small_batch(dataset)
+    batch.x.requires_grad_()
+    output = model(batch)
+    output.square().sum().backward()
+    oracle = json.loads((REFERENCE / "gine.json").read_text(encoding="utf-8"))
+    assert oracle["commit"] == PLUS_REPO and oracle["edge_features"] == "zero"
+    expected = oracle["cases"][dataset]
+    assert_aligned(output, torch.tensor(expected["output"], dtype=torch.float64))
+    assert_aligned(batch.x.grad, torch.tensor(expected["input_gradient"], dtype=torch.float64))
+    if root := os.getenv("GNNPLUS_REPO"):
+        logits, dx, grads = gine_reference(Path(root), model.cfg)
+        assert torch.equal(output, logits) and torch.equal(batch.x.grad, dx)
+        assert grads.keys() == dict(model.named_parameters()).keys()
+        for key, param in model.named_parameters():
+            assert torch.equal(param.grad, grads[key]), key
+
+
 def dense_plus(model: Teacher, batch: Batch):
     # 使用稠密邻接矩阵、显式 BN、分图切片读出，不调用被测层的 forward。
     def linear(x, layer):
@@ -81,9 +105,10 @@ def dense_plus(model: Teacher, batch: Batch):
             conv = (adj @ x) @ block.conv.lin.weight.T + block.conv.bias
             message = normalize(conv, block.pre)
         else:
-            assert block.conv.eps.item() == 0 and not block.conv.eps.requires_grad
-            inner = linear(x + adj @ x, block.conv.nn[0]).relu()
-            message = linear(inner, block.conv.nn[2])
+            gin = block.conv.conv
+            assert gin.eps.item() == 0 and not gin.eps.requires_grad
+            inner = linear(x + adj @ x.relu(), gin.nn[0]).relu()
+            message = linear(inner, gin.nn[2])
         h = normalize(x + message.relu(), block.norm1)
         ff = linear(linear(h, block.ff[0]).relu(), block.ff[3])
         x = normalize(h + ff, block.norm2)

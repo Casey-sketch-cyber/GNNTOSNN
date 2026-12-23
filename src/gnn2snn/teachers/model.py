@@ -55,3 +55,12 @@ class Teacher(nn.Module):
         if not self.cfg.node_task:
             x = global_mean_pool(x, groups, size)
         return self.head(x)
+
+
+def original_teacher(cfg: Config) -> Teacher:
+    """仅供读取原版档案和复核历史诊断，正式训练始终使用 Teacher。"""
+    model = Teacher(cfg)
+    if cfg.model == "gin_plus":
+        for block in model.blocks:
+            block.conv = block.conv.conv
+    return model

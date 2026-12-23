@@ -7,7 +7,9 @@ from gnn2snn.config import MODELS
 from gnn2snn.convert import check_split, convergence
 from gnn2snn.neurons import IntegrateAndFire
 
-CASES = [("mnist-sp", m) for m in MODELS] + [("pascalvoc-sp", "gcn_plus")]
+CASES = [("mnist-sp", m) for m in MODELS] + [
+    ("pascalvoc-sp", "gcn_plus"), ("cifar10-sp", "gin_plus"), ("mnist-75", "gin_plus")
+]
 
 
 @pytest.mark.parametrize(("dataset", "name"), CASES)
@@ -15,7 +17,7 @@ def test_u6_split(dataset, name):
     model = make_model(dataset, name).double().eval()
     fill(model, lambda k: None if k.endswith("conv.eps") else k)
     report = check_split(model, small_batch(dataset))
-    expected = {"gcn": 6, "gin": 8, "monet": 6, "mlp": 6, "gcn_plus": 12, "gin_plus": 17}
+    expected = {"gcn": 6, "gin": 8, "monet": 6, "mlp": 6, "gcn_plus": 12, "gin_plus": 20 + model.cfg.readout_layers - 1}
     assert len(report["relu_errors"]) == (28 if model.cfg.node_task else expected[name])
     assert all(err <= 1e-8 for err in report["relu_errors"])
     assert report["logit_error"] <= 1e-8

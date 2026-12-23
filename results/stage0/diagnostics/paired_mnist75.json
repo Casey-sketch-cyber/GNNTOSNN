@@ -1,0 +1,109 @@
+{
+  "split": "val",
+  "graphs": 5000,
+  "config": "configs/mnist-75/gin_plus.json",
+  "check_commit": "c75369d6b58a234d34df494540c78d581a0151aa",
+  "commits": {
+    "baseline": "0c695b57189e743a52334c3b32369fbbf9796e5e",
+    "positive_neighbors": "e38ad098d95c549cb629eac29e02932ac4d542f5"
+  },
+  "rows": [
+    {
+      "seed": 0,
+      "baseline": {
+        "weights_sha256": "f0213bf311ee12ff378309719ca419c1789e8f33c6bd89bb1ca2906d432661e0",
+        "epoch": 171,
+        "logged_percent": 98.64,
+        "cpu64_percent": 98.64
+      },
+      "positive_neighbors": {
+        "weights_sha256": "fcf04b6528c460cb26322d710206e4ae44ad5ee8c822dfe70d59927fe6249e86",
+        "epoch": 133,
+        "logged_percent": 98.72,
+        "cpu64_percent": 98.72,
+        "both_correct": 4912,
+        "both_wrong": 44,
+        "gained": 24,
+        "lost": 20,
+        "delta_pp": 0.08
+      }
+    },
+    {
+      "seed": 1,
+      "baseline": {
+        "weights_sha256": "5a468f64b2cea9712d4de8bdb17b38e334cbc2c7e7d4efa87661b56376bcb482",
+        "epoch": 177,
+        "logged_percent": 98.5,
+        "cpu64_percent": 98.5
+      },
+      "positive_neighbors": {
+        "weights_sha256": "46f379f9e672b4656841b9ced88588941219e79cb98da1e952165071f438b6cb",
+        "epoch": 119,
+        "logged_percent": 98.5,
+        "cpu64_percent": 98.5,
+        "both_correct": 4894,
+        "both_wrong": 44,
+        "gained": 31,
+        "lost": 31,
+        "delta_pp": 0.0
+      }
+    },
+    {
+      "seed": 2,
+      "baseline": {
+        "weights_sha256": "475d4e953e042f2e3c77bc414ddffd7c15a9f3daa51da67876781e70f56f3f97",
+        "epoch": 180,
+        "logged_percent": 98.56,
+        "cpu64_percent": 98.56
+      },
+      "positive_neighbors": {
+        "weights_sha256": "9b86025b2ad2b1f477d58fd534970cee7bb2d36a4415f85903ae070d450e9836",
+        "epoch": 179,
+        "logged_percent": 98.74,
+        "cpu64_percent": 98.74,
+        "both_correct": 4912,
+        "both_wrong": 47,
+        "gained": 25,
+        "lost": 16,
+        "delta_pp": 0.18
+      }
+    },
+    {
+      "seed": 3,
+      "baseline": {
+        "weights_sha256": "cea009c5a3fab8ffeb1fe320021adc25dab1b464674cb293e2d1b0070e8a5373",
+        "epoch": 177,
+        "logged_percent": 98.48,
+        "cpu64_percent": 98.48
+      },
+      "positive_neighbors": {
+        "weights_sha256": "f06d46cc6d5e9e541a7eb533c71f6988cb223dd0c18643b48810aea6c3bed0c2",
+        "epoch": 148,
+        "logged_percent": 98.7,
+        "cpu64_percent": 98.7,
+        "both_correct": 4906,
+        "both_wrong": 47,
+        "gained": 29,
+        "lost": 18,
+        "delta_pp": 0.22
+      }
+    }
+  ],
+  "summary": {
+    "positive_neighbors": {
+      "mean_pp": 0.12,
+      "sample_sd_pp": 0.0993310961716756,
+      "correct_count_changes": {
+        "-4": 0,
+        "-3": 1,
+        "-2": 6,
+        "-1": 42,
+        "0": 4891,
+        "1": 45,
+        "2": 10,
+        "3": 4,
+        "4": 1
+      }
+    }
+  }
+}

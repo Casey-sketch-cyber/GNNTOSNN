@@ -5,6 +5,8 @@ import hashlib
 import numpy as np
 import torch
 
+INPUT_SEED = 73
+
 # 第一张图的节点 0 没有入边，第二张含自环，第三张含孤点。
 GRAPHS = [
     (4, [[0, 0, 1, 1, 2, 3], [1, 2, 2, 3, 1, 1]]),
@@ -14,7 +16,7 @@ GRAPHS = [
 
 
 def inputs(dim):
-    rng = np.random.RandomState(73)
+    rng = np.random.RandomState(INPUT_SEED)
     for n, edges in GRAPHS:
         yield torch.from_numpy(rng.uniform(-1, 1, (n, dim))), torch.tensor(edges)
 
