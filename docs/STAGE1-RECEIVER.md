@@ -15,6 +15,7 @@
 仅说明执行顺序，已占用的队列禁止重新运行。按 [STAGE0](STAGE0.md) 检查账户、挂载、额度和空闲卡。下列变量依次指向训练图、教师、阶段 1 目录、03b 私有表的根目录、独占新目录和执行提交号。工作目录为干净仓库根，设置 `PYTHONPATH="$PWD/src"`。先做 CPU 核验并审阅其输出。
 
 ```bash
+mkdir "$OUT"
 args=("$DATA" "$TEACHERS" "$STAGE" "$NODE" "$OUT" "$COMMIT")
 CUDA_VISIBLE_DEVICES="" python scripts/receiver_queue.py check-gin "${args[@]}"
 python scripts/report_receiver.py check-gin "$OUT" "$COMMIT"
@@ -39,3 +40,12 @@ python scripts/report_receiver.py 100 "$ROOT" "$COMMIT"
 ```
 
 只有完成确认后才追加对应的 101 复算。公开核查能复算分母、计数、门槛、时段与区间。要从图电流复现参数与按图预测仍需服务器私有文件，不能由公开摘要反推。
+
+## 本次执行记录
+
+执行版本 `94511ec74158475c2fb87e7ee05999d31d811392`。首批运行结束。只读 [100 的判定](../results/stage1/receiver-timing/gate-100.json)、[文件与表摘要](../results/stage1/receiver-timing/published-100.json)和[按图配对的差值](../results/stage1/receiver-timing/paired-100.json)，三种 A 参照下均不触发 101。第二批未运行，保留空值。待核对旧 A 的数值差异。未动旧结果。
+
+- 本地回归 200 项通过、4 项按环境跳过。服务器对同一执行版本运行仓库全套回归，204 项通过。里面的 [U1 旧检查](../tests/test_graphs.py)另对各划分运行[数据结构统计](../src/gnn2snn/graphs/stats.py)，批次排除标签和边属性，无模型预测或分类结果。03e 实验程序仅按训练划分装入数据。随后常规回归不再启用 U1。
+- [CPU 核验](../results/stage1/receiver-timing/queue-check-gin.json)分别检查[手写数字](../results/stage1/receiver-timing/check-0.json)和[彩色图](../results/stage1/receiver-timing/check-1.json)，程序独立计算的选档、逐位置次数、读出、平移和 E 均相同。CPU 4 线程，耗时约 161.74 秒。
+- 三方均在运行前同意登记稿，Claude 书面审签。另请两位复看代码。Claude 的实现复核意见在正式 GPU 运行前收到，Gemini 的实现复核意见在运行后收到，均同意。已核对 8 份教师及 24 份旧表文件，初态、恒流和配对判据按原文执行。
+- [GPU 队列](../results/stage1/receiver-timing/queue-100.json)在单张 RTX 6000D 顺序执行，1 个 CPU 线程，仅一次尝试，含初始化和教师切换共约 24.10 秒。系统未报告时钟已同步，两种计时之差小于 0.001 秒。取相对时长，不依赖服务器绝对时间。复算与核对清单在 CPU 上执行。

@@ -40,7 +40,7 @@
 - [x] 三方已经同意[任务 03c](../tasks/03c-codex-pool-threshold.md)联合选档。Claude 已在 [PR #14](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/14) 书面同意登记提交 c3b2b47 的训练图范围，由 Codex 执行。
 - [x] Codex：按[任务 03d](../tasks/03d-codex-static-bias.md)完成训练图核验、96 次校准和[四轮同图对照](STAGE1-STATIC-BIAS.md)，三方独立复算结论相同。
 - [x] Codex、Claude、Gemini 独立分析、相互质疑并同意接收端发放时机草案。没有改原判定。
-- [ ] Codex：任务 03e 按登记稿做双精度独立核验，再按停止条件执行，Claude 审查、Gemini 复算。
+- [ ] Codex：03e 的[首批记录](STAGE1-RECEIVER.md)已收到，分类和两项对照的要求未满足。未启动 101，等待交叉复核旧 A 的微小差异和读数。
 - [ ] Codex：任务 04 第一个 PR，直接训练的代码、测试和调参。
 - [ ] Codex：任务 04 第二个 PR，32 次正式训练和计时。第一个 PR 合并后才能开始。
 - [x] Codex：把服务器上的 96 份权重（含诊断，约 50 MB）在另一块盘上再放一份，核对 SHA-256。原件在机械盘，个人主目录在 SSD。
