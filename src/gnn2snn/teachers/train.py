@@ -66,6 +66,7 @@ def fit(
     resume: bool = False,
     stop_after: int | None = None,
     results: Path | None = None,
+    build=None,
 ) -> dict | None:
     """stop_after 只在轮末中断并留断点，绝不把提前中断当成训练结束。"""
     cfg = Config.load(config_path)
@@ -74,6 +75,10 @@ def fit(
     if stop_after is not None and stop_after < 1:
         raise ValueError("中断轮数必须为正")
     meta = identity(config_path, cfg, seed, device, full)
+    if build is not None:
+        if cfg.model != "gin" or not full or results is None:
+            raise ValueError("建图实验仅训练 GIN，结果单独保存")
+        meta.update(build=build, mode="build")
     key = Path(cfg.dataset) / cfg.model / f"seed{seed}"
     d15 = full and cfg.model == "gin_plus"
     if d15:
@@ -97,7 +102,12 @@ def fit(
     if cuda:
         torch.cuda.reset_peak_memory_stats(device)
     generator = torch.Generator().manual_seed(seed)
-    train, val = datasets(data, cfg, full)
+    if build is None:
+        train, val = datasets(data, cfg, full)
+    else:
+        from gnn2snn.stage1 import Built, graphs
+        train, val = (Built(graphs(data, cfg.dataset, split), output / f"{split}.pt",
+                            build[split]["sha256"]) for split in ("train", "val"))
     kwargs = {"batch_size": cfg.batch_size, "pin_memory": cuda}
     train_loader = DataLoader(train, shuffle=True, generator=generator, **kwargs)
     val_loader = DataLoader(val, **kwargs)
@@ -186,7 +196,7 @@ def fit(
         "history": history,
     }
     result.parent.mkdir(parents=True, exist_ok=True)
-    if full:
+    if full and build is None:
         # 只从已保存的选中权重评估一次。若评估中断，保留标记供人工复核。
         model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
         if d15:
@@ -206,6 +216,6 @@ def fit(
     tmp = result.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     tmp.replace(result)
-    if full:
+    if full and build is None:
         marker.unlink()
     return report

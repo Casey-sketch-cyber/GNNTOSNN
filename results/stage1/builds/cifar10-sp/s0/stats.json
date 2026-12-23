@@ -1,0 +1,55 @@
+{
+ "s": 0,
+ "dataset": "cifar10-sp",
+ "commit": "24fa4963b4e96538c679694d6b4acf81d9788fe6",
+ "versions": {
+  "torch": "2.10.0+cu128",
+  "torch_geometric": "2.8.1",
+  "spikingjelly": "2.1.0",
+  "cuda": "12.8"
+ },
+ "gpu": null,
+ "seed": "图序号 + 100000 × 是否验证集",
+ "weights_sha256": null,
+ "calibration_sha256": [
+  "499dc661d1ba822cbd55b06d7a6e4196e6e8c973ab5cbf5060fe112691e9b989",
+  "50a281ed612d8f66062635a35ec9ded889f1787add9be06412d56d0574193881",
+  "8e7475d40838235eba078c6d6ddf10dee9d6fd0fb570c6ca5bd90a4dff6bcab4"
+ ],
+ "train": {
+  "sha256": "62d882d20bf60e030588e7af5985861e1e1d1af946718371d67048f9e0fbe91f",
+  "graphs": 45000,
+  "nodes": 5294119,
+  "mean": 8.0,
+  "std": 0.0,
+  "histogram": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   5294119
+  ]
+ },
+ "val": {
+  "sha256": "79bea3ea20845bf253da2b6747abfb5a1dc274c62eec802e101817ff5ee9a33d",
+  "graphs": 5000,
+  "nodes": 587924,
+  "mean": 8.0,
+  "std": 0.0,
+  "histogram": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   587924
+  ]
+ }
+}

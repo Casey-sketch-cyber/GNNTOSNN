@@ -38,6 +38,11 @@ tasks/   ──► Codex 写代码、跑实验（PR）──► Claude 审查并
       └──── 关口没过：保留目标和原结果，定位差距、做对照、验证改进，再按原口径复核 ◄────┘
 ```
 
+## 阶段 1
+
+- [复现与结论](STAGE1.md)。图与划分在 `src/gnn2snn/stage1.py`，仿真和指标在 `convert/diagnosis.py`、`convert/measure.py`。
+- `scripts/stage1_queue.py` 调用 `build_gin.py` 与 `stage1.py`。独立检查用 `check_gin.py`，公开结果由 `report_stage1.py` 汇总到 [results/stage1](../results/stage1/summary.md)。
+
 ## 代码目录（阶段 0）
 
 ```

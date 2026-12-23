@@ -1,0 +1,55 @@
+{
+ "s": 0,
+ "dataset": "mnist-sp",
+ "commit": "24fa4963b4e96538c679694d6b4acf81d9788fe6",
+ "versions": {
+  "torch": "2.10.0+cu128",
+  "torch_geometric": "2.8.1",
+  "spikingjelly": "2.1.0",
+  "cuda": "12.8"
+ },
+ "gpu": null,
+ "seed": "图序号 + 100000 × 是否验证集",
+ "weights_sha256": null,
+ "calibration_sha256": [
+  "fdaf2fa7d5901623fc60d1edebd8d029d9b9e9def4883934dc40911fef329468",
+  "b4509bdeec9748c6d6a0503adbe70bdb82233fd44c74a503143e641d9610c5c3",
+  "37fdd91555de71723e2fef093b9314922159b806d69af478b59b4bfd3486ca2e"
+ ],
+ "train": {
+  "sha256": "83c7ca9baccf1c35ba30a287ef437ed044ed8cff6c75b511d2e673e286051ed8",
+  "graphs": 55000,
+  "nodes": 3880965,
+  "mean": 8.0,
+  "std": 0.0,
+  "histogram": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3880965
+  ]
+ },
+ "val": {
+  "sha256": "5d9ed0806f98c81c81ab97e16a311c640a6dbbdafd71b7c9aa43f81a3454d68e",
+  "graphs": 5000,
+  "nodes": 353062,
+  "mean": 8.0,
+  "std": 0.0,
+  "histogram": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   353062
+  ]
+ }
+}
