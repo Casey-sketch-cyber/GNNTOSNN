@@ -1,0 +1,5 @@
+# 03b 按文件原始字节核对 03a 的 A 记录与已发布的训练图清单。
+attribution/check-gin.json text eol=lf
+attribution/debug/**/*.json text eol=lf
+if-threshold/**/*.json text eol=lf
+if-threshold/summary.md text eol=lf

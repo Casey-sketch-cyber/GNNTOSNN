@@ -22,7 +22,7 @@ def variants(modes):
 @dataclass
 class Calibration:
     c: int
-    q: float
+    q: float | None  # 03b 新阈值直接选档，不使用 q
     bounds: torch.Tensor
     tables: dict
     offsets: dict
