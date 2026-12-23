@@ -27,6 +27,7 @@ GNNTOSNN/
     ├── 03a-codex-stage1-attribution.md # 三方共识，归因与 C2 排错
     ├── 03b-codex-if-threshold.md       # 误差选阈值，仅用训练图
     ├── 03c-codex-pool-threshold.md     # 直接进入池化的激活处联合选阈值
+    ├── 03d-codex-static-bias.md       # 锁定阈值后的逐层偏置诊断，仅用训练图
     └── 04-codex-direct-training.md    # 当前任务：直接训练的对照组
 ```
 
