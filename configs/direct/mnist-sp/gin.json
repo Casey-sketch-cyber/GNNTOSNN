@@ -1,0 +1,6 @@
+{
+  "factor": 8.0,
+  "threshold": 1.0,
+  "kind": "IF",
+  "steps": 4
+}

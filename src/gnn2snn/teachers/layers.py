@@ -8,14 +8,14 @@ from torch_geometric.utils import degree
 
 def incoming_sum(x: Tensor, edges: Tensor) -> Tensor:
     src, dst = edges
-    return torch.zeros_like(x).index_add_(0, dst, x.index_select(0, src))
+    return torch.zeros_like(x).index_add_(-2, dst, x.index_select(-2, src))
 
 
 def gcn_aggregate(x: Tensor, edges: Tensor) -> Tensor:
     """DGL GraphConv(norm='both')，不改变已有边，也不补自环。"""
     src, dst = edges
-    out_scale = degree(src, len(x), dtype=x.dtype).clamp_min_(1).rsqrt_()
-    in_scale = degree(dst, len(x), dtype=x.dtype).clamp_min_(1).rsqrt_()
+    out_scale = degree(src, x.size(-2), dtype=x.dtype).clamp_min_(1).rsqrt_()
+    in_scale = degree(dst, x.size(-2), dtype=x.dtype).clamp_min_(1).rsqrt_()
     return incoming_sum(x * out_scale[:, None], edges) * in_scale[:, None]
 
 
@@ -66,13 +66,13 @@ class MoNetBlock(nn.Module):
 
     def forward(self, x: Tensor, edges: Tensor) -> Tensor:
         src, dst = edges
-        inv = (degree(dst, len(x), dtype=x.dtype) + 1).rsqrt()
+        inv = (degree(dst, x.size(-2), dtype=x.dtype) + 1).rsqrt()
         u = self.proj(torch.stack((inv[src], inv[dst]), dim=1))
         delta = (u[:, None, :] - self.mu) * self.inv_sigma
         weights = (-0.5 * delta.square().sum(dim=-1)).exp()
-        h = self.fc(x).view(len(x), 3, x.size(1))
-        messages = h.index_select(0, src) * weights.unsqueeze(-1)
-        agg = torch.zeros_like(h).index_add_(0, dst, messages).sum(dim=1)
+        h = self.fc(x).unflatten(-1, (3, x.size(-1)))
+        messages = h.index_select(-3, src) * weights.unsqueeze(-1)
+        agg = torch.zeros_like(h).index_add_(-3, dst, messages).sum(dim=-2)
         return x + self.relu(self.bn(agg)) + self.bias
 
 

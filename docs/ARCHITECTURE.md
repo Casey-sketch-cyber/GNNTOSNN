@@ -32,7 +32,9 @@ GNNTOSNN/
     ├── 03d-codex-static-bias.md       # 锁定阈值后的逐层偏置诊断，仅用训练图
     ├── 03d-cpu-groups.md              # 校验 CPU 与原 GPU 组界的工程补遗
     ├── 03e-codex-receiver-timing.md   # 接收端发放时机诊断草案，尚未执行
-    └── 04-codex-direct-training.md    # 当前任务：直接训练的对照组
+    ├── 04-codex-direct-training.md    # 当前任务：直接训练的对照组
+    ├── 04a-codex-bn-check.md          # 首个脉冲前后 BN 的统计范围
+    └── 04b-codex-direct-integrity.md  # 正式计时、单次评测与教师参照
 ```
 
 文档之间的流转：
@@ -55,6 +57,13 @@ tasks/   ──► Codex 写代码、跑实验（PR）──► Claude 审查并
 - [任务 03c](../tasks/03c-codex-pool-threshold.md)的四组联合选档在 `src/gnn2snn/convert/pool_search.py`，前向校准和池化误差在 `convert/pool_threshold.py`，三版强参照判定在 `src/gnn2snn/pool_threshold_gate.py`。入口为 `scripts/pool_threshold.py`，同目录 `pool_threshold_io.py` 核对锁表，`pool_threshold_reference.py` 做独立复算，`report_pool_threshold.py` 重建[报告](../results/stage1/pool-threshold/summary.md)。[复核说明](STAGE1-POOL-THRESHOLD.md)含运行时段和种子敏感性，事后复查用 [audit_pool_threshold.py](../scripts/audit_pool_threshold.py)。
 - [任务 03d](../tasks/03d-codex-static-bias.md)的静态校正和只改变读出的对照在 [convert/static_bias.py](../src/gnn2snn/convert/static_bias.py)，六版逐通道强参照和主判定在 [static_bias_gate.py](../src/gnn2snn/static_bias_gate.py)。[执行入口](../scripts/static_bias.py)仅接受训练图，[锁表核验](../scripts/static_bias_io.py)保留 θ、逐层偏置和逐类平移的来源，[独立复算](../scripts/static_bias_reference.py)直接读取网络参数，[汇总程序](../scripts/report_static_bias.py)检查 33 版双精度对照和全部训练记录。[工程补遗](../tasks/03d-cpu-groups.md)限定跨设备边界检查。[独立算术核查](../scripts/audit_static_bias.py)由各轮原始 JSON 复算[教师与四轮对照](STAGE1-STATIC-BIAS.md)。
 
+## 直接训练的对照组
+
+- [复现与复查](DIRECT.md)。跨时间步网络在 `src/gnn2snn/direct_train/network.py`，调参与首次独占计时用 `scripts/direct.py`。
+- `scripts/direct_export.py` 与 `src/gnn2snn/direct_train/records.py` 按记录核验 8 个组合，结果见[调参记录](../results/direct/tuning.json)与[计时对比](../results/direct/speed.json)。
+- [八组冻结配置](../configs/direct/)由全部候选核验通过后导出。正式训练的 T=8 仅改变步数。
+- [调参用时核算](../scripts/direct_usage.py)按卡取占用时段的并集，并单列按独占 IF 每轮速度折算的训练量。
+
 ## 代码目录（阶段 0）
 
 ```
@@ -65,7 +74,7 @@ src/gnn2snn/
 ├── neurons/       # 单极性 IF，供 U7 使用
 ├── convert/       # U6 拆分与 U7 收敛检查，不含阶段 1 的方法
 ├── metrics/       # 冻结的输出误差
-└── direct_train/  # SpikingJelly T=4 计时原型
+└── direct_train/  # SpikingJelly 计时原型和 network.py 跨时间步直接训练网络
 configs/           # 每个数据集、网络一个 JSON，公共配方在 src/gnn2snn/config.py
 requirements/      # Linux CUDA、Windows CPU、独立 DGL 参考环境锁定文件
 scripts/           # prepare.py、train.py、smoke.py、teachers.py（D15 队列）、timing.py（独占计时）
