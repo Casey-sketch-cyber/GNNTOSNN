@@ -43,6 +43,11 @@ tasks/   ──► Codex 写代码、跑实验（PR）──► Claude 审查并
 - [复现与结论](STAGE1.md)。图与划分在 `src/gnn2snn/stage1.py`，仿真和指标在 `convert/diagnosis.py`、`convert/measure.py`。
 - `scripts/stage1_queue.py` 调用 `build_gin.py` 与 `stage1.py`。独立检查用 `check_gin.py`，公开结果由 `report_stage1.py` 汇总到 [results/stage1](../results/stage1/summary.md)。
 
+## 直接训练的对照组
+
+- [复现与复查](DIRECT.md)。跨时间步网络在 `src/gnn2snn/direct_train/network.py`，调参与首次独占计时用 `scripts/direct.py`。
+- `scripts/direct_export.py` 与 `src/gnn2snn/direct_train/records.py` 按记录核验 8 个组合，结果见[调参记录](../results/direct/tuning.json)与[计时对比](../results/direct/speed.json)。
+
 ## 代码目录（阶段 0）
 
 ```
