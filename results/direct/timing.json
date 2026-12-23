@@ -1,0 +1,1118 @@
+[
+  {
+    "mode": "timing",
+    "commit": "42eaf7f901847e85d5f952eaef3855ca089909ba",
+    "config_path": "configs/mnist-sp/gcn.json",
+    "config_sha256": "f147e2952281cecbcdacf73c95f643d7fa5fc2fd766c386da0cfb79cfb4e23cb",
+    "config": {
+      "dataset": "mnist-sp",
+      "model": "gcn",
+      "layers": 4,
+      "width": 146,
+      "dropout": 0,
+      "lr": 0.001,
+      "readout_layers": 3
+    },
+    "batch_size": 128,
+    "archive_sha256": "fb8285ddade5578cd8676b6c537803cc9afa6fae68582970f0e3e507211cd482",
+    "split_seed": 42,
+    "seed": 41,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "best_validation",
+    "direct": {
+      "factor": 1.0,
+      "threshold": 1.0,
+      "kind": "IF",
+      "steps": 4
+    },
+    "frozen_sha256": "8c32ffc631872ee4a8a3df287adb71205f532145e7e347bfcb6dc9d14d5a6eb5",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "torch": 1
+    },
+    "rejected": [],
+    "seconds": [
+      12.204151932965033,
+      7.000013574026525,
+      6.234186419984326,
+      6.476347452029586
+    ],
+    "mean_seconds": 6.570182482013479,
+    "attempt": {
+      "index": 1,
+      "status": "complete",
+      "seconds": [
+        12.204151932965033,
+        7.000013574026525,
+        6.234186419984326,
+        6.476347452029586
+      ],
+      "observations": [
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        }
+      ]
+    },
+    "peak_allocated_bytes": 1049531904
+  },
+  {
+    "mode": "timing",
+    "commit": "42eaf7f901847e85d5f952eaef3855ca089909ba",
+    "config_path": "configs/mnist-sp/gcn.json",
+    "config_sha256": "f147e2952281cecbcdacf73c95f643d7fa5fc2fd766c386da0cfb79cfb4e23cb",
+    "config": {
+      "dataset": "mnist-sp",
+      "model": "gcn",
+      "layers": 4,
+      "width": 146,
+      "dropout": 0,
+      "lr": 0.001,
+      "readout_layers": 3
+    },
+    "batch_size": 128,
+    "archive_sha256": "fb8285ddade5578cd8676b6c537803cc9afa6fae68582970f0e3e507211cd482",
+    "split_seed": 42,
+    "seed": 41,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "best_validation",
+    "direct": {
+      "factor": 1.0,
+      "threshold": 1.0,
+      "kind": "IF",
+      "steps": 8
+    },
+    "frozen_sha256": "8c32ffc631872ee4a8a3df287adb71205f532145e7e347bfcb6dc9d14d5a6eb5",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "torch": 1
+    },
+    "rejected": [],
+    "seconds": [
+      12.724819677998312,
+      7.699769886909053,
+      6.648824160918593,
+      7.458389904932119
+    ],
+    "mean_seconds": 7.268994650919922,
+    "attempt": {
+      "index": 1,
+      "status": "complete",
+      "seconds": [
+        12.724819677998312,
+        7.699769886909053,
+        6.648824160918593,
+        7.458389904932119
+      ],
+      "observations": [
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        }
+      ]
+    },
+    "peak_allocated_bytes": 1979576320
+  },
+  {
+    "mode": "timing",
+    "commit": "42eaf7f901847e85d5f952eaef3855ca089909ba",
+    "config_path": "configs/mnist-sp/gin.json",
+    "config_sha256": "8cbc99abf7441c3bb00529bf4d29c471e56147201f5356f31b09cbcdbe28c878",
+    "config": {
+      "dataset": "mnist-sp",
+      "model": "gin",
+      "layers": 4,
+      "width": 110,
+      "dropout": 0,
+      "lr": 0.008,
+      "readout_layers": 1
+    },
+    "batch_size": 128,
+    "archive_sha256": "fb8285ddade5578cd8676b6c537803cc9afa6fae68582970f0e3e507211cd482",
+    "split_seed": 42,
+    "seed": 41,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "best_validation",
+    "direct": {
+      "factor": 8.0,
+      "threshold": 1.0,
+      "kind": "IF",
+      "steps": 4
+    },
+    "frozen_sha256": "8c32ffc631872ee4a8a3df287adb71205f532145e7e347bfcb6dc9d14d5a6eb5",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "torch": 1
+    },
+    "rejected": [],
+    "seconds": [
+      15.759295910014771,
+      10.899803268024698,
+      9.483453536988236,
+      8.944966100971214
+    ],
+    "mean_seconds": 9.776074301994717,
+    "attempt": {
+      "index": 1,
+      "status": "complete",
+      "seconds": [
+        15.759295910014771,
+        10.899803268024698,
+        9.483453536988236,
+        8.944966100971214
+      ],
+      "observations": [
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        }
+      ]
+    },
+    "peak_allocated_bytes": 1104558592
+  },
+  {
+    "mode": "timing",
+    "commit": "42eaf7f901847e85d5f952eaef3855ca089909ba",
+    "config_path": "configs/mnist-sp/gin.json",
+    "config_sha256": "8cbc99abf7441c3bb00529bf4d29c471e56147201f5356f31b09cbcdbe28c878",
+    "config": {
+      "dataset": "mnist-sp",
+      "model": "gin",
+      "layers": 4,
+      "width": 110,
+      "dropout": 0,
+      "lr": 0.008,
+      "readout_layers": 1
+    },
+    "batch_size": 128,
+    "archive_sha256": "fb8285ddade5578cd8676b6c537803cc9afa6fae68582970f0e3e507211cd482",
+    "split_seed": 42,
+    "seed": 41,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "best_validation",
+    "direct": {
+      "factor": 8.0,
+      "threshold": 1.0,
+      "kind": "IF",
+      "steps": 8
+    },
+    "frozen_sha256": "8c32ffc631872ee4a8a3df287adb71205f532145e7e347bfcb6dc9d14d5a6eb5",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "torch": 1
+    },
+    "rejected": [],
+    "seconds": [
+      13.335878074984066,
+      8.3554376430111,
+      8.248697116039693,
+      8.25669334095437
+    ],
+    "mean_seconds": 8.286942700001722,
+    "attempt": {
+      "index": 1,
+      "status": "complete",
+      "seconds": [
+        13.335878074984066,
+        8.3554376430111,
+        8.248697116039693,
+        8.25669334095437
+      ],
+      "observations": [
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        }
+      ]
+    },
+    "peak_allocated_bytes": 2042947072
+  },
+  {
+    "mode": "timing",
+    "commit": "42eaf7f901847e85d5f952eaef3855ca089909ba",
+    "config_path": "configs/mnist-sp/monet.json",
+    "config_sha256": "0b76341277e13c75714f091b2d9c1e2aa13d7adc5bc5a09e6740c1e79a4e9bd3",
+    "config": {
+      "dataset": "mnist-sp",
+      "model": "monet",
+      "layers": 4,
+      "width": 90,
+      "dropout": 0,
+      "lr": 0.004,
+      "readout_layers": 3
+    },
+    "batch_size": 128,
+    "archive_sha256": "fb8285ddade5578cd8676b6c537803cc9afa6fae68582970f0e3e507211cd482",
+    "split_seed": 42,
+    "seed": 41,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "best_validation",
+    "direct": {
+      "factor": 4.0,
+      "threshold": 1.0,
+      "kind": "IF",
+      "steps": 4
+    },
+    "frozen_sha256": "8c32ffc631872ee4a8a3df287adb71205f532145e7e347bfcb6dc9d14d5a6eb5",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "torch": 1
+    },
+    "rejected": [],
+    "seconds": [
+      17.39452179602813,
+      8.47614780406002,
+      7.983379216049798,
+      8.900445155100897
+    ],
+    "mean_seconds": 8.453324058403572,
+    "attempt": {
+      "index": 1,
+      "status": "complete",
+      "seconds": [
+        17.39452179602813,
+        8.47614780406002,
+        7.983379216049798,
+        8.900445155100897
+      ],
+      "observations": [
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        }
+      ]
+    },
+    "peak_allocated_bytes": 2942226432
+  },
+  {
+    "mode": "timing",
+    "commit": "42eaf7f901847e85d5f952eaef3855ca089909ba",
+    "config_path": "configs/cifar10-sp/gcn.json",
+    "config_sha256": "aaded3332831f6f573335d06b3d7144f5a518df52de62f6f27a16e1f143b6622",
+    "config": {
+      "dataset": "cifar10-sp",
+      "model": "gcn",
+      "layers": 4,
+      "width": 146,
+      "dropout": 0,
+      "lr": 0.004,
+      "readout_layers": 3
+    },
+    "batch_size": 128,
+    "archive_sha256": "00e4892cc799a383b91bdbe08fe4c10eec88113db9a7e754ff38df3f9fb7d273",
+    "split_seed": 42,
+    "seed": 41,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "best_validation",
+    "direct": {
+      "factor": 4.0,
+      "threshold": 4.0,
+      "kind": "IF",
+      "steps": 4
+    },
+    "frozen_sha256": "8c32ffc631872ee4a8a3df287adb71205f532145e7e347bfcb6dc9d14d5a6eb5",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "torch": 1
+    },
+    "rejected": [],
+    "seconds": [
+      10.754598430008627,
+      6.279110444011167,
+      5.54707251500804,
+      5.4334062279667705
+    ],
+    "mean_seconds": 5.753196395661992,
+    "attempt": {
+      "index": 1,
+      "status": "complete",
+      "seconds": [
+        10.754598430008627,
+        6.279110444011167,
+        5.54707251500804,
+        5.4334062279667705
+      ],
+      "observations": [
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        }
+      ]
+    },
+    "peak_allocated_bytes": 1715500032
+  },
+  {
+    "mode": "timing",
+    "commit": "42eaf7f901847e85d5f952eaef3855ca089909ba",
+    "config_path": "configs/cifar10-sp/gcn.json",
+    "config_sha256": "aaded3332831f6f573335d06b3d7144f5a518df52de62f6f27a16e1f143b6622",
+    "config": {
+      "dataset": "cifar10-sp",
+      "model": "gcn",
+      "layers": 4,
+      "width": 146,
+      "dropout": 0,
+      "lr": 0.004,
+      "readout_layers": 3
+    },
+    "batch_size": 128,
+    "archive_sha256": "00e4892cc799a383b91bdbe08fe4c10eec88113db9a7e754ff38df3f9fb7d273",
+    "split_seed": 42,
+    "seed": 41,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "best_validation",
+    "direct": {
+      "factor": 4.0,
+      "threshold": 4.0,
+      "kind": "IF",
+      "steps": 8
+    },
+    "frozen_sha256": "8c32ffc631872ee4a8a3df287adb71205f532145e7e347bfcb6dc9d14d5a6eb5",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "torch": 1
+    },
+    "rejected": [],
+    "seconds": [
+      10.14512368105352,
+      6.675978074083105,
+      6.608063695020974,
+      5.687595127034001
+    ],
+    "mean_seconds": 6.32387896537936,
+    "attempt": {
+      "index": 1,
+      "status": "complete",
+      "seconds": [
+        10.14512368105352,
+        6.675978074083105,
+        6.608063695020974,
+        5.687595127034001
+      ],
+      "observations": [
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        }
+      ]
+    },
+    "peak_allocated_bytes": 3240473600
+  },
+  {
+    "mode": "timing",
+    "commit": "42eaf7f901847e85d5f952eaef3855ca089909ba",
+    "config_path": "configs/cifar10-sp/gin.json",
+    "config_sha256": "c968e4a436eabd519b1bba2d6814315291643893405d2ab03513992a19bfe6ab",
+    "config": {
+      "dataset": "cifar10-sp",
+      "model": "gin",
+      "layers": 4,
+      "width": 110,
+      "dropout": 0,
+      "lr": 0.004,
+      "readout_layers": 1
+    },
+    "batch_size": 128,
+    "archive_sha256": "00e4892cc799a383b91bdbe08fe4c10eec88113db9a7e754ff38df3f9fb7d273",
+    "split_seed": 42,
+    "seed": 41,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "best_validation",
+    "direct": {
+      "factor": 4.0,
+      "threshold": 4.0,
+      "kind": "IF",
+      "steps": 4
+    },
+    "frozen_sha256": "8c32ffc631872ee4a8a3df287adb71205f532145e7e347bfcb6dc9d14d5a6eb5",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "torch": 1
+    },
+    "rejected": [],
+    "seconds": [
+      10.952984542003833,
+      8.003054869943298,
+      7.653623039019294,
+      8.354302674997598
+    ],
+    "mean_seconds": 8.003660194653397,
+    "attempt": {
+      "index": 1,
+      "status": "complete",
+      "seconds": [
+        10.952984542003833,
+        8.003054869943298,
+        7.653623039019294,
+        8.354302674997598
+      ],
+      "observations": [
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        }
+      ]
+    },
+    "peak_allocated_bytes": 1798998528
+  },
+  {
+    "mode": "timing",
+    "commit": "42eaf7f901847e85d5f952eaef3855ca089909ba",
+    "config_path": "configs/cifar10-sp/gin.json",
+    "config_sha256": "c968e4a436eabd519b1bba2d6814315291643893405d2ab03513992a19bfe6ab",
+    "config": {
+      "dataset": "cifar10-sp",
+      "model": "gin",
+      "layers": 4,
+      "width": 110,
+      "dropout": 0,
+      "lr": 0.004,
+      "readout_layers": 1
+    },
+    "batch_size": 128,
+    "archive_sha256": "00e4892cc799a383b91bdbe08fe4c10eec88113db9a7e754ff38df3f9fb7d273",
+    "split_seed": 42,
+    "seed": 41,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "best_validation",
+    "direct": {
+      "factor": 4.0,
+      "threshold": 4.0,
+      "kind": "IF",
+      "steps": 8
+    },
+    "frozen_sha256": "8c32ffc631872ee4a8a3df287adb71205f532145e7e347bfcb6dc9d14d5a6eb5",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "torch": 1
+    },
+    "rejected": [],
+    "seconds": [
+      10.519622985040769,
+      6.992683629970998,
+      5.892275279038586,
+      5.768464699038304
+    ],
+    "mean_seconds": 6.217807869349296,
+    "attempt": {
+      "index": 1,
+      "status": "complete",
+      "seconds": [
+        10.519622985040769,
+        6.992683629970998,
+        5.892275279038586,
+        5.768464699038304
+      ],
+      "observations": [
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        }
+      ]
+    },
+    "peak_allocated_bytes": 3369021952
+  },
+  {
+    "mode": "timing",
+    "commit": "42eaf7f901847e85d5f952eaef3855ca089909ba",
+    "config_path": "configs/cifar10-sp/monet.json",
+    "config_sha256": "83ae3b6e34ee9801d43ae84f87c240a18408bde43bf9e0742d92992db6de0c32",
+    "config": {
+      "dataset": "cifar10-sp",
+      "model": "monet",
+      "layers": 4,
+      "width": 90,
+      "dropout": 0,
+      "lr": 0.002,
+      "readout_layers": 3
+    },
+    "batch_size": 128,
+    "archive_sha256": "00e4892cc799a383b91bdbe08fe4c10eec88113db9a7e754ff38df3f9fb7d273",
+    "split_seed": 42,
+    "seed": 41,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "best_validation",
+    "direct": {
+      "factor": 2.0,
+      "threshold": 2.0,
+      "kind": "LIF",
+      "steps": 4
+    },
+    "frozen_sha256": "8c32ffc631872ee4a8a3df287adb71205f532145e7e347bfcb6dc9d14d5a6eb5",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "torch": 1
+    },
+    "rejected": [],
+    "seconds": [
+      11.151908989064395,
+      8.236162952031009,
+      8.03179925493896,
+      8.026901273988187
+    ],
+    "mean_seconds": 8.098287826986052,
+    "attempt": {
+      "index": 1,
+      "status": "complete",
+      "seconds": [
+        11.151908989064395,
+        8.236162952031009,
+        8.03179925493896,
+        8.026901273988187
+      ],
+      "observations": [
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        }
+      ]
+    },
+    "peak_allocated_bytes": 4833104384
+  },
+  {
+    "mode": "timing",
+    "commit": "42eaf7f901847e85d5f952eaef3855ca089909ba",
+    "config_path": "configs/cifar10-sp/gcn_plus.json",
+    "config_sha256": "a9097f9f7a4f4812e7a0936a51282faeef334ef3ec939a65af061a63b18044b3",
+    "config": {
+      "dataset": "cifar10-sp",
+      "model": "gcn_plus",
+      "layers": 5,
+      "width": 65,
+      "dropout": 0.05,
+      "lr": 0.001,
+      "readout_layers": 2
+    },
+    "batch_size": 16,
+    "archive_sha256": "00e4892cc799a383b91bdbe08fe4c10eec88113db9a7e754ff38df3f9fb7d273",
+    "split_seed": 42,
+    "seed": 0,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "best_validation",
+    "direct": {
+      "factor": 1.0,
+      "threshold": 2.0,
+      "kind": "IF",
+      "steps": 4
+    },
+    "frozen_sha256": "8c32ffc631872ee4a8a3df287adb71205f532145e7e347bfcb6dc9d14d5a6eb5",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "torch": 1
+    },
+    "rejected": [],
+    "seconds": [
+      59.509655446978286,
+      48.61891681503039,
+      48.75372071901802,
+      49.23037853802089
+    ],
+    "mean_seconds": 48.8676720240231,
+    "attempt": {
+      "index": 1,
+      "status": "complete",
+      "seconds": [
+        59.509655446978286,
+        48.61891681503039,
+        48.75372071901802,
+        49.23037853802089
+      ],
+      "observations": [
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        }
+      ]
+    },
+    "peak_allocated_bytes": 191278080
+  },
+  {
+    "mode": "timing",
+    "commit": "42eaf7f901847e85d5f952eaef3855ca089909ba",
+    "config_path": "configs/cifar10-sp/gin_plus.json",
+    "config_sha256": "5380171378ead3432b789f0da1fd9271d6e3458e1029e0b1c00bcca155352e07",
+    "config": {
+      "dataset": "cifar10-sp",
+      "model": "gin_plus",
+      "layers": 5,
+      "width": 60,
+      "dropout": 0.05,
+      "lr": 0.001,
+      "readout_layers": 2
+    },
+    "batch_size": 16,
+    "archive_sha256": "00e4892cc799a383b91bdbe08fe4c10eec88113db9a7e754ff38df3f9fb7d273",
+    "split_seed": 42,
+    "seed": 0,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torch_geometric": "2.8.1",
+      "spikingjelly": "2.1.0",
+      "cuda": "12.8"
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "metric": "accuracy_percent",
+    "selection": "best_validation",
+    "direct": {
+      "factor": 1.0,
+      "threshold": 1.0,
+      "kind": "IF",
+      "steps": 4
+    },
+    "frozen_sha256": "8c32ffc631872ee4a8a3df287adb71205f532145e7e347bfcb6dc9d14d5a6eb5",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "torch": 1
+    },
+    "rejected": [],
+    "seconds": [
+      66.19064627692569,
+      63.29879857809283,
+      65.081309634028,
+      65.88150407210924
+    ],
+    "mean_seconds": 64.75387076141003,
+    "attempt": {
+      "index": 1,
+      "status": "complete",
+      "seconds": [
+        66.19064627692569,
+        63.29879857809283,
+        65.081309634028,
+        65.88150407210924
+      ],
+      "observations": [
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        },
+        {
+          "card": 0,
+          "other_processes": 0
+        }
+      ]
+    },
+    "peak_allocated_bytes": 217211904
+  }
+]
