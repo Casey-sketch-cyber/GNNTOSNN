@@ -133,11 +133,16 @@ def screening(arm, expanded=False):
     return jobs(arm, range(count), [SEARCH])
 
 
+def validation_count(percent):
+    count = round(percent * 50)
+    if not 0 <= count <= 5000 or abs(percent * 50 - count) > 1e-8:
+        raise ValueError("验证分数与五千张图不符")
+    return count
+
+
 def rank(arm, score, expanded=False):
     initial = screening(arm, expanded)
-    points = {j.index: score(j) for j in initial}
-    if not all(0 <= x <= 100 for x in points.values()):
-        raise ValueError("非法验证分数")
+    points = {j.index: validation_count(score(j)) for j in initial}
     return sorted(points, key=lambda i: (-points[i], i))[:2]
 
 
@@ -149,11 +154,9 @@ def winner(arm, score, expanded=False):
     final = finalists(arm, score, expanded)
     values = {}
     for job in final:
-        points = score(job)
+        points = validation_count(score(job))
         if family(arm) == "gin":
-            points = (points + score(replace(job, seed=SEARCH))) / 2
-        if not 0 <= points <= 100:
-            raise ValueError("决选分数越界")
+            points += validation_count(score(replace(job, seed=SEARCH)))
         values[job.index] = points
     return min(values, key=lambda i: (-values[i], i))
 
