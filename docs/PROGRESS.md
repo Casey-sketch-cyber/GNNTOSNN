@@ -4,6 +4,7 @@
 
 ## 当前状态
 
+- **2026-12-24 UTC · Codex 与 Claude Opus 5.6 · 直接训练的脉冲 GIN 专题**。[评估与旧档复算](research/direct-gin.md)、[专题文献树](literature-tree/literature-tree-v2.md)和[检索记录](literature-tree/literature/direct-gin-search.md)区分普通 GIN 的高报告值、同任务强基线和已有的非视觉反例。标准档彩色图反超，强档仍落后。是否值得独立立项取决于同等调参和静态量化对照，尚未另开训练。
 - **2026-12-23 · Codex · 运行设置**：负责人要求所有 AI 使用各自模型可用的最高思考档，见 [项目工作规则](../AGENTS.md)。已核对本次主对话和实验任务均为最高档，并将本项目新对话默认设为当前 Codex 模型的最高档。其他模型在调用时单独核对。
 - **阶段 0 已完成，G0 通过**（2026-12-23，PR #7 已合并）。后面固定用[这 64 份教师](../results/stage0/d15/summary.md)，不重训，测试集不重评。复现命令见 [STAGE0.md](STAGE0.md)。
 - **阶段 1 体检记录已合入 [PR #11](https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/11)，关口仍未通过**。[原判定](../results/stage1/summary.md)中 G1、C2、P1 未过，C1、P2、P3 通过。暂不进入阶段 2、3。
@@ -55,6 +56,7 @@
 
 ## 已知问题
 
+- [SGHormer 表 1](https://arxiv.org/pdf/2403.17656#page=5)也报告了脉冲图模型在 CIFAR10-SP 的结果，包含全局注意力。建议 Claude 下次更新方案时限定「只有 GC-SNN」的比较范围，见[核对记录](literature-tree/literature/direct-gin-search.md)。本次未改方案、G1 或强档目标。
 - MNIST 75（SpikingGCN 用的）与 Benchmarking 的 MNIST 超像素构造不同，数字不可混比（V2 已核实）；且 SpikingGCN `94.50%` 位于 Table 6（非 Table 5），其开源 notebook 仅加载预提取的 64 维 SplineCNN 嵌入。
 - `benchmarking-gnns` 中 GCN、GIN、MoNet 的首层均无 ReLU，且全部采用 ReLU 后残差（MoNet 另含残差后置 bias），存在跨层有符号负激活。D12 已定：静态—动态拆分，只用 0/1 脉冲。
 - Benchmarking Table 7 中图盲 MLP（`95.340% / 56.340%`）高于 GCN 与 MoNet（`90.805% / 54.655%`），应对办法是加强档教师（D15）和 `PascalVOC-SP`（D3），不再考虑 `MoNet-Geo`（V1/V8 已核实）。
