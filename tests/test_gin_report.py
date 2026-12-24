@@ -30,6 +30,8 @@ def test_public_summary_with_complete_fake_runs(monkeypatch):
     for j in expected.values():
         rows[j.key] = dict(stage=j.stage, job=vars(j), params=vars(j.params), peak_bytes=2**25,
                            selected_epoch=20, epochs=40, val_score=fake(j), elapsed_seconds=40.,
+                           history=[dict(epoch=1, lr=.001, train_score=30.),
+                                    dict(epoch=2, lr=.0005, train_score=67.)],
                            windows=[[0, 1, int(40e9)+1]])
     clock = {arm: 1. for arm in s.ARMS}
     manifest = dict(groups=groups, selected=selected, parameters={"gin": 1, "plus": 2})
@@ -49,5 +51,10 @@ def test_public_summary_with_complete_fake_runs(monkeypatch):
                                ann=report.group([3., 4.]), vs_t4=1., vs_ann=-1.,
                                review=False, detail=[])
     json.dumps(output, allow_nan=False)
-    assert "脉冲版可靠领先" in report.summary(output)
+    text = report.summary(output, rows)
+    assert text.count("第 2 轮、67.00%") == 6
+    assert "脉冲版可靠领先" in text
+    assert "原配方逐次分数" in text and "调优后逐次分数" in text
+    assert "主比较峰值 MiB | 全部峰值 MiB" in text
+    assert "标准档四步相对相同编号的普通版为 +5.000 点" in text
     assert report.detail(output, rows, answers).count("/report.json") == len(answers)

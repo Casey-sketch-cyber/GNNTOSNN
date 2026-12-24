@@ -141,7 +141,20 @@ def numbers(values):
     return "、".join(f"{x:.2f}" for x in values)
 
 
-def summary(out):
+def trajectory(rows, keys):
+    """记录选定训练的降学习率时点。不用于选参或判定。"""
+    items = []
+    for key in keys:
+        row = rows[key]
+        hist = row["history"]
+        first = next((h["epoch"] for h in hist if h["lr"] < hist[0]["lr"]), None)
+        when = f"第 {first} 轮" if first is not None else "未降低"
+        items.append(f"[{row['job']['seed']}](fair/training/{key}.json) 为 {when}、"
+                     f"{hist[-1]['train_score']:.2f}%")
+    return "，".join(items)
+
+
+def summary(out, rows=None):
     arms = out["arms"]
     comps = out["comparisons"]
     ex = out["extension"]
@@ -153,7 +166,7 @@ def summary(out):
         "± 为不同训练的样本标准差。"
         "分差为脉冲减普通，单位为百分点。正值有利于脉冲。"
         "本页由[复算脚本](../../scripts/report_gin_verify.py)生成。"
-        "可查[锁定方案](../../tasks/04e-codex-gin-fair.md)、[全部训练明细](runs.md)、[统计原值](summary.json)及[评测凭据](fair/verified.json)。",
+        "可查[如何解读和复核](../../docs/GIN-VERIFY.md)、[锁定方案](../../tasks/04e-codex-gin-fair.md)、[全部训练明细](runs.md)、[统计原值](summary.json)及[评测凭据](fair/verified.json)。",
         "",
         "## 主比较",
         "",
@@ -180,15 +193,25 @@ def summary(out):
         "原配方包括过去四步选出的脉冲参数。这里统一用新的训练编号和验证首次最高轮，"
         "固定八步，配置若相同就共用一次训练。每一行的增量均为该模型优化后减优化前。",
         "",
-        "| 模型 | 原配方 | 调优后 | 增量 | 选中候选编号 | 调优后的逐次分数 |",
-        "| --- | ---: | ---: | ---: | ---: | --- |",
+        "| 模型 | 原配方 | 调优后 | 增量 | 选中候选编号 |",
+        "| --- | ---: | ---: | ---: | ---: |",
     ]
     for f, name in LABEL.items():
         for suffix, label, who in (("a", "普通", "ann"), ("s", "脉冲", "snn")):
             g = arms[f+"-"+suffix]
             gain = comps[f]["gains"][who]["mean"]
             doc.append(f"| {label} {name} | {format_group(g['base'])} | {format_group(g['best'])} "
-                       f"| {gain:+.3f} | {out['selection'][f+'-'+suffix]} | {numbers(g['best']['scores'])} |")
+                       f"| {gain:+.3f} | {out['selection'][f+'-'+suffix]} |")
+    doc += ["", "逐次分数按训练编号从小到大列出。标准档 801–806，强档 801–805。", "",
+            "| 模型 | 原配方逐次分数 | 调优后逐次分数 |", "| --- | --- | --- |"]
+    for f, name in LABEL.items():
+        for suffix, label in (("a", "普通"), ("s", "脉冲")):
+            g = arms[f+"-"+suffix]
+            doc.append(f"| {label} {name} | {numbers(g['base']['scores'])} | {numbers(g['best']['scores'])} |")
+    if rows is not None:
+        doc += ["", "事后核查普通 GIN 原配方中两个较低分数对应的训练，首次使用较低学习率的轮次和末轮训练准确率分别为下列数值。"
+                + trajectory(rows, arms["gin-a"]["base"]["keys"][3:5])
+                + "。两次均保留。两个标准版都固定 dropout 为 0。各阈值的初筛验证分见[训练记录解读](../../docs/GIN-VERIFY.md)。"]
     doc += ["", "标准档双方各选 12 组，强档各选 8 组。编号从 0 开始，参数见[候选表](../../tasks/04e-codex-gin-fair.md)。"
             "下表比较同档的两方，分差变化等于脉冲版的优化增量减去普通版的优化增量。", "",
             "| 骨架 | 原配方分差 | 调优后分差 | 分差变化 |",
@@ -226,6 +249,17 @@ def summary(out):
     ]
     for f, name in LABEL.items():
         doc.append("| " + name + " | " + " | ".join(format_group(g) for g in comps[f]["sweep"].values()) + " |")
+    pair = comps["gin"]["sweep"]
+    doc += [
+        "",
+        f"标准档四步相对相同编号的普通版为 {pair['T4']['mean']-pair['ann']['mean']:+.3f} 点。"
+        "本次只对八步作主判定。",
+    ]
+    if rows is not None:
+        doc += ["", "事后比较标准脉冲 GIN 的首次降学习率轮次和末轮训练准确率。八步时，"
+                + trajectory(rows, arms["gin-s"]["best"]["keys"][:2])
+                + "。十六步时，" + trajectory(rows, arms["gin-s"]["T16"]["keys"])
+                + "。原配方可能不适合十六步训练，不能据此认定步数更多本身有害。"]
     doc += [
         "",
         "## 04d 历史配方补项",
@@ -254,16 +288,19 @@ def summary(out):
         "实际时段按每张卡上的训练与验证窗口取并集，计入窗口内等待时间，"
         "并发进程的耗时不可相加当作总卡时。汇总行去除跨组的重叠。",
         "",
-        "| 模型 | 标定秒/轮 | 优化版每次估计训练卡时 | 全部训练数 | 总轮数 | 进程小时 | 时段并集卡时 | 单进程峰值 MiB |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "显存按单个进程的已分配峰值统计。主比较列只取调优后的普通版和八步版，全部列包括十六步训练。",
+        "",
+        "| 模型 | 标定秒/轮 | 优化版每次估计训练卡时 | 全部训练数 | 总轮数 | 进程小时 | 时段并集卡时 | 主比较峰值 MiB | 全部峰值 MiB |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for key in (*ARMS, "all"):
         c = out["costs"][key]["all"]
         label = "全部" if key == "all" else ("普通 " if key.endswith("-a") else "脉冲 ") + LABEL[key.split("-")[0]]
         timing = ("— | —" if key == "all" else
                   f"[{out['timing'][key]:.3f}](fair/timing/{key}.json) | {arms[key]['best']['mean_nominal_train_hours']:.3f}")
+        peak = "—" if key == "all" else f"{arms[key]['best']['max_peak_mib']:.1f}"
         doc.append(f"| {label} | {timing} | {c['n']} | {c['epochs']} | {c['process_h']:.3f} "
-                   f"| {c['union_gpu_h']:.3f} | {c['max_mib']:.0f} |")
+                   f"| {c['union_gpu_h']:.3f} | {peak} | {c['max_mib']:.1f} |")
     doc += ["", "下列结果在相同估计训练卡时内随机重排首轮候选 10,000 次，比较能完成的候选中的最佳验证准确率。"
             "给出均值和第 2.5、50、97.5 百分位。空前缀不计分，单独计数。该比较不使用测试集，不能当成相同实测卡时下的测试胜负。", ""]
     for f, name in LABEL.items():
@@ -312,7 +349,7 @@ def main():
     cli.add_argument("--check", action="store_true")
     args = cli.parse_args()
     out, rows, results = build()
-    texts = {"summary.md": summary(out), "runs.md": detail(out, rows, results),
+    texts = {"summary.md": summary(out, rows), "runs.md": detail(out, rows, results),
              "summary.json": json.dumps(out, indent=2, ensure_ascii=False, allow_nan=False)+"\n"}
     for name, content in texts.items():
         path = RESULTS / name
