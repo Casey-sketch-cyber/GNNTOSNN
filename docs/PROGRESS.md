@@ -4,6 +4,7 @@
 
 ## 当前状态
 
+- **2026-12-24 UTC · Codex · 普通 GIN 在哪些任务上赢过其他方法**。[跨架构比较](research/gin-all-models.md)和[核查记录](literature-tree/literature/gin-all-models-search.md)区分原论文表内排名、独立复测与跨论文高分。GIN 在演员合作分类上赢过两种传统方法，Reddit 五分类上也有传统方法超过它。未证实原版至今全场最优，未开新实验。
 - **2026-12-24 UTC · Codex 与 Claude Opus 5.6 · 直接训练的脉冲 GIN 专题**。[评估与旧档复算](research/direct-gin.md)、[专题文献树](literature-tree/literature-tree-v2.md)和[检索记录](literature-tree/literature/direct-gin-search.md)区分普通 GIN 的高报告值、同任务强基线和已有的非视觉反例。标准档彩色图反超，强档仍落后。是否值得独立立项取决于同等调参和静态量化对照，尚未另开训练。
 - **2026-12-23 · Codex · 运行设置**：负责人要求所有 AI 使用各自模型可用的最高思考档，见 [项目工作规则](../AGENTS.md)。已核对本次主对话和实验任务均为最高档，并将本项目新对话默认设为当前 Codex 模型的最高档。其他模型在调用时单独核对。
 - **阶段 0 已完成，G0 通过**（2026-12-23，PR #7 已合并）。后面固定用[这 64 份教师](../results/stage0/d15/summary.md)，不重训，测试集不重评。复现命令见 [STAGE0.md](STAGE0.md)。
