@@ -1,0 +1,216 @@
+{
+  "proposal": "6ec40d6455618a101ea211a358958ab5624711e1",
+  "proposal_sha256": "f150db205b968c7a7d379d9ef47caea8b279ea91c211ff823f646bd812dc491d",
+  "prior_commit": "24fa4963b4e96538c679694d6b4acf81d9788fe6",
+  "phase": 102,
+  "seeds": [
+    41,
+    95,
+    12,
+    35
+  ],
+  "calibration": [
+    0,
+    1,
+    2
+  ],
+  "calibration_size": 256,
+  "sample_size": 1000,
+  "quantiles": [
+    0.9,
+    0.95,
+    0.98,
+    0.99,
+    0.995,
+    0.999,
+    1.0
+  ],
+  "steps": {
+    "A16": 16,
+    "A32": 32,
+    "D16": 16,
+    "W16": 16,
+    "S16": 16
+  },
+  "minimum": 0.001,
+  "budget_seconds": {
+    "cpu": 10800,
+    "gpu": 3600
+  },
+  "sets": {
+    "mnist-sp/gin": {
+      "train": 55000,
+      "train_sha256": "9c1d2a1d37eef7492c7fa1365bacbfd62b88496790c010d0883510ebf594b564",
+      "archive_sha256": "fb8285ddade5578cd8676b6c537803cc9afa6fae68582970f0e3e507211cd482",
+      "config_sha256": "8cbc99abf7441c3bb00529bf4d29c471e56147201f5356f31b09cbcdbe28c878",
+      "calibration_sha256": [
+        "fdaf2fa7d5901623fc60d1edebd8d029d9b9e9def4883934dc40911fef329468",
+        "b4509bdeec9748c6d6a0503adbe70bdb82233fd44c74a503143e641d9610c5c3",
+        "37fdd91555de71723e2fef093b9314922159b806d69af478b59b4bfd3486ca2e"
+      ],
+      "cal_graph_sha256": [
+        "89a66cf0a48f6225a2eb55551654a98e9afd4e8c6aa4ab0ec5b2ccb0e24e7079",
+        "659c31124c6f971a0e3e0e6577b2eb1f2078e3f832978ff37fc2702898ebe3e0",
+        "cc960b78736744667314e6a126246de04ba399de504cc541545760e5e9356ea2"
+      ],
+      "excluded": [
+        "285b2486fa1de3de2f3f55820f0beb55b16f6e5340021f56fffee841ebce6677",
+        "b5b63ec30397499722f8aaa946f927980ade251fa1bd05a62f2da184502e071a"
+      ],
+      "indices_sha256": "2ce4b62cb08d0198b9e09d75c7ca737938f929d335b42b7a52941ab356f0089c",
+      "conversion_sha256": "cec61a66c63ad39e7b6af3ecfba6281b3242278c7638d78c3454007e946c5abe",
+      "teacher_commit": "0c695b57189e743a52334c3b32369fbbf9796e5e",
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "torch_geometric": "2.8.1",
+        "spikingjelly": "2.1.0",
+        "cuda": "12.8"
+      },
+      "synthetic": {
+        "cal_nodes": 18095,
+        "eval_nodes": 70741
+      },
+      "teachers": {
+        "41": {
+          "weights_sha256": "3591338a95f5f6d9098e03a3e29b51645eec70eb9b8580ddc7df4fcc54136ea3",
+          "A16": [
+            0.995,
+            0.995,
+            0.995
+          ],
+          "A32": [
+            0.999,
+            0.999,
+            0.999
+          ]
+        },
+        "95": {
+          "weights_sha256": "6bfa608552d15d93cab4d123d43beac99365b6749fe3b24d1dda57b08b4cb28e",
+          "A16": [
+            0.999,
+            0.999,
+            0.995
+          ],
+          "A32": [
+            0.999,
+            0.999,
+            0.999
+          ]
+        },
+        "12": {
+          "weights_sha256": "4f48e4306c85bf3bf5f2fc8e23ddd52997e1424b9ed918615830634e3b7be38c",
+          "A16": [
+            0.995,
+            0.995,
+            0.995
+          ],
+          "A32": [
+            0.999,
+            0.999,
+            0.995
+          ]
+        },
+        "35": {
+          "weights_sha256": "808f789ec7606129884024862bc03de3f17730845937658b88f8fe78a9cb42ea",
+          "A16": [
+            0.995,
+            0.995,
+            0.995
+          ],
+          "A32": [
+            0.999,
+            0.999,
+            0.999
+          ]
+        }
+      }
+    },
+    "cifar10-sp/gin": {
+      "train": 45000,
+      "train_sha256": "89eefe5069c9b77def62547424395d34961e837d9088b882a8f9246d7b5581d8",
+      "archive_sha256": "00e4892cc799a383b91bdbe08fe4c10eec88113db9a7e754ff38df3f9fb7d273",
+      "config_sha256": "c968e4a436eabd519b1bba2d6814315291643893405d2ab03513992a19bfe6ab",
+      "calibration_sha256": [
+        "499dc661d1ba822cbd55b06d7a6e4196e6e8c973ab5cbf5060fe112691e9b989",
+        "50a281ed612d8f66062635a35ec9ded889f1787add9be06412d56d0574193881",
+        "8e7475d40838235eba078c6d6ddf10dee9d6fd0fb570c6ca5bd90a4dff6bcab4"
+      ],
+      "cal_graph_sha256": [
+        "b164681bfef8223d44b40164f9dcb185e969f9daf5fde07654d075b808a7b482",
+        "a655f4f87ba713bde22a2a06ce8b1755fb5ff07554a34a1dbfb3e4c8d7434971",
+        "f9101b6ab9c4fc633bde291a844c95f856a8263e970ba13509acd2844b9e9a3a"
+      ],
+      "excluded": [
+        "5e0e3cfb01dd780a1eea46833f0eceea10ba815a92bc935524083d680d67df42",
+        "ebba11a5a97fcdffcf43c019b511d95dd4edf1be46bacdd4936b6827f36d87b9"
+      ],
+      "indices_sha256": "1e7caf8d1eb2b57cf78a426a6bc6117170098c4f4a8eb6bb9a726b5e9b55035f",
+      "conversion_sha256": "291e367cf107d526e547373b51431dadd63844500203e791007abbf4abd1d6a6",
+      "teacher_commit": "0c695b57189e743a52334c3b32369fbbf9796e5e",
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "torch_geometric": "2.8.1",
+        "spikingjelly": "2.1.0",
+        "cuda": "12.8"
+      },
+      "synthetic": {
+        "cal_nodes": 30246,
+        "eval_nodes": 117689
+      },
+      "teachers": {
+        "41": {
+          "weights_sha256": "c9abd026b09afb725d9c5b67797fc7dac096fe6729be8bcee86244ca3b1e7b7a",
+          "A16": [
+            0.99,
+            0.995,
+            0.99
+          ],
+          "A32": [
+            0.995,
+            0.995,
+            0.995
+          ]
+        },
+        "95": {
+          "weights_sha256": "057e0cd37fb678545792491b57f573c1f8a0c72f48f02b5336aa8423fcea7e1e",
+          "A16": [
+            0.999,
+            1.0,
+            1.0
+          ],
+          "A32": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "12": {
+          "weights_sha256": "ce4d1b228d29c34f1d5df47285f16114ad41ee3320d2f4d4b71afaa73bc81b5f",
+          "A16": [
+            0.99,
+            0.99,
+            0.99
+          ],
+          "A32": [
+            0.995,
+            0.995,
+            0.995
+          ]
+        },
+        "35": {
+          "weights_sha256": "39091f7e45b4994b245f42717d789a0315c3c431f8f217d7c7fc60dac54d7a95",
+          "A16": [
+            0.995,
+            0.99,
+            0.99
+          ],
+          "A32": [
+            0.995,
+            0.995,
+            0.995
+          ]
+        }
+      }
+    }
+  }
+}

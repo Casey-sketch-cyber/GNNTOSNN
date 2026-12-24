@@ -8,7 +8,7 @@
 
 **当前在做论文一**：固定拓扑 + 加权求和（A 类）的视觉 GNN，即 GCN、GIN、MoNet，数据是超像素图像分类（`docs/PROPOSAL.md`）。论文一是开创性工作，不预设具体期刊。
 
-方案现在是 v1.1。阶段 0 已通过关口 G0（2026-12-23）。阶段 1 [体检](results/stage1/summary.md)已完成，G1、C2、P1 未通过。现在并行做阶段 1 的归因与直接训练的对照组（`tasks/04-codex-direct-training.md`）。教师固定用 [52 份原版和 12 份 D15 的汇总](results/stage0/d15/summary.md)里的 64 份，不重训；历史结果保留原位。
+方案现在是 v1.1。阶段 0 已通过关口 G0（2026-12-23）。阶段 1 [体检](results/stage1/summary.md)已完成，G1、C2、P1 未通过。[直接训练](results/direct/summary.md)已完成 32 次。现在只按负责人单次授权和[任务 03g](tasks/03g-codex-signed-correction.md)做 16 步有符号纠错消融，先完成三方审查。教师固定用 [52 份原版和 12 份 D15 的汇总](results/stage0/d15/summary.md)里的 64 份，不重训；历史结果保留原位。
 
 相关仓库：
 - 文献与讲解：[Casey-sketch-cyber/gnn2gsnn](https://github.com/Casey-sketch-cyber/gnn2gsnn)，其中文献树 v2 是本方案的依据；
@@ -85,7 +85,7 @@
 
 ## 当前注意事项
 
-- 论文一按阶段推进，每个阶段结束先过关口（方案 §12.2）再往下走。现在只做任务 03（含 [03a](tasks/03a-codex-stage1-attribution.md)、[03b](tasks/03b-codex-if-threshold.md)、[03c](tasks/03c-codex-pool-threshold.md)、[03d](tasks/03d-codex-static-bias.md)、[03e](tasks/03e-codex-receiver-timing.md)、[03f](tasks/03f-codex-output-calibration.md)）和 04，不要提前做阶段 2 的方法和阶段 3 的基线。
+- 论文一按阶段推进，每个阶段结束先过关口（方案 §12.2）再往下走。现在只做任务 03（含 [03a](tasks/03a-codex-stage1-attribution.md)、[03b](tasks/03b-codex-if-threshold.md)、[03c](tasks/03c-codex-pool-threshold.md)、[03d](tasks/03d-codex-static-bias.md)、[03e](tasks/03e-codex-receiver-timing.md)、[03f](tasks/03f-codex-output-calibration.md)、[03g](tasks/03g-codex-signed-correction.md)）。已完成的 04 不重跑。03g 为一次特殊授权，不改 D12 或 G1，不要提前做阶段 2 的方法和阶段 3 的基线。
 - 任务 03 的口径在看到结果之前就写定了。觉得不合理，先在 PR 里提，不要自己改。
 - `.gitignore` 会忽略任何一层叫 `data/`、`datasets/`、`weights/`、`checkpoints/`、`runs/`、`logs/`、`tmp/` 的目录，源码目录不要用这些名字。
 - `docs/archive/` 里的动态图方案只作参考，不要按它干活。
