@@ -4,6 +4,8 @@
 
 ## 当前状态
 
+- **2026-12-24 UTC · Codex 与 Claude Opus 5.6 · CIFAR10-SP 直接训练补充核验完成**。[汇总](../results/gin-verify/summary.md)与[复核方法](GIN-VERIFY.md)。同等新增选参机会下，八步脉冲 GIN 以 62.115% 对 58.813% 领先 3.302 点，八步脉冲 GIN+ 以 66.098% 对 68.768% 落后 2.670 点。两档分别通过相应方向的预设判定。没有改动旧教师、原 04、阶段 1 或 G1。不重跑已测设置。
+
 - **2026-12-24 UTC · Codex · 普通 GIN 在哪些任务上赢过其他方法**。[跨架构比较](research/gin-all-models.md)和[核查记录](literature-tree/literature/gin-all-models-search.md)区分原论文表内排名、独立复测与跨论文高分。GIN 在演员合作三分类上胜过多种传统方法，计入答辩补报后，领先缩到 1.2 个百分点。后续同规则评测中，Reddit 二分类有 GCN 胜过 GIN，五分类有 WKPI 核胜过 GIN。未开新实验。
 - **2026-12-24 UTC · Codex 与 Claude Opus 5.6 · 直接训练的脉冲 GIN 专题**。[评估与旧档复算](research/direct-gin.md)、[专题文献树](literature-tree/literature-tree-v2.md)和[检索记录](literature-tree/literature/direct-gin-search.md)区分普通 GIN 的高报告值、同任务强基线和已有的非视觉反例。标准档彩色图反超，强档仍落后。是否值得独立立项取决于同等调参和静态量化对照，尚未另开训练。
 - **2026-12-23 · Codex · 运行设置**：负责人要求所有 AI 使用各自模型可用的最高思考档，见 [项目工作规则](../AGENTS.md)。已核对本次主对话和实验任务均为最高档，并将本项目新对话默认设为当前 Codex 模型的最高档。其他模型在调用时单独核对。
@@ -70,6 +72,12 @@
 ---
 
 ## 工作记录
+
+### 2026-12-24 · Codex · 完成八步强版补项和标准、强版成对调优
+- 负责人允许 Codex 和 Claude Opus 5.6 两方推进本次直接训练核验。[04d](../tasks/04d-codex-gin-extension.md) 按旧配方补两次八步 GIN+，均值 65.115%，相对旧 D15 普通版低 3.3475 点。
+- [04e](../tasks/04e-codex-gin-fair.md) 另训同骨架对照。普通标准 GIN 调优提高 3.170 点，仍落后于脉冲版。扩大到 24 组候选后同样未追上。强版脉冲阈值由 1 调到 2，五次均有改善，均值提高 1.054 点，仍低于普通版。步数迁移各两次，另列。
+- [训练与测试记录](../results/gin-verify/runs.md)含 109 次训练、[47 份单次评测凭据](../results/gin-verify/fair/verified.json)。普通 GIN+、脉冲 GIN 选回固定配方，重复项只计一次。服务器保留全部断点和权重，未传回本地。两系统从公开 JSON 生成的三份汇总逐字节相同。
+- [使用边界和复算命令](GIN-VERIFY.md)。本轮只比较 CIFAR10-SP 直接训练，不能归因为单一脉冲机制，不能替代转换关口。本次核验之外没有启动新实验或阶段 2。
 
 ### 2026-12-23 · Codex · 复算六轮可选结果，三方提出一次 16 步有符号纠错诊断草案
 

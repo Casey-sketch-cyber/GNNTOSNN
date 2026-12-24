@@ -1,0 +1,515 @@
+{
+  "commit": "046953ebe86f7951183981f85ecfca885fe4d21a",
+  "manifest": {
+    "training_commit": "0c1dba6f5d34e3c583bd4c825ce4a3b505fcd01b",
+    "plan": "c806985aca168801c4b6b81570d56ce28043be0b8c0c17c2bfab95c5e07ddb95",
+    "matrix": "165374aad67e156834dd3c52e3c4553103dc7cf1d29619fd0eed9be7ec0b527c",
+    "files": {
+      "gin-a-00-s701-T0": "fba4f19d75b99a31c4426135a7239ff7e9dc50c2304b93b8be4404931a3b5751",
+      "gin-a-00-s801-T0": "ba66918ee1b23daba031109631594dea16571b446a6974f6e12682cd8bf588dd",
+      "gin-a-00-s802-T0": "4c303f9eb16320957320059d381ec6b3e17574c83b3920476579fda578893a3b",
+      "gin-a-00-s803-T0": "423f2b36ab341e07e7d3848c9f4663ef06251fdf8f7454a05f7c34ac4a1358f4",
+      "gin-a-00-s804-T0": "9aa093796fe69471ebc2e132780ed09a7cdaef96d210989efb0a2da982dbd358",
+      "gin-a-00-s805-T0": "4309e7784f3723705c3225fd0175c5dcb85aede61cab52ae35786d3bb2ea2025",
+      "gin-a-00-s806-T0": "5d8b05f3e1ea25b23228e518f0742f0eae4750490854e8344f46b5e80ed05afe",
+      "gin-a-01-s701-T0": "126dda0a220acb4dea386ef2d098869dd7081d78bc60f70e7ddedea7af0e01a2",
+      "gin-a-02-s701-T0": "a5c3ee8d0b63eeaf1f78a29ccc82c35226990547150cbbb40eff1a45e2eacad7",
+      "gin-a-03-s701-T0": "a69c5baa52c4aee72f85ef51b6ec3150de6a17f69671ffe4af567204be73e7b9",
+      "gin-a-04-s701-T0": "6572ad1fbdca623e6f7a6f3c93b9e5e3e2dff0001496948d6c6371ee3bd6f0f2",
+      "gin-a-04-s702-T0": "82cc06f8f32a82066042e5368fec49c1dc95378eb36c2b82b69ebe1bc1453755",
+      "gin-a-05-s701-T0": "7e8b37ca33eafc7a093f0ed355d433ec5e988c34afbcb3cd004d2e28a60a4f96",
+      "gin-a-06-s701-T0": "221b9e0663066639d28e5af2870c96553bef16f59de0eb7ce32596ff2e3b53c6",
+      "gin-a-06-s702-T0": "fbbee132d0ba61f069a582e831b8081bfe6c1f4d1b2543f9f70bfecccac87ff4",
+      "gin-a-06-s801-T0": "edc7307098f0f465657b3d73afeaacd66691c180c5143d3a72cf32ea884d1793",
+      "gin-a-06-s802-T0": "ab2aefe2c063463fb1fa515b862b19a6ab9b8dcc534c076cc495d1b96b34f7b1",
+      "gin-a-06-s803-T0": "d23965a798ab09c7a381bc0f20266c40822f35c847ffa64f436ef1ef18abff55",
+      "gin-a-06-s804-T0": "139b38f83fca98faf373ffa79b301dfe031135df098ea52dbc0967cf23c6c6e3",
+      "gin-a-06-s805-T0": "e7cf2cd5ece7b278e58a6e1d121cc7e95a85536c8d98983ec0775d8ffcf6ef30",
+      "gin-a-06-s806-T0": "79f69b15757ecee96b0ad32470d2f9fd99c1c4dd116e7b785f619c9a9bae3f36",
+      "gin-a-07-s701-T0": "e8aaa6f3cb67b69c6b68bafdb0d65888b099ec01cf8c30ff4b2df95ece8dba18",
+      "gin-a-08-s701-T0": "b434e30a7f877faafbba757e46e52e8b33db82b3d8c554eea84dbd0982c42190",
+      "gin-a-09-s701-T0": "51ed33b9b954f76fa75c8d516da8c5a746b77ed8720ab0cc208dc47191a7124a",
+      "gin-a-10-s701-T0": "c2f08af2dc6fd4b5ee601e820fa318390dae8941e73b60d074206934fce8d6f7",
+      "gin-a-11-s701-T0": "953532e4f83b80708d5ee6668287b360142e3d4039161d35fc94b248bf68041a",
+      "gin-a-12-s701-T0": "00cba7247e25ce5d577879130bd6974f9cbb0091cc700442a9f76485f5f00095",
+      "gin-a-13-s701-T0": "8e1d275abe5d8719384ce0e8aace51bc1af4d7e9c3ec1cd8ffb44643cb13859e",
+      "gin-a-14-s701-T0": "ad337fec0c32d7cd0f4acba973be66f7013cfe8e71ad2216cb395ea2bc37abd2",
+      "gin-a-15-s701-T0": "ddb3f2f8cef00dc5b875a2f6b8080825e262e8c1038656c3c1893e6f3c4a5c99",
+      "gin-a-16-s701-T0": "b2bbe0ca063bb2eedd45d20cc779daf7972406b5723d5e43821bb1c410f4704b",
+      "gin-a-17-s701-T0": "d5ec57880013bec10b98b7819742d3bd36158a6eab292169bb35198a3d8d2008",
+      "gin-a-18-s701-T0": "640a115fd2d5ace0ab947dc6da35bf3dd7e4779d0dd1e840196c6ec4e47967d4",
+      "gin-a-19-s701-T0": "ad224c08cafdee6a76912a8f62525935908266f887af1723a2ce1eb43c32056a",
+      "gin-a-20-s701-T0": "013e6121d9d7c2223295f55758ea5f508bc47c5b49b2093b960e1a1aeac67482",
+      "gin-a-21-s701-T0": "1904dd1198efce882339b26e591f9c6c3f88ee5f321ee65f89241554ee4a93df",
+      "gin-a-22-s701-T0": "5c819261eda828e1fc0fefe119bf937abdc2a2997a4bcc6fc64de4a52b1562d0",
+      "gin-a-22-s702-T0": "ee47f7eb2aaef862e5891b6a1e47a3e0bc1eca1fbbb2666b18f7b026d76c838a",
+      "gin-a-23-s701-T0": "eaddadf92148ff9f5698410f3cbdf5a8549e0c61de529859a780317b0723cbf9",
+      "gin-a-23-s702-T0": "46ca7e930d1f7419cc953629a6b2d6c45d558c25d622969261a3514c44bf7194",
+      "gin-a-23-s801-T0": "dec0412816ab43ba16b2df77fd51dd2f7af6a6ddccbcc5598480f9272b1110df",
+      "gin-a-23-s802-T0": "35303cbe9aa0a415f8ac071decdb3d57da1d4bb152f2ae55b36db0485e10ab38",
+      "gin-a-23-s803-T0": "d089aff5c162b93f8f1e8235fb2d8bd6dcd0629f53dc07b5617a00e331b830df",
+      "gin-a-23-s804-T0": "c29c9ecb2713c3d9f0ff919981d1361c7cb76efec7ef61698c728b3b372ca25a",
+      "gin-a-23-s805-T0": "ee7cc73a395cb0f2668616220cf4d4c84a715065f7b96f1097b1a460b2baeb8d",
+      "gin-a-23-s806-T0": "7667d126a5e353df612fe3011e68e917becf242d34e65f097dfe2c4484a3bc53",
+      "gin-s-00-s701-T8": "8f1ff6c84966855a05517e85b2950a39631f2962ca9a6ca4f8aab62a1007489f",
+      "gin-s-01-s701-T8": "45d4597a1d98208780a435c11a22ca1294ee363e3bc9edcc57aa2b9409d0dc3c",
+      "gin-s-02-s701-T8": "f3b57f2de64b90f4d446251d80be4fb8841fc6f78d096d2314308ffb324c12c1",
+      "gin-s-02-s702-T8": "7df7fdce37ff3f843864efdf8cf834c1f02a05420b40b4ef90a2a380009e59d2",
+      "gin-s-03-s701-T8": "6b106eacd0b4b57351ab6e9db5dad05ead7d96a47b67bc991d347d21c00a464f",
+      "gin-s-04-s701-T8": "ab3b0a0ceac0540f869677981cac3d6922e7f06b18d0de131f67345d8eaa1c6a",
+      "gin-s-05-s701-T8": "b03840ecadcdc57335ee6f34d04c6d616fe3b984cc35ebddca2acea389e05435",
+      "gin-s-05-s702-T8": "695020a5d43c79ffa81e4da3cc80a60e80b2d3559ca7470cd542ee0b0f08afd4",
+      "gin-s-05-s801-T16": "e67dda9514984cd10711c22a8b3280b46d0ca94fa2d71b143c4f857aaf2766f0",
+      "gin-s-05-s801-T4": "cb540bbc6151e7dec8729ac35ffe0f0f16f78f6058fc592baaf5598051317f61",
+      "gin-s-05-s801-T8": "bf3529955853d4542a46a1a334a6c850c2426ed702d12d4fdf36c03946162b5d",
+      "gin-s-05-s802-T16": "eea9a642f6d1dbccbcd275797c0f684e8cff16320efced18b33b7dad570f1414",
+      "gin-s-05-s802-T4": "efc6b26ea87d02ad4dcc930777533aa50b06f1683462c1d692d3409a34902071",
+      "gin-s-05-s802-T8": "689f07a290a6367a79db3eeee228e118149b7757c5c0dba569a8a8d6a33b8a05",
+      "gin-s-05-s803-T8": "7eabf24b7ed9b1578cce050eaf790855677489c66618a8eaa830069860063451",
+      "gin-s-05-s804-T8": "2ce1d31ceb036f7250b2eb198bc897f6b425a66a827a37b61a9f16e07a7d7357",
+      "gin-s-05-s805-T8": "3594e1f12cb9897a6aa0fc3acb310a3a42647ff35fb8ad027561eeddcae7c30b",
+      "gin-s-05-s806-T8": "7fd2297f1a8171f169bfb7e57ae4115b8acafc476d8561eb85cf24882b67d970",
+      "gin-s-06-s701-T8": "6c183857db8a071ee80363ef27c93e086aa9791d04210fcd87c172e6a476af21",
+      "gin-s-07-s701-T8": "eebaea54a8a7d9b9361eb6aeaad69ed984693805a1b8d2c60af7db365d94372c",
+      "gin-s-08-s701-T8": "b1eb96411aca9faedfa3d743a69347db0d95aef8426c7381a56427bf62428c99",
+      "gin-s-09-s701-T8": "4af2b85d6e1fa3af55f5ec97fdf3abd1685ca6b945691442eb4b9a5617e85520",
+      "gin-s-10-s701-T8": "bd1de70297c8c36754d375d01e6f1de42cbf0ce0c87c5275fa4c884d185a86c4",
+      "gin-s-11-s701-T8": "c75927af5a0775f59322d9c837f797c55e0153312e9e48be4f95baaf1df71b22",
+      "plus-a-00-s701-T0": "0e1c47f9ca9ddb96fd1cb779e103d2778629ebf953e4089c4411f965edfa6fa1",
+      "plus-a-00-s702-T0": "8b4718a4ef11bfda048b4f6ae597e656e584ffe4d29c28da2e5590c493982b26",
+      "plus-a-00-s801-T0": "0cba27bc2d366d39049b504de2f1a183678a85075136750501e0a27e0bccd564",
+      "plus-a-00-s802-T0": "60fe364997f75e6d1b4a6fe6b63169d434d629453201a377a60f8b26c655f832",
+      "plus-a-00-s803-T0": "b10a1592457c5ab46ba37a63508d8a229750367b5474d2b352dc297718eb1d60",
+      "plus-a-00-s804-T0": "1a4fbef42b119f540956be002c92124dd06dedf4af197e5e95b45b3552d021ce",
+      "plus-a-00-s805-T0": "2d792ce014f4ec5bc4d745b5859b0da6c66908fbd1081cc03ed1e42ad44e3f55",
+      "plus-a-01-s701-T0": "309a8a33c2c56ee12f9c59787a881786510ac56080f66f87ce76e4c80c80ab58",
+      "plus-a-02-s701-T0": "ba938e4848e1d7b32dae277f0fabf0d88d8273176891f654c6b498af8d5f365e",
+      "plus-a-03-s701-T0": "209d794e74f57453d9b4b2497c2a8b7a7e61b4f797125b3a4023077ace0188fa",
+      "plus-a-04-s701-T0": "26e5c6697fca15c0de42372d2f05ad3489426b25a1eaa3f6388225c2d7ef8291",
+      "plus-a-05-s701-T0": "97b364440d592b6a270be4a9b449963b46f31b9f1b46c81e9262cdb422d56133",
+      "plus-a-05-s702-T0": "a5a1a5ee5dff584b811a78298ee956384cb93b758209867fdede9d07a1fb2971",
+      "plus-a-06-s701-T0": "666d08055d3bb4e08c9b4f9c1fb46904031ca1a292f97bee57dee3f5229528ed",
+      "plus-a-07-s701-T0": "57dadbebba195f0a42105ca27e3c89770392983cc0c6a34172a4cc9497bf4a51",
+      "plus-s-00-s701-T8": "d94e574528ed084778c36409ed1937265dac2e7df1f287e223896f071311f859",
+      "plus-s-00-s801-T8": "65af7308036d459483ab40f6de444c4189a56ad729bf41d5bc34081264e3800a",
+      "plus-s-00-s802-T8": "53e016f9337cd9f8ebc8267d6ec896e2e789c2daa2ce6f8d9b6fda8d922bad12",
+      "plus-s-00-s803-T8": "f70a27ae8bcdddb3680011977393a772e88f9f1298bfbd53f2f5ef89ca21d7a1",
+      "plus-s-00-s804-T8": "a3cc49b543e0ea2e6f6747b2fb696fc363657d0544957426ea4337f77e4ac5ea",
+      "plus-s-00-s805-T8": "354b8e5702465dd8f5eca97cc13b3139b902d0070960a61419f799e7ec647df8",
+      "plus-s-01-s701-T8": "a6942917110e44f3161ec4db2e2098dc8c37475991b69f9dd9b26868a31c1e1c",
+      "plus-s-02-s701-T8": "0ff6f93753291026c4a046c184667867fa57401f6bcaf9872b6b46159a76cf00",
+      "plus-s-03-s701-T8": "526cfd91cccc0155212e9548addf0e20c096fc02043695f1726edfe6176d5640",
+      "plus-s-04-s701-T8": "4c6d1ed3696520275364585d599ebc7ebbdab20c6bb6682aff929222dfc4a9a9",
+      "plus-s-05-s701-T8": "8b9c311fb57cbb223df91de0daf3ebca1bb0c38f9e11ef36ed51f59e69fb2191",
+      "plus-s-05-s702-T8": "8c827b38f923cc1708b4223086b2941ba40bdb0beeb8d5bed96eeea36afac011",
+      "plus-s-06-s701-T8": "08867504cae28fa6c43155b2e1c80eee21eb0acb25e72d3b830a1ae24a6dd599",
+      "plus-s-07-s701-T8": "bfddad6931ab58bcf4a6574fe72f1577d9e288c946372bac061b46456046114e",
+      "plus-s-07-s702-T8": "836c0d74c3414c7451e23e4bf12a8484c3c769ed7cff73e0de1d74600458e162",
+      "plus-s-07-s801-T16": "b51b33d11c8f7cd55993c5a358a25e0375247af6d63fcc2ce3b67eb19cf7bbfb",
+      "plus-s-07-s801-T4": "aae1cb7450e55c7701772cb370f11d16650f864303fc5e0263e6896ab88a40cc",
+      "plus-s-07-s801-T8": "b09387942ec3d94a459dd37cd50fe128bceda87fc8ffedd550a9a25da855130e",
+      "plus-s-07-s802-T16": "cd5dc24b28e64f6895fd4d931b12ba2a9c612d5f9ccb75c9f5ee65eac715c234",
+      "plus-s-07-s802-T4": "ab6dcd1a571c913da10fe67b5b8f367fcdbe415007364af59e1b70ee56526c19",
+      "plus-s-07-s802-T8": "1860b57976417aa9fe3297bd25d681796677a18e2a6e4e8961b2d552b28700f2",
+      "plus-s-07-s803-T8": "f56a105b5d28472533442c92fe0ffced00a270fb98633c73bdfa2edcbcf57e80",
+      "plus-s-07-s804-T8": "a27c0269c7e07d8ccdc3a8b16cd30e11c35dc1abe9bf3aa210c40e0f7f6ce088",
+      "plus-s-07-s805-T8": "20afcf7f705e96a94d35361cb46a41b404fb0390111bd243a304f868f81f449f"
+    },
+    "clocks": {
+      "gin-a": "a31ad4bdf87b7827973af92bbde43a1fb617a9c49c3343d4404d706cbc4cf356",
+      "gin-s": "6038a857f8646be750012ecaf74cd7853ef4d179508fcd40c0757c88b9bdb5de",
+      "plus-a": "ced82e3f778dc7dff53b48aafde1b1b324faa37abe05ad953d31f64b15c1d502",
+      "plus-s": "7f3bfc225caaef2bd7d0aff6c07835647dfb9d3434ac3975de69c6466d78fdc3"
+    },
+    "selected": {
+      "gin-a": 6,
+      "gin-s": 5,
+      "plus-a": 0,
+      "plus-s": 7,
+      "extra": 23
+    },
+    "groups": {
+      "gin-a": {
+        "base": [
+          "gin-a-00-s801-T0",
+          "gin-a-00-s802-T0",
+          "gin-a-00-s803-T0",
+          "gin-a-00-s804-T0",
+          "gin-a-00-s805-T0",
+          "gin-a-00-s806-T0"
+        ],
+        "best": [
+          "gin-a-06-s801-T0",
+          "gin-a-06-s802-T0",
+          "gin-a-06-s803-T0",
+          "gin-a-06-s804-T0",
+          "gin-a-06-s805-T0",
+          "gin-a-06-s806-T0"
+        ],
+        "extra": [
+          "gin-a-23-s801-T0",
+          "gin-a-23-s802-T0",
+          "gin-a-23-s803-T0",
+          "gin-a-23-s804-T0",
+          "gin-a-23-s805-T0",
+          "gin-a-23-s806-T0"
+        ]
+      },
+      "gin-s": {
+        "base": [
+          "gin-s-05-s801-T8",
+          "gin-s-05-s802-T8",
+          "gin-s-05-s803-T8",
+          "gin-s-05-s804-T8",
+          "gin-s-05-s805-T8",
+          "gin-s-05-s806-T8"
+        ],
+        "best": [
+          "gin-s-05-s801-T8",
+          "gin-s-05-s802-T8",
+          "gin-s-05-s803-T8",
+          "gin-s-05-s804-T8",
+          "gin-s-05-s805-T8",
+          "gin-s-05-s806-T8"
+        ],
+        "T4": [
+          "gin-s-05-s801-T4",
+          "gin-s-05-s802-T4"
+        ],
+        "T16": [
+          "gin-s-05-s801-T16",
+          "gin-s-05-s802-T16"
+        ]
+      },
+      "plus-a": {
+        "base": [
+          "plus-a-00-s801-T0",
+          "plus-a-00-s802-T0",
+          "plus-a-00-s803-T0",
+          "plus-a-00-s804-T0",
+          "plus-a-00-s805-T0"
+        ],
+        "best": [
+          "plus-a-00-s801-T0",
+          "plus-a-00-s802-T0",
+          "plus-a-00-s803-T0",
+          "plus-a-00-s804-T0",
+          "plus-a-00-s805-T0"
+        ]
+      },
+      "plus-s": {
+        "base": [
+          "plus-s-00-s801-T8",
+          "plus-s-00-s802-T8",
+          "plus-s-00-s803-T8",
+          "plus-s-00-s804-T8",
+          "plus-s-00-s805-T8"
+        ],
+        "best": [
+          "plus-s-07-s801-T8",
+          "plus-s-07-s802-T8",
+          "plus-s-07-s803-T8",
+          "plus-s-07-s804-T8",
+          "plus-s-07-s805-T8"
+        ],
+        "T4": [
+          "plus-s-07-s801-T4",
+          "plus-s-07-s802-T4"
+        ],
+        "T16": [
+          "plus-s-07-s801-T16",
+          "plus-s-07-s802-T16"
+        ]
+      }
+    },
+    "tests": {
+      "gin-a-00-s801-T0": {
+        "arm": "gin-a",
+        "index": 0,
+        "seed": 801,
+        "steps": 0
+      },
+      "gin-a-00-s802-T0": {
+        "arm": "gin-a",
+        "index": 0,
+        "seed": 802,
+        "steps": 0
+      },
+      "gin-a-00-s803-T0": {
+        "arm": "gin-a",
+        "index": 0,
+        "seed": 803,
+        "steps": 0
+      },
+      "gin-a-00-s804-T0": {
+        "arm": "gin-a",
+        "index": 0,
+        "seed": 804,
+        "steps": 0
+      },
+      "gin-a-00-s805-T0": {
+        "arm": "gin-a",
+        "index": 0,
+        "seed": 805,
+        "steps": 0
+      },
+      "gin-a-00-s806-T0": {
+        "arm": "gin-a",
+        "index": 0,
+        "seed": 806,
+        "steps": 0
+      },
+      "gin-a-06-s801-T0": {
+        "arm": "gin-a",
+        "index": 6,
+        "seed": 801,
+        "steps": 0
+      },
+      "gin-a-06-s802-T0": {
+        "arm": "gin-a",
+        "index": 6,
+        "seed": 802,
+        "steps": 0
+      },
+      "gin-a-06-s803-T0": {
+        "arm": "gin-a",
+        "index": 6,
+        "seed": 803,
+        "steps": 0
+      },
+      "gin-a-06-s804-T0": {
+        "arm": "gin-a",
+        "index": 6,
+        "seed": 804,
+        "steps": 0
+      },
+      "gin-a-06-s805-T0": {
+        "arm": "gin-a",
+        "index": 6,
+        "seed": 805,
+        "steps": 0
+      },
+      "gin-a-06-s806-T0": {
+        "arm": "gin-a",
+        "index": 6,
+        "seed": 806,
+        "steps": 0
+      },
+      "gin-a-23-s801-T0": {
+        "arm": "gin-a",
+        "index": 23,
+        "seed": 801,
+        "steps": 0
+      },
+      "gin-a-23-s802-T0": {
+        "arm": "gin-a",
+        "index": 23,
+        "seed": 802,
+        "steps": 0
+      },
+      "gin-a-23-s803-T0": {
+        "arm": "gin-a",
+        "index": 23,
+        "seed": 803,
+        "steps": 0
+      },
+      "gin-a-23-s804-T0": {
+        "arm": "gin-a",
+        "index": 23,
+        "seed": 804,
+        "steps": 0
+      },
+      "gin-a-23-s805-T0": {
+        "arm": "gin-a",
+        "index": 23,
+        "seed": 805,
+        "steps": 0
+      },
+      "gin-a-23-s806-T0": {
+        "arm": "gin-a",
+        "index": 23,
+        "seed": 806,
+        "steps": 0
+      },
+      "gin-s-05-s801-T16": {
+        "arm": "gin-s",
+        "index": 5,
+        "seed": 801,
+        "steps": 16
+      },
+      "gin-s-05-s801-T4": {
+        "arm": "gin-s",
+        "index": 5,
+        "seed": 801,
+        "steps": 4
+      },
+      "gin-s-05-s801-T8": {
+        "arm": "gin-s",
+        "index": 5,
+        "seed": 801,
+        "steps": 8
+      },
+      "gin-s-05-s802-T16": {
+        "arm": "gin-s",
+        "index": 5,
+        "seed": 802,
+        "steps": 16
+      },
+      "gin-s-05-s802-T4": {
+        "arm": "gin-s",
+        "index": 5,
+        "seed": 802,
+        "steps": 4
+      },
+      "gin-s-05-s802-T8": {
+        "arm": "gin-s",
+        "index": 5,
+        "seed": 802,
+        "steps": 8
+      },
+      "gin-s-05-s803-T8": {
+        "arm": "gin-s",
+        "index": 5,
+        "seed": 803,
+        "steps": 8
+      },
+      "gin-s-05-s804-T8": {
+        "arm": "gin-s",
+        "index": 5,
+        "seed": 804,
+        "steps": 8
+      },
+      "gin-s-05-s805-T8": {
+        "arm": "gin-s",
+        "index": 5,
+        "seed": 805,
+        "steps": 8
+      },
+      "gin-s-05-s806-T8": {
+        "arm": "gin-s",
+        "index": 5,
+        "seed": 806,
+        "steps": 8
+      },
+      "plus-a-00-s801-T0": {
+        "arm": "plus-a",
+        "index": 0,
+        "seed": 801,
+        "steps": 0
+      },
+      "plus-a-00-s802-T0": {
+        "arm": "plus-a",
+        "index": 0,
+        "seed": 802,
+        "steps": 0
+      },
+      "plus-a-00-s803-T0": {
+        "arm": "plus-a",
+        "index": 0,
+        "seed": 803,
+        "steps": 0
+      },
+      "plus-a-00-s804-T0": {
+        "arm": "plus-a",
+        "index": 0,
+        "seed": 804,
+        "steps": 0
+      },
+      "plus-a-00-s805-T0": {
+        "arm": "plus-a",
+        "index": 0,
+        "seed": 805,
+        "steps": 0
+      },
+      "plus-s-00-s801-T8": {
+        "arm": "plus-s",
+        "index": 0,
+        "seed": 801,
+        "steps": 8
+      },
+      "plus-s-00-s802-T8": {
+        "arm": "plus-s",
+        "index": 0,
+        "seed": 802,
+        "steps": 8
+      },
+      "plus-s-00-s803-T8": {
+        "arm": "plus-s",
+        "index": 0,
+        "seed": 803,
+        "steps": 8
+      },
+      "plus-s-00-s804-T8": {
+        "arm": "plus-s",
+        "index": 0,
+        "seed": 804,
+        "steps": 8
+      },
+      "plus-s-00-s805-T8": {
+        "arm": "plus-s",
+        "index": 0,
+        "seed": 805,
+        "steps": 8
+      },
+      "plus-s-07-s801-T16": {
+        "arm": "plus-s",
+        "index": 7,
+        "seed": 801,
+        "steps": 16
+      },
+      "plus-s-07-s801-T4": {
+        "arm": "plus-s",
+        "index": 7,
+        "seed": 801,
+        "steps": 4
+      },
+      "plus-s-07-s801-T8": {
+        "arm": "plus-s",
+        "index": 7,
+        "seed": 801,
+        "steps": 8
+      },
+      "plus-s-07-s802-T16": {
+        "arm": "plus-s",
+        "index": 7,
+        "seed": 802,
+        "steps": 16
+      },
+      "plus-s-07-s802-T4": {
+        "arm": "plus-s",
+        "index": 7,
+        "seed": 802,
+        "steps": 4
+      },
+      "plus-s-07-s802-T8": {
+        "arm": "plus-s",
+        "index": 7,
+        "seed": 802,
+        "steps": 8
+      },
+      "plus-s-07-s803-T8": {
+        "arm": "plus-s",
+        "index": 7,
+        "seed": 803,
+        "steps": 8
+      },
+      "plus-s-07-s804-T8": {
+        "arm": "plus-s",
+        "index": 7,
+        "seed": 804,
+        "steps": 8
+      },
+      "plus-s-07-s805-T8": {
+        "arm": "plus-s",
+        "index": 7,
+        "seed": 805,
+        "steps": 8
+      }
+    },
+    "parameters": {
+      "gin": 105654,
+      "plus": 115330
+    }
+  },
+  "test_stamp": "368201a1e0bc8a473610136ab0f5ccc0fe30140acbd18a04720a882ffa36a160"
+}
