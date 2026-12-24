@@ -37,6 +37,9 @@ def test_public_summary_with_complete_fake_runs(monkeypatch):
     monkeypatch.setattr(stats, "cross", lambda a,b,seed: original(a,b,seed,draws=100))
     output = report.compute(manifest, answers, rows, clock)
     assert output["comparisons"]["gin"]["verdict"] == "snn"
+    assert output["arms"]["gin-s"]["T4"]["mean_nominal_train_hours"] is None
+    assert output["arms"]["plus-s"]["T16"]["mean_nominal_train_hours"] is None
+    assert output["arms"]["plus-s"]["best"]["mean_nominal_train_hours"] == pytest.approx(40/3600)
     assert output["comparisons"]["plus"]["delta_pp"] == 5.
     assert output["comparisons"]["plus"]["gains"]["ann"]["mean"] == 0
     assert output["costs"]["all"]["all"]["n"] == len(expected)

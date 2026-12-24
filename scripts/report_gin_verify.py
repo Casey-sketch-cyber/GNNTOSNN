@@ -75,7 +75,9 @@ def compute(manifest, results, rows, timing):
                 "epochs": [rows[k]["epochs"] for k in keys],
                 "seeds": [rows[k]["job"]["seed"] for k in keys],
                 "mean_fit_seconds": mean(rows[k]["elapsed_seconds"] for k in keys),
-                "mean_nominal_train_hours": mean(rows[k]["epochs"] for k in keys)*timing[a]/3600,
+                # 脉冲的独占标定只有 T=8，不能据此推算四步或十六步的训练成本。
+                "mean_nominal_train_hours": (None if label in ("T4", "T16") else
+                                             mean(rows[k]["epochs"] for k in keys)*timing[a]/3600),
                 "max_peak_mib": max(rows[k]["peak_bytes"] for k in keys)/2**20,
             }
 
@@ -147,7 +149,8 @@ def summary(out):
     doc = [
         "# CIFAR10-SP 上从头训练的八步脉冲 GIN 能超过普通版吗",
         "",
-        "以下均为 10,000 张测试图上的准确率百分数，± 为不同训练的样本标准差。"
+        "准确率用百分数表示。除明确标注的验证结果外，均来自同一批 10,000 张测试图。"
+        "± 为不同训练的样本标准差。"
         "分差为脉冲减普通，单位为百分点。正值有利于脉冲。"
         "本页由[复算脚本](../../scripts/report_gin_verify.py)生成。"
         "可查[锁定方案](../../tasks/04e-codex-gin-fair.md)、[全部训练明细](runs.md)、[统计原值](summary.json)及[评测凭据](fair/verified.json)。",
@@ -168,24 +171,47 @@ def summary(out):
         "主比较控制新增的候选数、骨架和选轮标准，计算时间另计。"
         "该测试划分以前用过，不能解释为在另一个新数据集上已复现。",
         "",
+        f"每个标准 GIN 有 {out['parameters']['gin']:,} 个可训练参数，每个 GIN+ 有 {out['parameters']['plus']:,} 个。"
+        "同一骨架内双方参数量、初始参数和采样顺序相同。普通版用 ReLU，脉冲版用 IF、多步联合归一化和时间平均。"
+        "比较的是两套完整训练方法，不能据此把分差归因于某一个机制。",
+        "",
         "## 优化带来多少提升",
         "",
         "原配方包括过去四步选出的脉冲参数。这里统一用新的训练编号和验证首次最高轮，"
         "固定八步，配置若相同就共用一次训练。每一行的增量均为该模型优化后减优化前。",
         "",
-        "| 模型 | 原配方 | 调优后 | 增量 | 调优后的逐次分数 |",
-        "| --- | ---: | ---: | ---: | --- |",
+        "| 模型 | 原配方 | 调优后 | 增量 | 选中候选编号 | 调优后的逐次分数 |",
+        "| --- | ---: | ---: | ---: | ---: | --- |",
     ]
     for f, name in LABEL.items():
         for suffix, label, who in (("a", "普通", "ann"), ("s", "脉冲", "snn")):
             g = arms[f+"-"+suffix]
             gain = comps[f]["gains"][who]["mean"]
             doc.append(f"| {label} {name} | {format_group(g['base'])} | {format_group(g['best'])} "
-                       f"| {gain:+.3f} | {numbers(g['best']['scores'])} |")
+                       f"| {gain:+.3f} | {out['selection'][f+'-'+suffix]} | {numbers(g['best']['scores'])} |")
+    doc += ["", "标准档双方各选 12 组，强档各选 8 组。编号从 0 开始，参数见[候选表](../../tasks/04e-codex-gin-fair.md)。"
+            "下表比较同档的两方，分差变化等于脉冲版的优化增量减去普通版的优化增量。", "",
+            "| 骨架 | 原配方分差 | 调优后分差 | 分差变化 |",
+            "| --- | ---: | ---: | ---: |"]
+    for f, name in LABEL.items():
+        q = comps[f]
+        doc.append(f"| {name} | {q['base_gap']:+.3f} | {q['delta_pp']:+.3f} "
+                   f"| {q['delta_pp']-q['base_gap']:+.3f} |")
     expanded = comps["gin"]["expanded"]
     doc += [
         "",
-        "## 稳健性和步数",
+        "## 补充区间和稳健性",
+        "",
+        "以下为同一对比的普通双侧 95% 区间。主判定仍按 97.5% 区间执行。",
+        "",
+        "| 对比 | Welch 区间 | 交叉重采样区间 |",
+        "| --- | --- | --- |",
+    ]
+    for name, item in (("GIN", comps["gin"]), ("GIN+", comps["plus"]), ("GIN 扩大搜索", expanded)):
+        doc.append(f"| {name} | {interval(item['welch']['0.95'])} | {interval(item['crossed']['0.95'])} |")
+    doc += [
+        "",
+        "## 扩大普通版搜索和变更步数",
         "",
         f"普通标准 GIN 把搜索从 12 组扩至 24 组后，准确率为 {format_group(arms['gin-a']['extra'])}%。"
         f"主脉冲模型相对它的差值为 {expanded['delta_pp']:+.3f} 点，"
@@ -224,6 +250,7 @@ def summary(out):
         "",
         "下列统计限 04e。标定每次独占一张卡，另一张卡上有 04d 作业，CPU 等资源共享。"
         "取 4 个完整训练轮次中后 3 轮均值，不含验证、启动、评测、写盘。"
+        "脉冲标定仅针对八步。四步和十六步只列实测进程耗时，未估算其独占成本。"
         "实际时段按每张卡上的训练与验证窗口取并集，计入窗口内等待时间，"
         "并发进程的耗时不可相加当作总卡时。汇总行去除跨组的重叠。",
         "",

@@ -34,6 +34,12 @@ def inventory(root, verify_model=None):
     paths = {root / "training" / (key + ".json") for key in expected}
     if set((root / "training").iterdir()) != paths:
         raise ValueError("训练记录缺少、多余或写入未结束")
+    if verify_model is not None:
+        models = root / "models"
+        wanted = {models / key for key in expected}
+        if (models.is_symlink() or set(models.iterdir()) != wanted
+                or any(not d.is_dir() or d.is_symlink() for d in wanted)):
+            raise ValueError("服务器模型目录与训练清单不符")
     files, weights = {}, set()
     for key, job in sorted(expected.items()):
         row = read_row(root, job, TRAIN)
@@ -74,9 +80,13 @@ def inventory(root, verify_model=None):
     return manifest, rows, tests
 
 
-def check_freeze(root, manifest, commit):
+def check_freeze(root, manifest, commit, stamp=None):
     seal = read(root / "freeze.json")
-    if seal != {"commit": commit, "manifest": manifest}:
+    # 只在服务器核对测试文件的元数据。离线复算还会比对整份封存文件的哈希。
+    if stamp is None:
+        stamp = seal.get("test_stamp")
+    if (not isinstance(stamp, str) or not re.fullmatch("[0-9a-f]{64}", stamp)
+            or seal != {"commit": commit, "manifest": manifest, "test_stamp": stamp}):
         raise ValueError("训练记录或评测版本与封存不符")
     return sha256(root / "freeze.json")
 
@@ -90,6 +100,7 @@ def check_test(item, expected):
     if any(item.get(k) != v for k, v in expected.items()):
         raise ValueError("评测与封存的权重不符")
     if (item.get("test_evaluations") != 1 or item.get("n") != 10000
+            or not re.fullmatch("[0-9a-f]{64}", item["data_sha256"])
             or not re.fullmatch("[0-9a-f]{64}", item["order_hash"])
             or not re.fullmatch("[0-9a-f]{2500}", item["correct_bits"])
             or not math.isfinite(item["loss"]) or item["loss"] < 0
@@ -101,21 +112,41 @@ def check_test(item, expected):
     return bits
 
 
-def audit_tests(root, tests, rows, seal, commit):
-    if set((root / "evaluation").iterdir()) != {root / "evaluation" / k for k in tests}:
-        raise ValueError("测试记录缺少或多出")
-    order, results, hashes = set(), {}, {}
+def progress(root, tests, rows, seal, commit):
+    """只读取已有评测记录。任何已建目录均视作消耗了对应的一次机会。"""
+    folder = root / "evaluation"
+    if (folder.is_symlink() or not folder.is_dir()
+            or any(p.name not in tests or not p.is_dir() or p.is_symlink() for p in folder.iterdir())):
+        raise ValueError("测试目录异常或有多余记录")
+    results, hashes, untouched, blocked = {}, {}, {}, []
+    order, data = set(), set()
     for key, job in sorted(tests.items()):
-        place = root / "evaluation" / key
-        if {f.name for f in place.iterdir()} != {"claim.json", "report.json"}:
-            raise ValueError("测试未完成或缺少凭据")
+        place = folder / key
+        if not place.exists():
+            untouched[key] = job
+            continue
+        files = {p.name for p in place.iterdir()}
+        if (any(p.is_symlink() or not p.is_file() for p in place.iterdir())
+                or files - {"claim.json", "claim.pending", "started", "report.json", "report.pending"}):
+            raise ValueError("评测目录含异常文件")
         proof = claim(job, rows[key], seal, commit)
-        if read(place / "claim.json") != proof:
+        if "claim.json" in files and read(place / "claim.json") != proof:
             raise ValueError("凭据不匹配")
+        if files != {"claim.json", "report.json"}:
+            blocked.append(key)
+            continue
         report = read(place / "report.json")
         results[key] = check_test(report, proof)
         order.add(report["order_hash"])
+        data.add(report["data_sha256"])
         hashes[key] = sha256(place / "report.json")
-    if len(order) != 1:
-        raise ValueError("测试集标签顺序不一致")
+    if len(order) > 1 or len(data) > 1:
+        raise ValueError("测试文件或标签顺序不一致")
+    return results, hashes, untouched, blocked, next(iter(data), None)
+
+
+def audit_tests(root, tests, rows, seal, commit):
+    results, hashes, untouched, blocked, _ = progress(root, tests, rows, seal, commit)
+    if untouched or blocked:
+        raise ValueError(f"评测未完成，未开始 {len(untouched)} 项，已占用但不完整 {blocked}")
     return results, hashes

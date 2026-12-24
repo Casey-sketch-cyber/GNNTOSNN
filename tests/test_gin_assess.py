@@ -20,8 +20,21 @@ def mod(monkeypatch):
 def mock_report(k=5000):
     hits = np.arange(10000) < k
     return dict(n=10000, test_evaluations=1, loss=.5, seconds=1.,
-                order_hash="f"*64, correct_bits=np.packbits(hits).tobytes().hex(),
+                order_hash="f"*64, data_sha256="e"*64, correct_bits=np.packbits(hits).tobytes().hex(),
                 correct=k, accuracy=k/100)
+
+
+def test_evaluation_refuses_occupied_card(monkeypatch, mod):
+    server, _, _ = mod
+    monkeypatch.setattr(server.guard, "check_card", lambda: {"card": 1, "other_processes": 0})
+    monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
+    monkeypatch.setattr(torch.cuda, "get_device_name", lambda: "NVIDIA RTX 6000D")
+    active = {server.os.getpid()}
+    monkeypatch.setattr(server.guard, "gpu_pids", lambda card: active if card == 1 else set())
+    assert server.empty_card() == 1
+    active.add(server.os.getpid()+1)
+    with pytest.raises(RuntimeError, match="空闲"):
+        server.empty_card()
 
 
 def test_evaluation_interrupt_is_terminal(mod, tmp_path):
@@ -71,7 +84,7 @@ def test_synthetic_predict_one_pass(mod):
         return logits
 
     row = server.predict(model, [Batch(9990), Batch(10)], torch.device("cpu"))
-    bits = audit.check_test(row, {})
+    bits = audit.check_test(row | {"data_sha256": "d"*64}, {})
     assert row["accuracy"] == 10 and seen == [9990, 10]
     assert np.array_equal(bits, np.arange(10000) % 10 == 2)
 
@@ -128,9 +141,86 @@ def test_inventory_no_unexpected_files(mod, tmp_path, monkeypatch):
     assert len(tests) == 2*2*(6+5) + 8
     assert all(j.stage == "confirm" for j in tests.values())
     assert manifest["selected"] == {**dict.fromkeys(study.ARMS, 2), "extra": 2}
+    for key in expected:
+        (tmp_path / "models" / key).mkdir(parents=True)
+    audit.inventory(tmp_path, lambda *args: None)
+    (tmp_path / "models" / "unexpected").mkdir()
+    with pytest.raises(ValueError, match="服务器模型目录"):
+        audit.inventory(tmp_path, lambda *args: None)
     rows[next(iter(rows))]["init"] = "bad"
     with pytest.raises(ValueError, match="初始"):
         audit.inventory(tmp_path)
     (tmp_path / "training" / "extra.json").touch()
     with pytest.raises(ValueError, match="多余"):
         audit.inventory(tmp_path)
+
+
+@pytest.mark.parametrize("inside", [False, True])
+def test_resume_only_absent_after_interruption(mod, tmp_path, monkeypatch, inside):
+    """在第二项建目录前、读取途中分别中断，确认第一、三项恰好测一次。"""
+    server, audit, study = mod
+    jobs = [study.Job("gin-a", 1, i, 0) for i in (801, 802, 803)]
+    tests = {j.key: j for j in jobs}
+    rows = {j.key: dict(weights_sha256=study.content_hash(j.key)) for j in jobs}
+    data = tmp_path / "artificial"
+    path = data / "CIFAR10" / "processed" / "test_data.pt"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"dummy input; tests never load real images")
+    stamp = server.test_stamp(path)
+    manifest = {"artificial": True}
+    server.guard.write_record(tmp_path / "freeze.json", dict(commit="ef", manifest=manifest, test_stamp=stamp))
+    seal = audit.check_freeze(tmp_path, manifest, "ef", stamp)
+    assert audit.check_freeze(tmp_path, manifest, "ef") == seal
+    with pytest.raises(ValueError):
+        audit.check_freeze(tmp_path, manifest, "ef", stamp+"1")
+    calls, restored = [], []
+    original = server.sha256
+
+    def digest(p):
+        if p == path:
+            place = tmp_path / "evaluation" / restored[-1]
+            assert (place / "claim.json").exists() and (place / "started").exists()
+        return original(p)
+
+    def restore(root, job, row):
+        restored.append(job.key)
+        if not inside and len(restored) == 2:
+            raise InterruptedError
+        return torch.nn.Identity()  # 无参数，不会申请 CUDA 显存
+
+    def load(*args):
+        calls.append(restored[-1])
+        if inside and len(calls) == 2:
+            raise InterruptedError
+
+    monkeypatch.setattr(server, "sha256", digest)
+    monkeypatch.setattr(server, "empty_card", lambda: 1)
+    monkeypatch.setattr(server, "restore", restore)
+    monkeypatch.setattr(server.guard, "check_storage", lambda *args: None)
+    monkeypatch.setattr(server, "registry", lambda *args: tmp_path)
+    monkeypatch.setattr(server, "load_split", load)
+    monkeypatch.setattr(server, "make_loader", lambda *args: None)
+    monkeypatch.setattr(server, "predict", lambda *args: mock_report())
+    monkeypatch.setattr(torch.cuda, "empty_cache", lambda: None)
+    args = (tmp_path, tests, rows, seal, "ef")
+    run = (*args, tmp_path, data, stamp)
+    with pytest.raises(FileNotFoundError):
+        server.run_tests(*run, resume=True)
+    with pytest.raises(InterruptedError):
+        server.run_tests(*run, resume=False)
+    with pytest.raises(FileExistsError):
+        server.run_tests(*run, resume=False)
+    with pytest.raises(ValueError, match="未完成"):
+        audit.audit_tests(*args)
+    server.run_tests(*run, resume=True)
+    server.run_tests(*run, resume=True)
+    assert calls == list(tests)
+    if inside:
+        assert (tmp_path / "evaluation" / jobs[1].key / "started").is_file()
+        with pytest.raises(ValueError, match=jobs[1].key):
+            audit.audit_tests(*args)
+    else:
+        assert len(audit.audit_tests(*args)[1]) == 3
+    (tmp_path / "verified.json").touch()
+    with pytest.raises(FileExistsError, match="复核"):
+        server.run_tests(*run, resume=True)
