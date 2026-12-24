@@ -1,0 +1,408 @@
+{
+  "commit": "d6c5e524868b837f315ba0bb559b22c8f43c1391",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "torch_geometric": "2.8.1",
+    "spikingjelly": "2.1.0",
+    "cuda": "12.8"
+  },
+  "matrix": {
+    "arms": {
+      "gin-a": [
+        {
+          "factor": 1.0,
+          "decay": 0.0,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 0.5,
+          "decay": 0.0,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 2.0,
+          "decay": 0.0,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 4.0,
+          "decay": 0.0,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 1.0,
+          "decay": 0.0001,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 0.5,
+          "decay": 0.0001,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 2.0,
+          "decay": 0.0001,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 4.0,
+          "decay": 0.0001,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 1.0,
+          "decay": 0.001,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 0.5,
+          "decay": 0.001,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 2.0,
+          "decay": 0.001,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 4.0,
+          "decay": 0.001,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 0.75,
+          "decay": 0.0,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 1.5,
+          "decay": 0.0,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 3.0,
+          "decay": 0.0,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 6.0,
+          "decay": 0.0,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 0.75,
+          "decay": 1e-05,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 1.5,
+          "decay": 1e-05,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 3.0,
+          "decay": 1e-05,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 6.0,
+          "decay": 1e-05,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 0.75,
+          "decay": 0.0005,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 1.5,
+          "decay": 0.0005,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 3.0,
+          "decay": 0.0005,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 6.0,
+          "decay": 0.0005,
+          "dropout": 0.0,
+          "threshold": null
+        }
+      ],
+      "gin-s": [
+        {
+          "factor": 1.0,
+          "decay": 0.0,
+          "dropout": 0.0,
+          "threshold": 1.0
+        },
+        {
+          "factor": 1.0,
+          "decay": 0.0,
+          "dropout": 0.0,
+          "threshold": 2.0
+        },
+        {
+          "factor": 1.0,
+          "decay": 0.0,
+          "dropout": 0.0,
+          "threshold": 4.0
+        },
+        {
+          "factor": 4.0,
+          "decay": 0.0,
+          "dropout": 0.0,
+          "threshold": 1.0
+        },
+        {
+          "factor": 4.0,
+          "decay": 0.0,
+          "dropout": 0.0,
+          "threshold": 2.0
+        },
+        {
+          "factor": 4.0,
+          "decay": 0.0,
+          "dropout": 0.0,
+          "threshold": 4.0
+        },
+        {
+          "factor": 1.0,
+          "decay": 0.0001,
+          "dropout": 0.0,
+          "threshold": 1.0
+        },
+        {
+          "factor": 1.0,
+          "decay": 0.0001,
+          "dropout": 0.0,
+          "threshold": 2.0
+        },
+        {
+          "factor": 1.0,
+          "decay": 0.0001,
+          "dropout": 0.0,
+          "threshold": 4.0
+        },
+        {
+          "factor": 4.0,
+          "decay": 0.0001,
+          "dropout": 0.0,
+          "threshold": 1.0
+        },
+        {
+          "factor": 4.0,
+          "decay": 0.0001,
+          "dropout": 0.0,
+          "threshold": 2.0
+        },
+        {
+          "factor": 4.0,
+          "decay": 0.0001,
+          "dropout": 0.0,
+          "threshold": 4.0
+        }
+      ],
+      "plus-a": [
+        {
+          "factor": 1.0,
+          "decay": 1e-05,
+          "dropout": 0.05,
+          "threshold": null
+        },
+        {
+          "factor": 0.5,
+          "decay": 1e-05,
+          "dropout": 0.05,
+          "threshold": null
+        },
+        {
+          "factor": 2.0,
+          "decay": 1e-05,
+          "dropout": 0.05,
+          "threshold": null
+        },
+        {
+          "factor": 1.0,
+          "decay": 1e-05,
+          "dropout": 0.0,
+          "threshold": null
+        },
+        {
+          "factor": 1.0,
+          "decay": 1e-05,
+          "dropout": 0.1,
+          "threshold": null
+        },
+        {
+          "factor": 1.0,
+          "decay": 0.0001,
+          "dropout": 0.05,
+          "threshold": null
+        },
+        {
+          "factor": 0.75,
+          "decay": 0.0,
+          "dropout": 0.05,
+          "threshold": null
+        },
+        {
+          "factor": 1.5,
+          "decay": 1e-05,
+          "dropout": 0.1,
+          "threshold": null
+        }
+      ],
+      "plus-s": [
+        {
+          "factor": 1.0,
+          "decay": 1e-05,
+          "dropout": 0.05,
+          "threshold": 1.0
+        },
+        {
+          "factor": 0.5,
+          "decay": 1e-05,
+          "dropout": 0.05,
+          "threshold": 1.0
+        },
+        {
+          "factor": 2.0,
+          "decay": 1e-05,
+          "dropout": 0.05,
+          "threshold": 1.0
+        },
+        {
+          "factor": 1.0,
+          "decay": 1e-05,
+          "dropout": 0.0,
+          "threshold": 1.0
+        },
+        {
+          "factor": 1.0,
+          "decay": 1e-05,
+          "dropout": 0.1,
+          "threshold": 1.0
+        },
+        {
+          "factor": 1.0,
+          "decay": 0.0001,
+          "dropout": 0.05,
+          "threshold": 1.0
+        },
+        {
+          "factor": 1.0,
+          "decay": 1e-05,
+          "dropout": 0.05,
+          "threshold": 0.5
+        },
+        {
+          "factor": 1.0,
+          "decay": 1e-05,
+          "dropout": 0.05,
+          "threshold": 2.0
+        }
+      ]
+    },
+    "control": {
+      "gin-a": 0,
+      "gin-s": 5,
+      "plus-a": 0,
+      "plus-s": 0
+    },
+    "search": 701,
+    "finalist": 702,
+    "counts": {
+      "gin": 12,
+      "plus": 8
+    },
+    "confirm": {
+      "gin": [
+        801,
+        802,
+        803,
+        804,
+        805,
+        806
+      ],
+      "plus": [
+        801,
+        802,
+        803,
+        804,
+        805
+      ]
+    },
+    "sweep": [
+      4,
+      16
+    ]
+  },
+  "splits": [
+    {
+      "split": "train",
+      "batch": 16,
+      "examples": 45000,
+      "batches": 2813,
+      "order": "9ffe8c4732fcfa59f115c36a3d1cb20cfa64285c5ec4d659d6c7d43e66177dcb",
+      "global_rng": "ceaf175decc3219508ff1e52f7b2c82a03df97c70eb980a39cfbc6dbd25995a2",
+      "shuffle": "3db53c11a1e5df93ad11d87e90dc120f3676425042075f1766391b413ba98ae9",
+      "file": "89eefe5069c9b77def62547424395d34961e837d9088b882a8f9246d7b5581d8"
+    },
+    {
+      "split": "train",
+      "batch": 128,
+      "examples": 45000,
+      "batches": 352,
+      "order": "cc5ee477cae1f4aa369bbf2bb794617adbb9f9194e806834e4e8479223f55367",
+      "global_rng": "ceaf175decc3219508ff1e52f7b2c82a03df97c70eb980a39cfbc6dbd25995a2",
+      "shuffle": "3db53c11a1e5df93ad11d87e90dc120f3676425042075f1766391b413ba98ae9",
+      "file": "89eefe5069c9b77def62547424395d34961e837d9088b882a8f9246d7b5581d8"
+    },
+    {
+      "split": "val",
+      "batch": 16,
+      "examples": 5000,
+      "batches": 313,
+      "order": "3fa3d6ec49af6a77f0cbf8731b890a1da7e7becdb86ce6a6205372e3134f6e86",
+      "global_rng": "9090e3d084e1cc5f2e05c4ae4bc23cf1c02d762888f4f81a2b341ecadf7fa24b",
+      "shuffle": null,
+      "file": "beac2036d94e8e677447daba2387c44b7f8997f9865e042e70814c7c1283c613"
+    },
+    {
+      "split": "val",
+      "batch": 128,
+      "examples": 5000,
+      "batches": 40,
+      "order": "0dae76112c18e33a80aca7f3f3438fa4179ebee88d42117c601062949b3791f4",
+      "global_rng": "1b5da5da8eb41a368a5caf92f7f99cf4e8b27b8daec6eb88ebd04c0d392088e6",
+      "shuffle": null,
+      "file": "beac2036d94e8e677447daba2387c44b7f8997f9865e042e70814c7c1283c613"
+    }
+  ]
+}

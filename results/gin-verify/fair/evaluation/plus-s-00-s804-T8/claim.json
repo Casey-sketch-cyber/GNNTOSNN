@@ -1,0 +1,7 @@
+{
+  "key": "plus-s-00-s804-T8",
+  "training_commit": "0c1dba6f5d34e3c583bd4c825ce4a3b505fcd01b",
+  "evaluation_commit": "046953ebe86f7951183981f85ecfca885fe4d21a",
+  "seal_sha256": "70e8540adc03f5a108430396e291b257801aa4718a8081bdbc672db6b79c14ac",
+  "weights_sha256": "2f83511ab83278adc3ee750f35ca72fa7946f18913b6a4c6fb19c37a5d373feb"
+}

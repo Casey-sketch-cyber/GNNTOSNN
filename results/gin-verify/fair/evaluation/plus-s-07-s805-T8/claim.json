@@ -1,0 +1,7 @@
+{
+  "key": "plus-s-07-s805-T8",
+  "training_commit": "0c1dba6f5d34e3c583bd4c825ce4a3b505fcd01b",
+  "evaluation_commit": "046953ebe86f7951183981f85ecfca885fe4d21a",
+  "seal_sha256": "70e8540adc03f5a108430396e291b257801aa4718a8081bdbc672db6b79c14ac",
+  "weights_sha256": "c744f7b5e935418a66e5a4a1bea2a0f1f5d1b870e73ba76e794260850b89b280"
+}
