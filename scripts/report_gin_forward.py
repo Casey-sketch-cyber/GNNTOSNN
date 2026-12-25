@@ -91,7 +91,8 @@ def main():
     out = args.root / "forward.md"
     report = markdown(args.root, read(args.root / "forward.json"))
     if not args.check:
-        out.write_text(report, encoding="utf8", newline="\n")
+        with out.open("x", encoding="utf8", newline="\n") as file:
+            file.write(report)
     elif out.read_text(encoding="utf8") != report:
         raise ValueError("前向摘要复算不一致")
 
