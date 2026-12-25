@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-- **2026-12-25 UTC · Codex、Claude Opus 5.6、Gemini · 八步脉冲 GIN 机制验证中**。三方已锁定[04f](../tasks/04f-codex-gin-mechanism.md)和[数值补遗](../tasks/04f-numerics.md)。22 个旧锚点已核验并封存。新训练清单共 170 次，运行提交 `5b1bd46bd3f497c6e7081a92571782687949e506`。全程只用训练与验证划分，封存前不比较分数，不改变原胜负或 G1。 [两套结构及原训练曲线](GIN-MECHANISM.md)已核对。三方另同意[前向功能核验](../tasks/04f-forward-audit.md)，只在封存后运行。
+- **2026-12-25 UTC · Codex、Claude Opus 5.6、Gemini · 八步脉冲 GIN 机制验证中**。三方已锁定[04f](../tasks/04f-codex-gin-mechanism.md)和[数值补遗](../tasks/04f-numerics.md)。22 个旧锚点已核验并封存。新训练清单共 170 次，运行提交 `5b1bd46bd3f497c6e7081a92571782687949e506`。全程只用训练与验证划分，封存前不比较分数，不改变原胜负或 G1。 [两套结构及原训练曲线](GIN-MECHANISM.md)已核对。三方另同意[前向功能核验](../tasks/04f-forward-audit.md)，只在封存后运行。 [一项核验失败已隔离](../tasks/04f-isolation.md)，不更改原判据，第 3 项不可判定。
 
 - **2026-12-24 UTC · Codex 与 Claude Opus 5.6 · CIFAR10-SP 直接训练补充核验完成**。[汇总](../results/gin-verify/summary.md)与[复核方法](GIN-VERIFY.md)。同等新增选参机会下，八步脉冲 GIN 以 62.115% 对 58.813% 领先 3.302 点，八步脉冲 GIN+ 以 66.098% 对 68.768% 落后 2.670 点。两档分别通过相应方向的预设判定。没有改动旧教师、原 04、阶段 1 或 G1。不重跑已测设置。
 
@@ -81,6 +81,8 @@
 - 第 11 份锚点与原正确数差一张即停。[只读诊断](../tasks/04f-recheck.md)固定 10 遍发现同卡求和数值波动，保留首次与所有复测，[数值补遗](../tasks/04f-numerics.md)另加两道稳健性检查。未改训练配置和原验证整数。
 - 22 份锚点已封存，已发起两张 RTX 6000D 的新训练。进度核查只读完成数、轮次和耗时。后续须按清单核对所有断点，封存后再解读，不能以中途成绩替换单项。
 - 06:56 UTC，三方仅按实测耗时调整负载，未见新分数。`plus-grid` 802–805 由 0 卡用同一 `5b1bd46` 副本先做，分两批各两项。每项独立锁、日志、物理核及退出码，逐项核验才放行。1 卡原队列保留，到达已完整项时只验记录、跳过训练与体检，见[合成核验](../tests/test_gin_mech_completed.py)。未改设置或编号。
+- 13:33 UTC，`gin-spost-s801-T8` 首测与固定十遍复核均比原登记少对一张。保全[失败现场](../tasks/04f-isolation.md)。三方核对后于 13:38 UTC 在原卡按原顺序另启 17 个未开跑的项目。只对未涉项目继续原核验。
+- 三方锁定[归档附则](../tasks/04f-quarantine.md)及[四项提前处理的原件核对](../tasks/04f-grid-receipt.md)。新增[盲核验](../scripts/gin_mech_gate.py)、[单项隔离归档](../scripts/gin_mech_quarantine.py)和合成回归测试。Windows、Linux 合成图检查均未发现存盘重载、观测钩子导致 CPU 分数变化，真实验证差异的具体原因未知。
 
 ### 2026-12-24 · Codex · 完成八步强版补项和标准、强版成对调优
 - 负责人允许 Codex 和 Claude Opus 5.6 两方推进本次直接训练核验。[04d](../tasks/04d-codex-gin-extension.md) 按旧配方补两次八步 GIN+，均值 65.115%，相对旧 D15 普通版低 3.3475 点。
