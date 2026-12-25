@@ -25,7 +25,8 @@ def test_forward_report(monkeypatch, tmp_path):
 
     data = report.read(report.EVIDENCE)
     manifest = dict(commit=report.RUN)
-    seal = dict(registration=content_hash(manifest), files={})
+    seal = dict(registration=content_hash(manifest), files={}, archive_commit=report.AUDIT,
+                status="sealed_with_quarantine", quarantine={report.FAILED: {}})
     proof = dict(plan=hashlib.sha256(report.PLAN.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
                  plan_commit=report.LOCK, training_commit=report.RUN, commit=report.AUDIT,
                  threads=1, graphs=512, versions=data["versions"], weights={}, records={},
@@ -39,7 +40,7 @@ def test_forward_report(monkeypatch, tmp_path):
         row = dict(weights_sha256=hashlib.sha256(key.encode()).hexdigest())
         proof["weights"][key] = row["weights_sha256"]
         write("training/" + key, row)
-        seal["files"][key] = dict(training=content_hash(row))
+        seal["files"][key] = dict(training=content_hash(row), status="verified")
         n, bs = (8, 128) if c.family == "gin" else (21, 16)
         check = dict(graphs=512, same=comparison(n), cascade=comparison(n),
                      varying_input_batches={str(i): [False]*(512//bs) for i in range(n)},
@@ -52,6 +53,12 @@ def test_forward_report(monkeypatch, tmp_path):
     proof["seal"] = write("seal", seal)
     result = report.markdown(tmp_path, proof)
     assert result.count("| FP32 |") == 22 and result.count("| FP64 |") == 1
+    seal["files"]["gin-grid-s801-T0"]["status"] = "quarantined"
+    proof["seal"] = write("seal", seal)
+    with pytest.raises(ValueError, match="权重"):
+        report.markdown(tmp_path, proof)
+    seal["files"]["gin-grid-s801-T0"]["status"] = "verified"
+    proof["seal"] = write("seal", seal)
     row["fp64"] = None
     with pytest.raises(ValueError, match="双精度"):
         report.markdown(tmp_path, proof)
