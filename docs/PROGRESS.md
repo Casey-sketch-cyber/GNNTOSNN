@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-- **2026-12-25 UTC · Codex、Claude Opus 5.6、Gemini · 八步脉冲 GIN 机制验证中**。三方已锁定[04f](../tasks/04f-codex-gin-mechanism.md)和[数值补遗](../tasks/04f-numerics.md)。22 个旧锚点已核验并封存。新训练清单共 170 次，运行提交 `5b1bd46bd3f497c6e7081a92571782687949e506`。全程只用训练与验证划分，封存前不比较分数，不改变原胜负或 G1。
+- **2026-12-25 UTC · Codex、Claude Opus 5.6、Gemini · 八步脉冲 GIN 机制验证中**。三方已锁定[04f](../tasks/04f-codex-gin-mechanism.md)和[数值补遗](../tasks/04f-numerics.md)。22 个旧锚点已核验并封存。新训练清单共 170 次，运行提交 `5b1bd46bd3f497c6e7081a92571782687949e506`。全程只用训练与验证划分，封存前不比较分数，不改变原胜负或 G1。 [两套结构及原训练曲线](GIN-MECHANISM.md)已核对。三方另同意[前向功能核验](../tasks/04f-forward-audit.md)，只在封存后运行。
 
 - **2026-12-24 UTC · Codex 与 Claude Opus 5.6 · CIFAR10-SP 直接训练补充核验完成**。[汇总](../results/gin-verify/summary.md)与[复核方法](GIN-VERIFY.md)。同等新增选参机会下，八步脉冲 GIN 以 62.115% 对 58.813% 领先 3.302 点，八步脉冲 GIN+ 以 66.098% 对 68.768% 落后 2.670 点。两档分别通过相应方向的预设判定。没有改动旧教师、原 04、阶段 1 或 G1。不重跑已测设置。
 
