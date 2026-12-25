@@ -141,14 +141,15 @@ def validate_probe(path, case, row, commit):
     return dict(record, replay=event)
 
 
-def probe(base, root, case, commit, card, device, pair):
+def probe(base, root, case, commit, card, device, pair, *, builder=build, verify_pair=check_pair):
+    """04f 和 04g 共用同一首次体检与数值复核，配对条件由各自锁定的方案提供。"""
     row = row_for(root, case, commit)
-    check_pair(case, row)
+    verify_pair(case, row)
     state, last = weights(base, root, case, row)
     path = root / "probes" / (case.key + ".json")
     if not path.exists():
         seed_all(case.seed)
-        model = build(case, case.config())
+        model = builder(case, case.config())
         if parameters(model) != (row["parameters"], row["init"]):
             raise ValueError("模型初始化无法复现")
         model.load_state_dict(state, strict=True)
@@ -165,7 +166,7 @@ def probe(base, root, case, commit, card, device, pair):
         # 一次性标识先于补测，失败也不能自动重试。
         guard.write_record(root / "begun" / path.name, dict(probe=sha256(path), commit=commit))
         seed_all(case.seed)
-        retry = build(case, case.config()).to(device)
+        retry = builder(case, case.config()).to(device)
         retry.load_state_dict(state, strict=True)
         passes = repeat(retry, case, pair[1], device)
         intact = all(torch.equal(v.cpu(), state[k]) for k, v in retry.state_dict().items())
