@@ -9,14 +9,16 @@ import numpy as np
 from direct_export import read
 from gin_mechanism import REPORT as PRIOR
 import gin_mech_run as prior
+import gin_mech_quarantine as quarantine
+from gin_mech_gate import FAILED
 from gin_mech_stats import analytic
 from gin_study import CONFIRM, content_hash, validation_count
 from gin_transfer import REPORT, jobs, sites
 from gin_transfer_run import inventory
 from gin_transfer_stats import calculate, overall
-from report_gin_mechanism import RUN as OLD_RUN, activity_table, grouped_inputs
+from report_gin_mechanism import ARCHIVE, RUN as OLD_RUN, activity_table, grouped_inputs
 
-RUN = "a68b57e55339c2c09ca0d59b7e230914ae9251ec"
+RUN = "3c00cba9ac9916bb462387f94f2f2c2fa65d89d5"
 ARMS = {"a": "原普通 A", "s": "原脉冲 S", "anorm": "新普通 A′", "snorm": "新脉冲 S′"}
 LABELS = ("脉冲自身增益 S′−S", "增益差 (S′−S)−(A′−A)", "对原普通 S′−A", "对新普通 S′−A′")
 DIRECTIONS = {"supported": "支持", "behind": "上界低于零", "below": "低于门槛", "unclear": "未定"}
@@ -40,15 +42,19 @@ def combined(root, previous):
     sealed, fresh = inventory(root, reg)
     if sealed != read(seals[0]):
         raise ValueError("迁移封存错误")
-    previous_seal, old_rows = prior.inventory(previous, old)
-    if read(seals[1]) != previous_seal:
-        raise ValueError("原清单封存错误")
+    old_rows = quarantine.checked(previous, old, ARCHIVE)
+    previous_seal = read(seals[1])
+    anchors = {k for k, (c, _, _) in old_rows.items() if c.old}
+    if (set(previous_seal["quarantine"]) != {FAILED} or len(anchors) != 22 or FAILED in anchors
+            or any(previous_seal["files"][k]["status"] != "verified" for k in anchors)):
+        raise ValueError("原锚点未全部通过核验")
     prior.verify_anchors(previous, old)
     items = {}
     for c in jobs().values():
         anchor = c.anchor.key
         old_case, row, rec = old_rows[anchor]
-        if old_case != c.anchor or content_hash(row) != reg["matrix"][c.key]["anchor"]:
+        if (anchor not in anchors or old_case != c.anchor
+                or content_hash(row) != reg["matrix"][c.key]["anchor"]):
             raise ValueError("原锚点与登记不符")
         items[anchor] = old_case, row, rec
     if len(items) != 10 or len(fresh) != 10 or set(items) & set(fresh):
@@ -156,7 +162,11 @@ def markdown(data):
         "# 节点激活前归一化能否帮助脉冲 GIN+ 反超", "",
         f"**{verdict}。** [预设规则](../../tasks/04g-codex-gin-transfer.md)只用 CIFAR10-SP 训练和验证。"
         "没有使用测试图。所有百分数是五个训练编号的平均值，分差按未舍入值计算，单位为百分点。",
-        "", describe_leads(tests),
+        "", describe_leads(tests), "",
+        "[04f 的隔离记录](../../tasks/04f-isolation.md)来自标准 GIN，固定复核未通过。"
+        "按[交接附则](../../tasks/04g-handover.md)，145 份核心对照通过、1 份失败保留。"
+        "本次用到的 10 份原 GIN+ 锚点均通过核验，和该失败项没有重叠。"
+        "离线复算使用封存的记录与指纹，原权重和断点只在服务器核实。",
         "", "| 方案 | 最佳验证 ± 样本标准差 | 同权重训练 | 训练减验证 | 训练交叉熵 | 验证交叉熵 | 末 10 轮验证 |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for k, label in ARMS.items():

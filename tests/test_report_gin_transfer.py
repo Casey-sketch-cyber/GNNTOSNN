@@ -76,3 +76,46 @@ def test_reports(monkeypatch, tmp_path):
     (tmp_path / "summary.json").write_text("{}")
     with pytest.raises(ValueError, match="复算不一致"):
         r.main()
+
+
+def test_only_unaffected_anchors_enter_comparison(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import report_gin_transfer as r
+    from gin_mechanism import cases
+    from gin_transfer import reference
+
+    old, new = tmp_path / "old", tmp_path / "new"
+    old.mkdir()
+    new.mkdir()
+    queue = r.jobs()
+    registry = dict(commit=r.RUN, matrix={k: {"anchor": r.content_hash(reference(j))}
+                                          for k, j in queue.items()})
+    previous = dict(commit=r.OLD_RUN, budget={}, card=0)
+    old_rows = {c.key: (c, {}, {}) for c in cases() if c.old}
+    for job in queue.values():
+        old_rows[job.anchor.key] = (job.anchor, reference(job), {})
+    files = {key: dict(status="verified") for key in old_rows}
+    seal = dict(quarantine={r.FAILED: {}}, files=files)
+    for path, data in ((old/"registration.json", previous), (new/"registration.json", registry),
+                       (old/"seal.json", seal), (new/"seal.json", {})):
+        path.write_text(json.dumps(data), encoding="utf8")
+    monkeypatch.setattr(r.prior, "metadata", lambda *a: previous)
+    monkeypatch.setattr(r.prior, "verify_anchors", lambda *a: None)
+    monkeypatch.setattr(r, "inventory", lambda *a: ({}, queue))
+
+    def checked(path, meta, head):
+        assert path == old and meta == previous and head == r.ARCHIVE
+        return old_rows
+
+    monkeypatch.setattr(r.quarantine, "checked", checked)
+    assert len(r.combined(new, old)) == 20
+    for key in (next(iter(queue.values())).anchor.key, "gin-a-s805-T0"):
+        files[key]["status"] = "quarantined"
+        (old/"seal.json").write_text(json.dumps(seal))
+        with pytest.raises(ValueError, match="原锚点"):
+            r.combined(new, old)
+        files[key]["status"] = "verified"
+    seal["quarantine"] = {}
+    (old/"seal.json").write_text(json.dumps(seal))
+    with pytest.raises(ValueError, match="原锚点"):
+        r.combined(new, old)
