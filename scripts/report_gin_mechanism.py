@@ -43,13 +43,15 @@ VERDICT = {"recovery": "支持大幅追回", "contribution": "支持较大贡献
            "below": "低于半差", "unclear": "未定"}
 
 
-def activity_table(items):
+def across_blocks(name):
+    return name.split(".", 2)[2] if name.startswith("blocks.") else name
+
+
+def activity_table(items, group_name=across_blocks):
     sites = {}
     for key, (case, row, rec) in items.items():
         for name, data in rec["activities"]["layers"].items():
-            group = name
-            if name.startswith("blocks."):
-                group = name.split(".", 2)[2]
+            group = group_name(name)
             target = sites.setdefault((case.family, case.variant, group), [])
             target.append(data)
     result = {fam: {} for fam in FAMILY}
@@ -93,16 +95,8 @@ def summarize(rows):
 RUN = "5b1bd46bd3f497c6e7081a92571782687949e506"
 
 
-def compute(root):
-    meta = read(root / "registration.json")
-    if meta["commit"] != RUN:
-        raise ValueError("运行提交不符")
-    if meta != metadata(meta["commit"], meta["budget"], meta["card"]):
-        raise ValueError("登记不符")
-    seal, items = inventory(root, meta)
-    if (seal != read(root / "seal.json") or
-            inventory(root, meta, old_only=True)[0] != read(root / "anchors.json")):
-        raise ValueError("封存后有改动")
+def grouped_inputs(items):
+    """每个模型保留训练整数、首次位图，以及首测和所有固定复测的逐图包络。"""
     rows, groups, hits, trains, official, bounds = ({f: {} for f in FAMILY} for _ in range(6))
     for key, (c, row, rec) in items.items():
         rows[c.family].setdefault(c.variant, []).append((c, row, rec))
@@ -123,6 +117,21 @@ def compute(root):
                 high.append(np.max(all_bits, axis=0))
             bounds[f][v] = (np.stack(low), np.stack(high))
             groups[f][v] = summarize(values)
+    return groups, hits, trains, official, bounds
+
+
+def compute(root):
+    meta = read(root / "registration.json")
+    if meta["commit"] != RUN:
+        raise ValueError("运行提交不符")
+    if meta != metadata(meta["commit"], meta["budget"], meta["card"]):
+        raise ValueError("登记不符")
+    seal, items = inventory(root, meta)
+    if (seal != read(root / "seal.json") or
+            inventory(root, meta, old_only=True)[0] != read(root / "anchors.json")):
+        raise ValueError("封存后有改动")
+    groups, hits, trains, official, bounds = grouped_inputs(items)
+    for f in FAMILY:
         if abs(abs(groups[f]["a"]["val"]-groups[f]["s"]["val"])/2 - CUT[f]) > 1e-10:
             raise ValueError("基准差异与锁定值不一致")
     tests = [evaluate(i, hits[f], trains[f], official=official[f], envelope=bounds[f])
