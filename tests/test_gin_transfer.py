@@ -109,27 +109,21 @@ def test_identity_and_actual_path(study, monkeypatch, side):
             assert torch.equal(old.eval()(item), neutral(item))
 
 
-def test_handover_does_not_read_scores(study, tmp_path):
-    from gin_transfer_run import required, handover
+def test_handover_does_not_read_scores(study, tmp_path, monkeypatch):
+    from gin_transfer_run import handover, released, HANDOVER_LOCK
+    import gin_mech_gate as gate
+    from test_gin_quarantine import prepare_logs
 
-    core, exits = required(1)
-    assert len(core) == 146 and exits == ["g4f_main1"]
-    assert len(required(0)[0]) == 170
-    logs = tmp_path / "logs" / "g4f_main1"
-    logs.mkdir(parents=True)
-    (logs / "exit").write_text("0")
-    for d in ("training", "probes"):
-        (tmp_path/d).mkdir()
-        for key in core:
-            (tmp_path/d/(key+".json")).write_bytes(b"intentionally not json")
-    path = logs / "verified.log"
-    path.write_text("".join(f"verified {k}\n" for k in core[:-1]))
-    with pytest.raises(RuntimeError, match="尚未完成"):
-        handover(tmp_path, 1)
-    path.write_text("".join(f"verified {k}\n" for k in core))
-    assert handover(tmp_path, 1)["required"] == 146
-    (logs / "exit").write_text("1")
-    with pytest.raises(RuntimeError, match="尚未正常退出"):
+    prepare_logs(gate, tmp_path, monkeypatch)
+    proof = handover(tmp_path, 1)
+    assert proof["required"] == 146 and proof["passed"] == 145
+    assert set(proof["isolated"]) == {gate.FAILED}
+    assert dict(proof, commit=HANDOVER_LOCK) == released(1, HANDOVER_LOCK)
+    with pytest.raises(ValueError, match="只允许使用 1 卡"):
+        handover(tmp_path, 0)
+    path = tmp_path / "logs/g4f_main1/plus-2.log"
+    path.write_bytes(path.read_bytes()+b"verified gin-spost-s801-T8\n")
+    with pytest.raises(ValueError, match="不得出现"):
         handover(tmp_path, 1)
 
 
@@ -160,3 +154,26 @@ def test_resume_requires_original_probe_card(study, tmp_path, monkeypatch):
     assert not counts
     run.train_and_probe(*args, 1, None)
     assert counts == [1]
+
+
+def test_preflight_never_registers(study, monkeypatch, tmp_path):
+    import gin_transfer_run as run
+    import sys
+
+    seen = []
+    monkeypatch.setattr(run.guard, "thread_counts", lambda: None)
+    monkeypatch.setattr(run, "source", lambda: run.HANDOVER_LOCK)
+    monkeypatch.setattr(run.guard, "personal_dir", lambda: tmp_path)
+    monkeypatch.setattr(run.guard, "check_storage", lambda *a: None)
+    monkeypatch.setattr(run, "inputs", lambda *a: None)
+    monkeypatch.setattr(run, "registry", lambda *a, **kw: pytest.fail("预检不可登记"))
+    # 这里只测入口和不可写约束。十次逐张量初值核对在原 Linux 环境执行。
+    monkeypatch.setattr(run, "initial_hashes", lambda: {k: f"{v.seed:064x}" for k, v in run.jobs().items()})
+    monkeypatch.setattr(run.gate, "evidence", lambda p, models: seen.append((p, models)))
+    monkeypatch.setattr(sys, "argv", ["entry", "preflight"])
+    run.main()
+    assert seen == [(tmp_path / run.PREVIOUS, True)]
+    assert not list(tmp_path.iterdir())
+    (tmp_path / (run.NAME+".register.json")).write_text("old")
+    with pytest.raises(FileExistsError, match="登记"):
+        run.main()

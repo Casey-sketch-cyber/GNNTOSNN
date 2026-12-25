@@ -47,7 +47,9 @@ def test_archive_binds_training_probe_and_release(monkeypatch, tmp_path):
     sealed, items = run.inventory(tmp_path, meta)
     assert len(items) == len(sealed["files"]) == 10
     assert set(sealed["release"]) == {"1"}
-    save("release/1", run.released(0, LOCK))
+    with pytest.raises(ValueError, match="只允许使用 1 卡"):
+        run.released(0, LOCK)
+    save("release/1", dict(run.released(1, LOCK), card=0))
     with pytest.raises(ValueError, match="交接文件"):
         run.inventory(tmp_path, meta)
     save("release/1", run.released(1, LOCK))

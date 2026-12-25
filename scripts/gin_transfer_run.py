@@ -16,13 +16,16 @@ from gin_fair import EVIDENCE, INPUT_SHA, inputs
 from gin_inputs import DATASET
 from gin_learn import data_pair, learn, read_row
 from gin_mech_run import NAME as PREVIOUS, probe, validate_probe, weights
-from gin_mechanism import cases
+import gin_mech_gate as gate
 from gin_study import content_hash
 from gin_transfer import LOCK, PLAN, build, check_pair, initial, jobs, reference, sites
 from gnn2snn.teachers.state import revision, sha256, versions
 
 NAME = "gnntosnn-04g-transfer"
 BRANCH = "refs/remotes/origin/codex/gin-transfer"
+HANDOVER = Path("tasks/04g-handover.md")
+HANDOVER_LOCK = "5bf2a3cb3db1acc48f980b791e1c04042f571897"
+FIRST_RUN = "a68b57e55339c2c09ca0d59b7e230914ae9251ec"
 
 
 def source():
@@ -39,38 +42,25 @@ def source():
                     "results/gin-verify", "scripts/direct_guard.py", "scripts/gin_learn.py",
                     "scripts/gin_inputs.py", "scripts/batch_packed.py", "scripts/gin_mechanism.py",
                     "scripts/gin_mech_probe.py", "scripts/gin_mech_repeat.py"], check=True)
+    gate.verify_source(commit)
+    subprocess.run(["git", "merge-base", "--is-ancestor", HANDOVER_LOCK, commit], check=True)
+    subprocess.run(["git", "diff", "--quiet", "--exit-code", HANDOVER_LOCK, "--", str(HANDOVER)],
+                   check=True)
+    subprocess.run(["git", "diff", "--quiet", "--exit-code", FIRST_RUN, "--",
+                    "scripts/gin_transfer.py", "scripts/gin_mech_run.py"], check=True)
     return commit
 
 
-def required(card):
-    if card not in (0, 1):
-        raise ValueError("卡号错误")
-    full = [c for c in cases() if not c.old]
-    core = [c.key for c in full if c.stage == "mechanism"]
-    assigned = [c.key for c in full if (c.family == "plus") == (card == 1)]
-    if len(core) != 146 or len(full) != 170:
-        raise ValueError("04f 清单变化")
-    exits = ["g4f_main1"] if card else ["g4f_main0", "g4f_second0"]
-    return sorted(set(core + assigned)), exits
+def limits(card):
+    if card != 1:
+        raise ValueError("此次附则只允许使用 1 卡")
+    return dict(card=card, addendum=HANDOVER_LOCK, rule=gate.text_sha(HANDOVER))
 
 
 def handover(previous, card):
-    """只查日志中的核验标记、退出码及文件名，绝不读取前序分数。"""
-    needed, exits = required(card)
-    logs = previous / "logs"
-    for run in exits:
-        if (logs / run / "exit").read_text().strip() != "0":
-            raise RuntimeError("04f 尚未正常退出")
-    verified = set()
-    for log in logs.glob("g4f_*/*.log"):
-        for line in log.read_text(errors="ignore").splitlines():
-            if line.startswith("verified "):
-                verified.add(line.partition(" ")[2])
-    for key in needed:
-        if (key not in verified or any(not (previous / d / (key+".json")).is_file()
-                                      for d in ("training", "probes"))):
-            raise RuntimeError("04f 核心或当前卡尚未完成核验")
-    return dict(card=card, required=len(needed), keys=content_hash(needed), exited=exits)
+    """全数核心记录，145 项通过、指定一项失败。该检查不解析任何分数。"""
+    allowed = limits(card)
+    return dict(**allowed, **gate.progress(previous, secondary=False))
 
 
 def initial_hashes():
@@ -104,7 +94,8 @@ def metadata(commit, inits):
         raise ValueError("来源或输入不符")
     digest = hashlib.sha256(PLAN.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     return dict(name=NAME, commit=commit, plan_commit=LOCK, plan=digest, inputs=INPUT_SHA,
-                anchor_commit=TRAIN, sites=sites(), matrix=matrix(inits))
+                anchor_commit=TRAIN, sites=sites(), matrix=matrix(inits),
+                handover=released(1, commit))
 
 
 def registry(base, commit, *, create=False):
@@ -128,8 +119,7 @@ def registry(base, commit, *, create=False):
     return root, meta
 
 def released(card, commit):
-    keys, exits = required(card)
-    return dict(card=card, required=len(keys), keys=content_hash(keys), exited=exits, commit=commit)
+    return dict(**limits(card), **gate.receipt(secondary=False), commit=commit)
 
 
 def release(base, root, commit, *, admit=False):
@@ -155,10 +145,14 @@ def inventory(root, meta, *, base=None):
         raise ValueError("登记原件不符")
     ready = {}
     for path in sorted((root / "release").iterdir()):
-        if (path.name not in ("0.json", "1.json") or path.is_symlink()
+        if (path.name != "1.json" or path.is_symlink()
                 or read(path) != released(int(path.stem), commit)):
             raise ValueError("交接文件错误")
         ready[path.stem] = sha256(path)
+    if set(ready) != {"1"} or (root / "release").is_symlink():
+        raise ValueError("迁移交接文件错误")
+    if base is not None and dict(handover(base / PREVIOUS, 1), commit=commit) != released(1, commit):
+        raise ValueError("04f 核心交接已经变化")
     queue = jobs()
     for folder in ("training", "probes"):
         paths = list((root / folder).iterdir())
@@ -173,7 +167,7 @@ def inventory(root, meta, *, base=None):
         check_pair(job, row, registered=meta["matrix"][key]["init"])
         path = root / "probes" / (key+".json")
         survey = validate_probe(path, job, row, commit)
-        if (any(str(w[0]) not in ready for w in row["windows"]) or survey["card"] != row["card"]
+        if (any(str(w[0]) not in ready for w in row["windows"]) or survey["card"] != 1 or row["card"] != 1
                 or not re.fullmatch("[a-f0-9]{64}", row["weights_sha256"])
                 or row["weights_sha256"] in seen):
             raise ValueError("权重重复或卡与交接不符")
@@ -203,7 +197,7 @@ def train_and_probe(base, root, job, commit, device, card, pair):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("action", choices=("register", "admit", "train", "seal"))
+    cli.add_argument("action", choices=("preflight", "register", "admit", "train", "seal"))
     cli.add_argument("keys", nargs="*")
     args = cli.parse_args()
     queue = jobs()
@@ -216,6 +210,15 @@ def main():
     data = base / "cache/gnntosnn-stage0/graphs"
     guard.check_storage(data, DATASET, base)
     inputs(data)
+    if args.action == "preflight":
+        # 只核对两端来源、十份共同初值及隔离原件指纹，不登记，不运行训练。
+        for path in (base / NAME, base / (NAME + ".register.json")):
+            if path.exists() or path.is_symlink():
+                raise FileExistsError("已经有迁移登记或产物")
+        gate.evidence(base / PREVIOUS, models=True)
+        meta = metadata(commit, initial_hashes())
+        print("preflight", commit, "initial", len(meta["matrix"]), "matrix", content_hash(meta["matrix"]))
+        return
     if args.action == "register":
         # 先确认本卡可用、核心齐备，再写任何登记。
         card = guard.check_card()["card"]
