@@ -1,6 +1,7 @@
 """单项隔离时的进度与交接核对。不解析训练、体检或复测的 JSON。"""
 from collections import Counter
 import hashlib
+import os
 from pathlib import Path
 import subprocess
 
@@ -70,7 +71,7 @@ def verify_source(head):
 
 def regular(path):
     # 同时拒绝父目录被换成软链接（离线的 --root 可以是相对路径）。
-    if not path.is_file() or path.resolve(strict=True) != path.absolute():
+    if not path.is_file() or path.resolve(strict=True) != Path(os.path.abspath(path)):
         raise ValueError(f"文件缺失或有链接：{path.name}")
     return path
 
