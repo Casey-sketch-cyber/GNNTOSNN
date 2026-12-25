@@ -145,3 +145,18 @@ def test_pair_and_foreign_seed(study, monkeypatch):
     row["shuffle"][3] = "wrong"
     with pytest.raises(ValueError, match="采样"):
         study.check_pair(job, row)
+
+
+def test_resume_requires_original_probe_card(study, tmp_path, monkeypatch):
+    import gin_transfer_run as run
+    counts = []
+    monkeypatch.setattr(run, "learn", lambda *a, **kw: None)
+    monkeypatch.setattr(run, "read_row", lambda *a: {"card": 1})
+    monkeypatch.setattr(run, "probe", lambda *a, **kw: counts.append(a[4]))
+    job = study.Transfer("s", 801)
+    args = (tmp_path, tmp_path / "trial", job, study.LOCK, torch.device("cpu"))
+    with pytest.raises(ValueError, match="原卡"):
+        run.train_and_probe(*args, 0, None)
+    assert not counts
+    run.train_and_probe(*args, 1, None)
+    assert counts == [1]

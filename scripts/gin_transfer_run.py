@@ -192,6 +192,15 @@ def inventory(root, meta, *, base=None):
     return dict(registration=content_hash(meta), release=ready, files=files), items
 
 
+def train_and_probe(base, root, job, commit, device, card, pair):
+    learn(job, root, commit, device, card, pair, build=build)
+    # 中断可能发生在训练已提交、首次体检还没写入的间隙。
+    # 先检查原卡，避免在别的卡上留下无法封存的首测。
+    if read_row(root, job, commit)["card"] != card:
+        raise ValueError("完成训练后须回到原卡体检")
+    probe(base, root, job, commit, card, device, pair, builder=build, verify_pair=check_pair)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("action", choices=("register", "admit", "train", "seal"))
@@ -238,8 +247,7 @@ def main():
                     or release(base, root, commit) != card):
                 raise RuntimeError("封存、来源、登记或设备有变化")
             guard.check_storage(data, DATASET, root)
-            learn(job, root, commit, device, card, pair, build=build)
-            probe(base, root, job, commit, card, device, pair, builder=build, verify_pair=check_pair)
+            train_and_probe(base, root, job, commit, device, card, pair)
             torch.cuda.empty_cache()
 
 
