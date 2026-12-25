@@ -1,0 +1,94 @@
+{
+  "registration": "6cdbded218fd552363c4ff4bac16c9934738903f98c3c1a1d204d68db887a223",
+  "files": {
+    "gin-a-s801-T0": {
+      "probe": "e98e99d876445acfdde5dd29757002bcabb49ceb29ff57be8b8625380237d433",
+      "training": "38d3ee8830d85a35d4d4ab65355679d96cb76b28ad27dd36a1c466d3a2999fee"
+    },
+    "gin-a-s802-T0": {
+      "probe": "5273979b9c3b088756a2acde5b284693ff9bc72d87cb582348f265944770c53d",
+      "training": "724cce1ed8ef440e7be0c4dc2141cf00fa315264f9f8fcae234260f83dda0737"
+    },
+    "gin-a-s803-T0": {
+      "probe": "4bef34de8b91b2c62fff9c5282800d134886e22b6f812db8fc9a7d09179d0080",
+      "training": "9f3d20d4c7edadcc520c2ea1bbf6e88709c314d9bcede712e9386a9424e38e7a"
+    },
+    "gin-a-s804-T0": {
+      "probe": "169e3a811f4bfa19f63dd0b4233aa5e8148fe932ec0f90e84144bd84fad4b704",
+      "training": "b2940e391df086d572d5f2596ea6b1cb97199d5b9d3f6a8cc48b9318e5f2d795"
+    },
+    "gin-a-s805-T0": {
+      "probe": "6a9fda4af7f0337e41ab0b843b7ab10bcfd986745bced739e022b92bf511b702",
+      "training": "ce3cfb4e5a11cab41a8e594e3ec2cb5437860ac97d22469973d8f7c191c29c62"
+    },
+    "gin-a-s806-T0": {
+      "probe": "88e7619a7fa3d9b6eb11e3b255eabcbb55a1779ee5b636fcaeed54c2fbb3d3dc",
+      "training": "390e729e98f147f32ca5672d2c75e39835cac928210d372a99aaead8a1333201"
+    },
+    "gin-s-s801-T8": {
+      "probe": "b18b6c98f7cf3d88f89fe153bd5163f67c50e3c92e357429cba75dba17b3724a",
+      "training": "52819afdf2c5de38a94644f589d0b3e25abecbb38af1a99275a1ca93c3b302e6"
+    },
+    "gin-s-s802-T8": {
+      "probe": "77d6c71449d016c1581aebafabd7cbbc4a8ecffbb90b85143abd29c89319ad87",
+      "training": "d50447c7c64c5b71b1e576d53536c14365ec3587e4a74eb1517bd352249f0040"
+    },
+    "gin-s-s803-T8": {
+      "probe": "fac8605534ddef5a49c47719c59dc312b69b10b5214ccf21b53d12ec416e98a6",
+      "training": "892693b3dfa7ae03b590a618a8cc59c475e953280162199da6a356a4863e375e"
+    },
+    "gin-s-s804-T8": {
+      "probe": "66d232960656843e1cacbffa0f48d9881351b9ecd834da4895d6a6e892a457bc",
+      "training": "64e071b86730520dabad2e62dcc31d2d7ee26d5216f374421cbb0f6ba1f4ed8c"
+    },
+    "gin-s-s805-T8": {
+      "probe": "c09c511795a2f33b5d63f7043b38fb5b55b4127bd8b4addbf4cda864c3bd10c2",
+      "training": "50e4f03e0c65dc3f57385bd781239f5befb5416100d534fed26ecd835c64d840",
+      "replay": "5d253f9c0b164469c8ff5a9af521d03821c7a5e758bf24425e634361f0d14b26"
+    },
+    "gin-s-s806-T8": {
+      "probe": "ed304dac040f097324bcb8cd1044b826052b720328c797be837efe65a2bf5f8c",
+      "training": "b760b771a25f39d7df32c31883bb426f59745e64792fe01779f9710251ec9ff1"
+    },
+    "plus-a-s801-T0": {
+      "probe": "cdc4681ebbd8e4d4d9c67cccfd1aa880595417b31c5ff4648f4305440d6ae922",
+      "training": "1851ab2e8c1699408c945b0a4fc8fd7475a11df67ef314453f5ae13c7637059e"
+    },
+    "plus-a-s802-T0": {
+      "probe": "635b4bd2f0a08adf4e229f6a314409cc25f66e468da98b31219045b778c3abee",
+      "training": "62eaa3d525b44cf6df2773c3124e08494b57e52230813b92e568138f85916b1a"
+    },
+    "plus-a-s803-T0": {
+      "probe": "b0defc175579488e58a68c19d8e4bc48482666c5cd7f5e15513a6f00eec90a0a",
+      "training": "16a1a69650fb2bebde194fca225bb16dcd665656dcb75d5dbd2610474a939232"
+    },
+    "plus-a-s804-T0": {
+      "probe": "48100d7c9f488ffc84da66f3c490ff0b5a50e46bc61720326d94496f89b004ad",
+      "training": "3e1866e4ef702c10edc2430323d81f826f68c5e4ce0590dc5ca5b72160288519"
+    },
+    "plus-a-s805-T0": {
+      "probe": "539e421526e9749d68ea0662a84a1e4c468debfbe37a93f3dc3653a143d83455",
+      "training": "179f77788c9058751c013831df3cbb5807e6dbe7067e510e80c9ff9d1dfb8bbc"
+    },
+    "plus-s-s801-T8": {
+      "probe": "3da8d684d82135617cd701029768ad6c78479ab3fe67896c44bb5267a1896a7a",
+      "training": "e8a163aadda63304b71024e9b70146170757f5a05fe5ed3b8bf5c657a546e576"
+    },
+    "plus-s-s802-T8": {
+      "probe": "8df114b1bcdb4b2718adb1739ba32d102ceb216588f6b22899ef05787ace52e6",
+      "training": "fa92244292de561d8d14f746b322d473033ce2ddab87e66f70486064faa90de7"
+    },
+    "plus-s-s803-T8": {
+      "probe": "90900d0b9c1232f7d4848eac97b89324133bdf1509745e06c062b203172e9034",
+      "training": "ec54853ef3c6776f2b1ce8d72f6c94d2546e54ba37b3170e4158c28bae834d33"
+    },
+    "plus-s-s804-T8": {
+      "probe": "6f4e965a6f4ba25fbee92ef74220e0883e18f9de2f4e6ce9ca97f2e0abe0ab61",
+      "training": "106c64c60949e9ceefe3c2d5218e1f79fbd7918ee64d89979501b85aa4cadc2c"
+    },
+    "plus-s-s805-T8": {
+      "probe": "61278d027087db11e0fa00fe707eda587aeca5be36f668d8c4839e2bf714e924",
+      "training": "b0729d1a65870eab7c357eca58da599c008201a24e6aabc86b64ac41949bbe36"
+    }
+  }
+}

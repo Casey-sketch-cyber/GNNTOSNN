@@ -66,6 +66,7 @@ tasks/   ──► Codex 写代码、跑实验（PR）──► Claude 审查并
 ## 直接训练的对照组
 
 - [普通与脉冲 GIN 的成对比较](GIN-VERIFY.md)另存[独立结果](../results/gin-verify/)。04d 由 [gin_extension.py](../scripts/gin_extension.py) 补测历史八步强版。04e 用 [gin_study.py](../scripts/gin_study.py) 固定矩阵，[gin_inputs.py](../scripts/gin_inputs.py) 核对数据，[gin_fair.py](../scripts/gin_fair.py) 与 [gin_learn.py](../scripts/gin_learn.py) 训练和选参。训练入口不访问测试集。[封存与评测](../scripts/gin_assess.py)和[完整性检查](../scripts/gin_audit.py)独立执行。[统计](../scripts/gin_estimates.py)和[汇总](../scripts/report_gin_verify.py)可离线复算，不加载模型。
+- [八步脉冲 GIN 机制对照](GIN-MECHANISM.md)由 [gin_mechanism.py](../scripts/gin_mechanism.py)定义干预，[gin_mech_run.py](../scripts/gin_mech_run.py)锁定和训练，[gin_mech_probe.py](../scripts/gin_mech_probe.py)在同一权重复测训练与验证。[单卡数值复核](../scripts/gin_mech_trace.py)及[固定次数复测](../scripts/gin_mech_repeat.py)独立归档。[来源和退出核验](../scripts/gin_mech_gate.py)与[带隔离项封存](../scripts/gin_mech_quarantine.py)保留一条失败记录。[同权重前向核验](../scripts/gin_mech_forward.py)只读另外 22 个通过核对的模型。离线[区间和判定](../scripts/gin_mech_stats.py)与[报告生成](../scripts/report_gin_mechanism.py)只读 JSON，汇总见[机制结果](../results/gin-mechanism/summary.md)。
 
 - [直接训练的脉冲 GIN 专题](research/direct-gin.md)复查优劣反转、任务特点与同类先例，附[文献树](literature-tree/literature-tree-v2.md)和[检索记录](literature-tree/literature/direct-gin-search.md)。[跨架构比较](research/gin-all-models.md)核对同一任务上其他架构的结果和适用范围。
 - [任务 04c 工程测量](DIRECT-BATCH.md)用[合成图](../scripts/batch_packed.py)核对[批次和更新](../scripts/batch_parity.py)。[计时与复核](../scripts/batch_probe.py)只读写[合成结果](../results/direct/batch-synthetic.json)，不改变正式加载器。

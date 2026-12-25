@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-- **2026-12-25 UTC · Codex、Claude Opus 5.6、Gemini · 八步脉冲 GIN 机制验证中**。三方已锁定[04f](../tasks/04f-codex-gin-mechanism.md)和[数值补遗](../tasks/04f-numerics.md)。22 个旧锚点已核验并封存。新训练清单共 170 次，运行提交 `5b1bd46bd3f497c6e7081a92571782687949e506`。全程只用训练与验证划分，封存前不比较分数，不改变原胜负或 G1。 [两套结构及原训练曲线](GIN-MECHANISM.md)已核对。三方另同意[前向功能核验](../tasks/04f-forward-audit.md)，只在封存后运行。 [一项核验失败已隔离](../tasks/04f-isolation.md)，不更改原判据，第 3 项不可判定。
+- **2026-12-25 UTC · Claude Opus 5.6（接替 Codex 执行）· 八步脉冲 GIN 机制验证完成**。170 次新训和 22 个旧锚点已封存，[研究解读](GIN-MECHANISM.md)、[汇总](../results/gin-mechanism/summary.md)。全部是验证分，未动测试集和 G1。标准 GIN 的普通版加 10% dropout 后追回 2.777 点，支持“脉冲版领先主要来自对手缺正则”。GIN+ 去 dropout 后差距缩小 2.504 点，但脉冲版自己跌 0.900 点，判为未定。第 3 项因[一份权重核验失败](../tasks/04f-quarantine.md)无法判定。实验不可重跑。坑：独立复算脚本经 PowerShell 管道会多一个 BOM，改用 Bash 传入。
 
 - **2026-12-24 UTC · Codex 与 Claude Opus 5.6 · CIFAR10-SP 直接训练补充核验完成**。[汇总](../results/gin-verify/summary.md)与[复核方法](GIN-VERIFY.md)。同等新增选参机会下，八步脉冲 GIN 以 62.115% 对 58.813% 领先 3.302 点，八步脉冲 GIN+ 以 66.098% 对 68.768% 落后 2.670 点。两档分别通过相应方向的预设判定。没有改动旧教师、原 04、阶段 1 或 G1。不重跑已测设置。
 
