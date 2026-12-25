@@ -1,4 +1,5 @@
 """04f 例外归档。原训练程序仍会拒绝本批，复核失败绝不改为通过。"""
+import argparse
 import math
 import os
 from pathlib import Path
@@ -149,6 +150,9 @@ def audit_sources():
 
 
 def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("action", choices=("preflight", "seal"))
+    action = cli.parse_args().action
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
         raise RuntimeError("封存只使用 CPU")
     torch.set_num_threads(1)
@@ -156,6 +160,15 @@ def main():
     head = audit_sources()
     base = guard.personal_dir()
     root, meta = original.registry(base, gate.RUN)
+    if action == "preflight":
+        # 预检仅核对任务来源、已锁定的原件字节及已结束的原始失败队列，无模型前向。
+        gate.evidence(root, models=True)
+        for file, digest in gate.FAILURE_LOGS.items():
+            gate.exact(root / "logs" / "g4f_main0" / file, digest)
+        if (root / "seal.json").exists():
+            raise FileExistsError("已有封存")
+        print("preflight", head, "preserved", gate.FAILED)
+        return
     with guard.held_locks(root, "timing", "freeze"):
         path = root / "seal.json"
         if path.exists() or path.is_symlink():

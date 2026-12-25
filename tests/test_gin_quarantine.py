@@ -111,7 +111,7 @@ def failed_example(q, gate, root, monkeypatch):
     from gin_mechanism import Case
     from gin_mech_probe import packed_bits
     c = Case("gin", "spost", 801)
-    row = dict(key=c.key, commit=gate.RUN, card=0, selected_epoch=150,
+    row = dict(key=c.key, commit=gate.RUN, card=0, selected_epoch=150, shuffle=["base"],
                weights_sha256=gate.PRESERVED["best"], val_score=61.)
     value = dict(n=5000, correct=3049, confidence=.5, ce=1., logit_rms=.2,
                  bits=packed_bits(np.arange(5000) < 3049))
@@ -196,3 +196,92 @@ def test_spost_synthetic_reload_and_probe_hooks(gate, tmp_path):
                           for z, b in zip(actual, batches, strict=True))
             assert result["score"] == 100 * correct / 19
             assert all(torch.equal(original[k], v) for k, v in fresh.state_dict().items())
+
+
+def test_synthetic_preflight_seal_and_forward_binding(gate, tmp_path, monkeypatch):
+    """贯通 192 项矩阵，替代原训练有效性和服务器环境；不读实际分数或权重。"""
+    from contextlib import nullcontext
+    import gin_mech_quarantine as q
+    import gin_mech_forward as audit
+    import gin_mech_run as old
+    import gin_mech_probe as probe
+    from gin_mech_repeat import FIRST
+    from gin_mechanism import cases
+
+    root = tmp_path / "archive"
+    head = "a"*40
+    meta = dict(commit=gate.RUN, budget={"excluded": []}, card=0)
+    put(root / "registration.json", json.dumps(meta))
+    prepare_logs(gate, root, monkeypatch)
+    p, _, row, _ = failed_example(q, gate, root, monkeypatch)
+    assert gate.regular(root / 'probes' / '..' / 'registration.json').samefile(root / 'registration.json')
+    rows = {}
+    for i, c in enumerate(cases(), 1):
+        key = c.key
+        target = root / "probes" / (key + ".json")
+        if not c.old:
+            (root / "models" / key).mkdir(exist_ok=True, parents=True)
+            put(root / "training" / target.name, str(i))
+        if key == gate.FAILED:
+            rows[key] = row
+            continue
+        count = 3049 + int(key == FIRST)
+        r = dict(key=key, commit=gate.RUN, card=0, selected_epoch=1, weights_sha256=f"{i:064x}",
+                 val_score=count/50, shuffle=["base"])
+        rows[key] = r
+        base = json.loads(p.read_bytes())
+        base.update(old.identity(old.PRIOR_CODE if key in old.ORIGINALS else gate.RUN, c, r))
+        base["last_sha256"] = "b"*64
+        n = 8 if c.family == "gin" else 21
+        base["activities"]["layers"] = {str(j): base["activities"]["layers"]["0"] for j in range(n)}
+        base["activities"]["blocks"] = {str(j): {} for j in range(c.config().layers)}
+        put(target, json.dumps(base))
+        if key == FIRST:
+            from gin_mech_repeat import DIAGNOSTIC
+            event = json.loads((root / "replays" / p.name).read_bytes())
+            event.update(commit=DIAGNOSTIC, key=key, probe=gate.sha256(target),
+                         last_sha256=base["last_sha256"], weights_sha256=r["weights_sha256"])
+            event["passes"][0].update(correct=count, bits=probe.packed_bits(np.arange(5000)<count))
+            put(root / "replays" / target.name, json.dumps(event))
+    for name in ("training", "probes", "replays", "begun"):
+        path = root / name / p.name
+        monkeypatch.setitem(gate.PRESERVED, name, gate.sha256(path))
+    for k in gate.EARLY:
+        monkeypatch.setitem(gate.EARLY, k, gate.sha256(root / k))
+    monkeypatch.setattr(q, "validate_legacy", lambda *a: None)
+    monkeypatch.setattr(old, "metadata", lambda *a: meta)
+    monkeypatch.setattr(old, "verify_anchors", lambda *a: None)
+    monkeypatch.setattr(audit, "verify_anchors", lambda *a: None)
+    monkeypatch.setattr(old, "check_pair", lambda *a: None)
+    monkeypatch.setattr(old, "row_for", lambda root, c, commit: {k: v for k, v in rows[c.key].items()})
+    monkeypatch.setattr(old, "weights", lambda *a: (None, gate.PRESERVED["last"]
+                                                   if a[2].key == gate.FAILED else "b"*64))
+    monkeypatch.setattr(q, "audit_sources", lambda: head)
+    monkeypatch.setattr(q.guard, "personal_dir", lambda: tmp_path)
+    monkeypatch.setattr(q.guard, "thread_counts", lambda: None)
+    monkeypatch.setattr(q.guard, "held_locks", lambda *a: nullcontext())
+    monkeypatch.setattr(old, "registry", lambda *a: (root, meta))
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "")
+    monkeypatch.setattr(sys, "argv", ["program", "preflight"])
+    q.main()
+    assert not (root / "seal.json").exists()
+    monkeypatch.setattr(sys, "argv", ["program", "seal"])
+    q.main()
+    with pytest.raises(FileExistsError):
+        q.main()
+    frozen = q.read(root / "seal.json")
+    assert frozen["verified"] == 191 and set(frozen["quarantine"]) == {gate.FAILED}
+    assert frozen["files"][gate.FAILED]["status"] == "quarantined"
+    assert len(q.checked(root, meta, head)) == 192
+    with pytest.raises(ValueError, match="带隔离"):
+        q.checked(root, meta, "d"*40)
+    monkeypatch.setattr(audit, "checked_weight", lambda *a: None)
+    put(root / "anchors.json", "placeholder")
+    check = audit.bound(root, meta, head=head)
+    assert len(check["weights"]) == 22 and gate.FAILED not in check["weights"]
+    with pytest.raises(ValueError, match="封存与清单"):
+        audit.bound(root, meta, head="f"*40)
+    file = root / "training" / "gin-sd10-s801-T8.json"
+    put(file, "changed")
+    with pytest.raises(ValueError, match="带隔离"):
+        q.checked(root, meta, head)
