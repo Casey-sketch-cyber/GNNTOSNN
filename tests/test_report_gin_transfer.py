@@ -59,6 +59,11 @@ def test_reports(monkeypatch, tmp_path):
     assert result["tests"][0]["sensitivity"]["envelope"]["range"][1] == pytest.approx(72.4-67.532+.004)
     assert result["observations"]["plus-s-s803-T8"]["disputed"] == 1
     assert "未达到" in md and "plus-s-07-s803-T8.json" in md and "plus-s-s803-T8.json" in md
+    assert "脉冲自身增益下限" in md
+    for protection in ("envelope", "uniform"):
+        floor = result["tests"][1]["sensitivity"][protection]["gain"]
+        assert floor == pytest.approx(result["tests"][0]["sensitivity"][protection]["range"][0])
+        assert f"| {floor:+.3f} |" in md
     assert md.count("](") >= 44
     assert set(result["activity"]["anorm"]) == set(r.LOCATIONS)
     assert result["activity"]["snorm"]["later"]["n"] == 5*4*16

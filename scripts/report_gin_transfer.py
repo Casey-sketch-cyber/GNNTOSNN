@@ -183,14 +183,16 @@ def markdown(data):
                     f"| {ci(r['paired']['nominal'])} | {ci(r['paired']['adjusted'])} |")
     body.extend(["", "## 数值与失训检查", "",
                  "原点值取训练登记，配对重抽使用首次位图。[数值保护](../../tasks/04f-numerics.md)分别评估"
-                 "逐图包络和统一 ±1 张变化。涉及疑似失训的项记未定。原始区间及保护细节见[复算记录](summary.json)。",
-                 "", "| 项 | 首测减登记 | 原判 | 保护 | 效应范围 | Welch 校正 | 配对重抽校正 | 涉及失训 | 保护判定 |",
-                 "| --- | ---: | --- | --- | --- | --- | --- | --- | --- |"])
+                 "逐图包络和统一 ±1 张变化。脉冲自身增益下限仅用于第 2 项，指保护范围的低端，"
+                 "与置信下界含义不同。涉及疑似失训的项记未定。原始区间及保护细节见[复算记录](summary.json)。",
+                 "", "| 项 | 首测减登记 | 原判 | 保护 | 效应范围 | 脉冲自身增益下限 | Welch 校正 | 配对重抽校正 | 涉及失训 | 保护判定 |",
+                 "| --- | ---: | --- | --- | --- | ---: | --- | --- | --- | --- |"])
     for r in tests:
         for name, label in (("envelope", "逐图包络"), ("uniform", "每份 ±1 张")):
             p = r["sensitivity"][name]
+            gain = "不适用" if p["gain"] is None else f"{p['gain']:+.3f}"
             body.append(f"| {r['index']} | {r['first_probe_delta']-r['delta']:+.4f} "
-                        f"| {DIRECTIONS[r['initial_verdict']]} | {label} | {ci(p['range'])} "
+                        f"| {DIRECTIONS[r['initial_verdict']]} | {label} | {ci(p['range'])} | {gain} "
                         f"| {ci(p['welch'])} | {ci(p['crossed'])} | "
                         f"{'、'.join(ARMS[k] for k in p['flagged']) or '无'} | {DIRECTIONS[p['verdict']]} |")
     body.extend(["", "## 每份训练和配对曲线", "",
