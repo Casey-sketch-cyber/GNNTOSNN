@@ -117,7 +117,7 @@ def measure(model, case, pair, device):
     return report
 
 
-def check_probe(record, case, row):
+def check_probe(record, case, row, *, replayed=False):
     for split in ("train", "val"):
         data = record[split]
         if (data["n"] != SIZES[split] or type(data["correct"]) is not int
@@ -128,7 +128,7 @@ def check_probe(record, case, row):
     v = record["val"]
     if int(unpack_bits(v["bits"]).sum()) != v["correct"]:
         raise ValueError("验证位图与计数不一致")
-    if v["correct"] != validation_count(row["val_score"]):
+    if abs(v["correct"]-validation_count(row["val_score"])) != int(replayed):
         raise ValueError(f"{case.key} 验证整数不一致，隔离待复核")
     acts = record["activities"]
     if (acts["graphs"] != WINDOW or len(acts["layers"]) != (8 if case.family == "gin" else 21)

@@ -17,13 +17,15 @@ from gin_audit import TRAIN
 from gin_fair import EVIDENCE, INPUT_SHA, NAME as OLD, inputs
 from gin_inputs import DATASET
 from gin_learn import (check_checkpoint, data_pair, folders, learn, parameters, read_row)
-from gin_mech_budget import estimate, timing
+from gin_mech_budget import estimate
 from gin_mech_probe import check_probe, measure
+from gin_mech_repeat import (FIRST, FIRST_DIR, ORIGINALS, PRIOR_CODE, RULE, RULE_LOCK,
+                             check_replay, inherit, repeat, replay_required, validate_legacy)
 from gin_mechanism import LOCK, PLAN, build, cases
 from gin_study import RESULTS, content_hash
 from gnn2snn.teachers.state import revision, seed_all, sha256, versions
 
-NAME = "gnntosnn-04f-mechanism"
+NAME = FIRST_DIR + "-r1"
 ORIGINAL = RESULTS / "fair"
 BRANCH = "refs/remotes/origin/codex/gin-mechanism"
 
@@ -36,10 +38,13 @@ def source():
     head = revision()
     if subprocess.check_output(["git", "rev-parse", BRANCH], text=True).strip() != head:
         raise RuntimeError("移交分支与运行提交不符")
-    subprocess.run(["git", "merge-base", "--is-ancestor", LOCK, head], check=True)
+    subprocess.run(["git", "merge-base", "--is-ancestor", RULE_LOCK, head], check=True)
     subprocess.run(["git", "diff", "--exit-code", "--quiet", LOCK, "--", str(PLAN), str(RESULTS),
                     "src", "configs", "requirements", "scripts/gin_study.py", "scripts/gin_inputs.py",
                     "scripts/batch_packed.py", "scripts/direct_guard.py"], check=True)
+    subprocess.run(["git", "diff", "--exit-code", "--quiet", RULE_LOCK, "--", str(RULE),
+                    "scripts/gin_learn.py", "scripts/gin_mechanism.py", "scripts/gin_mech_budget.py",
+                    "scripts/gin_mech_trace.py"], check=True)
     return head
 
 
@@ -53,7 +58,8 @@ def metadata(commit, budget, card):
             or card not in (0, 1)):
         raise ValueError("移交或预算信息错误")
     plan = hashlib.sha256(PLAN.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
-    return dict(name=NAME, commit=commit, plan=plan, plan_commit=LOCK, inputs=INPUT_SHA,
+    rule = hashlib.sha256(RULE.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    return dict(rule=rule, rule_commit=RULE_LOCK, name=NAME, commit=commit, plan=plan, plan_commit=LOCK, inputs=INPUT_SHA,
                 anchor_commit=TRAIN, matrix=content_hash(matrix()), budget=budget, card=card)
 
 
@@ -66,9 +72,12 @@ def registry(base, commit, info=None):
     if info is not None:
         if external.exists() or external.is_symlink() or root.exists() or root.is_symlink():
             raise FileExistsError("本次研究已有登记或产物")
-        meta = metadata(commit, timing(), info["card"])
+        prior = read(base / FIRST_DIR / "registration.json")
+        meta = metadata(commit, prior["budget"], prior["card"])
         root.mkdir(mode=0o700)
         (root / "logs").mkdir()
+        inherit(base, root)
+        validate_legacy(root, meta)
         guard.write_record(external, meta)
         guard.write_record(root / "registration.json", meta)
     old = read(external)
@@ -76,6 +85,7 @@ def registry(base, commit, info=None):
             or root.resolve(strict=True) != root or root.stat().st_uid != os.getuid()
             or read(root / "registration.json") != old):
         raise RuntimeError("04f 绑定失效")
+    validate_legacy(root, old)
     return root, old
 
 
@@ -116,12 +126,19 @@ def check_pair(case, row):
         raise ValueError(f"{case.key} 初始化、版本、参数量或采样不匹配")
 
 
-def validate_probe(record, case, row, commit):
+def validate_probe(path, case, row, commit):
+    record = read(path)
+    target = path.parent.parent / "replays" / path.name
+    event = read(target) if target.exists() else None
+    check_replay(record, row, event, sha256(path), commit)
+    if case.key in ORIGINALS:
+        commit = PRIOR_CODE
     if (any(record.get(k) != v for k, v in identity(commit, case, row).items())
             or not re.fullmatch("[0-9a-f]{64}", record["last_sha256"])
             or not 0 < record["start_ns"] < record["end_ns"] or record["card"] not in (0, 1)):
         raise ValueError("体检错配")
-    return check_probe(record, case, row)
+    check_probe(record, case, row, replayed=event is not None)
+    return dict(record, replay=event)
 
 
 def probe(base, root, case, commit, card, device, pair):
@@ -140,13 +157,29 @@ def probe(base, root, case, commit, card, device, pair):
         record = dict(**identity(commit, case, row), card=card, last_sha256=last,
                       start_ns=start, end_ns=time.time_ns(), **data)
         guard.write_record(path, record)
-    record = validate_probe(read(path), case, row, commit)
+    record = read(path)
+    target = root / "replays" / path.name
+    if replay_required(record, row) and not target.exists():
+        if case.key == FIRST or record["card"] != card or record["last_sha256"] != last:
+            raise ValueError("复测缺少旧证据或设备、断点不匹配")
+        # 一次性标识先于补测，失败也不能自动重试。
+        guard.write_record(root / "begun" / path.name, dict(probe=sha256(path), commit=commit))
+        seed_all(case.seed)
+        retry = build(case, case.config()).to(device)
+        retry.load_state_dict(state, strict=True)
+        passes = repeat(retry, case, pair[1], device)
+        intact = all(torch.equal(v.cpu(), state[k]) for k, v in retry.state_dict().items())
+        guard.write_record(target, dict(mode="original", commit=commit, card=card, key=case.key,
+                                        last_sha256=last, weights_sha256=row["weights_sha256"],
+                                        probe=sha256(path), passes=passes, state_unchanged=intact))
+    record = validate_probe(path, case, row, commit)
     if record["last_sha256"] != last:
         raise ValueError("体检后断点变化")
     print("verified", case.key, flush=True)
 
 
 def inventory(root, meta, *, old_only=False, base=None):
+    validate_legacy(root, meta)
     jobs = selected(meta, old_only)
     commit = meta["commit"]
     if not old_only:
@@ -169,11 +202,17 @@ def inventory(root, meta, *, old_only=False, base=None):
             if streams.setdefault((case.family, case.seed, epoch), value) != value:
                 raise ValueError("配对采样器顺序不符")
         path = root / "probes" / (key + ".json")
-        record = validate_probe(read(path), case, row, commit)
+        record = validate_probe(path, case, row, commit)
         if base is not None and weights(base, root, case, row)[1] != record["last_sha256"]:
             raise ValueError("权重或断点变化")
         files[key] = dict(probe=sha256(path), training=content_hash(row))
+        if record["replay"] is not None:
+            files[key]["replay"] = sha256(root / "replays" / path.name)
         items[key] = case, row, record
+    if not old_only:
+        needed = {k+".json" for k in files if "replay" in files[k]}
+        if {p.name for p in (root / "replays").iterdir()} != needed:
+            raise ValueError("复测文件清单不一致")
     seal = dict(registration=content_hash(meta), files=files)
     return seal, items
 

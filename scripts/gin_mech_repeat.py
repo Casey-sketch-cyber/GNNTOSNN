@@ -1,10 +1,15 @@
 """04f 复核附录。只复测整数不一致的验证集，不改变训练或选轮。"""
 import hashlib
+import math
+import re
+import shutil
 from pathlib import Path
 
 import numpy as np
 import torch
 
+from direct_export import read
+from gnn2snn.teachers.state import sha256
 from gin_inputs import SIZES, make_loader
 from gin_mech_probe import packed_bits, unpack_bits
 from gin_study import validation_count
@@ -27,6 +32,85 @@ ORIGINALS = {
     "gin-s-s805-T8": "c09c511795a2f33b5d63f7043b38fb5b55b4127bd8b4addbf4cda864c3bd10c2"
 }
 ADDENDUM = Path("tasks/04f-recheck.md")
+
+
+FIRST_DIR = "gnntosnn-04f-mechanism"
+DIAGNOSTIC = "e17a2590589731e8c7ec47071810aa040c4fa9d9"
+ORIGINAL_REPLAY = "5d253f9c0b164469c8ff5a9af521d03821c7a5e758bf24425e634361f0d14b26"
+DETERMINISTIC = "c559ab55ea35084850b056df71be5431681cd89eadb17bd1c3cf905ae472706f"
+RULE = Path("tasks/04f-numerics.md")
+RULE_LOCK = "bd4fe05d5644c6415c5d34cfc561fef515eeda7c"
+
+
+def inherited():
+    return {**{f"probes/{k}.json": v for k, v in ORIGINALS.items()},
+            "previous.json": OLD_REG, f"replays/{FIRST}.json": ORIGINAL_REPLAY,
+            "deterministic.json": DETERMINISTIC}
+
+
+def inherit(base, root):
+    old = base / FIRST_DIR
+    mapping = {"previous.json": "registration.json", f"replays/{FIRST}.json": "diagnostic/original.json",
+               "deterministic.json": "diagnostic/deterministic.json"}
+    for name, expected in inherited().items():
+        src = old / mapping.get(name, name)
+        dest = root / name
+        if (src.resolve(strict=True) != src or sha256(src) != expected or dest.exists()
+                or dest.is_symlink()):
+            raise ValueError("原始记录缺失、改变或存在目标")
+        dest.parent.mkdir(exist_ok=True)
+        shutil.copyfile(src, dest)
+        if sha256(dest) != expected:
+            raise ValueError("移交失败")
+
+
+def validate_legacy(root, meta):
+    for name, expected in inherited().items():
+        path = root / name
+        if path.is_symlink() or sha256(path) != expected:
+            raise ValueError("原有计时、首测或诊断改变")
+    previous = read(root / "previous.json")
+    if previous["commit"] != PRIOR_CODE or previous["name"] != FIRST_DIR or any(
+            meta[k] != v for k, v in previous.items() if k not in ("name", "commit")):
+        raise ValueError("初始矩阵或预算改变")
+    fixed = read(root / "deterministic.json")
+    default = read(root / "replays" / f"{FIRST}.json")
+    if (len(fixed["passes"]) != 2 or not fixed["state_unchanged"]
+            or len({r["inputs"] for r in fixed["passes"]+default["passes"]}) != 1
+            or len({r["logits"] for r in fixed["passes"]}) != 1
+            or len({r["bits"] for r in default["passes"]}) < 2):
+        raise ValueError("诊断凭据错误")
+
+
+def replay_required(record, row):
+    delta = record["val"]["correct"] - validation_count(row["val_score"])
+    if abs(delta) > 1:
+        raise ValueError("首测差异超过一张，保持隔离")
+    return delta != 0
+
+
+def check_replay(record, row, event, probe_hash, commit):
+    if not replay_required(record, row):
+        if event is not None:
+            raise ValueError("不应触发补核")
+        return
+    if (event is None or event["mode"] != "original" or event["probe"] != probe_hash
+            or not event["state_unchanged"] or event["commit"] != (
+                DIAGNOSTIC if record["key"] == FIRST else commit)
+            or any(event[k] != record[k] for k in ("key", "card", "last_sha256", "weights_sha256"))):
+        raise ValueError("固定复测未完成或来源不符")
+    expected = validation_count(row["val_score"])
+    seq = event["passes"]
+    if (len(seq) != PASSES or len({s["inputs"] for s in seq}) != 1
+            or not any(s["correct"] == expected for s in seq)
+            or len({s["logits"] for s in seq}) < 2):
+        raise ValueError("固定复测条件不满足，禁止追加或替换")
+    for i, item in enumerate(seq, 1):
+        if (item["index"] != i or not 0 <= item["max_change"] < math.inf
+                or abs(item["correct"]-expected) > 1
+                or int(unpack_bits(item["bits"]).sum()) != item["correct"]
+                or not all(re.fullmatch("[0-9a-f]{64}", item[k]) for k in ("inputs", "logits"))):
+            raise ValueError("复测范围或结果不符，禁止追加")
 
 
 def fingerprints(batch, state):
