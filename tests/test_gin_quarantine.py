@@ -107,18 +107,25 @@ def test_progress(gate, tmp_path, monkeypatch):
         gate.progress(tmp_path, secondary=False)
 
 
+def with_history(entry):
+    n = max(entry["selected_epoch"], 10)
+    return dict(entry, history=[dict(train_loss=1., train_score=66., val_score=entry["val_score"])]*n,
+                epochs=n, elapsed_seconds=12., windows=[[0, 1, 2]])
+
+
 def failed_example(q, gate, root, monkeypatch):
     from gin_mechanism import Case
     from gin_mech_probe import packed_bits
     c = Case("gin", "spost", 801)
     row = dict(key=c.key, commit=gate.RUN, card=0, selected_epoch=150, shuffle=["base"],
                weights_sha256=gate.PRESERVED["best"], val_score=61.)
+    row = with_history(row)
     value = dict(n=5000, correct=3049, confidence=.5, ce=1., logit_rms=.2,
                  bits=packed_bits(np.arange(5000) < 3049))
     train = dict(n=45000, correct=35000, confidence=.5, ce=1., logit_rms=.2)
     point = dict(n=1, silent=0, saturated=None, histogram=None, mean=.6, rms=.6)
     activities = dict(graphs=512, layers={str(i): point for i in range(8)},
-                      blocks={str(i): point for i in range(4)})
+                      blocks={str(i): {"output": .6} for i in range(4)})
     rec = dict(**q.original.identity(gate.RUN, c, row), card=0, last_sha256=gate.PRESERVED["last"],
                start_ns=1, end_ns=2, train=train, val=value, activities=activities)
     file = c.key + ".json"
@@ -198,7 +205,7 @@ def test_spost_synthetic_reload_and_probe_hooks(gate, tmp_path):
             assert all(torch.equal(original[k], v) for k, v in fresh.state_dict().items())
 
 
-def test_synthetic_preflight_seal_and_forward_binding(gate, tmp_path, monkeypatch):
+def test_synthetic_preflight_seal_report_and_forward_binding(gate, tmp_path, monkeypatch):
     """贯通 192 项矩阵，替代原训练有效性和服务器环境；不读实际分数或权重。"""
     from contextlib import nullcontext
     import gin_mech_quarantine as q
@@ -208,9 +215,12 @@ def test_synthetic_preflight_seal_and_forward_binding(gate, tmp_path, monkeypatc
     from gin_mech_repeat import FIRST
     from gin_mechanism import cases
 
+    import report_gin_mechanism as report
+    from gin_mech_budget import estimate
+
     root = tmp_path / "archive"
-    head = "a"*40
-    meta = dict(commit=gate.RUN, budget={"excluded": []}, card=0)
+    head = report.ARCHIVE
+    meta = old.metadata(gate.RUN, estimate({"astrong": 1., "sstrong": 2.}), 0)
     put(root / "registration.json", json.dumps(meta))
     prepare_logs(gate, root, monkeypatch)
     p, _, row, _ = failed_example(q, gate, root, monkeypatch)
@@ -225,23 +235,30 @@ def test_synthetic_preflight_seal_and_forward_binding(gate, tmp_path, monkeypatc
         if key == gate.FAILED:
             rows[key] = row
             continue
-        count = 3049 + int(key == FIRST)
+        # 合成锚点保持两个预注册半差，并让旧复测项首测只少答对一张。
+        count = 3049
+        if c.variant == "s":
+            count += 194 if c.family == "gin" else -145 + int(c.seed == 805)
         r = dict(key=key, commit=gate.RUN, card=0, selected_epoch=1, weights_sha256=f"{i:064x}",
                  val_score=count/50, shuffle=["base"])
+        r = with_history(r)
         rows[key] = r
         base = json.loads(p.read_bytes())
         base.update(old.identity(old.PRIOR_CODE if key in old.ORIGINALS else gate.RUN, c, r))
         base["last_sha256"] = "b"*64
+        raw = count - int(key == FIRST)
+        base["val"].update(correct=raw, bits=probe.packed_bits(np.arange(5000) < raw))
         n = 8 if c.family == "gin" else 21
         base["activities"]["layers"] = {str(j): base["activities"]["layers"]["0"] for j in range(n)}
-        base["activities"]["blocks"] = {str(j): {} for j in range(c.config().layers)}
+        base["activities"]["blocks"] = {str(j): {"output": .6} for j in range(c.config().layers)}
         put(target, json.dumps(base))
         if key == FIRST:
             from gin_mech_repeat import DIAGNOSTIC
             event = json.loads((root / "replays" / p.name).read_bytes())
             event.update(commit=DIAGNOSTIC, key=key, probe=gate.sha256(target),
                          last_sha256=base["last_sha256"], weights_sha256=r["weights_sha256"])
-            event["passes"][0].update(correct=count, bits=probe.packed_bits(np.arange(5000)<count))
+            for attempt in event["passes"]:
+                attempt.update(correct=count, bits=probe.packed_bits(np.arange(5000) < count))
             put(root / "replays" / target.name, json.dumps(event))
     for name in ("training", "probes", "replays", "begun"):
         path = root / name / p.name
@@ -249,13 +266,12 @@ def test_synthetic_preflight_seal_and_forward_binding(gate, tmp_path, monkeypatc
     for k in gate.EARLY:
         monkeypatch.setitem(gate.EARLY, k, gate.sha256(root / k))
     monkeypatch.setattr(q, "validate_legacy", lambda *a: None)
-    monkeypatch.setattr(old, "metadata", lambda *a: meta)
-    monkeypatch.setattr(old, "verify_anchors", lambda *a: None)
-    monkeypatch.setattr(audit, "verify_anchors", lambda *a: None)
+    monkeypatch.setattr(old, "validate_legacy", lambda *a: None)
     monkeypatch.setattr(old, "check_pair", lambda *a: None)
     monkeypatch.setattr(old, "row_for", lambda root, c, commit: {k: v for k, v in rows[c.key].items()})
     monkeypatch.setattr(old, "weights", lambda *a: (None, gate.PRESERVED["last"]
                                                    if a[2].key == gate.FAILED else "b"*64))
+    put(root / "anchors.json", json.dumps(old.inventory(root, meta, old_only=True)[0]))
     monkeypatch.setattr(q, "audit_sources", lambda: head)
     monkeypatch.setattr(q.guard, "personal_dir", lambda: tmp_path)
     monkeypatch.setattr(q.guard, "thread_counts", lambda: None)
@@ -275,13 +291,27 @@ def test_synthetic_preflight_seal_and_forward_binding(gate, tmp_path, monkeypatc
     assert len(q.checked(root, meta, head)) == 192
     with pytest.raises(ValueError, match="带隔离"):
         q.checked(root, meta, "d"*40)
+    # 不替换封存核验函数，完整经过 192 份清单、22 份锚点和一次性报告入口。
+    evaluate = report.evaluate
+    monkeypatch.setattr(report, "evaluate", lambda *a, **kw: evaluate(*a, **kw, draws=128))
+    argv = ["report", "--root", str(root)]
+    monkeypatch.setattr(sys, "argv", argv)
+    report.main()
+    monkeypatch.setattr(sys, "argv", argv+["--check"])
+    report.main()
+    result = q.read(root / "summary.json")
+    assert result["activities"]["gin"]["spost"]["failed"] == [gate.FAILED]
+    assert result["tests"][2]["verdict"] == "quarantined"
+    assert len(result["tests"]) == 6 and result["totals"]["new"] == 170
     monkeypatch.setattr(audit, "checked_weight", lambda *a: None)
-    put(root / "anchors.json", "placeholder")
     check = audit.bound(root, meta, head=head)
     assert len(check["weights"]) == 22 and gate.FAILED not in check["weights"]
     with pytest.raises(ValueError, match="封存与清单"):
         audit.bound(root, meta, head="f"*40)
     file = root / "training" / "gin-sd10-s801-T8.json"
     put(file, "changed")
+    monkeypatch.setattr(sys, "argv", argv+["--check"])
+    with pytest.raises(ValueError, match="封存后有改动"):
+        report.main()
     with pytest.raises(ValueError, match="带隔离"):
         q.checked(root, meta, head)

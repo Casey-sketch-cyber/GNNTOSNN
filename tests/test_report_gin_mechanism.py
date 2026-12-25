@@ -96,7 +96,11 @@ def test_pipeline_first_bits_and_recompute(monkeypatch, tmp_path):
     assert post["verdict"] == "quarantined" and post["cut"] == 1.94
     assert not {"delta", "sensitivity", "welch", "paired", "crossed"} & post.keys()
     assert report["groups"]["gin"]["spost"]["n"] == 6
-    assert report["groups"]["gin"]["spost"]["status"] == "quarantined"
+    for name in ("groups", "activities"):
+        affected = report[name]["gin"]["spost"]
+        assert affected["status"] == "quarantined" and affected["failed"] == [r.FAILED]
+        assert "failed" not in report[name]["gin"]["s"]
+    assert "替代第 3 项检验" in (tmp_path/"summary.md").read_text(encoding="utf8")
     other = [r for r in report["secondary"]["gin"] if r["left"] == "spost"]
     assert len(other) == 1 and "delta" not in other[0] and other[0]["verdict"] == "quarantined"
     assert (tmp_path/"summary.md").read_text(encoding="utf8").count("核验未通过，无法判定") == 2
