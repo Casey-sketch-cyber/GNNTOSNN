@@ -103,7 +103,7 @@ def loaders(train, val, cfg, stream, cuda):
             make_loader(val, cfg.batch_size, pin=cuda))
 
 
-def learn(job, root: Path, commit, device, card, datasets, *, pause=None):
+def learn(job, root: Path, commit, device, card, datasets, *, pause=None, build=network):
     folder, output = folders(root, job)
     if output.exists():
         check_checkpoint(folder, read_row(root, job, commit))
@@ -120,7 +120,7 @@ def learn(job, root: Path, commit, device, card, datasets, *, pause=None):
     seed_all(job.seed)
     stream = torch.Generator().manual_seed(job.seed)
     train, val = loaders(*datasets, cfg, stream, cuda)
-    model = network(job, cfg)
+    model = build(job, cfg)
     count, params = parameters(model)
     model.to(device)
     opt, scheduler = optimizer(model, cfg)
