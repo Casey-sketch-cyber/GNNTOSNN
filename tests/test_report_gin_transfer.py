@@ -47,8 +47,12 @@ def test_reports(monkeypatch, tmp_path):
     args = ["report", "--root", str(tmp_path)]
     monkeypatch.setattr(sys, "argv", args)
     r.main()
+    with pytest.raises(FileExistsError):
+        r.main()
     result = json.loads((tmp_path / "summary.json").read_text(encoding="utf8"))
     md = (tmp_path / "summary.md").read_text(encoding="utf8")
+    leads = r.describe_leads([{}, {}, dict(delta=.7, verdict="unclear"), dict(delta=-1., verdict="behind")])
+    assert "仅均值领先" in leads and "落后" in leads
     assert result["goal"] == "both" and len(result["observations"]) == 20
     assert result["tests"][0]["delta"] == pytest.approx(72.4-67.532)
     assert result["tests"][0]["first_probe_delta"] == pytest.approx(72.4-67.532+.004)

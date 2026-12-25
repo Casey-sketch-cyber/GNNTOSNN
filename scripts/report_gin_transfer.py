@@ -129,6 +129,24 @@ def ci(interval):
     return f"[{interval[0]:+.3f}, {interval[1]:+.3f}]"
 
 
+def describe_leads(tests):
+    passages = []
+    for test, label in zip(tests[2:], ("原普通版", "新普通版"), strict=True):
+        delta, verdict = test["delta"], test["verdict"]
+        if verdict == "supported":
+            phrase = f"可靠领先 {delta:.3f} 点"
+        elif verdict == "behind":
+            phrase = f"落后 {abs(delta):.3f} 点，两个校正上界均低于零"
+        elif delta > 0:
+            phrase = f"仅均值领先 {delta:.3f} 点，未达到可靠领先要求"
+        elif delta < 0:
+            phrase = f"均值低 {abs(delta):.3f} 点"
+        else:
+            phrase = "均值持平"
+        passages.append(f"新脉冲版相对{label}{phrase}。")
+    return "".join(passages)
+
+
 def markdown(data):
     t, g, tests = data["totals"], data["groups"], data["tests"]
     verdict = GOAL[data["goal"]]
@@ -138,6 +156,7 @@ def markdown(data):
         "# 节点激活前归一化能否帮助脉冲 GIN+ 反超", "",
         f"**{verdict}。** [预设规则](../../tasks/04g-codex-gin-transfer.md)只用 CIFAR10-SP 训练和验证。"
         "没有使用测试图。所有百分数是五个训练编号的平均值，分差按未舍入值计算，单位为百分点。",
+        "", describe_leads(tests),
         "", "| 方案 | 最佳验证 ± 样本标准差 | 同权重训练 | 训练减验证 | 训练交叉熵 | 验证交叉熵 | 末 10 轮验证 |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for k, label in ARMS.items():
@@ -150,8 +169,10 @@ def markdown(data):
                  "| 有向对比 | 效应 | 门槛 | Welch 98.75% | 编号和图配对 98.75% | 最终 |",
                  "| --- | ---: | ---: | --- | --- | --- |"])
     for label, r in zip(LABELS, tests, strict=True):
+        outcome = ("落后于该普通版" if r["index"] in (3, 4) and r["verdict"] == "behind"
+                   else DIRECTIONS[r["verdict"]])
         body.append(f"| {label} | {r['delta']:+.3f} | {r['cut']:.3f} | {ci(r['welch']['adjusted'])} "
-                    f"| {ci(r['crossed']['adjusted'])} | {DIRECTIONS[r['verdict']]} |")
+                    f"| {ci(r['crossed']['adjusted'])} | {outcome} |")
     body.extend(["", "支持要求效应达到实用门槛且两个校正下界均高于零，增益差还要求脉冲自身增益达到 1.448 点。"
                  "对两个普通版均获支持才称验证可靠反超。区间下界无需达到实用门槛。"
                  "未定不能当成等效或普遍无效。", "",
@@ -223,13 +244,16 @@ def main():
     data = compute(evidence)
     outputs = {"summary.md": markdown(data),
                "summary.json": json.dumps(data, sort_keys=True, indent=2, allow_nan=False)+"\n"}
+    if not args.check and any((args.root / name).exists() for name in outputs):
+        raise FileExistsError("输出已存在，请使用 --check")
     for name, text in outputs.items():
         path = args.root / name
         if args.check:
             if path.read_text(encoding="utf8") != text:
                 raise ValueError(f"{name} 复算不一致")
         else:
-            path.write_text(text, encoding="utf8", newline="\n")
+            with path.open("x", encoding="utf8", newline="\n") as stream:
+                stream.write(text)
     print("checked" if args.check else "generated", len(evidence), data["goal"])
 
 
