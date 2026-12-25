@@ -55,7 +55,8 @@ def test_pipeline_first_bits_and_recompute(monkeypatch, tmp_path):
     import report_gin_mechanism as r
 
     meta = r.metadata(r.RUN, estimate({"astrong": 1., "sstrong": 2.}), 0)
-    for filename, data in (("registration", meta), ("seal", {"kind": "all"}),
+    seal = dict(kind="all", quarantine={r.FAILED: {}})
+    for filename, data in (("registration", meta), ("seal", dict(seal, archive_commit=r.ARCHIVE)),
                            ("anchors", {"kind": "old"})):
         (tmp_path / f"{filename}.json").write_text(json.dumps(data), encoding="utf8")
     fake = {}
@@ -63,12 +64,14 @@ def test_pipeline_first_bits_and_recompute(monkeypatch, tmp_path):
         count = 2900 if c.family == "gin" else 3500
         if c.variant == "s":
             count += 194 if c.family == "gin" else -145 + int(c.seed == 805)
-        raw = count - int(c.key == FIRST)
+        raw = count - int(c.key in (FIRST, r.FAILED))
         evidence = dict(correct=raw, bits=packed_bits(np.arange(5000) < raw),
                         ce=1., confidence=.7, logit_rms=3.)
         extra = None
         if c.key == FIRST:
             extra = {"passes": [dict(correct=count, bits=packed_bits(np.arange(5000)<count))]*10}
+        if c.key == r.FAILED:
+            extra = {"passes": [dict(correct=raw, bits=evidence["bits"])]*10}
         record = dict(train=dict(evidence, correct=32000), val=evidence, replay=extra, end_ns=200,
                       activities=dict(layers={"head": dict(n=8, silent=2, rms=.2,
                                                            histogram=None, saturated=None)},
@@ -78,7 +81,7 @@ def test_pipeline_first_bits_and_recompute(monkeypatch, tmp_path):
                    windows=[[0, 100, 150]], key=c.key)
         fake[c.key] = c, row, record
     monkeypatch.setattr(r, "inventory", lambda root, meta, old_only=False:
-                        ({"kind": "old" if old_only else "all"}, fake))
+                        ({"kind": "old"} if old_only else seal, fake))
     evaluate = r.evaluate
     monkeypatch.setattr(r, "evaluate", lambda *a, **kw: evaluate(*a, **kw, draws=128))
     argv = ["report", "--root", str(tmp_path)]
@@ -87,6 +90,18 @@ def test_pipeline_first_bits_and_recompute(monkeypatch, tmp_path):
     report = r.read(tmp_path / "summary.json")
     assert report["rechecks"][FIRST]["disputed"] == 1
     assert report["rechecks"][FIRST]["delta"] == -1
+    assert r.FAILED not in report["rechecks"]
+    assert report["quarantine"][r.FAILED] == dict(delta=-1, replay=[-1]*10, disputed=0)
+    post = report["tests"][2]
+    assert post["verdict"] == "quarantined" and post["cut"] == 1.94
+    assert not {"delta", "sensitivity", "welch", "paired", "crossed"} & post.keys()
+    assert report["groups"]["gin"]["spost"]["n"] == 6
+    assert report["groups"]["gin"]["spost"]["status"] == "quarantined"
+    other = [r for r in report["secondary"]["gin"] if r["left"] == "spost"]
+    assert len(other) == 1 and "delta" not in other[0] and other[0]["verdict"] == "quarantined"
+    assert (tmp_path/"summary.md").read_text(encoding="utf8").count("核验未通过，无法判定") == 2
+    assert "spost（核验未通过） | 801" in (tmp_path/"runs.md").read_text(encoding="utf8")
+    assert [t["seed"] for t in report["tests"] if "seed" in t] == [40401,40402,40404,40405,40406]
     assert report["tests"][4]["delta"] == 3.88
     assert report["tests"][4]["first_probe_delta"] == pytest.approx(3.88-1/300)
     assert report["groups"]["gin"]["s"]["val"] == 61.88

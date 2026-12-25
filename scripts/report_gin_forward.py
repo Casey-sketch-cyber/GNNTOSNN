@@ -7,10 +7,11 @@ from direct_export import read
 from gin_fair import EVIDENCE
 from gin_mech_forward import LOCK, PLAN, RUN, differs
 from gin_mechanism import REPORT, cases
+from gin_mech_gate import FAILED
 from gin_study import content_hash
 from gnn2snn.teachers.state import sha256
 
-AUDIT = "b8f2173f36190c7150d34b39c43df3895921c757"
+AUDIT = "259d48424e6644df9f82a8d9d074bbff97c65a2d"
 
 
 def describe(check, key, n_sites, batch):
@@ -41,6 +42,8 @@ def markdown(root, proof):
             or {r["file"] for r in data["splits"] if r["split"] == "train"} != {proof["training_input"]}
             or proof["graphs"] != 512 or proof["threads"] != 1 or meta["commit"] != RUN
             or seal["registration"] != content_hash(meta)
+            or seal["archive_commit"] != AUDIT or seal["status"] != "sealed_with_quarantine"
+            or set(seal["quarantine"]) != {FAILED}
             or proof["plan"] != hashlib.sha256(PLAN.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
             or any(sha256(root / f"{k}.json") != proof[k] for k in ("seal", "registration", "anchors"))):
         raise ValueError("功能核验与封存文件错配")
@@ -48,6 +51,9 @@ def markdown(root, proof):
     if set(wanted) != set(proof["records"]) or set(wanted) != set(proof["weights"]):
         raise ValueError("功能核验需覆盖 22 份")
     table = ["# 同权重前向核验", "",
+             "[主清单](seal.json)含一项标准 GIN 核验失败，第 3 项主检验不可判定。"
+             "这里的 22 项均通过原核验，未使用被隔离的那一项。服务器核实权重和断点，"
+             "离线只核对已封存的指纹与统计记录。", "",
              "按[补充方案](../../tasks/04f-forward-audit.md)取相同的 512 张训练图。无标签、无准确率。"
              "每份权重各跑九档和回灌网络。首项在每处激活共用九档侧输入，次项让两个网络各自逐层传递。"
              "分母为全部激活位置的输出元素总数。不同预测只统计最高分对应类别不相同的图。", "",
@@ -63,6 +69,7 @@ def markdown(root, proof):
         batch = c.config().batch_size
         sites = 8 if c.family == "gin" else 21
         if (row["batch_size"] != batch or row["theta"] != c.params.threshold
+                or seal["files"][key]["status"] != "verified" or key in seal["quarantine"]
                 or content_hash(original) != seal["files"][key]["training"]
                 or original["weights_sha256"] != proof["weights"][key]
                 or differs(row["fp32"]) != (row["fp64"] is not None)):

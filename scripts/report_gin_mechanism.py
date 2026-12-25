@@ -9,7 +9,9 @@ import numpy as np
 
 from direct_export import read
 from gin_mech_probe import unpack_bits
-from gin_mech_run import metadata, inventory
+from gin_mech_run import metadata
+from gin_mech_gate import FAILED, regular
+from gin_mech_quarantine import inventory
 from gin_mech_stats import PRIMARY, CUT, evaluate, analytic
 from gin_mechanism import REPORT
 from gin_study import CONFIRM, validation_count
@@ -40,7 +42,7 @@ HYP = {
     "head": "GIN+ 仅分类头改回连续相对原脉冲版",
 }
 VERDICT = {"recovery": "支持大幅追回", "contribution": "支持较大贡献",
-           "below": "低于半差", "unclear": "未定"}
+           "below": "低于半差", "unclear": "未定", "quarantined": "核验未通过，无法判定"}
 
 
 def across_blocks(name):
@@ -93,6 +95,7 @@ def summarize(rows):
 
 
 RUN = "5b1bd46bd3f497c6e7081a92571782687949e506"
+ARCHIVE = "259d48424e6644df9f82a8d9d074bbff97c65a2d"
 
 
 def grouped_inputs(items):
@@ -121,21 +124,28 @@ def grouped_inputs(items):
 
 
 def compute(root):
+    sealed = read(regular(root / "seal.json"))
     meta = read(root / "registration.json")
     if meta["commit"] != RUN:
         raise ValueError("运行提交不符")
     if meta != metadata(meta["commit"], meta["budget"], meta["card"]):
         raise ValueError("登记不符")
     seal, items = inventory(root, meta)
-    if (seal != read(root / "seal.json") or
+    if (sealed != dict(seal, archive_commit=ARCHIVE) or set(seal["quarantine"]) != {FAILED} or
             inventory(root, meta, old_only=True)[0] != read(root / "anchors.json")):
         raise ValueError("封存后有改动")
     groups, hits, trains, official, bounds = grouped_inputs(items)
     for f in FAMILY:
         if abs(abs(groups[f]["a"]["val"]-groups[f]["s"]["val"])/2 - CUT[f]) > 1e-10:
             raise ValueError("基准差异与锁定值不一致")
-    tests = [evaluate(i, hits[f], trains[f], official=official[f], envelope=bounds[f])
-             for i, (_, f, *_) in enumerate(PRIMARY, 1)]
+    groups["gin"]["spost"].update(status="quarantined", failed=[FAILED])
+    tests = []
+    for i, (key, f, weights, *_) in enumerate(PRIMARY, 1):
+        if "spost" in weights:
+            tests.append(dict(index=i, key=key, family=f, cut=CUT[f], weights=weights,
+                              verdict="quarantined", initial_verdict="quarantined", failed=[FAILED]))
+        else:
+            tests.append(evaluate(i, hits[f], trains[f], official=official[f], envelope=bounds[f]))
     fresh = [r for c, r, _ in items.values() if not c.old]
     totals = dict(new=len(fresh), anchors=len(items)-len(fresh),
                   epochs=sum(r["epochs"] for r in fresh),
@@ -153,7 +163,9 @@ def compute(root):
         rechecks[k] = dict(delta=rec["val"]["correct"]-official_count,
                            replay=[s["correct"]-official_count for s in runs],
                            disputed=int((lo[index] != hi[index]).sum()))
+    quarantine = {FAILED: rechecks.pop(FAILED)}
     return dict(commit=meta["commit"], totals=totals, excluded=meta["budget"]["excluded"],
+                quarantine=quarantine, archive=ARCHIVE,
                 rechecks=rechecks,
                 groups=groups, tests=tests, activities=activity_table(items)), items
 
@@ -196,6 +208,9 @@ def secondary(groups, items):
         for left, right in pairs:
             if left not in val or right not in val:
                 continue
+            if "spost" in (left, right):
+                contrasts.append(dict(left=left, right=right, verdict="quarantined", failed=[FAILED]))
+                continue
             diff = val[left] - val[right]
             welch, paired = analytic(float(diff.mean()), val, {left: 1, right: -1})
             contrasts.append(dict(left=left, right=right, delta=float(diff.mean()),
@@ -217,6 +232,7 @@ def interval(pair):
 def markdown(result):
     totals = result["totals"]
     tests = result["tests"]
+    usable = [item for item in tests if item["verdict"] != "quarantined"]
     groups = result["groups"]
     body = [
         "# 八步脉冲 GIN 的机制对照",
@@ -229,7 +245,9 @@ def markdown(result):
         "[全部单次记录](runs.md) · [统计原值](summary.json) · [原始登记](registration.json) · "
         "[封存清单](seal.json) · [生成脚本](../../scripts/report_gin_mechanism.py)",
         "",
-        "## 用同一份权重重新看训练图和验证图",
+        "**有一份核验未通过。** 第 3 项残差后归一化和涉及 spost 的比较无法判定。"
+        "六个编号完整列示，其他五项仍按六项校正。见[隔离附则](../../tasks/04f-quarantine.md)。",
+        "", "## 用同一份权重重新看训练图和验证图",
         "",
         "冻结归一化统计，关闭 dropout。训练分是选中权重一次看完全部训练图的结果，"
         "与训练途中边学边算的准确率分开。差距为训练减验证，单位为百分点。交叉熵按图平均。",
@@ -252,21 +270,26 @@ def markdown(result):
         "| --- | ---: | ---: | ---: | --- | --- | --- |",
     ])
     for r in tests:
+        if r["verdict"] == "quarantined":
+            body.append(f"| {r['index']}. {HYP[r['key']]} | 不计算 | 不计算 | {r['cut']:.3f} "
+                        "| 不计算 | 不计算 | 核验未通过，无法判定 |")
+            continue
         own = fmt(r["gain"]) if r["gain"] is not None else "不适用"
         body.append(f"| {r['index']}. {HYP[r['key']]} | {fmt(r['delta'])} | {own} "
                     f"| {r['cut']:.3f} | {interval(r['welch']['adjusted'])} "
                     f"| {interval(r['crossed']['adjusted'])} | {VERDICT[r['verdict']]} |")
-    flags = [f"{r['index']} 的 {name}" for r in tests for name in r["flagged"]]
+    flags = [f"{r['index']} 的 {name}" for r in usable for name in r["flagged"]]
     body.extend([
         "", "大幅追回需要效应和自身增量均达到原验证差的一半，且两个校正区间下界都高于零。"
         "这并不要求区间下界达到半差。低于半差仅限所测剂量和配方，不能概括到整类方法。"
         "未定既不能证明有效，也不能证明等效。强档恢复分类头连续激活后属于混合模型。",
-        "", ("按原口径，疑似失训或过度约束的主项为 " + "、".join(flags) + "。") if flags else "按原口径，主项未触发疑似失训标记。保护计算的标记另见下表。",
+        "", ("按原口径，疑似失训或过度约束的主项为 " + "、".join(flags) + "。") if flags else "按原口径，可判定的主项未触发疑似失训标记。保护计算的标记另见下表。",
         "", "### 对配对和区间假设的敏感性", "",
+        "第 3 项没有通过核验。以下区间、首测效应和数值敏感性均只计算其余五项。", "",
         "| 序号 | Welch 95% | 编号和图配对 95% | 仅编号配对 t 95% | 仅编号配对 t 校正 |",
         "| --- | --- | --- | --- | --- |",
     ])
-    for r in tests:
+    for r in usable:
         body.append(f"| {r['index']} | {interval(r['welch']['nominal'])} "
                     f"| {interval(r['crossed']['nominal'])} | {interval(r['paired']['nominal'])} "
                     f"| {interval(r['paired']['adjusted'])} |")
@@ -274,7 +297,7 @@ def markdown(result):
                  "单位为百分点。主点值用训练登记，按图重抽固定使用首次体检，不用复测替换。初判未加数值敏感性保护。",
                  "", "| 序号 | 原整数效应 | 首测效应 | 首测减原值 | 初判 | 最终 |",
                  "| --- | ---: | ---: | ---: | --- | --- |"])
-    for r in tests:
+    for r in usable:
         body.append(f"| {r['index']} | {fmt(r['delta'])} | {fmt(r['first_probe_delta'])} "
                     f"| {fmt(r['first_probe_delta']-r['delta'])} | {VERDICT[r['initial_verdict']]} "
                     f"| {VERDICT[r['verdict']]} |")
@@ -286,14 +309,19 @@ def markdown(result):
                  "下表效应及区间单位均为百分点。每项的最终判断见上表。",
                  "", "| 序号 | 保护 | 效应范围 | 自身下界 | 保守 Welch | 保守重抽 | 失训标记 | 判定 |",
                  "| --- | --- | ---: | ---: | ---: | ---: | --- | --- |"])
-    for r in tests:
+    for r in usable:
         for name, row in r["sensitivity"].items():
             tag = {"envelope": "逐图", "uniform": "每次 ±1 张"}[name]
             own = fmt(row["gain"]) if row["gain"] is not None else "不适用"
             body.append(f"| {r['index']} | {tag} | {interval(row['range'])} | {own} "
                         f"| {interval(row['welch'])} | {interval(row['crossed'])} "
                         f"| {'、'.join(row['flagged']) or '无'} | {VERDICT[row['verdict']]} |")
-    body.extend(["", "首次出现整数差异的模型如下，单位为张。偏差均相对原训练正确数。"
+    for key, data in result.get("quarantine", {}).items():
+        body.extend(["", f"**未通过复核的单独记录** [{key}](replays/{key}.json) 首次偏差 {data['delta']:+d} 张，"
+                     f"固定 10 次偏差依次为 {'、'.join(map(str, data['replay']))} 张。"
+                     f"核验间对错发生变化的图数为 {data['disputed']}。无法恢复原训练逐图答案。"
+                     f"见[一次性复核标记](begun/{key}.json)与[中断记录](../../tasks/04f-isolation.md)。"])
+    body.extend(["", "以下只列首测与登记有差别且通过固定复测的模型，单位为张。偏差均相对原训练正确数。"
                  "异动图数统计首次和全部固定复测间发生过对错翻转的图。"
                  "仅第 11 个锚点另有[确定性复核](deterministic.json)，不参加统计。",
                  "", "| 模型 | 首次偏差 | 随后固定 10 遍的偏差 | 异动图数 |",
@@ -309,7 +337,8 @@ def markdown(result):
                      "| 代号 | 设置 | 训练 % | 验证 % | 末段 % | 首轮损失 | 选中轮均值 |",
                      "| --- | --- | ---: | ---: | ---: | ---: | ---: |"])
         for k, g in table.items():
-            body.append(f"| {k} | {LABELS[k]} | {g['train']:.3f} | {g['val']:.3f} ± {g['sd']:.3f} "
+            notice = "（含未通过的 801，仅描述）" if k == "spost" else ""
+            body.append(f"| {k} | {LABELS[k]}{notice} | {g['train']:.3f} | {g['val']:.3f} ± {g['sd']:.3f} "
                         f"| {g['val10']:.3f} | {g['ce1']:.3f} | {g['epoch']:.1f} |")
         if f == "gin":
             for k in result["excluded"]:
@@ -321,6 +350,10 @@ def markdown(result):
                  "| --- | --- | ---: | ---: | ---: | --- |"])
     for f, choices in result["secondary"].items():
         for row in choices:
+            if row.get("verdict") == "quarantined":
+                body.append(f"| {FAMILY[f]} | {row['left']} − {row['right']} | 不计算 | 不计算 | 不计算 "
+                            "| 核验未通过，无法判定 |")
+                continue
             body.append(f"| {FAMILY[f]} | {row['left']} − {row['right']} | {fmt(row['train'])} "
                         f"| {fmt(row['delta'])} | {row['wins']}/{len(CONFIRM[f])} | {interval(row['paired95'])} |")
     opt = result["optimizer"]
@@ -358,7 +391,8 @@ def runs(items):
             "| --- | --- | ---: | ---: | ---: | ---: | --- | --- |"]
     for key, (c, r, p) in items.items():
         path = "../gin-verify/fair/training" if c.old else "training"
-        body.append(f"| {FAMILY[c.family]} | {c.variant} | {c.seed} | {r['selected_epoch']} / {r['epochs']} "
+        notice = "（核验未通过）" if key == FAILED else ""
+        body.append(f"| {FAMILY[c.family]} | {c.variant}{notice} | {c.seed} | {r['selected_epoch']} / {r['epochs']} "
                     f"| {p['train']['correct']/450:.3f} | {r['val_score']:.2f} "
                     f"| [逐轮]({path}/{r['key']}.json) | [体检](probes/{key}.json) |")
     return "\n".join(body)+"\n"
@@ -382,7 +416,7 @@ def main():
         else:
             with target.open("x", encoding="utf8", newline="\n") as fp:
                 fp.write(text)
-    print("verified", len(items), "check" if args.check else "created")
+    print("records", len(items), "quarantined", len(result["quarantine"]), "check" if args.check else "created")
 
 
 if __name__ == "__main__":
