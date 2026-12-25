@@ -15,7 +15,9 @@ from gin_fair import EVIDENCE
 from gin_inputs import DATASET, SIZES
 from gin_learn import folders
 from gin_mech_probe import WINDOW
-from gin_mech_run import NAME, inventory, registry, source, verify_anchors
+from gin_mech_run import NAME, registry, verify_anchors
+from gin_mech_quarantine import inventory, audit_sources
+from gin_mech_gate import FAILED
 from gin_mechanism import Case, Static, Steps, build, cases
 from gnn2snn.graphs import load_split
 from gnn2snn.graphs.datasets import features
@@ -154,17 +156,20 @@ def checked_weight(root, case, digest):
     return path
 
 
-def bound(root, meta):
+def bound(root, meta, *, head=None):
     seal = root / "seal.json"
     if not seal.is_file() or seal.is_symlink():
         raise ValueError("须先封存 04f")
     verify_anchors(root, meta)
     manifest, items = inventory(root, meta)
-    if read(seal) != manifest or len(items) != 192 or meta["commit"] != RUN:
+    if (not head or read(seal) != dict(manifest, archive_commit=head)
+            or len(items) != 192 or meta["commit"] != RUN or set(manifest["quarantine"]) != {FAILED}):
         raise ValueError("封存与清单不符")
     hashes = {}
     for c in cases():
         if c.variant in ("grid", "rate"):
+            if c.key in manifest["quarantine"] or manifest["files"][c.key]["status"] != "verified":
+                raise ValueError("前向核验不能使用被隔离的权重")
             digest = items[c.key][1]["weights_sha256"]
             checked_weight(root, c, digest)
             hashes[c.key] = digest
@@ -175,14 +180,11 @@ def bound(root, meta):
 
 
 def sources(base):
-    head = source()
+    head = audit_sources()
     subprocess.run(["git", "merge-base", "--is-ancestor", LOCK, head], check=True)
     subprocess.run(["git", "diff", "--exit-code", "--quiet", LOCK, "--", str(PLAN)], check=True)
-    subprocess.run(["git", "diff", "--exit-code", "--quiet", RUN, "--", "src", "configs",
-                    "requirements", "scripts", ":(exclude)scripts/gin_mech_forward.py",
-                    ":(exclude)scripts/report_gin_mechanism.py"], check=True)
     root, meta = registry(base, RUN)
-    proof = bound(root, meta)
+    proof = bound(root, meta, head=head)
     data = base / "cache/gnntosnn-stage0/graphs"
     path = data / "CIFAR10/processed/train_data.pt"
     digest = sha256(path)
