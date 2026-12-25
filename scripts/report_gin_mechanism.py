@@ -149,6 +149,18 @@ def compute(root):
                 groups=groups, tests=tests, activities=activity_table(items)), items
 
 
+def optimizer_interaction(groups, items):
+    keys = {"s": 1, "common": -1, "reverse": -1, "a": 1}
+    scores = {k: np.array([validation_count(items[j][1]["val_score"])/50
+                           for j in groups["gin"][k]["keys"]]) for k in keys}
+    s = scores["s"] - scores["common"]
+    a = scores["reverse"] - scores["a"]
+    diff = float((s-a).mean())
+    welch, paired = analytic(diff, scores, keys)
+    return dict(a=float(a.mean()), s=float(s.mean()), difference=diff,
+                welch95=welch["nominal"], paired95=paired["nominal"])
+
+
 def secondary(groups, items):
     """各侧全列。探索性差异仅报训练波动，不冒充另一次主检验。"""
     out = {}
@@ -158,14 +170,16 @@ def secondary(groups, items):
                for k, v in base.items()}
         pairs = []
         if family == "gin":
-            pairs.extend([("common", "a"), ("s", "common"), ("reverse", "a"),
+            pairs.extend([("ad10", "a"), ("sd10", "s"), ("apost", "a"), ("spost", "s"),
+                          ("common", "a"), ("s", "common"), ("reverse", "a"),
                           ("s", "reverse"), ("ascale", "a"), ("acap", "ascale"),
                           ("scale", "common"), ("dead", "clip"), ("grid", "dead"),
                           ("atemp", "a"), ("stemp", "s"), ("ainit", "a"),
                           ("ad05", "a"), ("ad20", "a"), ("sstrong", "astrong"),
                           ("astrong", "a"), ("sstrong", "s")])
         else:
-            pairs.extend([("scale", "a"), ("twice", "s"), ("gate", "s"),
+            pairs.extend([("anodrop", "a"), ("snodrop", "s"), ("head", "s"),
+                          ("scale", "a"), ("twice", "s"), ("gate", "s"),
                           ("gate", "twice"), ("high", "s"), ("s", "rate")])
         pairs.extend([("clip", "scale"), ("grid", "clip"), ("rate", "grid"),
                       ("s", "grid"), ("grid", "a"), ("s", "a")])
@@ -238,7 +252,7 @@ def markdown(result):
         "", "大幅追回需要效应和自身增量均达到原验证差的一半，且两个校正区间下界都高于零。"
         "这并不要求区间下界达到半差。低于半差仅限所测剂量和配方，不能概括到整类方法。"
         "未定既不能证明有效，也不能证明等效。强档恢复分类头连续激活后属于混合模型。",
-        "", ("疑似失训或过度约束的主项为 " + "、".join(flags) + "。") if flags else "主项未触发疑似失训标记。",
+        "", ("按原口径，疑似失训或过度约束的主项为 " + "、".join(flags) + "。") if flags else "按原口径，主项未触发疑似失训标记。保护计算的标记另见下表。",
         "", "### 对配对和区间假设的敏感性", "",
         "| 序号 | Welch 95% | 编号和图配对 95% | 仅编号配对 t 95% | 仅编号配对 t 校正 |",
         "| --- | --- | --- | --- | --- |",
@@ -247,6 +261,14 @@ def markdown(result):
         body.append(f"| {r['index']} | {interval(r['welch']['nominal'])} "
                     f"| {interval(r['crossed']['nominal'])} | {interval(r['paired']['nominal'])} "
                     f"| {interval(r['paired']['adjusted'])} |")
+    body.extend(["", "### 训练登记与首次复测", "",
+                 "单位为百分点。主点值用训练登记，按图重抽固定使用首次体检，不用复测替换。初判未加数值敏感性保护。",
+                 "", "| 序号 | 原整数效应 | 首测效应 | 首测减原值 | 初判 | 最终 |",
+                 "| --- | ---: | ---: | ---: | --- | --- |"])
+    for r in tests:
+        body.append(f"| {r['index']} | {fmt(r['delta'])} | {fmt(r['first_probe_delta'])} "
+                    f"| {fmt(r['first_probe_delta']-r['delta'])} | {VERDICT[r['initial_verdict']]} "
+                    f"| {VERDICT[r['verdict']]} |")
     body.extend(["", "### 复测与数值敏感性", "",
                  "主点值和按编号的区间都使用原训练记录，按图重抽固定使用首次体检。"
                  "[数值补遗](../../tasks/04f-numerics.md)要求两道单独的保护均不能改变判断。"
@@ -292,10 +314,16 @@ def markdown(result):
         for row in choices:
             body.append(f"| {FAMILY[f]} | {row['left']} − {row['right']} | {fmt(row['train'])} "
                         f"| {fmt(row['delta'])} | {row['wins']}/{len(CONFIRM[f])} | {interval(row['paired95'])} |")
+    opt = result["optimizer"]
+    body.extend(["", "### 标准 GIN 的配方与激活交互", "",
+                 f"保持同一配方时，八步 IF 相对普通 ReLU 的验证分差在普通配方下为 {fmt(opt['a'])} 点"
+                 f"（reverse − a），在脉冲配方下为 {fmt(opt['s'])} 点（s − common）。"
+                 f"后者减前者为 {fmt(opt['difference'])} 点，配对 t 的未校正 95% 区间为 "
+                 f"{interval(opt['paired95'])}。这是学习率和耦合 L2 一起变动的探索性对照。"])
     body.extend(["", "## 激活与残差的体检", "",
                  "取前 512 张训练图，在每处激活先按时间求平均，再统计输出恰为零或恰达上限的比例。"
                  "分母是该种位置合并所有模型编号、层、图、节点与通道后的输出元素数。"
-                 "同一个单元在某张图上没发脉冲，并不证明它对所有输入都静默。"
+                 "名称相同的位置跨块汇总，可能掩盖首块与后续块的差异，可查[逐次体检](runs.md)。同一个单元在某张图上没发脉冲，并不证明它对所有输入都静默。"
                  "普通 ReLU 没有硬上限。“有效档数”按九档频率的熵取指数，只描述分布，不能解释为分类信息量。",
                  "", "| 骨架 | 锚点 | 位置 | 静默 % | 满档 % | 均方根 | 有效档数 |",
                  "| --- | --- | --- | ---: | ---: | ---: | ---: |"])
@@ -334,6 +362,7 @@ def main():
     args = cli.parse_args()
     result, items = compute(args.root)
     result["secondary"] = secondary(result["groups"], items)
+    result["optimizer"] = optimizer_interaction(result["groups"], items)
     reports = {"summary.json": json.dumps(result, indent=2, allow_nan=False, sort_keys=True)+"\n",
                "summary.md": markdown(result), "runs.md": runs(items)}
     for name, text in reports.items():
