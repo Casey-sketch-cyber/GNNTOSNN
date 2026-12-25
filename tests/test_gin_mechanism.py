@@ -249,3 +249,13 @@ def test_matching_eval_and_resume(m, monkeypatch, tmp_path):
     weights = [learn.check_checkpoint(learn.folders(r, c)[0], rec)
                for r, rec in ((first, a), (second, b))]
     assert all(torch.equal(v, weights[1][k]) for k, v in weights[0].items())
+
+
+def test_budget_rejects_same_directory_gpu_job(m, monkeypatch):
+    import gin_mech_budget as budget
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "GPU-synthetic")
+    monkeypatch.setattr(budget.guard, "check_card", lambda: {"card": 0, "other_processes": 0})
+    monkeypatch.setattr(budget.guard, "gpu_pids", lambda card: {budget.os.getpid(), 17430981})
+    monkeypatch.setattr(budget.mp, "get_context", lambda *_: pytest.fail("不得派发计时"))
+    with pytest.raises(ValueError, match="空卡"):
+        budget.timing()

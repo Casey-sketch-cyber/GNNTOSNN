@@ -82,7 +82,7 @@ def worker(lane, start, barrier, queue):
 
 def timing():
     info = guard.check_card()
-    if info["other_processes"]:
+    if guard.gpu_pids(os.environ["CUDA_VISIBLE_DEVICES"]) - {os.getpid()}:
         raise ValueError("合成预检需要一张空卡")
     ctx = mp.get_context("spawn")
     q, barrier = ctx.Queue(), ctx.Barrier(WORKERS, timeout=240)
