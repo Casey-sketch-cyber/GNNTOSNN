@@ -16,7 +16,7 @@ from gin_transfer_run import inventory
 from gin_transfer_stats import calculate, overall
 from report_gin_mechanism import RUN as OLD_RUN, activity_table, grouped_inputs
 
-RUN = "fe5d896fcbaca29a884b45caefe8bd87b1a6e046"
+RUN = "a68b57e55339c2c09ca0d59b7e230914ae9251ec"
 ARMS = {"a": "原普通 A", "s": "原脉冲 S", "anorm": "新普通 A′", "snorm": "新脉冲 S′"}
 LABELS = ("脉冲自身增益 S′−S", "增益差 (S′−S)−(A′−A)", "对原普通 S′−A", "对新普通 S′−A′")
 DIRECTIONS = {"supported": "支持", "behind": "上界低于零", "below": "低于门槛", "unclear": "未定"}
