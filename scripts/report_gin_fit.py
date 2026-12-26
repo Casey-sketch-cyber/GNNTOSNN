@@ -109,11 +109,13 @@ def render(result, folder):
 
 ## 保护与复核
 
+04j 共三份 GCN Sp 在训练中断后从原断点续接或收尾。本批复用的六组都是 GIN，均未中断，旧组没有重训或重新计分。[故障附则](../../tasks/04j-recovery.md)与[实际记录](../gin-dose/records/incident.json)区分了起训版和续接版。后续各批中，同卡的训练进程等全组完成最后一次重载才一起退出，显卡检查和判据不变。
+
 按[任务规定](../../tasks/04k-codex-gin-spike-fit.md)的各自参照，T 均值降低至少 5 点且 V 或 H 降低至少 1 点才标记疑似失训。原标记为{flag_text(result['impaired'])}，保护后为{flag_text(result['impaired_sensitive'])}。涉及任一侧失训的比较保留为未定。每组的每个编号在 H 上各允许改变 1 张，差值范围及交叉重抽端点向两侧各扩 0.04 点，Welch 用标准差与自由度外界。原判断和保护后判断一致才保留。
 
 {margins}
 
-- [实施审批](../../tasks/04k-reviewed.json)对应提交 `{result['commit']}`。[04j 来源](records/origin.json)、[合成预算](records/budget.json)、[训练登记](records/registration.json)、[训练冻结](records/frozen.json)、[全部封存](records/seal.json)及[回执](receipt.json)可交叉核对。保守训练与评估预算 {b['wall']:.2f} 小时，从本批预检登记至最后一份留出计分用时 {result['elapsed_seconds']/3600:.2f} 小时。
+- [实施审批](../../tasks/04k-recovery-reviewed.json)对应提交 `{result['commit']}`。[04j 来源](records/origin.json)、[合成预算](records/budget.json)、[训练登记](records/registration.json)、[训练冻结](records/frozen.json)、[全部封存](records/seal.json)及[回执](receipt.json)可交叉核对。保守训练与评估预算 {b['wall']:.2f} 小时，从本批预检登记至最后一份留出计分用时 {result['elapsed_seconds']/3600:.2f} 小时。
 - 根目录下设置 Python 路径含 `src`，用 `python -B scripts/report_gin_fit.py --check` 核对[两批来源](../../scripts/gin_fit_audit.py)、[全部统计](../../scripts/gin_fit_stats.py)和三份报告。仅需已封存的 JSON，不读取图和模型。
 """
 

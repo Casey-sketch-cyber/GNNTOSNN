@@ -1,4 +1,5 @@
 """04k 离线报告只在双重封存后生成，用合成记录检查顺序、引用与不可覆盖。"""
+import inspect
 import re
 import sys
 
@@ -20,6 +21,12 @@ def test_paired_report(tmp_path, monkeypatch):
     report.main()
     summary = (b/"summary.md").read_text(encoding="utf8")
     assert read(b/"summary.json") == result
+    approval = inspect.signature(compute).parameters
+    assert approval["reviewed"].default.as_posix() == "tasks/04k-recovery-reviewed.json"
+    assert approval["j_reviewed"].default.as_posix() == "tasks/04j-reviewed.json"
+    assert "(../../tasks/04k-recovery-reviewed.json)" in summary
+    assert "(../gin-dose/records/incident.json)" in summary
+    assert "复用的六组都是 GIN，均未中断" in summary
     assert "Gτ20 同时通过了四个普通对照" in summary
     assert "Sτ20 同时通过" not in summary
     assert summary.count("四项全过") == 1

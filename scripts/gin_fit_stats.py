@@ -92,7 +92,7 @@ def sealed(root, approval, lock):
     return records, receipt, seal
 
 
-def compute(root=REPORT, old_root=J_REPORT, reviewed=Path("tasks/04k-reviewed.json"),
+def compute(root=REPORT, old_root=J_REPORT, reviewed=Path("tasks/04k-recovery-reviewed.json"),
             j_reviewed=Path("tasks/04j-reviewed.json"), *, draws=DRAWS):
     records, receipt, seal = sealed(root, reviewed, LOCK)
     old, j_receipt, j_seal = sealed(old_root, j_reviewed, J_LOCK)
