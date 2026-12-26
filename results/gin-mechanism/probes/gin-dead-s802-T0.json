@@ -1,0 +1,136 @@
+{
+  "commit": "5b1bd46bd3f497c6e7081a92571782687949e506",
+  "case": {
+    "family": "gin",
+    "variant": "dead",
+    "seed": 802
+  },
+  "key": "gin-dead-s802-T0",
+  "training_key": "gin-dead-s802-T0",
+  "training_commit": "5b1bd46bd3f497c6e7081a92571782687949e506",
+  "training_sha256": "7ef5b771dc4d70c2589df019533c5eb0cb2cc0acf9e1118474026fd01e4d0412",
+  "selected_epoch": 51,
+  "weights_sha256": "96fb06ea8ea23328166b534251885d8737accba04bf3a3b19f25718792150f75",
+  "card": 0,
+  "last_sha256": "d196c13df8f202ab786ee7cc14cf8f826d130ca68b57bdde2ddf552fbee94db8",
+  "start_ns": 1798187849162100360,
+  "end_ns": 1798187852908497850,
+  "activities": {
+    "graphs": 512,
+    "layers": {
+      "blocks.0.mlp.2": {
+        "n": 6625630,
+        "mean": 0.05850120927179755,
+        "rms": 0.14857444223643398,
+        "silent": 4708523,
+        "saturated": 13063,
+        "histogram": null,
+        "maximum": 1
+      },
+      "blocks.0.mlp.5": {
+        "n": 6625630,
+        "mean": 0.012035219610720037,
+        "rms": 0.04244070025628262,
+        "silent": 5549259,
+        "saturated": 9,
+        "histogram": null,
+        "maximum": 1
+      },
+      "blocks.1.mlp.2": {
+        "n": 6625630,
+        "mean": 0.03090806907229954,
+        "rms": 0.09201784523804875,
+        "silent": 5327564,
+        "saturated": 1083,
+        "histogram": null,
+        "maximum": 1
+      },
+      "blocks.1.mlp.5": {
+        "n": 6625630,
+        "mean": 0.0037399183083580353,
+        "rms": 0.02192144702623364,
+        "silent": 6228334,
+        "saturated": 1,
+        "histogram": null,
+        "maximum": 1
+      },
+      "blocks.2.mlp.2": {
+        "n": 6625630,
+        "mean": 0.0183240779438144,
+        "rms": 0.06346569863608795,
+        "silent": 5652632,
+        "saturated": 240,
+        "histogram": null,
+        "maximum": 1
+      },
+      "blocks.2.mlp.5": {
+        "n": 6625630,
+        "mean": 0.008605819312182388,
+        "rms": 0.041741670686041774,
+        "silent": 6050779,
+        "saturated": 149,
+        "histogram": null,
+        "maximum": 1
+      },
+      "blocks.3.mlp.2": {
+        "n": 6625630,
+        "mean": 0.0038275559798181457,
+        "rms": 0.027648410833181182,
+        "silent": 6375256,
+        "saturated": 17,
+        "histogram": null,
+        "maximum": 1
+      },
+      "blocks.3.mlp.5": {
+        "n": 6625630,
+        "mean": 0.0019558084491234228,
+        "rms": 0.024363051040440304,
+        "silent": 6514023,
+        "saturated": 275,
+        "histogram": null,
+        "maximum": 1
+      }
+    },
+    "blocks": {
+      "0": {
+        "n": 6625630,
+        "input": 0.037889898346148,
+        "output": 0.04721430249791675,
+        "change": 0.04244069982217207
+      },
+      "1": {
+        "n": 6625630,
+        "input": 0.04721430249791675,
+        "output": 0.05060608029816884,
+        "change": 0.02192144702623364
+      },
+      "2": {
+        "n": 6625630,
+        "input": 0.05060608029816884,
+        "output": 0.06509626714297259,
+        "change": 0.041741670686041774
+      },
+      "3": {
+        "n": 6625630,
+        "input": 0.06509626714297259,
+        "output": 0.06997466290940743,
+        "change": 0.024363051229496627
+      }
+    }
+  },
+  "train": {
+    "n": 45000,
+    "correct": 34428,
+    "ce": 0.6637447716804187,
+    "confidence": 0.7439664222068256,
+    "logit_rms": 3.8054037422324964
+  },
+  "val": {
+    "n": 5000,
+    "correct": 2992,
+    "ce": 1.292996081554911,
+    "confidence": 0.7216313709497452,
+    "logit_rms": 3.7857726088999577,
+    "bits": "ad5fd1f7356edf7037b2a6b1ec77ef76fdc1774bf194c55d977f7f7d177bf9d4b3fdff77ff5a1dfffeada091b634fbcb9f94fe0cde5c753598c3f71b67c382addd737f2dccfd775f6d1afc890ecada752aa8eebdbdc8e60da75c8e6dec16e7797bcad89ec509e47ff48598a36cef1fcfff769e3782df5ebeffbdaeea3d5448af8857fe3ee5b7c76eb6ebd72f79d73a9fabc6b96f6f07ef579ef43bf52fed71ededf33589f6c9f6198c7ef7d29dbfe7c9455cf1f6d2b1d987b97d6cc797e6d50fb165cb3e94e37b15c7faf3bdbf6417691df61b5bb83ffbbf77f4fdee6f2b33dd343ff30afffa93615c1c37a3ec7be6fd8e1d4241be8bdd7a76f6d841a3a985d9b53e0eff52ad7bff9b9beb5de235e9761e2f1dde77181e5d5ab7cd593dad9e6a9e366b796ff5715d2775e8e4ab88fff5ebd4a95b66fe79fa9d4ed3d74bedba435bff46df69d70e7cf35b6a5dd6d1bcf56596f62ff1bb30dda8dbdd9e45fbfff93e7f777fe0e2dec5d1331af5ed3dd3ee081c3a9b8ee2d2f87cab4ba9656395a53eeed891ad56864e5e688770ebe8a5efddbd7a0de793a3f51cfbbe6de4227118dea40b2bd9ce62bc8fb717bdcd7d0b15bcebec1898b7f3de3ffbcb1bd439e67c7a33bc3c728befed0d2d3e7cde0b3fedb3c4eff26beedbecb8b60670dcc6dbd7c71e75ae4ad47a829d61e566e804c54bedbf3785578c787d3e335cb3d55c75e631a78f4f54e3db9fbe2a041bc7bdbfdb7fbf4ae34524ed97fa57f27797cd0e47fd56c9ba703edd25bfe8519d7fcef5322310711f54588a2806adec97cea8adb74ecdfea97c87d47852fcee3d9fdf2bff999dcf9275f97a6f3e1fd7d197321d2779bffba8afa7e6e9b572fb687eca1832b3"
+  }
+}
