@@ -106,6 +106,23 @@ ORDINARY = ("a s ad05 ad10 ad20 sd10 reverse common acap rate atemp stemp grid c
 PLUS = "a s anodrop snodrop head rate grid clip scale gate twice high anorm snorm"
 
 
+@pytest.mark.parametrize("threshold", [2, 4])
+def test_constant_and_ordered_if(threshold):
+    from gnn2snn.direct_train.network import Steps
+
+    m = Steps(8, threshold, "IF")
+    x = torch.tensor([[threshold/8-.01, threshold/8, threshold/8+.01, threshold/4, threshold]])
+    for _ in range(2):
+        m.node.reset()
+        assert m(x).sum(0).tolist() == [[0, 1, 1, 2, 8]]
+    z = torch.zeros(8, 1, 1)
+    z[0], z[-1] = threshold, -threshold
+    m.node.reset()
+    assert m(z).sum() == 1
+    m.node.reset()
+    assert m(z.flip(0)).sum() == 0
+
+
 @pytest.mark.parametrize("family,variant", [("gin", k) for k in ORDINARY.split()] +
                          [("plus", k) for k in PLUS.split()])
 def test_manual_train_path(monkeypatch, family, variant):

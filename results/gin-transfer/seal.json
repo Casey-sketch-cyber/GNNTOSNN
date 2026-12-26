@@ -1,0 +1,48 @@
+{
+  "registration": "7e686a75b1b828f0175fb8ab66e97c143068a60fb17d191f47f58b2bc404dd87",
+  "release": {
+    "1": "54a4ec83b81e6e175fbbf637d1deec2b200d253560ba99abf68da751aec84e6e"
+  },
+  "files": {
+    "plus-anorm-s801-T0": {
+      "probe": "ab83f92e2b53ede3b3786b937a9b55f73dc5ef63b328755102f8ffe0531cc6bf",
+      "training": "0028a32d097048d144f9ba941bd062481b5a8f475cb4e0c6aefff867ba801f36"
+    },
+    "plus-anorm-s802-T0": {
+      "probe": "94ad29099251fc69fc93cee5f73883a323fa9983950eae7dc2e64ef01bb0124e",
+      "training": "ac498e66c3ab66993c74ffcabee437048a935b662e9be0ecdc68507f3cc60238"
+    },
+    "plus-anorm-s803-T0": {
+      "probe": "45bd2fa023d51fc40056ce5dcbddd8d5bc944fb70d18b12872712d64ebc0fc51",
+      "training": "1232e24264baf03d059a2130e14b0d4b088264b7f8486ba6c4246af09049524d"
+    },
+    "plus-anorm-s804-T0": {
+      "probe": "9d5702e1937786d86c55c8bfacb0055dd3419af2b2d7c9ceaf09c05450c98c3a",
+      "training": "a9c0678020e747672d4bc4ee6709b5b33a7f0e7c9d3fe0dde65ff133351ef0c9"
+    },
+    "plus-anorm-s805-T0": {
+      "probe": "43c7a40aa41a38ef0e55acd28f32caed079d9abe0dd1c810b4f2772b4a5571c4",
+      "training": "6570350defbcf8cd31b2c3faed4da805f9d6478b6ba59f7755d4bfd1f58429cb"
+    },
+    "plus-snorm-s801-T8": {
+      "probe": "ede94489e537e5494c081c62de6d5ebb6d4e6b5a3d41a134c1d3eac9e2259933",
+      "training": "a2efa3603b49cd7061c85e8f6a2c62bebeb00bb4d337ad1e0e0e431b82f97252"
+    },
+    "plus-snorm-s802-T8": {
+      "probe": "c88a6561a9b94e8a362713d29856c11d9af732464dcc26830af767ec5fce7fb3",
+      "training": "e715b0c87d17846b4b8e5fcbac51cda2fad9f19c21fe037a570bcc69ea1ae245"
+    },
+    "plus-snorm-s803-T8": {
+      "probe": "57568d9ab5ad5a20dd565e602bf1d05529483b00346c5545c6dd99e2cf3ffd50",
+      "training": "76d00a9a6e813d7ac2582a7aaef7b73844f3bd130e871684b69ac3bae1bcdb1f"
+    },
+    "plus-snorm-s804-T8": {
+      "probe": "18e2ae00239fa4296a682d616e83f20881f9a6d7d50f3ade960e8af47dc30e25",
+      "training": "45437c6950a8331cf014d2fb367ee67b93698721d59cb8644d750203cc108e1b"
+    },
+    "plus-snorm-s805-T8": {
+      "probe": "ec5b9953e1c5b68880bd074bafa9bf8aa3377863b1eba40a3115f7818e81a937",
+      "training": "6a684c2093f6d8d831b77d4dfb0584734a21c4c264de121c215873b92990c448"
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "name": "gnntosnn-04g-transfer",
+  "commit": "3c00cba9ac9916bb462387f94f2f2c2fa65d89d5",
+  "plan_commit": "0ae656f3667e78a4c7cf048acc144bd0ab1f5ff2",
+  "plan": "9dae2a5b5c838b6144e20b6fc014964632f0263a29ddb58108241e9a9b15517b",
+  "inputs": "f5e27c860b3ec4f4e41319d81f136a5c44370faf91ce908cd102937dfb1ec9d1",
+  "anchor_commit": "0c1dba6f5d34e3c583bd4c825ce4a3b505fcd01b",
+  "sites": {
+    "blocks.0.conv.gate": 60,
+    "blocks.0.conv.conv.nn.1": 60,
+    "blocks.0.act.0": 60,
+    "blocks.0.ff.1": 120,
+    "blocks.1.conv.conv.nn.1": 60,
+    "blocks.1.act.0": 60,
+    "blocks.1.ff.1": 120,
+    "blocks.2.conv.conv.nn.1": 60,
+    "blocks.2.act.0": 60,
+    "blocks.2.ff.1": 120,
+    "blocks.3.conv.conv.nn.1": 60,
+    "blocks.3.act.0": 60,
+    "blocks.3.ff.1": 120,
+    "blocks.4.conv.conv.nn.1": 60,
+    "blocks.4.act.0": 60,
+    "blocks.4.ff.1": 120
+  },
+  "matrix": {
+    "plus-anorm-s801-T0": {
+      "base": "plus-a-00-s801-T0",
+      "anchor": "1851ab2e8c1699408c945b0a4fc8fd7475a11df67ef314453f5ae13c7637059e",
+      "seed": 801,
+      "prior_init": "5ad3a2ecb7cd3fe1a1ba03de3bf54b337ea5a33dca4e9b92de1beb7714ed763f",
+      "prior_weights": "837be47662c44cae800e88960ccc34c2772752e60586b0ab5571e2e4deb867b6",
+      "init": "bf4bf0aeab4f30154f3d2d07bf222f2b49b74e6c9aa08c61d93358906b343217",
+      "parameters": 117850,
+      "steps": 0,
+      "threshold": null
+    },
+    "plus-anorm-s802-T0": {
+      "base": "plus-a-00-s802-T0",
+      "anchor": "62eaa3d525b44cf6df2773c3124e08494b57e52230813b92e568138f85916b1a",
+      "seed": 802,
+      "prior_init": "e1d2d38c31b1e3e9c32c94faee8771e2600a850bf649e9976c0255161509f660",
+      "prior_weights": "7999985d4db01e7cd946b60b69b6ff9f1e4fe338ee6cddd342b1a4455d882bc1",
+      "init": "a90cab3b929365c4be385e7ab6f7f7bf0b74ddfea191d4c6eedceee091a678f1",
+      "parameters": 117850,
+      "steps": 0,
+      "threshold": null
+    },
+    "plus-anorm-s803-T0": {
+      "base": "plus-a-00-s803-T0",
+      "anchor": "16a1a69650fb2bebde194fca225bb16dcd665656dcb75d5dbd2610474a939232",
+      "seed": 803,
+      "prior_init": "973a3c36cf7d5acc6e8bd04f67dbaae1684c076a674fc5b8787f45136e0b8ec6",
+      "prior_weights": "09cbb969f47c1aac05ab07976e9259d81fa37c924de338ab883362b47e8f2cda",
+      "init": "6f186720d4f5ebb2a64c336177df3ab5fe865cbaf7c0a47f7fbd8c0613fc754b",
+      "parameters": 117850,
+      "steps": 0,
+      "threshold": null
+    },
+    "plus-anorm-s804-T0": {
+      "base": "plus-a-00-s804-T0",
+      "anchor": "3e1866e4ef702c10edc2430323d81f826f68c5e4ce0590dc5ca5b72160288519",
+      "seed": 804,
+      "prior_init": "8e0b19b818535483443beed3d33160afbc8f393d0bd4a36779b1e983900e1f9b",
+      "prior_weights": "7e72439ac7ab2e5ebec6b1cd6226ce7555012d94271a80d7d88dfbcb3df8b939",
+      "init": "99285263b864e200fc0915618151faef8816658aa4cb10878d1473e7c4207193",
+      "parameters": 117850,
+      "steps": 0,
+      "threshold": null
+    },
+    "plus-anorm-s805-T0": {
+      "base": "plus-a-00-s805-T0",
+      "anchor": "179f77788c9058751c013831df3cbb5807e6dbe7067e510e80c9ff9d1dfb8bbc",
+      "seed": 805,
+      "prior_init": "d6878874b39cfbd9d4290f8cda6a4dc5320385bb9cd1be8726a790a78a708412",
+      "prior_weights": "496b479dbb93f4420e05ad80803ca0f2cc64f30908e1f0913b6dda62c37a6b8f",
+      "init": "23f71f029b4e5f1d13fed1b3b145caec426c6faa469bf8a7c0f3694b5c639389",
+      "parameters": 117850,
+      "steps": 0,
+      "threshold": null
+    },
+    "plus-snorm-s801-T8": {
+      "base": "plus-s-07-s801-T8",
+      "anchor": "e8a163aadda63304b71024e9b70146170757f5a05fe5ed3b8bf5c657a546e576",
+      "seed": 801,
+      "prior_init": "5ad3a2ecb7cd3fe1a1ba03de3bf54b337ea5a33dca4e9b92de1beb7714ed763f",
+      "prior_weights": "6bc09fc6099dc2cf7289436233e51169793ab6373ca49f7a06bcc9509193326d",
+      "init": "bf4bf0aeab4f30154f3d2d07bf222f2b49b74e6c9aa08c61d93358906b343217",
+      "parameters": 117850,
+      "steps": 8,
+      "threshold": 2.0
+    },
+    "plus-snorm-s802-T8": {
+      "base": "plus-s-07-s802-T8",
+      "anchor": "fa92244292de561d8d14f746b322d473033ce2ddab87e66f70486064faa90de7",
+      "seed": 802,
+      "prior_init": "e1d2d38c31b1e3e9c32c94faee8771e2600a850bf649e9976c0255161509f660",
+      "prior_weights": "4d377ed1b26c9dffeed55ba757ecedacc4dec86fe69386a7c13935a34ed27f0d",
+      "init": "a90cab3b929365c4be385e7ab6f7f7bf0b74ddfea191d4c6eedceee091a678f1",
+      "parameters": 117850,
+      "steps": 8,
+      "threshold": 2.0
+    },
+    "plus-snorm-s803-T8": {
+      "base": "plus-s-07-s803-T8",
+      "anchor": "ec54853ef3c6776f2b1ce8d72f6c94d2546e54ba37b3170e4158c28bae834d33",
+      "seed": 803,
+      "prior_init": "973a3c36cf7d5acc6e8bd04f67dbaae1684c076a674fc5b8787f45136e0b8ec6",
+      "prior_weights": "17a769c8f333954fc416fe210fd11a8d766e466065ceec9f6989a4b98156ff23",
+      "init": "6f186720d4f5ebb2a64c336177df3ab5fe865cbaf7c0a47f7fbd8c0613fc754b",
+      "parameters": 117850,
+      "steps": 8,
+      "threshold": 2.0
+    },
+    "plus-snorm-s804-T8": {
+      "base": "plus-s-07-s804-T8",
+      "anchor": "106c64c60949e9ceefe3c2d5218e1f79fbd7918ee64d89979501b85aa4cadc2c",
+      "seed": 804,
+      "prior_init": "8e0b19b818535483443beed3d33160afbc8f393d0bd4a36779b1e983900e1f9b",
+      "prior_weights": "5c43401e9b92ff151b5cfbfbd84c9f8c81843cdbeba183fdf4161076737e0c11",
+      "init": "99285263b864e200fc0915618151faef8816658aa4cb10878d1473e7c4207193",
+      "parameters": 117850,
+      "steps": 8,
+      "threshold": 2.0
+    },
+    "plus-snorm-s805-T8": {
+      "base": "plus-s-07-s805-T8",
+      "anchor": "b0729d1a65870eab7c357eca58da599c008201a24e6aabc86b64ac41949bbe36",
+      "seed": 805,
+      "prior_init": "d6878874b39cfbd9d4290f8cda6a4dc5320385bb9cd1be8726a790a78a708412",
+      "prior_weights": "c744f7b5e935418a66e5a4a1bea2a0f1f5d1b870e73ba76e794260850b89b280",
+      "init": "23f71f029b4e5f1d13fed1b3b145caec426c6faa469bf8a7c0f3694b5c639389",
+      "parameters": 117850,
+      "steps": 8,
+      "threshold": 2.0
+    }
+  },
+  "handover": {
+    "card": 1,
+    "addendum": "5bf2a3cb3db1acc48f980b791e1c04042f571897",
+    "rule": "88487b49b58ff1ebd7cfc271db91c3d1f2fb8313f1896802b5e6811b44063a87",
+    "required": 146,
+    "keys": "e48f39b2f6d2f3e825181a19ec26e229d28d7b4d24ea5499868a9c529d8b2583",
+    "passed": 145,
+    "exits": {
+      "g4f_main0": 1,
+      "g4f_main1": 0,
+      "g4f_grid0": 0,
+      "g4f_tail0": 0
+    },
+    "scripts": {
+      "g4f_main0": "629e1afcf5099f8b12e8d33a08114ae043aa584f88b4008e29279ad17deb1106",
+      "g4f_main1": "75eb8908e8d808d9f1a3cffe3b54080523010d8f9cb8afc0efb31c49f38fd4d5",
+      "g4f_grid0": "a9ca7c390ebccf20fe1adc4cd422d8f94f063609229c688c4d6bdeeadba52b1b",
+      "g4f_tail0": "a0a2ddeb3a2ae3448545811c949b05553332687e985c2dc674c259494d7aef23"
+    },
+    "log_hashes": {
+      "batch.log": "a02b3a4de5e768a684f9e99afe1a6f0f2ba6fe1e5031bd4c8cebde2326e44080",
+      "exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "snn-0.log": "674cede55388f8277d9cee320bf00ad9b096a4bd6e401d63b1e383cf9fcb5eb6"
+    },
+    "isolated": {
+      "gin-spost-s801-T8": {
+        "training": "b4251282c015275cd9e519eb317fd3b6ce09570e0b20378078bc3c219b274db7",
+        "probes": "4ce383472f1505ce94127d1dd4c57013d828191a261e54eb2ca6eb6016e455d1",
+        "begun": "241e2dc3b11beba769433fbb602bb379b4bbf0044318b5f5ba9a5634c15340f7",
+        "replays": "d61b6092437a21f3ece38c19c3d0023e398862746beb6b660ceb5ba5092360ca",
+        "last": "b3439abeb5078b9b7170819317e1a7b32a74275cc5297babb3da2da2f405fce6",
+        "best": "783462a4c804985cda44cd8923aeda115ca493dfb813a4f52ad144518e6a40cd"
+      }
+    },
+    "early": {
+      "training/plus-grid-s802-T0.json": "448a3453dbdc0e16d85d78f824d58928640d8649749236de8a72b029e2852f32",
+      "probes/plus-grid-s802-T0.json": "a7238fa8fbf94ae531e37ffdfdc078c51ebbbc29bd619bc5c6bd6e19abca75e3",
+      "training/plus-grid-s803-T0.json": "58d37a82a5d319d5a431089e084e75ac2192db79d9058a8aa202dec80689b0b0",
+      "probes/plus-grid-s803-T0.json": "d7948c0f33d3927edbf795566313ee95971ff5c453d5d7dc22564b938e3bf87a",
+      "training/plus-grid-s804-T0.json": "8d3d2ad2dbb0f079513e1baa1e9e1b09726eb778ad19f5b3fdc4cdd290746d77",
+      "probes/plus-grid-s804-T0.json": "29ca6562dbc3d43a39711746a9a0aa8cbed2d7b9480ebb1ffbb76ffd3e6b7c80",
+      "training/plus-grid-s805-T0.json": "28bf2883aa92218e9842ddfcf84acb016400f3be9485b4ba8ebf2febaa1e034d",
+      "probes/plus-grid-s805-T0.json": "f9b0a97f251cd0ae61e1d820e3afdd918dc01cf9780199082963a1d2254092e6"
+    },
+    "policy": {
+      "addendum": "a49c19acd3b78dd1156111b53c2a082d1329143e",
+      "plan": "651cbe6bb7ee7a221cf932219172ff2c3e5bd2af59f88792a10aa9e626791feb",
+      "incident_commit": "4cdbc01f511e0025befbc245558b1de6c1ef0355",
+      "incident": "e93a9733ed77b929caaa31784beebe5a573dbf94db07573c04e7d992299b6202",
+      "grid_commit": "322002120fb818f36edbd8c5a1b2050832f91c99",
+      "grid": "2b18537a440098deca86d498abedc1b8d0faace4aaab72e9f9a7b9cb26525f28"
+    },
+    "commit": "3c00cba9ac9916bb462387f94f2f2c2fa65d89d5"
+  }
+}
