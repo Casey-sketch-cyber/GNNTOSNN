@@ -1,6 +1,7 @@
 """04j · 训练前后、开 H 前、封存后与本地归档共用的完整性校验。"""
 import re
 
+import gin_recovery as recovery
 from direct_export import read
 from gin_dose import (CONFIRM, LOCK, PLAN, PLAN_SHA, base_jobs, choose_base, confirm_jobs, panel,
                       screen_jobs, selection)
@@ -88,6 +89,13 @@ def freeze(root, commit):
     records += directory(root, "training", jobs)
     records += directory(root, "reload", confirm)
     require(len(jobs) == len({j.key for j in jobs}) <= 154, "任务重复或越界")
+    stamp, extra = None, {}
+    if commit == recovery.ORIGINAL or (root/"incident.json").exists():
+        require(commit == recovery.ORIGINAL and len(jobs) == 154 and len(confirm) == 96
+                and recovery.KEYS <= {j.key for j in confirm}, "续接对象不符")
+        extra = recovery.binding(root)
+        stamp = read(root/"incident.json")
+        records.append("incident.json")
     inits, streams, weights = {}, {}, set()
     last = 0
     for j in jobs:
@@ -95,10 +103,11 @@ def freeze(root, commit):
         require(r["registration"] == content_hash(reg) and r["inner_split"] == SPLIT
                 and r["versions"] == reg["versions"] and hex64(r["last_sha256"])
                 and hex64(r["weights_sha256"]) and r["card"] == (j.seed-1) % 2
-                and len(r["windows"]) == 1 and r["windows"][0][1] >= reg["start_ns"]
+                and r["windows"][0][1] >= reg["start_ns"]
                 and r["windows"][0][0] == r["card"] and len(r["shuffle"]) == r["epochs"],
                 "训练轨迹未绑定 "+j.key)
-        last = max(last, r["windows"][0][2])
+        recovery.check_row(r, stamp)
+        last = max(last, r["windows"][-1][2])
         require(inits.setdefault((j.family, j.seed), r["init"]) == r["init"],
                 "同骨架同编号的初始参数变化")
         for epoch, digest in enumerate(r["shuffle"]):
@@ -111,14 +120,21 @@ def freeze(root, commit):
                                   epoch=r["selected_epoch"], val=validation_count(r["val_score"]),
                                   train=probe["train"], card=r["card"]), "V 重载或 T 复测不符")
     require(len(weights) == len(jobs), "不同训练的权重指纹重合")
-    return dict(commit=commit, files={name: lf(root/name) for name in records},
+    files = {name: lf(root/name) for name in records}
+    if stamp is not None:
+        recovery.originals(files)
+        require(last >= stamp["start_ns"] or all(
+            read_row(root, j, commit)["recovery"]["done"] for j in recovery.JOBS),
+            "恢复期间未发现应有的训练")
+    return dict(commit=commit, files=files, **extra,
                 train_end_ns=last, count=len(jobs), holdout_count=len(confirm))
 
 
 def verify_frozen(root, commit):
     frozen = read(root/"frozen.json")
     expected = freeze(root, commit)
-    require(frozen["frozen_ns"] > expected["train_end_ns"]
+    started = read(root/"incident.json")["start_ns"] if "incident" in expected else 0
+    require(frozen["frozen_ns"] > max(expected["train_end_ns"], started)
             and frozen == dict(expected, frozen_ns=frozen["frozen_ns"]), "冻结清单不一致")
     return frozen
 
@@ -144,5 +160,6 @@ def finish(root, commit):
                 and frozen["frozen_ns"] < entry["start_ns"] < value["done_ns"]
                 and int(unpack_bits(value["bitmap"]).sum()) == value["correct"], "H 证据不符")
         last = max(last, value["done_ns"])
-    return dict(commit=commit, files=files, count=frozen["count"], holdout_count=len(jobs),
+    extra = recovery.binding(root) if "incident" in frozen else {}
+    return dict(commit=commit, files=files, **extra, count=frozen["count"], holdout_count=len(jobs),
                 done_ns=last)
