@@ -4,6 +4,10 @@
 
 ## 当前状态
 
+- **2026-12-26 UTC · Codex · [从机制反推脉冲 GIN 的真实任务](research/gin-and-task.md)**。[追查同内容的强非脉冲对手](research/strongest-nonspiking.md)，排除 DVS-Lip 和 ModelNet10 的已引成绩，IMDB-BINARY 跨论文也有更高的普通结果。尚未核实同时满足全部条件的案例。由标准 GIN 实现推导出实值嵌入与分块发放总数的读出公式，用[三张合成图](../results/spiking-evidence/check_readout.py)核对 IF、LIF。仅候选思路，无真实数据采集、训练或留出访问。
+
+- **2026-12-26 UTC · Codex · [脉冲领先的条件与反例](research/when-spikes-win.md)**。追溯[普通原版和事件版](research/event-and-original.md)的对应关系，保留同样本、同源子集和同步视频的区别。整理[20 篇、113 条论文内对照](../results/spiking-evidence/README.md)，逐条核对数值、方向和来源。静态图像、点云和图任务有条件性领先，普通时序卷积也能利用事件。尚无证据证明脉冲等同于 dropout 或只适合 GIN。未据此改变训练、留出或判据。
+
 - **2026-12-26 UTC · Codex · [04i 已封存](../results/gin-spatial/summary.md)**。负责人批准执行三方 R2 方案。原服务器 61 份权重全部复现，单线程测量最前 512 张训练图，不重算准确率。八步 IF 对静态九档在两个时间口径均为 6/6 反向，按预设停止统一空间排序路线。只有归一化脉冲强档相对原脉冲强档通过该项描述条件。另行授权的标准档剂量和 GCN 对照与本结果独立，不改旧关口。
 
 - **2026-12-26 UTC · Codex、Claude Opus 5.6、Gemini Neon · 只锁定 [04i 讨论稿 R2](../tasks/04i-gin-spatial-discussion.md)**。三方独立核对旧资料、交换反例并明确同意这份讨论稿。已知验证分，三方均声明未计算或看过 61 份模型的目标边距离比。Codex [复算发放、分支方差及时间波动](../results/gin-relay/next-checks.md)，另两方同意方案文字，未独立审签该复算。若后续实施，只在最后一次聚合前的实值表示上检验一个统一排序。分时归一化诊断、读出探针和切捷径均不在本项内。未写采集代码、未接触服务器或新数据、未训练或评测。实施与开跑须另审，G1 及既有结论不变。
