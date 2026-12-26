@@ -2,7 +2,7 @@
 
 [返回研究结论](when-spikes-win.md) · [20 篇论文的内部对照](../../results/spiking-evidence/README.md)
 
-**普通图像能反超的例子有两个，同步视频没有反超的例子有一个。** CIFAR-10 和 MNIST 都是先有静态图，再让事件相机重录。DVS-Lip 是真人说词，同一台设备同时给出普通强度帧和事件，两个通道都记录了同一次动作。三组不能合并为胜率。
+**按同一内容下所有非脉冲方案一起比较，下面没有已确认的脉冲胜例。** CIFAR-10 和 MNIST 是原始图片的事件重录。DVS-Lip 是同一次说词动作的事件和普通强度帧，普通网络可直接用事件并超过这里的脉冲结果。下表单列原始模态的分数，不能当作最终排名。[更强对手及判定范围](strongest-nonspiking.md)
 
 截至 2026-12-26，按数据名、原始数据论文、排行榜线索和后续论文定向追溯，跨论文、跨架构查最高准确率。下面的“最高”指本次找到且能核实出处的报告值。没有覆盖所有训练方式，也没有统一算力、预训练、模型规模、调参或重复次数。标明疑点的另列。只比较同样的预测目标，不用能耗、子组准确率、Top-5 或面积指标替代。
 
@@ -10,7 +10,7 @@
 |---|---|---|---:|---|
 | [MNIST 同一批样本、同一划分](#mnist) | 单模型 99.83%，集成 99.87% | N-MNIST 99.71% | +0.12、+0.16 点 | 原版略高，最高值经过选择 |
 | [CIFAR-10 同源但不同子集](#cifar-10) | 口径清晰的对照为 99.7%，另有正文声称 99.75% | CIFAR10-DVS 94.74%，划分未核清 | 约 +5.0 点 | 原版明显更高，不能配对归因 |
-| [DVS-Lip 同一批说话者和动作](#dvs-lip) | 同步 25 帧/秒强度视频 65.51% | 同步事件 75.30% | −9.79 点 | 换成普通网络处理事件也能达到 75.10% |
+| [DVS-Lip 同一批说话者和动作](#dvs-lip) | 同步 25 帧/秒强度视频 65.51% | 同步事件 75.30% | −9.79 点 | 普通网络 STCNet 用同一事件达 76.62%，反超 1.32 点 |
 
 这张表问普通原版能否反超，差值采用普通减脉冲。另一本[论文内对照表](../../results/spiking-evidence/README.md)问脉冲带来多少增益，因此使用脉冲减普通。下文列出每个数字的作者、表号及核对边界。
 
@@ -65,7 +65,7 @@
 |---|---|---|
 | DVS Gesture、DVS-Gesture-Chain | [数据说明 §2.3](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/08133-supp.pdf#page=4)列事件和时间标签。[Vicente-Sola 等表 3](https://strathprints.strath.ac.uk/90743/7/Vicente-Sola-etal-Neurocomputing-2024-Spiking-Neural-Networks-for-event-based-action-recognition.pdf#page=5)用手势拼接出时长不易预测的任务，脉冲 91.16%，普通 74.66% | 没找到这批动作和同一拼接规则的原生普通视频成绩。不能拿别的手势集替代 |
 | N-CARS | [Sironi 等 §5.2](https://zenodo.org/records/3377375/files/08578284.pdf#page=6)用灰度测量辅助标注。[Kugele 等表 1](https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2020.00439/pdf#page=9)脉冲 94.07%，普通 94.00% | 未找到同样本纯灰度测试成绩。[Peng 等 ICCV 2023 表 1](https://openaccess.thecvf.com/content/ICCV2023/papers/Peng_GET_Group_Event_Transformer_for_Event-Based_Vision_ICCV_2023_paper.pdf#page=6)的普通 GET 达到 96.7%，输入仍是事件 |
-| MVSEC 室内双目估深 | 有[同步强度图](https://daniilidis-group.github.io/mvsec/data_format/)。[Rançon 等表 4](https://arxiv.org/pdf/2109.13751v3#page=8)同为事件，脉冲平均误差 16.5 厘米，普通 26 厘米 | 未核实完全相同的 split 1、目标和误差口径下的纯强度图最高值。此任务不能换成准确率 |
+| MVSEC 室内双目估深 | 有[同步强度图](https://daniilidis-group.github.io/mvsec/data_format/)。[Rançon 等表 4](https://arxiv.org/pdf/2109.13751v3#page=8)同为事件，脉冲平均误差 16.5 厘米，普通 26 厘米 | 未核实同口径纯强度图最高值。[同文表 1(a)](https://arxiv.org/pdf/2109.13751v3#page=7)中非脉冲 DTC-SPADE 用事件在室内 split 1 为 13.5 厘米，误差更低 |
 | N-Caltech101 | [发布者说明](https://www.garrickorchard.com/datasets/n-caltech101)中的类别组成有变动，去掉 Faces，保留背景 | 未核实完全一致类别和划分的对照，不用常规 Caltech101 榜单代入 |
 
 ## 另一个同源参照
