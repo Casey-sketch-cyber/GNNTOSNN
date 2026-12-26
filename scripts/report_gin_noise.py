@@ -3,6 +3,7 @@ import argparse
 import json
 import math
 import re
+from pathlib import Path
 from statistics import mean
 
 import numpy as np
@@ -48,8 +49,9 @@ def channels(raw, expected, site):
             require((t >= 0).all(), "负方差或二阶矩")
     vx, vy, total = x["vx"], x["vy"], x["total"]
     denom = vx + vy
-    require(np.allclose(total, denom + x["cov2"], rtol=1e-9, atol=1e-12)
-            and np.all(np.abs(x["cov2"]) <= 2*np.sqrt(vx*vy)+1e-10), "协方差不符")
+    tol = 1e-12 + 1e-9*denom
+    require(np.all(np.abs(total - (denom + x["cov2"])) <= tol)
+            and np.all(np.abs(x["cov2"]) <= 2*np.sqrt(vx*vy) + 1e-10 + 1e-11*denom), "协方差不符")
     for a in ("x", "y"):
         require(np.allclose(x[a+"2"], x["v"+a]+x["m"+a]**2, rtol=1e-9, atol=1e-12),
                 "均值和二阶矩不符")
@@ -138,14 +140,16 @@ def decide(data):
                              counterexample=every(pairs["scale-anorm"], "positive"))
     fraction = contrast(data, "norm1", "snorm", "s", "fraction")
     count = sum(x["common"] for x in by_site.values())
+    conflict = any(s["conflict"] for s in by_site.values())
     return dict(sites=by_site, first_fraction=fraction, decline=every(fraction, "negative"),
-                common_sites=count, widespread=count == 2, close_common=count == 0)
+                common_sites=count, widespread=count == 2, close_common=count == 0 and not conflict)
 
-def compute(root=REPORT):
+def compute(root=REPORT, approved=Path("tasks/04h-reviewed.json")):
     directory = root/"records"
     anchor = read(root/"receipt.json")
     commit = anchor["commit"]
-    require(re.fullmatch("[0-9a-f]{40}", commit) and lf(directory/"seal.json") == anchor["seal"],
+    require(commit == read(approved)["commit"] and re.fullmatch("[0-9a-f]{40}", commit)
+            and lf(directory/"seal.json") == anchor["seal"],
             "运行提交或封存指纹不符")
     seal = read(directory/"seal.json")
     reference = evidence()
@@ -184,8 +188,9 @@ def compute(root=REPORT):
                 groups[arm][site][v] = {
                     k: (sum(r[k] for r in rows) if k.startswith("zero_") else pooled(rows,k))
                     for k in rows[0]}
-    return dict(commit=commit, seal=anchor["seal"], pairs=len(data),
-                seconds=(seal["done_ns"]-reg["start_ns"])/1e9,
+    seconds = (seal["done_ns"]-reg["start_ns"])/1e9
+    return dict(commit=commit, seal=anchor["seal"], models=len(data),
+                seconds=seconds, review_time=seconds > 3600,
                 reproduction={k:max(e[k] for e in errors) for k in errors[0]},
                 groups=groups, tests=decide(data), records=entries)
 
@@ -262,8 +267,10 @@ def render(result):
                      for s in SITES for a in ARMS for v in VIEWS for r in [g[a][s][v]]],
                     ["位置及口径","无界比","RMS(x)","RMS(y)","无界零","有界零","份额零"])
     worst = result["reproduction"]
+    no_support = ("两处都未满足，关闭这条共同解释。" if t["close_common"]
+                  else "存在口径冲突，整体未定，不关闭共同解释。")
     report += ["## 边界和复现", "",
-               ["两处都未满足，关闭这条共同解释。","仅一处满足，未得出两处共同差异。",
+               [no_support,"仅一处满足，未得出两处共同差异。",
                 "两处均有广泛共同差异，只支持条件存在。"][t["common_sites"]]
                +"这不能识别训练时上游屏蔽、批统计、后续阈值响应或验证分的因果来源。"
                "不重启捷径比例训练，也不改变历史判定。", "",
@@ -273,6 +280,8 @@ def render(result):
                f"最大零值或饱和比例差为 {worst['rate']:.6g}，直方图最大总变差为 {worst['tv']:.6g}。", "",
                "在仓库根目录执行 `python scripts/report_gin_noise.py --check` 可离线复算，"
                "无需访问模型或训练图。"]
+    if result["review_time"]:
+        report.insert(2, "**单线程超过 3,600 秒预算目标，须复核。**\n")
     return "\n".join(report)+"\n"
 
 

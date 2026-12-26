@@ -1,5 +1,6 @@
 """04h 服务器入口。仅加载训练文件、原 25 份权重及断点，禁止更新或打分。"""
 import hashlib
+import math
 import os
 import shutil
 import subprocess
@@ -88,6 +89,8 @@ def files(base, case, info):
     remote = base / DIRECTORIES[probe_root]
     for name in ("seal.json", "registration.json"):
         fingerprint(remote / name, lf(probe_root / name))
+    external = regular(base / (DIRECTORIES[probe_root]+".register.json"))
+    require(read(external) == read(remote / "registration.json"), "内、外登记不一致")
     record = remote / "probes" / (case.key + ".json")
     fingerprint(record, info["probe"])
     folder, path = folders(base / DIRECTORIES[train_root], job)
@@ -108,49 +111,84 @@ def old_model(folder, row, case):
     return model.eval(), state
 
 
+class ReproductionError(ValueError):
+    def __init__(self, issues):
+        super().__init__(f"复现检查未通过，共 {len(issues)} 项，停止并复核")
+        self.issues = issues
+
+
 def reproduce(now, old):
-    """按事前给定的逐层界限判定，返回实际最大误差。不重新计算旧准确率。"""
-    require(now["graphs"] == old["graphs"] == WINDOW, "体检样本数不符")
+    """收齐所有偏差。失败时保留诊断所需的旧格式统计，不暴露新指标。"""
+    issues = []
     worst = dict(absolute=0., relative_to_limit=0., rate=0., tv=0.)
 
-    def close(a, b, key):
-        error = abs(a - b)
-        ratio = error / (.001 + .002 * abs(b))
-        require(ratio <= 1, "均值或 RMS 复现失败 " + key)
-        worst["absolute"] = max(worst["absolute"], error)
-        worst["relative_to_limit"] = max(worst["relative_to_limit"], ratio)
+    def check(error, limit, key, name):
+        if not (0 <= error <= limit):
+            issues.append(dict(layer=key, metric=name, error=error, limit=limit))
 
+    if now["graphs"] != old["graphs"] or old["graphs"] != WINDOW:
+        issues.append(dict(metric="graphs"))
     for section, width in (("layers", 21), ("blocks", 5)):
-        require(now[section].keys() == old[section].keys() and len(now[section]) == width,
-                "层名或层数不符")
+        if now[section].keys() != old[section].keys() or len(now[section]) != width:
+            issues.append(dict(metric=section))
         for key, ref in old[section].items():
-            x = now[section][key]
+            x = now[section].get(key, {})
             n = ref["n"]
-            require(n > 0 and x.keys() == ref.keys() and x["n"] == n, "统计总数不符")
-            if section == "blocks":
-                for metric in ("input", "output", "change"):
-                    close(x[metric], ref[metric], key)
+            if n <= 0 or x.keys() != ref.keys() or x["n"] != n:
+                issues.append(dict(layer=key, metric="shape"))
                 continue
-            for metric in ("mean", "rms"):
-                close(x[metric], ref[metric], key)
-            require(x["maximum"] == ref["maximum"], "激活上限不符")
+            metrics = ("mean", "rms") if section == "layers" else ("input", "output", "change")
+            for metric in metrics:
+                error = abs(x[metric] - ref[metric])
+                limit = .001 + .002*abs(ref[metric])
+                check(error, limit, key, metric)
+                worst["absolute"] = max(worst["absolute"], error)
+                worst["relative_to_limit"] = max(worst["relative_to_limit"], error/limit)
+            if section == "blocks":
+                continue
+            if x["maximum"] != ref["maximum"]:
+                issues.append(dict(layer=key, metric="maximum"))
             for metric in ("silent", "saturated"):
-                if ref[metric] is None:
-                    require(x[metric] is None, "意外的激活上限")
+                if ref[metric] is None or x[metric] is None:
+                    if x[metric] != ref[metric]:
+                        issues.append(dict(layer=key, metric=metric))
                     continue
                 rate = abs(x[metric] - ref[metric]) / n
-                require(rate <= .002, "零值或饱和率复现失败 " + key)
+                check(rate, .002, key, metric)
                 worst["rate"] = max(rate, worst["rate"])
-            if ref["histogram"] is None:
-                require(x["histogram"] is None, "意外的脉冲计数")
-            else:
-                h = x["histogram"]
-                require(len(h) == 9 and min(h) >= 0 and sum(h) == n and h[0] == x["silent"]
-                        and h[-1] == x["saturated"], "直方图计数不完整")
-                tv = sum(abs(a-b) for a, b in zip(h, ref["histogram"], strict=True))/(2*n)
-                require(tv <= .002, "直方图复现失败 " + key)
-                worst["tv"] = max(tv, worst["tv"])
+            h, target = x["histogram"], ref["histogram"]
+            if target is None and h is None:
+                continue
+            if (target is None or h is None or len(h) != 9 or min(h) < 0 or sum(h) != n
+                    or h[0] != x["silent"] or h[-1] != x["saturated"]):
+                issues.append(dict(layer=key, metric="histogram"))
+                continue
+            tv = sum(abs(a-b) for a, b in zip(h, target, strict=True))/(2*n)
+            check(tv, .002, key, "tv")
+            worst["tv"] = max(tv, worst["tv"])
+    if issues:
+        raise ReproductionError(issues)
     return worst
+
+
+def failed_numbers(value):
+    if isinstance(value, dict):
+        return {k: failed_numbers(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [failed_numbers(v) for v in value]
+    if isinstance(value, float) and not math.isfinite(value):
+        return str(value)
+    return value
+
+
+def verify_or_stop(out, key, source_info, commit, order, observed, old):
+    try:
+        return reproduce(observed, old)
+    except ReproductionError as error:
+        failure = dict(key=key, source=source_info, commit=commit, order=order,
+                       observed=observed, reference=old, violations=error.issues)
+        guard.write_record(out/(key+".failed.json"), failed_numbers(failure))
+        raise
 
 
 @torch.no_grad()
@@ -177,6 +215,7 @@ def main():
     torch.set_num_interop_threads(1)
     os.umask(0o077)
     require(os.environ.get("CUDA_VISIBLE_DEVICES") == "" and torch.get_num_interop_threads() == 1
+            and os.environ.get("OPENBLAS_NUM_THREADS") == "1"
             and not torch.cuda.is_initialized(), "只准 CPU 单线程")
     guard.thread_counts()
     commit, base = source(), guard.personal_dir()
@@ -201,7 +240,7 @@ def main():
         require(row["versions"] == meta["versions"], "原运行软件版本不符")
         model, state = old_model(folder, row, case)
         observed, moments = measure(model, case, batches, state)
-        errors = reproduce(observed, old)
+        errors = verify_or_stop(out, case.key, info, commit, order, observed, old)
         files(base, case, info)
         name = case.key + ".json"
         result = dict(commit=commit, key=case.key, source=info, order=order,

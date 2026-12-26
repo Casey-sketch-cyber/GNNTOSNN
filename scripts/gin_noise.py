@@ -62,8 +62,11 @@ class Moments:
         require(self.n > 0, "空矩")
         v = self.values
         require(torch.isfinite(torch.stack(list(v.values()))).all(), "非有限矩")
-        for left, right in ((v["total"], v["vx"] + v["vy"] + v["cov2"]),
-                            (v["x2"], v["vx"] + v["mx"].square()),
+        # 两路几乎抵消时，累计误差应按参与相加的项衡量。
+        denom = v["vx"] + v["vy"]
+        tol = 1e-12 + 1e-9*denom
+        require(((v["total"] - (denom + v["cov2"])).abs() <= tol).all(), "残差方差恒等式不符")
+        for left, right in ((v["x2"], v["vx"] + v["mx"].square()),
                             (v["y2"], v["vy"] + v["my"].square())):
             require(torch.allclose(left, right, rtol=1e-9, atol=1e-12), "方差恒等式不符")
         return {"n": self.n, **{k: t.tolist() for k, t in v.items()}}

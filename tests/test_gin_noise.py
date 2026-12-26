@@ -180,7 +180,16 @@ def test_noise_rules():
         out = report.decide(data)
         assert out["sites"][site]["conflict"] and not out["decline"]
         assert not out["widespread"]
-    assert out["close_common"]
+    assert not out["close_common"]
+    for site in report.SITES:
+        for b in data["a", 805][site]["step"]:
+            b["share"] = .1
+    assert report.decide(data)["close_common"]
+    for b in data["a", 805]["norm1"]["step"]:
+        b["share"] = .4
+    mixed = report.decide(data)
+    assert mixed["sites"]["norm1"]["conflict"] and not mixed["sites"]["norm2"]["conflict"]
+    assert mixed["common_sites"] == 0 and not mixed["close_common"]
 
 
 def test_noise_reject_mismatch():
@@ -258,12 +267,58 @@ def test_noise_end_to_end(tmp_path, monkeypatch):
     save("seal.json", dict(commit=commit,files=files,done_ns=2))
     (tmp_path/"receipt.json").write_text(json.dumps(dict(commit=commit,seal=files["seal.json"])),
                                          encoding="utf8")
-    result = report.compute(tmp_path)
+    approved = tmp_path/"reviewed.json"
+    approved.write_text(json.dumps(dict(commit="c"*40)), encoding="utf8")
+    with pytest.raises(ValueError, match="提交或封存"):
+        report.compute(tmp_path, approved)
+    approved.write_text(json.dumps(dict(commit=commit)), encoding="utf8")
+    result = report.compute(tmp_path, approved)
     assert len(result["records"]) == 25 and "时间平均" in report.render(result)
+    assert result["models"] == 25 and not result["review_time"]
+    assert "超过 3,600 秒" in report.render(dict(result, review_time=True))
     path = root/(case.key+".json")
     path.write_bytes(path.read_bytes()+b" ")
     with pytest.raises(ValueError, match="封存文件变化"):
-        report.compute(tmp_path)
+        report.compute(tmp_path, approved)
     path.unlink()
     with pytest.raises(ValueError, match="清单"):
-        report.compute(tmp_path)
+        report.compute(tmp_path, approved)
+
+
+def test_noise_reproduction_evidence(tmp_path):
+    from copy import deepcopy
+
+    from collect_gin_noise import ReproductionError, measure, verify_or_stop
+    from direct_export import read
+
+    model, case = synthetic_model("s")
+    reference, _ = measure(model, case, [small_batch("cifar10-sp", torch.float32)], model.state_dict())
+    observed = deepcopy(reference)
+    observed["blocks"]["1"]["change"] += 1
+    observed["blocks"]["4"]["input"] += 1
+    next(iter(observed["layers"].values()))["rms"] = float("nan")
+    with pytest.raises(ReproductionError, match="3 项"):
+        verify_or_stop(tmp_path, case.key, {"seed": 801}, "a"*40, "b"*64, observed, reference)
+    saved, = tmp_path.iterdir()
+    assert saved.name == case.key+".failed.json"
+    proof = read(saved)
+    assert proof["reference"] == reference and "moments" not in proof
+    assert {v["metric"] for v in proof["violations"]} == {"input", "change", "rms"}
+    assert next(iter(proof["observed"]["layers"].values()))["rms"] == "nan"
+
+
+@pytest.mark.parametrize(("scale", "noise"), [(50,1e-7), (100,1e-5)])
+def test_noise_nearly_cancelled(scale, noise):
+    from report_gin_noise import channels
+
+    x = torch.randn(480, 60, dtype=torch.float64)*scale
+    y = -x + torch.randn_like(x)*noise
+    obs = Moments()
+    for a,b in zip(x.split(15), y.split(15), strict=True):
+        obs.add(a,b)
+    result = channels(obs.export(), 480, "norm1")
+    assert 0 < result["variance"] < 1e-8 and result["share"] > .999
+    invalid = obs.export()
+    invalid["total"][40] += .1
+    with pytest.raises(ValueError, match="协方差"):
+        channels(invalid, 480, "norm1")
