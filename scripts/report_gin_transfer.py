@@ -1,24 +1,27 @@
 """04g 离线复核。只在两次封存都存在时引入 04f 原锚点的首次位图及固定复测。"""
 import argparse
 import json
-from pathlib import Path
 import statistics
+from pathlib import Path
 
-import numpy as np
-
-from direct_export import read
-from gin_mechanism import REPORT as PRIOR
-import gin_mech_run as prior
 import gin_mech_quarantine as quarantine
+import gin_mech_run as prior
+import numpy as np
+from direct_export import read
 from gin_mech_gate import FAILED
 from gin_mech_stats import analytic
+from gin_mechanism import REPORT as PRIOR
 from gin_study import CONFIRM, content_hash, validation_count
 from gin_transfer import REPORT, jobs, sites
 from gin_transfer_run import inventory
 from gin_transfer_stats import calculate, overall
-from report_gin_mechanism import ARCHIVE, RUN as OLD_RUN, activity_table, grouped_inputs
+from report_gin_mechanism import ARCHIVE, activity_table, grouped_inputs
+from report_gin_mechanism import RUN as OLD_RUN
 
 RUN = "3c00cba9ac9916bb462387f94f2f2c2fa65d89d5"
+# 取自登记前两份服务器副本的核对记录（docs/GIN-TRANSFER.md，提交 192b8a0）。
+# 读取本机 JSON 时不能仅用登记自身的初值重新生成登记。
+MATRIX = "a909919aad30090489d6f66496aaf00aa7410e9e5961b9bf2d08d6a97b890bbb"
 ARMS = {"a": "原普通 A", "s": "原脉冲 S", "anorm": "新普通 A′", "snorm": "新脉冲 S′"}
 LABELS = ("脉冲自身增益 S′−S", "增益差 (S′−S)−(A′−A)", "对原普通 S′−A", "对新普通 S′−A′")
 DIRECTIONS = {"supported": "支持", "behind": "上界低于零", "below": "低于门槛", "unclear": "未定"}
@@ -39,6 +42,8 @@ def combined(root, previous):
     if (reg["commit"] != RUN or old["commit"] != OLD_RUN
             or old != prior.metadata(OLD_RUN, old["budget"], old["card"])):
         raise ValueError("迁移或机制执行版本不符")
+    if content_hash(reg["matrix"]) != MATRIX:
+        raise ValueError("初值矩阵与事前服务器核对记录不符")
     sealed, fresh = inventory(root, reg)
     if sealed != read(seals[0]):
         raise ValueError("迁移封存错误")
@@ -78,7 +83,7 @@ def location(name):
 def reached(history, target):
     for end in range(5, len(history)+1):
         batch = history[end-5:end]
-        if statistics.mean(z["train_score"] for z in batch) >= target:
+        if sum(round(z["train_score"]*450) for z in batch) >= target*450*len(batch):
             return dict(epoch=end, val=statistics.mean(z["val_score"] for z in batch))
     return None
 

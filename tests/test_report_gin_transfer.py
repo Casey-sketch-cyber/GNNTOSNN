@@ -1,10 +1,19 @@
 """检查 04g 汇总在两项封存前拒绝读取分数，旧档复测进入同一敏感性保护。"""
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 import pytest
+
+
+def test_exact_integer_window(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from report_gin_transfer import reached
+
+    h = [dict(train_score=n/450, val_score=60.) for n in (31499, 31501, 31502, 31498, 31499, 31500)]
+    assert reached(h, 70) == dict(epoch=6, val=60.)
+    assert reached(h, 72) is None
 
 
 def test_reports(monkeypatch, tmp_path):
@@ -90,6 +99,7 @@ def test_only_unaffected_anchors_enter_comparison(monkeypatch, tmp_path):
     queue = r.jobs()
     registry = dict(commit=r.RUN, matrix={k: {"anchor": r.content_hash(reference(j))}
                                           for k, j in queue.items()})
+    monkeypatch.setattr(r, "MATRIX", r.content_hash(registry["matrix"]))
     previous = dict(commit=r.OLD_RUN, budget={}, card=0)
     old_rows = {c.key: (c, {}, {}) for c in cases() if c.old}
     for job in queue.values():
@@ -109,6 +119,12 @@ def test_only_unaffected_anchors_enter_comparison(monkeypatch, tmp_path):
 
     monkeypatch.setattr(r.quarantine, "checked", checked)
     assert len(r.combined(new, old)) == 20
+    fake = json.loads(json.dumps(registry))
+    fake["matrix"][next(iter(queue))]["init"] = "0"*64
+    (new/"registration.json").write_text(json.dumps(fake))
+    with pytest.raises(ValueError, match="初值矩阵"):
+        r.combined(new, old)
+    (new/"registration.json").write_text(json.dumps(registry))
     for key in (next(iter(queue.values())).anchor.key, "gin-a-s805-T0"):
         files[key]["status"] = "quarantined"
         (old/"seal.json").write_text(json.dumps(seal))
