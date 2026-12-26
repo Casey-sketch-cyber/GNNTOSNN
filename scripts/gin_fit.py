@@ -10,6 +10,7 @@ from gin_dose import build as original
 from gin_learn import parameters
 from gin_mechanism import temperature
 from gin_noise import require
+from gin_recovery import OUTPUT
 from gin_study import Params
 from gnn2snn.direct_train.network import Steps
 from gnn2snn.teachers.state import seed_all
@@ -20,7 +21,8 @@ PLAN_SHA = "72aafefaaaa908bc245db22b9f6151bd1ffaf49b8e898346fbb680c9d2059fd9"
 PREVIOUS = "ee747cc7a5c67c7126363877c3202624e1623277"
 REPORT = Path("results/gin-spike-fit")
 J_REPORT = Path("results/gin-dose")
-NEW, OLD = "gnntosnn-04k-fit", "gnntosnn-04j-dose"
+RECOVERY = "d0720971eb3d501730a37ffc8732e03ade74cbf3"
+NEW, OLD = "gnntosnn-04k-fit", OUTPUT
 
 
 @dataclass(frozen=True)

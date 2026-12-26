@@ -23,7 +23,7 @@ SECOND = 10**9
 def paired(root, monkeypatch):
     first, second = root/"before", root/"after"
     initial = f.check_initial()
-    previous = fixture(first, True, commit=f.PREVIOUS, initial=initial)
+    previous = fixture(first, True, commit=f.PREVIOUS, initial=initial, patch=monkeypatch)
     # 预检中读取 911–918 的任一文件均拦下，04j 的清单、划分和筛选可以核对。
     from pathlib import Path
     original = Path.open
@@ -36,6 +36,17 @@ def paired(root, monkeypatch):
     with monkeypatch.context() as m:
         m.setattr(Path, "open", deny)
         old = audit.bind(previous)
+    assert old["recovery_commit"] == f.RECOVERY
+    for filename in ("seal", "frozen", "incident"):
+        target = previous/(filename+".json")
+        payload = target.read_bytes()
+        changed = read(target)
+        changed["recovery_commit"] = "0"*40
+        import json
+        target.write_text(json.dumps(changed), encoding="utf8")
+        with pytest.raises(ValueError):
+            audit.bind(previous)
+        target.write_bytes(payload)
     folder = second/"records"
     commit = "9"*40
     write(second/"approval.json", dict(commit=commit, plan_commit=f.LOCK))

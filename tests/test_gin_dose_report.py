@@ -27,10 +27,20 @@ def write(path, value):
         json.dump(value, fp)
 
 
-def fixture(folder, include, *, commit="f"*40, initial=None):
+def fixture(folder, include, *, commit="f"*40, initial=None, patch=None):
     """两个极端矩阵分别覆盖全部唯一和最大复用，校验过程不依赖正式结果目录。"""
     root = folder/"records"
     reference = initial or {}
+    if reference:
+        # 在合成前批中模拟三份均在终轮写盘后中断。只替换测试数据的证据锚点。
+        import gin_recovery as recovery
+        from gin_fit import RECOVERY
+        anchor = recovery.witness()
+        anchor["last"] = {key: "b"*64 for key in recovery.KEYS}
+        anchor["failed_ns"] = str(43200*10**9+4)
+        anchor["exit_ns"] = str(43200*10**9+6)
+        patch.setattr(recovery, "witness", lambda: anchor)
+        stamp = recovery.incident(RECOVERY, 43200*10**9+8)
     write(folder/"approval.json", dict(commit=commit, plan_commit=d.LOCK))
     obs = [dict(arch=a, side=s, lanes=n, card=c, train_seconds=n*.5, val_seconds=n*.1,
                 peak=n*2**30) for c in (0, 1) for a, s, n in budget.cases()]
@@ -67,6 +77,10 @@ def fixture(folder, include, *, commit="f"*40, initial=None):
                  last_sha256="b"*64, weights_sha256=content_hash(j.key),
                  registration=content_hash(reg), inner_split=SPLIT, versions=reg["versions"],
                  windows=[[card, 2, 43200*10**9+2]], shuffle=["d"*64])
+        if reference and j.key in recovery.KEYS:
+            state = dict(history=history, shuffle=r["shuffle"], windows=r["windows"],
+                         elapsed=43200., peak=1, done=True)
+            r["recovery"] = recovery.receipt(state, stamp, j)
         write(root/"training"/(j.key+".json"), r)
         return r
 
@@ -75,19 +89,25 @@ def fixture(folder, include, *, commit="f"*40, initial=None):
     base = audit.after_base(root, commit)
     write(root/"base.json", base)
     for j in d.screen_jobs(base["gcn"]):
-        winner = 30 if j.kind == "a" else 20
+        winner = (30 if j.kind == "a" else 20) if j.family == "gin" else (20 if j.kind == "a" else 10)
         extra = (60-abs(winner-j.percent)) if reference else j.percent
         row(j, 2800 + extra*int(include))
     panel = audit.after_screen(root, commit)
     write(root/"panel.json", panel)
     chosen = panel["chosen"]
-    assert set(chosen["doses"].values()) == ({20, 30} if reference else {50 if include else 0})
+    assert set(chosen["doses"].values()) == ({10, 20, 30} if reference else {50 if include else 0})
     jobs = d.confirm_jobs(chosen)
     rows = {}
     for j in jobs:
         r = rows[j.key] = row(j, 2700)
         write(root/"reload"/(j.key+".json"), dict(key=j.key, training=content_hash(r),
               weights=r["weights_sha256"], epoch=1, val=2700, train=36000, card=r["card"]))
+    if reference:
+        for tag, directory in (("top", "."), ("train", "training"), ("reload", "reload")):
+            entries = {f.relative_to(root).as_posix(): lf(f) for f in (root/directory).glob("*.json")
+                       if f.stem not in recovery.KEYS}
+            anchor[tag] = recovery.group(entries)
+        write(root/"incident.json", stamp)
     frozen = dict(**audit.freeze(root, commit), frozen_ns=43201*10**9)
     write(root/"frozen.json", frozen)
     for j in jobs:

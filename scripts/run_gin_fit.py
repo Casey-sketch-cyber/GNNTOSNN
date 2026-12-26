@@ -20,7 +20,9 @@ from gin_fair import EVIDENCE
 from gin_fit import LOCK, NEW, OLD, PLAN, PLAN_SHA, build, check_initial, jobs
 from gin_fit_budget import WIDTH, enough, estimate, plans, profile
 from gin_learn import check_checkpoint, folders, read_row
+from gin_fit import RECOVERY
 from gin_noise import require
+from gin_train_barrier import barrier, together
 from gin_noise_sources import lf
 from gin_study import content_hash
 from gnn2snn.teachers.state import revision, sha256, versions
@@ -38,10 +40,17 @@ def source():
     require(subprocess.check_output(["git", "rev-parse", REMOTE], text=True).strip() == commit
             and lf(PLAN) == PLAN_SHA and versions() == read(EVIDENCE)["versions"],
             "副本、锁稿或环境版本不符")
-    subprocess.run(["git", "merge-base", "--is-ancestor", LOCK, commit], check=True)
-    subprocess.run(["git", "diff", "--quiet", LOCK, "--", "src", "configs", "tasks", "results",
-                    "scripts", ":(exclude)scripts/*gin_fit*.py", ":(exclude)scripts/gin_dose_train.py",
-                    ":(exclude)scripts/gin_dose_budget.py"], check=True)
+    # 旧实施、原方案和上游新实施均须在源树中。只承接续接绑定和同卡退场改动。
+    original = "040217e6859c4ade6672bdc3d52e33abfb34e637"
+    for ancestor in (LOCK, original, RECOVERY):
+        subprocess.run(["git", "merge-base", "--is-ancestor", ancestor, commit], check=True)
+    allowed = ("gin_fit.py", "gin_fit_audit.py", "run_gin_fit.py", "gin_dose_audit.py")
+    subprocess.run(["git", "diff", "--quiet", "--diff-filter=MDT", original, "--", "src", "configs",
+                    "tasks", "results", "scripts", *(":(exclude)scripts/"+x for x in allowed)],
+                   check=True)
+    upstream = ("gin_dose_audit.py", "gin_recovery.py", "gin_train_barrier.py")
+    subprocess.run(["git", "diff", "--quiet", RECOVERY, "--", "tasks/04j-recovery.md",
+                    "tasks/04j-interruption.json", *("scripts/"+x for x in upstream)], check=True)
     return commit
 
 
@@ -53,17 +62,18 @@ def storage(base, root):
             "目录、挂载或剩余空间不符")
 
 
-def lane_train(lane, card, pair, root, reg):
-    device = configure(card, lane)
-    require(guard.check_card()["card"] == card, "卡号变化")
-    tv = development(root/"data", reg["data"])
-    for job in pair[lane]:
-        require(not (root/"failed").exists() and not (root/"frozen.json").exists()
-                and (root/"data/H.pt").stat().st_mode & 0o777 == 0, "训练停止或 H 已打开")
-        require(guard.check_card()["card"] == card, "物理卡改变")
-        learn(job, root, reg, device, card, tv, builder=build)
-        replay(root, job, reg, device, card, tv, builder=build)
-        torch.cuda.empty_cache()
+def lane_train(lane, card, pair, root, reg, gate):
+    with together(gate):
+        device = configure(card, lane)
+        require(guard.check_card()["card"] == card, "卡号变化")
+        tv = development(root/"data", reg["data"])
+        for job in pair[lane]:
+            require(not (root/"failed").exists() and not (root/"frozen.json").exists()
+                    and (root/"data/H.pt").stat().st_mode & 0o777 == 0, "训练停止或 H 已打开")
+            require(guard.check_card()["card"] == card, "物理卡改变")
+            learn(job, root, reg, device, card, tv, builder=build)
+            replay(root, job, reg, device, card, tv, builder=build)
+            torch.cuda.empty_cache()
 
 
 def paired_lanes(card):
@@ -88,7 +98,9 @@ def at_card(root, commit, phase, card):
     reg = audit.registration(root, commit)
     if phase == "train":
         for pairs in paired_lanes(card):
-            torch.multiprocessing.spawn(lane_train, args=(card, pairs, root, reg), nprocs=len(pairs))
+            gate = barrier(len(pairs))
+            torch.multiprocessing.spawn(lane_train, args=(card, pairs, root, reg, gate),
+                                        nprocs=len(pairs))
         return
     require(phase == "holdout", "阶段不符")
     device = configure(card, 0)

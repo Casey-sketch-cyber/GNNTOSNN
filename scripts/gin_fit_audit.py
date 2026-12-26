@@ -1,9 +1,10 @@
 """04k 分阶段核对。04j 的确认轨迹、重载成绩和位图只能在两批均封存后读取。"""
 import gin_dose_audit as earlier
+import gin_recovery as recovery
 from direct_export import read
 from gin_dose import CONFIRM, panel
 from gin_dose_data import SIZES, SPLIT
-from gin_fit import LOCK, PLAN, PLAN_SHA, PREVIOUS, PRIOR, check_initial, jobs
+from gin_fit import LOCK, PLAN, PLAN_SHA, PREVIOUS, PRIOR, RECOVERY, check_initial, jobs
 from gin_fit_budget import enough, estimate, previous
 from gin_learn import read_row
 from gin_mech_probe import unpack_bits
@@ -23,8 +24,16 @@ def bind(old):
     """只查 04j 的清单、预检、划分和 901/902 筛选，不接触 911–918 的模型或分数。"""
     require(not (old/"failed").exists() and lf(PLAN) == PLAN_SHA, "旧训练异常或锁稿改变")
     seal = read(old/"seal.json")
-    require(seal["commit"] == PREVIOUS and seal["count"] == 58+seal["holdout_count"] <= 154,
-            "04j 未完整封存")
+    frozen = read(old/"frozen.json")
+    proof = recovery.binding(old, RECOVERY)
+    for record in (frozen, seal):
+        require(record["commit"] == PREVIOUS == recovery.ORIGINAL
+                and record["count"] == 58+record["holdout_count"] == 154
+                and all(record[k] == v for k, v in proof.items())
+                and record["files"]["incident.json"] == proof["incident"], "04j 续接凭据不符")
+    require(len(frozen["files"]) == 257 and len(seal["files"]) == 450
+            and all(seal["files"][name] == h for name, h in frozen["files"].items())
+            and frozen["train_end_ns"] < frozen["frozen_ns"] < seal["done_ns"], "04j 未完整封存")
     for name in ("registration", "profile0", "profile1", "base", "panel", "budget", "frozen"):
         file = name+".json"
         require(lf(old/file) == seal["files"][file], "04j 登记指纹不符")
@@ -33,7 +42,7 @@ def bind(old):
     require(screen == read(old/"panel.json"), "04j 筛选清单不符")
     validate_choice(screen["chosen"])
     cards = [read(old/f"profile{i}.json")["measured"] for i in (0, 1)]
-    return dict(commit=PREVIOUS, seal=lf(old/"seal.json"), frozen=lf(old/"frozen.json"),
+    return dict(commit=PREVIOUS, **proof, seal=lf(old/"seal.json"), frozen=lf(old/"frozen.json"),
                 registration=lf(old/"registration.json"), panel=lf(old/"panel.json"),
                 versions=reg["versions"], data=reg["data"], done_ns=seal["done_ns"],
                 previous=previous(cards))
@@ -54,7 +63,8 @@ def budget(root, commit):
     gate = read(root/"origin.json")
     prior = gate["prior"]
     require(gate["commit"] == commit and gate["plan"] == PLAN_SHA and gate["lock"] == LOCK
-            and prior["commit"] == PREVIOUS and prior["done_ns"] < gate["start_ns"]
+            and prior["commit"] == PREVIOUS and prior["recovery_commit"] == RECOVERY
+            and earlier.hex64(prior["incident"]) and prior["done_ns"] < gate["start_ns"]
             and enough(estimate(prior["previous"]), gate["start_ns"]), "预检起点或前次来源不符")
     observed = []
     for card in (0, 1):
