@@ -65,6 +65,8 @@ tasks/   ──► Codex 写代码、跑实验（PR）──► Claude 审查并
 
 ## 直接训练的对照组
 
+- [04i 训练图空间差异](../results/gin-spatial/summary.md)使用[来源表](../scripts/gin_spatial_sources.py)和[定点观测](../scripts/gin_spatial.py)。[单线程入口](../scripts/collect_gin_spatial.py)与[封存后复算](../scripts/report_gin_spatial.py)分离。[测试](../tests/test_gin_spatial.py)含时间反相、常量、有向边和评估状态核对。
+
 - [GIN+ 节点激活前的归一化对照](GIN-TRANSFER.md)由 [gin_transfer.py](../scripts/gin_transfer.py)定义双方共同新增的 16 处归一化。[gin_transfer_run.py](../scripts/gin_transfer_run.py)独立登记、训练和封存，[分批启动器](../scripts/launch_gin_transfer.sh)保留每项退出状态。[离线报告](../scripts/report_gin_transfer.py)在两端封存后核对初值、十份原锚点与[十次新训练](../results/gin-transfer/summary.md)。
 - [接力核算](GIN-RELAY-AUDIT.md)分为[服务器原件检查](../scripts/audit_gin_server.py)、[训练轨迹和曲线复算](../scripts/audit_gin_relay.py)以及[独立区间复算](../scripts/audit_gin_intervals.py)。[核验摘要](../results/gin-relay/summary.json)不含权重或原日志。[独立参考计算](../tests/test_gin_relay_forward.py)在合成图上比对全部 36 种配置的输出、BN 统计和参数梯度。
 - [04h](../tasks/04h-codex-gin-noise.md)用[来源表](../scripts/gin_noise_sources.py)绑定既有文件。[服务器测量](../scripts/collect_gin_noise.py)调用[两处残差统计](../scripts/gin_noise.py)，只取 512 张训练图。[离线复算](../scripts/report_gin_noise.py)核查封存、分母和方向。[合成用例](../tests/test_gin_noise.py)穷举两层屏蔽，检查共享掩码、前向不变和篡改拒绝。
