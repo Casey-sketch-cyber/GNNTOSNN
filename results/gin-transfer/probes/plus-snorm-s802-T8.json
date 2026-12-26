@@ -1,0 +1,468 @@
+{
+  "commit": "3c00cba9ac9916bb462387f94f2f2c2fa65d89d5",
+  "case": {
+    "side": "s",
+    "seed": 802
+  },
+  "key": "plus-snorm-s802-T8",
+  "training_key": "plus-snorm-s802-T8",
+  "training_commit": "3c00cba9ac9916bb462387f94f2f2c2fa65d89d5",
+  "training_sha256": "e715b0c87d17846b4b8e5fcbac51cda2fad9f19c21fe037a570bcc69ea1ae245",
+  "selected_epoch": 177,
+  "weights_sha256": "f0b3e89125c2dc2169b750fc371c5a23989baa1ec73e4225281aa496863fbdae",
+  "card": 1,
+  "last_sha256": "22cc3362b7f101222d910439985c3c813418ea7c8abdbb13237cd9b6bbd058de",
+  "start_ns": 1798255861381615170,
+  "end_ns": 1798255883248595488,
+  "activities": {
+    "graphs": 512,
+    "layers": {
+      "blocks.0.conv.gate.activation": {
+        "n": 3613980,
+        "mean": 0.20021745416410716,
+        "rms": 0.3819376794093952,
+        "silent": 2313028,
+        "saturated": 236631,
+        "histogram": [
+          2313028,
+          196888,
+          181863,
+          165010,
+          146351,
+          126260,
+          112384,
+          135565,
+          236631
+        ],
+        "maximum": 1
+      },
+      "blocks.0.conv.conv.nn.1.activation": {
+        "n": 3613980,
+        "mean": 0.24336327262464097,
+        "rms": 0.40128447157387753,
+        "silent": 1841039,
+        "saturated": 142425,
+        "histogram": [
+          1841039,
+          341087,
+          254708,
+          240743,
+          223405,
+          199363,
+          164957,
+          206253,
+          142425
+        ],
+        "maximum": 1
+      },
+      "blocks.0.act.0.activation": {
+        "n": 3613980,
+        "mean": 0.17033948721354297,
+        "rms": 0.3157795787333384,
+        "silent": 2148863,
+        "saturated": 43093,
+        "histogram": [
+          2148863,
+          372395,
+          268009,
+          218197,
+          176146,
+          141325,
+          115793,
+          130159,
+          43093
+        ],
+        "maximum": 1
+      },
+      "blocks.0.ff.1.activation": {
+        "n": 7227960,
+        "mean": 0.08848419886108944,
+        "rms": 0.2010642077122182,
+        "silent": 5196739,
+        "saturated": 32127,
+        "histogram": [
+          5196739,
+          740985,
+          488292,
+          329980,
+          206566,
+          119617,
+          67970,
+          45684,
+          32127
+        ],
+        "maximum": 1
+      },
+      "blocks.1.conv.gate": {
+        "n": 3613980,
+        "mean": 0.12398297721625466,
+        "rms": 0.25449540603501236,
+        "silent": 2393704,
+        "saturated": 26441,
+        "histogram": [
+          2393704,
+          368006,
+          255519,
+          194808,
+          147448,
+          103377,
+          69836,
+          54841,
+          26441
+        ],
+        "maximum": 1
+      },
+      "blocks.1.conv.conv.nn.1.activation": {
+        "n": 3613980,
+        "mean": 0.15428423095866606,
+        "rms": 0.285428608459391,
+        "silent": 2115999,
+        "saturated": 29458,
+        "histogram": [
+          2115999,
+          444047,
+          310104,
+          237582,
+          179735,
+          129266,
+          91817,
+          75972,
+          29458
+        ],
+        "maximum": 1
+      },
+      "blocks.1.act.0.activation": {
+        "n": 3613980,
+        "mean": 0.1712199569449748,
+        "rms": 0.30458101904350193,
+        "silent": 1990920,
+        "saturated": 26640,
+        "histogram": [
+          1990920,
+          480858,
+          322762,
+          244264,
+          186808,
+          142835,
+          115668,
+          103225,
+          26640
+        ],
+        "maximum": 1
+      },
+      "blocks.1.ff.1.activation": {
+        "n": 7227960,
+        "mean": 0.05464524222602228,
+        "rms": 0.1481787756653761,
+        "silent": 5794537,
+        "saturated": 6398,
+        "histogram": [
+          5794537,
+          631036,
+          350417,
+          209417,
+          115776,
+          61843,
+          33587,
+          24949,
+          6398
+        ],
+        "maximum": 1
+      },
+      "blocks.2.conv.gate": {
+        "n": 3613980,
+        "mean": 0.10885170227837454,
+        "rms": 0.2096238062351457,
+        "silent": 2235142,
+        "saturated": 3852,
+        "histogram": [
+          2235142,
+          545224,
+          365199,
+          218270,
+          123814,
+          65957,
+          34840,
+          21682,
+          3852
+        ],
+        "maximum": 1
+      },
+      "blocks.2.conv.conv.nn.1.activation": {
+        "n": 3613980,
+        "mean": 0.13838372099458215,
+        "rms": 0.2605268397377982,
+        "silent": 2151466,
+        "saturated": 6856,
+        "histogram": [
+          2151466,
+          497151,
+          313213,
+          226744,
+          162657,
+          111552,
+          76504,
+          67837,
+          6856
+        ],
+        "maximum": 1
+      },
+      "blocks.2.act.0.activation": {
+        "n": 3613980,
+        "mean": 0.12809741614508105,
+        "rms": 0.24678087898353954,
+        "silent": 2240540,
+        "saturated": 2793,
+        "histogram": [
+          2240540,
+          457752,
+          303847,
+          221176,
+          156272,
+          108884,
+          76306,
+          46410,
+          2793
+        ],
+        "maximum": 1
+      },
+      "blocks.2.ff.1.activation": {
+        "n": 7227960,
+        "mean": 0.042782126630473885,
+        "rms": 0.12229029204894526,
+        "silent": 5970364,
+        "saturated": 1026,
+        "histogram": [
+          5970364,
+          619801,
+          319812,
+          168460,
+          81296,
+          37870,
+          19044,
+          10287,
+          1026
+        ],
+        "maximum": 1
+      },
+      "blocks.3.conv.gate": {
+        "n": 3613980,
+        "mean": 0.10433991748709179,
+        "rms": 0.19539927302119187,
+        "silent": 2169156,
+        "saturated": 762,
+        "histogram": [
+          2169156,
+          641774,
+          385621,
+          213008,
+          110883,
+          54259,
+          25923,
+          12594,
+          762
+        ],
+        "maximum": 1
+      },
+      "blocks.3.conv.conv.nn.1.activation": {
+        "n": 3613980,
+        "mean": 0.10255898621464424,
+        "rms": 0.21188157170732602,
+        "silent": 2389724,
+        "saturated": 1539,
+        "histogram": [
+          2389724,
+          485355,
+          281764,
+          183454,
+          117702,
+          74293,
+          49704,
+          30445,
+          1539
+        ],
+        "maximum": 1
+      },
+      "blocks.3.act.0.activation": {
+        "n": 3613980,
+        "mean": 0.10813130537523727,
+        "rms": 0.21325119115792554,
+        "silent": 2305557,
+        "saturated": 94,
+        "histogram": [
+          2305557,
+          504258,
+          313215,
+          206325,
+          132641,
+          83296,
+          51342,
+          17252,
+          94
+        ],
+        "maximum": 1
+      },
+      "blocks.3.ff.1.activation": {
+        "n": 7227960,
+        "mean": 0.027067647718028325,
+        "rms": 0.09011649708618187,
+        "silent": 6325754,
+        "saturated": 204,
+        "histogram": [
+          6325754,
+          508991,
+          228833,
+          99009,
+          39346,
+          15694,
+          6922,
+          3207,
+          204
+        ],
+        "maximum": 1
+      },
+      "blocks.4.conv.gate": {
+        "n": 3613980,
+        "mean": 0.11567983912473229,
+        "rms": 0.1979562449267662,
+        "silent": 1929604,
+        "saturated": 248,
+        "histogram": [
+          1929604,
+          764501,
+          479082,
+          254256,
+          111493,
+          45773,
+          20898,
+          8125,
+          248
+        ],
+        "maximum": 1
+      },
+      "blocks.4.conv.conv.nn.1.activation": {
+        "n": 3613980,
+        "mean": 0.1248908751570291,
+        "rms": 0.23918062550426414,
+        "silent": 2192816,
+        "saturated": 1154,
+        "histogram": [
+          2192816,
+          534480,
+          318337,
+          211040,
+          142024,
+          95927,
+          77826,
+          40376,
+          1154
+        ],
+        "maximum": 1
+      },
+      "blocks.4.act.0.activation": {
+        "n": 3613980,
+        "mean": 0.10183274395541757,
+        "rms": 0.20549139650667256,
+        "silent": 2364707,
+        "saturated": 74,
+        "histogram": [
+          2364707,
+          492316,
+          297011,
+          195346,
+          124981,
+          79080,
+          47375,
+          13090,
+          74
+        ],
+        "maximum": 1
+      },
+      "blocks.4.ff.1.activation": {
+        "n": 7227960,
+        "mean": 0.021071246243753426,
+        "rms": 0.07804680776756513,
+        "silent": 6508184,
+        "saturated": 35,
+        "histogram": [
+          6508184,
+          417239,
+          178937,
+          75519,
+          30496,
+          11880,
+          4607,
+          1063,
+          35
+        ],
+        "maximum": 1
+      },
+      "head.1": {
+        "n": 30720,
+        "mean": 0.18799641927083333,
+        "rms": 0.31355778007460205,
+        "silent": 15401,
+        "saturated": 93,
+        "histogram": [
+          15401,
+          4371,
+          3058,
+          2426,
+          1916,
+          1495,
+          1166,
+          794,
+          93
+        ],
+        "maximum": 1
+      }
+    },
+    "blocks": {
+      "0": {
+        "n": 28911840,
+        "input": 0.8483077445768238,
+        "output": 1.4875725372082869,
+        "change": 1.5961831099466024
+      },
+      "1": {
+        "n": 28911840,
+        "input": 1.4875725372082869,
+        "output": 0.8628398512029496,
+        "change": 1.3931515696987538
+      },
+      "2": {
+        "n": 28911840,
+        "input": 0.8628398512029496,
+        "output": 0.8169168549897654,
+        "change": 0.7722679946205522
+      },
+      "3": {
+        "n": 28911840,
+        "input": 0.8169168549897654,
+        "output": 0.726974010087587,
+        "change": 0.6992628901293968
+      },
+      "4": {
+        "n": 28911840,
+        "input": 0.726974010087587,
+        "output": 1.8166793104061787,
+        "change": 1.3930712113860257
+      }
+    }
+  },
+  "train": {
+    "n": 45000,
+    "correct": 38257,
+    "ce": 0.4385296152671167,
+    "confidence": 0.8086863135370943,
+    "logit_rms": 3.824146213840189
+  },
+  "val": {
+    "n": 5000,
+    "correct": 3444,
+    "ce": 0.9789856082362483,
+    "confidence": 0.7718121048897505,
+    "logit_rms": 3.7797066487692055,
+    "bits": "e4df59d5b7ebebf87f3987ff7d37ef76f7cf7ffbe3bfe55d17fe3fff177ffbd4b7edfeedff52b5bf7a6dabd764b5ffefbcd6ef4efffef775fdbbf71f77d3a6afdffb5fadcff5db59a73a7f896fc8daf53ffce7b4fd89de1dafbf01e5ee9ea3717be3f79fe3e9c67ff405822f66effdc9ef7ebdf7aafff7bfbf3cdefafa4ff99fef5ff63df7b7b7eaf5cd9d3df9d7beafaf7cbffeff39ef55bff67bfdb7ef7bedede1bf2dfb483e198a6eff9aedfee7e94764bdff73b5d9dfbb3d28cfdf5f5f0fe167ca3edfe8fbb1d7d2bb9d874c37e99bf7a75f99aefbb8f7b5ec6d6ecf33cdb47ff57fbf7af3eb5c7cb7a3fdf7e7fdabcddc51ffcffe3cfef6fe9199efedc9f5dfaeb5dbed7bfb9bdffb5febb56f763f3d19df6e3d1f5fdeb7eedbff2da76f9eb78f79e7fd795fa7f172a61f98fbdfeb51eb59e47e597fcdcefffd5b3bfe4b5ffdcebfef4dcefbf9cbeefef6e5fffde7d7fc67ddbf74d5ecfecb9545eff7f19ffff7ffee521e81939b19f3ed0fcfee097f3dfbef4bfaec74bd0aa8bf7f97e77fffd9d5edd78e4ffce987f3fffa95e7dd8d7ee8af13d577fcfb3afce7e37b5eb66dc8fb68ce5abb8f775fbc6c3eae1ab0ffef1819bfe3dfbefbae1b5dffdc7c77d7be7972cbedee0dcb767dfe5f3fffb397e5f263fbfbe2b8f5a7f9be67d7d7efdeff2f5ab7facffd71ee2bfe1ff647edbf1282d9ecf57dbe3bbbbfd7fadd967db7bfdd54b3da97f62b57fbb3bdbeed3fbf1be3c5e4efd7fbd6fa77f1973fb76d1ee9ff5fffcdbf17a9f1dd5adc7dea27b5795d55d9ae2d87affc9fcea2ef775fe1fed9bce6de695bf5efb7dfff6ddfdcbfc39f7ff9fe7fba135cfdd7315fbf59bff93baf6ffbfc7df7fffa6ccb18b7fe"
+  }
+}

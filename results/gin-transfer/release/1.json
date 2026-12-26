@@ -1,0 +1,54 @@
+{
+  "card": 1,
+  "addendum": "5bf2a3cb3db1acc48f980b791e1c04042f571897",
+  "rule": "88487b49b58ff1ebd7cfc271db91c3d1f2fb8313f1896802b5e6811b44063a87",
+  "required": 146,
+  "keys": "e48f39b2f6d2f3e825181a19ec26e229d28d7b4d24ea5499868a9c529d8b2583",
+  "passed": 145,
+  "exits": {
+    "g4f_main0": 1,
+    "g4f_main1": 0,
+    "g4f_grid0": 0,
+    "g4f_tail0": 0
+  },
+  "scripts": {
+    "g4f_main0": "629e1afcf5099f8b12e8d33a08114ae043aa584f88b4008e29279ad17deb1106",
+    "g4f_main1": "75eb8908e8d808d9f1a3cffe3b54080523010d8f9cb8afc0efb31c49f38fd4d5",
+    "g4f_grid0": "a9ca7c390ebccf20fe1adc4cd422d8f94f063609229c688c4d6bdeeadba52b1b",
+    "g4f_tail0": "a0a2ddeb3a2ae3448545811c949b05553332687e985c2dc674c259494d7aef23"
+  },
+  "log_hashes": {
+    "batch.log": "a02b3a4de5e768a684f9e99afe1a6f0f2ba6fe1e5031bd4c8cebde2326e44080",
+    "exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "snn-0.log": "674cede55388f8277d9cee320bf00ad9b096a4bd6e401d63b1e383cf9fcb5eb6"
+  },
+  "isolated": {
+    "gin-spost-s801-T8": {
+      "training": "b4251282c015275cd9e519eb317fd3b6ce09570e0b20378078bc3c219b274db7",
+      "probes": "4ce383472f1505ce94127d1dd4c57013d828191a261e54eb2ca6eb6016e455d1",
+      "begun": "241e2dc3b11beba769433fbb602bb379b4bbf0044318b5f5ba9a5634c15340f7",
+      "replays": "d61b6092437a21f3ece38c19c3d0023e398862746beb6b660ceb5ba5092360ca",
+      "last": "b3439abeb5078b9b7170819317e1a7b32a74275cc5297babb3da2da2f405fce6",
+      "best": "783462a4c804985cda44cd8923aeda115ca493dfb813a4f52ad144518e6a40cd"
+    }
+  },
+  "early": {
+    "training/plus-grid-s802-T0.json": "448a3453dbdc0e16d85d78f824d58928640d8649749236de8a72b029e2852f32",
+    "probes/plus-grid-s802-T0.json": "a7238fa8fbf94ae531e37ffdfdc078c51ebbbc29bd619bc5c6bd6e19abca75e3",
+    "training/plus-grid-s803-T0.json": "58d37a82a5d319d5a431089e084e75ac2192db79d9058a8aa202dec80689b0b0",
+    "probes/plus-grid-s803-T0.json": "d7948c0f33d3927edbf795566313ee95971ff5c453d5d7dc22564b938e3bf87a",
+    "training/plus-grid-s804-T0.json": "8d3d2ad2dbb0f079513e1baa1e9e1b09726eb778ad19f5b3fdc4cdd290746d77",
+    "probes/plus-grid-s804-T0.json": "29ca6562dbc3d43a39711746a9a0aa8cbed2d7b9480ebb1ffbb76ffd3e6b7c80",
+    "training/plus-grid-s805-T0.json": "28bf2883aa92218e9842ddfcf84acb016400f3be9485b4ba8ebf2febaa1e034d",
+    "probes/plus-grid-s805-T0.json": "f9b0a97f251cd0ae61e1d820e3afdd918dc01cf9780199082963a1d2254092e6"
+  },
+  "policy": {
+    "addendum": "a49c19acd3b78dd1156111b53c2a082d1329143e",
+    "plan": "651cbe6bb7ee7a221cf932219172ff2c3e5bd2af59f88792a10aa9e626791feb",
+    "incident_commit": "4cdbc01f511e0025befbc245558b1de6c1ef0355",
+    "incident": "e93a9733ed77b929caaa31784beebe5a573dbf94db07573c04e7d992299b6202",
+    "grid_commit": "322002120fb818f36edbd8c5a1b2050832f91c99",
+    "grid": "2b18537a440098deca86d498abedc1b8d0faace4aaab72e9f9a7b9cb26525f28"
+  },
+  "commit": "3c00cba9ac9916bb462387f94f2f2c2fa65d89d5"
+}

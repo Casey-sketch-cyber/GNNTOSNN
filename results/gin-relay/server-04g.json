@@ -1,0 +1,38 @@
+{
+  "auditor_lf_sha256": "e49f9cff36f46a9de80ddcc344be5b6cd6457d1a50cdb7914838effa8408e13a",
+  "counts": {
+    "alarms": [],
+    "completions": 10,
+    "embedded": {
+      "g4g_first": "58671dab08cfc691d80ea93afca6fd02509c0f6f5491a29a0f24b3a12db23c66",
+      "g4g_last": "58671dab08cfc691d80ea93afca6fd02509c0f6f5491a29a0f24b3a12db23c66"
+    },
+    "epoch_lines": 2000,
+    "script_hashes": {
+      "g4g_first": "4e617b87d0c03615055f731c1e6280eb12f45585c42c878c01ad77a9808e37a3",
+      "g4g_last": "416be903f330921e6481d93a7c679a9ba66696b857339d3259063c8bef8d1e2a"
+    },
+    "skipped": 0,
+    "starts": 10,
+    "starts_per_batch": {
+      "g4g_first": 8,
+      "g4g_last": 2
+    },
+    "verified": 10
+  },
+  "model_manifest": "9f9bb3d53ffc105a5aa528b3b46c51491a3ad8029dc661202f90c5072e083031",
+  "models": 10,
+  "seal": "2e43da9ea583fd0107d9e5e628ec1a56e941ae84a68301eab05b55ff6aa6d78b",
+  "steps": {
+    "new": 5626000
+  },
+  "timing": {
+    "exited_at_last_start": 3,
+    "g4g_first_exit": "2026-12-26T03:38:41.070+00:00",
+    "g4g_last_exit": "2026-12-26T04:00:52.525+00:00",
+    "last_start": "2026-12-26T02:14:43.371+00:00",
+    "registered": "2026-12-25T23:44:02.878+00:00",
+    "sealed": "2026-12-26T04:01:23.467+00:00"
+  },
+  "total_epochs": 2000
+}
