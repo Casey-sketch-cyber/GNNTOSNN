@@ -1,0 +1,216 @@
+{
+  "commit": "5b1bd46bd3f497c6e7081a92571782687949e506",
+  "case": {
+    "family": "gin",
+    "variant": "reverse",
+    "seed": 802
+  },
+  "key": "gin-reverse-s802-T8",
+  "training_key": "gin-reverse-s802-T8",
+  "training_commit": "5b1bd46bd3f497c6e7081a92571782687949e506",
+  "training_sha256": "0027a2df83999e95a198fbf95ea471d3d39a1ccc5c7f7ed7ad4312c115e6c2b6",
+  "selected_epoch": 155,
+  "weights_sha256": "d51d0480096719c92266241f920b3743c74210e81bf00640566f061cbc0b4b96",
+  "card": 0,
+  "last_sha256": "063236d9547e3cf6d1fae3f705e2b156dadfb056306553145eeef5d770627356",
+  "start_ns": 1798212978731529275,
+  "end_ns": 1798212981308788682,
+  "activities": {
+    "graphs": 512,
+    "layers": {
+      "blocks.0.mlp.2": {
+        "n": 6625630,
+        "mean": 0.16463068417644813,
+        "rms": 0.27918748025426243,
+        "silent": 3191890,
+        "saturated": 117161,
+        "histogram": [
+          3191890,
+          1217357,
+          915313,
+          553798,
+          297147,
+          169050,
+          101645,
+          62269,
+          117161
+        ],
+        "maximum": 1
+      },
+      "blocks.0.mlp.5": {
+        "n": 6625630,
+        "mean": 0.022733064629325814,
+        "rms": 0.07159807082490117,
+        "silent": 5772775,
+        "saturated": 0,
+        "histogram": [
+          5772775,
+          598564,
+          182535,
+          52385,
+          14154,
+          3963,
+          1031,
+          223,
+          0
+        ],
+        "maximum": 1
+      },
+      "blocks.1.mlp.2": {
+        "n": 6625630,
+        "mean": 0.034822933819123617,
+        "rms": 0.09272850797893739,
+        "silent": 5395553,
+        "saturated": 731,
+        "histogram": [
+          5395553,
+          811547,
+          281000,
+          96051,
+          29649,
+          7858,
+          2330,
+          911,
+          731
+        ],
+        "maximum": 1
+      },
+      "blocks.1.mlp.5": {
+        "n": 6625630,
+        "mean": 0.00469921350875313,
+        "rms": 0.029287023671073886,
+        "silent": 6419613,
+        "saturated": 6,
+        "histogram": [
+          6419613,
+          173316,
+          25150,
+          5526,
+          1461,
+          395,
+          120,
+          43,
+          6
+        ],
+        "maximum": 1
+      },
+      "blocks.2.mlp.2": {
+        "n": 6625630,
+        "mean": 0.03499444581119079,
+        "rms": 0.08792675287667356,
+        "silent": 5300973,
+        "saturated": 145,
+        "histogram": [
+          5300973,
+          930739,
+          290959,
+          78270,
+          18377,
+          4645,
+          1132,
+          390,
+          145
+        ],
+        "maximum": 1
+      },
+      "blocks.2.mlp.5": {
+        "n": 6625630,
+        "mean": 0.00827975981151981,
+        "rms": 0.03866573979618003,
+        "silent": 6261250,
+        "saturated": 0,
+        "histogram": [
+          6261250,
+          306232,
+          46463,
+          8543,
+          2090,
+          672,
+          298,
+          82,
+          0
+        ],
+        "maximum": 1
+      },
+      "blocks.3.mlp.2": {
+        "n": 6625630,
+        "mean": 0.029872687578388773,
+        "rms": 0.07686524564155298,
+        "silent": 5407594,
+        "saturated": 8,
+        "histogram": [
+          5407594,
+          928484,
+          229321,
+          47996,
+          9606,
+          2036,
+          474,
+          111,
+          8
+        ],
+        "maximum": 1
+      },
+      "blocks.3.mlp.5": {
+        "n": 6625630,
+        "mean": 0.011325187189746485,
+        "rms": 0.04354171601119852,
+        "silent": 6112006,
+        "saturated": 0,
+        "histogram": [
+          6112006,
+          439974,
+          62534,
+          9429,
+          1488,
+          183,
+          16,
+          0,
+          0
+        ],
+        "maximum": 1
+      }
+    },
+    "blocks": {
+      "0": {
+        "n": 53005040,
+        "input": 0.06197642968625071,
+        "output": 0.15119516810292216,
+        "change": 0.15077488063111114
+      },
+      "1": {
+        "n": 53005040,
+        "input": 0.15119516810292216,
+        "output": 0.16531286533784398,
+        "change": 0.06855080968707175
+      },
+      "2": {
+        "n": 53005040,
+        "input": 0.16531286533784398,
+        "output": 0.18834404494768234,
+        "change": 0.09099318552243245
+      },
+      "3": {
+        "n": 53005040,
+        "input": 0.18834404494768234,
+        "output": 0.21831033375202602,
+        "change": 0.10641986275947965
+      }
+    }
+  },
+  "train": {
+    "n": 45000,
+    "correct": 32358,
+    "ce": 0.80180104230025,
+    "confidence": 0.6867648182527887,
+    "logit_rms": 3.2911834230358097
+  },
+  "val": {
+    "n": 5000,
+    "correct": 3109,
+    "ce": 1.1372083809296092,
+    "confidence": 0.6797270371258258,
+    "logit_rms": 3.2790456787525577,
+    "bits": "e45f79d5317efbfafff9d673ed37e7b4ff877b7beb9ce57df77e7f7997f1f9d493edfe77ff0a357f1acfa2556634fcdf9d94b65efddf75f51ccad71f7143a8f9d7b17f2dcf77b75fed1e5fc146cada7d2bace790bdeacf19379c0acdee16f77e7bd3db9ea1c9e67d740589a966ab0fde2ffcac979ecf5fbefe39bfebf946ecafabdfe43cf5b7a464f5efd73df9d72ebfcb3fbf6f476fee45b7f63ff7afef7a6efd717da8cfedb6998e6ef7baadafe7e9cf7cf5f7cbb1f1d6fb7d64d79fc45309b0e7c3bcfce2f3b197cafbfdaf7c366991e7276fb9bddbb977e51def6b1d13edb4fff76efd72d3e34c70a7a2edf7e6fd8bdd3041fe87df7827f6f80103a9ecd9fc1eaef44d297bfbf75bab5cef31eb721ebf5dc77e381cdc5bb7bfd9fdad9f6b8e376f7926bd715da771eaa70f98ffffeb41aa53f7ee597b9fcd79fd5e70bec37fff471f4f53cecb931b4e5cded1fdfd6d97d4eff9bf38dda85f8d9c43ebf7f1bffff53fece23abdd3bf99b1653df2ee003cbbd3aea6c6e0f4bb4ba8bd6995a7bdfec89789c6864fdc6ec77abbebb78fdd9dea68af03c7752cebfe4de523e151dea58b7aa9cef23a8f3733bcc85e2b13b8ffed9899b7f3ffbfdbbb1b775d0e5c6b173c39738bc76de96c7f75cd3a7fcbb385e5f261aed3fcb2b62670b47fc757f73c7faecad658ef9d61b46f7a77e55bbfdb12d0d38c747fbe3bffa8d57af9a619a7b7b954b7731fae28849b60bdbefb3dbf5ee344c4edf7fb57fe73d1861e15ed17c93ec3bedde536a0d18d5adefdfb6311719d53508629a62efc8bcef2aff77fc9cff9bd8edf5bcbdcfea59de73fff98f59f9e65fbd24fbe17cf7987315fa7584aea5caf2ed7ecbd73fb6875d31812f7"
+  }
+}

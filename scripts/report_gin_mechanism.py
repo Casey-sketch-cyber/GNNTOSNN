@@ -138,7 +138,9 @@ def compute(root):
     for f in FAMILY:
         if abs(abs(groups[f]["a"]["val"]-groups[f]["s"]["val"])/2 - CUT[f]) > 1e-10:
             raise ValueError("基准差异与锁定值不一致")
-    groups["gin"]["spost"].update(status="quarantined", failed=[FAILED])
+    activities = activity_table(items)
+    for block in (groups, activities):
+        block["gin"]["spost"].update(status="quarantined", failed=[FAILED])
     tests = []
     for i, (key, f, weights, *_) in enumerate(PRIMARY, 1):
         if "spost" in weights:
@@ -167,7 +169,7 @@ def compute(root):
     return dict(commit=meta["commit"], totals=totals, excluded=meta["budget"]["excluded"],
                 quarantine=quarantine, archive=ARCHIVE,
                 rechecks=rechecks,
-                groups=groups, tests=tests, activities=activity_table(items)), items
+                groups=groups, tests=tests, activities=activities), items
 
 
 def optimizer_interaction(groups, items):
@@ -331,7 +333,8 @@ def markdown(result):
                     f"| {'、'.join(map(str, data['replay']))} | {data['disputed']} |")
     body.extend(["", "## 全部设置", "",
                  "验证列为训练记录中各次最佳验证分的均值 ± 训练间样本标准差。末段为每次最后 10 轮的平均验证分再取均值。"
-                 "初期损失是训练途中首轮每批交叉熵的算术平均。各侧配方及变体代号以锁定方案为准。"])
+                 "初期损失是训练途中首轮每批交叉熵的算术平均。各侧配方及变体代号以锁定方案为准。",
+                 "", "spost 的六次均值仅供核对原始记录。不能拿它与 s 或 apost 的均值相减来替代第 3 项检验。"])
     for f, table in groups.items():
         body.extend(["", "### " + FAMILY[f], "",
                      "| 代号 | 设置 | 训练 % | 验证 % | 末段 % | 首轮损失 | 选中轮均值 |",

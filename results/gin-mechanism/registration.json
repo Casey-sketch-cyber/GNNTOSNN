@@ -1,0 +1,30 @@
+{
+  "rule": "e4eab456290840f1ddae14abe246b47b301b90235f2752f3f6d4a7177784180c",
+  "rule_commit": "bd4fe05d5644c6415c5d34cfc561fef515eeda7c",
+  "name": "gnntosnn-04f-mechanism-r1",
+  "commit": "5b1bd46bd3f497c6e7081a92571782687949e506",
+  "plan": "caab3b06725b3694e9fec8c477da9850f4cd98ee0f8b6520e63cb91930b7c48e",
+  "plan_commit": "22031dc0b871025d0cac3c31b2bcfc1aab035253",
+  "inputs": "f5e27c860b3ec4f4e41319d81f136a5c44370faf91ce908cd102937dfb1ec9d1",
+  "anchor_commit": "0c1dba6f5d34e3c583bd4c825ce4a3b505fcd01b",
+  "matrix": "0a33e0024cf99cef2e6633fbbe0ec588f8621097ce2966c793f7efd582878eb8",
+  "budget": {
+    "prior": "c5db7efd1990d783a14bdf8ce33a90878b0531e0b872097bc58191403974a9b7",
+    "seconds": {
+      "astrong": 0.84171787800733,
+      "sstrong": 5.084842541953549
+    },
+    "workers": 8,
+    "batches": 96,
+    "warm": 20,
+    "hours": {
+      "core": 32.55496188012163,
+      "doses": 0.514699245433763,
+      "cross": 8.040984319790672
+    },
+    "probes": 2.0,
+    "total": 43.110645445346066,
+    "excluded": []
+  },
+  "card": 0
+}
