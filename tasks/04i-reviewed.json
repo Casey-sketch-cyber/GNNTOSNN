@@ -1,0 +1,14 @@
+{
+  "commit": "0bf7c981b884deb8ebd1004583de3abe00e2e7ce",
+  "plan_commit": "9d7bf7a2004dfd030fd4b4e3c98a1312490910f0",
+  "base": "7d10f6cd67fdac503abc71b4c94aefbff50a9204",
+  "date_utc": "2026-12-26",
+  "scope": "单次单线程 CPU 诊断，61 份已选权重与前 512 张训练图。无标签、无训练、无验证或测试评估。",
+  "reviewed_by": [
+    "Codex",
+    "Claude Opus 5.6",
+    "Gemini Neon"
+  ],
+  "outcome": "三方明确通过本次实施提交。合成与来源测试 23 项通过。另核对早期 11 份沿用指纹、混合批量和时间口径。发现任何越界或中断时停核，无自动重试。",
+  "snapshot": "运行副本来自本机 Git bundle，服务器以 bundle 的 SHA-256 校验传输。实施提交与本机及该 bundle 的 origin/codex/gin-spatial 引用逐项吻合，审批回执单独存于后继提交。"
+}
