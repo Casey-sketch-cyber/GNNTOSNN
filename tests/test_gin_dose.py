@@ -194,6 +194,16 @@ def test_trial_once(tmp_path, monkeypatch):
         train.holdout(tmp_path, job, reg, CPU, 0, hold, "3"*64)
 
 
+def test_static_lanes():
+    base = d.for_card(d.base_jobs(), 0)
+    jobs = [j for j in d.for_card(d.screen_jobs(d.GIN_A), 0)
+            if j.family == "gcn" and j.kind == "a"]
+    assert len(base) == 6 and len(jobs) == 5
+    assert budget.lane_bound(base, 4) == 320*4
+    assert budget.lane_bound(jobs, 4) == 448*4
+    assert budget.lane_bound([], 4) == 0
+
+
 def test_budget_boundaries():
     obs = [dict(arch=a, side=s, lanes=n, card=c, train_seconds=n*.5, val_seconds=n*.1,
                 peak=n*2**30) for c in range(2) for a, s, n in budget.cases()]

@@ -131,6 +131,13 @@ def per_epoch(observation):
     return (313*t/SAMPLES + 40*v/EVAL)/n
 
 
+def lane_bound(jobs, n):
+    """与 jobs[lane::width] 对应，尾部不足 n 个进程仍按测得的满并发单道时间计。"""
+    rounds = [224 if j.percent else 160 for j in jobs]
+    width = min(n, len(jobs))
+    return n*max((sum(rounds[i::width]) for i in range(width)), default=0)
+
+
 def estimate(observations):
     """预估按同卡整组最坏份数，不计候选碰巧重合的折扣，零档、非零档分列。"""
     require(len(observations) == len(cases())*2 and all(
@@ -154,21 +161,28 @@ def estimate(observations):
                         continue
                     n = r["lanes"]
                     # 每个阶段分开启动，考虑不足一整批并发的尾部。
-                    seconds, temp = 0., 0.
+                    times = {}
                     for stage in ("base", "screen", "confirm"):
-                        rounds = [224 if j.percent else 160 for j in jobs if j.stage == stage]
-                        if rounds:
-                            bound = max(sum(rounds), max(rounds)*n)
-                            seconds += per_epoch(r)*bound
-                            if arch == "gin" and kind == "s" and stage == "confirm":
-                                temp = per_epoch(r) * (bound-max(sum(rounds)-4*160, 224*n))
-                    totals[n] = dict(hours=seconds/3600, temp=temp/3600)
+                        tasks = [j for j in jobs if j.stage == stage]
+                        times[stage] = per_epoch(r)*lane_bound(tasks, n)/3600
+                    tasks = [j for j in jobs if j.stage == "confirm" and j.kind != "temp"]
+                    temp = times["confirm"] - per_epoch(r)*lane_bound(tasks, n)/3600
+                    totals[n] = dict(hours=sum(times.values()), temp=temp, stages=times)
                 best = min(totals, key=lambda n: (totals[n]["hours"], n))
                 per_card[key] = dict(lanes=best, **totals[best])
         configs[str(card)] = per_card
     wall = [sum(x["hours"] for x in c.values())+RESERVE for c in configs.values()]
     reduced = [sum(x["hours"]-x["temp"] for x in c.values())+RESERVE for c in configs.values()]
-    include = max(wall) <= HOURS
+    # 两卡在每个阶段结束时会合。每次取该阶段较慢的一张卡，再相加。
+    def elapsed(skip_temp):
+        def duration(card, stage):
+            return sum(t["stages"][stage] - (t["temp"] if stage == "confirm" and skip_temp else 0)
+                       for t in card.values())
+        return RESERVE+sum(max(duration(c, k) for c in configs.values())
+                           for k in ("base", "screen", "confirm"))
+    full_wall, reduced_wall = elapsed(False), elapsed(True)
+    include = full_wall <= HOURS
     return dict(cards=configs, full=wall, reduced=reduced, reserve=RESERVE,
-                include_temp=include, feasible=include or max(reduced) <= HOURS,
+                full_wall=full_wall, reduced_wall=reduced_wall,
+                include_temp=include, feasible=include or reduced_wall <= HOURS,
                 limit=HOURS, train_batches=SAMPLES, val_batches=EVAL)
