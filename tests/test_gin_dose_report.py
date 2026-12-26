@@ -27,10 +27,10 @@ def write(path, value):
         json.dump(value, fp)
 
 
-def fixture(folder, include):
+def fixture(folder, include, *, commit="f"*40, initial=None):
     """两个极端矩阵分别覆盖全部唯一和最大复用，校验过程不依赖正式结果目录。"""
     root = folder/"records"
-    commit = "f"*40
+    reference = initial or {}
     write(folder/"approval.json", dict(commit=commit, plan_commit=d.LOCK))
     obs = [dict(arch=a, side=s, lanes=n, card=c, train_seconds=n*.5, val_seconds=n*.1,
                 peak=n*2**30) for c in (0, 1) for a, s, n in budget.cases()]
@@ -63,7 +63,8 @@ def fixture(folder, include):
         r = dict(**job_meta(j, commit), weights_file=f"models/{j.key}/best.pt", peak_bytes=1,
                  epochs=1, history=history, selected_epoch=1, elapsed_seconds=43200.,
                  val_score=score/50, card=card, parameters=1, device="NVIDIA RTX 6000D",
-                 init="a"*64, last_sha256="b"*64, weights_sha256=content_hash(j.key),
+                 init=reference.get(str(j.seed), {}).get("common", "a"*64),
+                 last_sha256="b"*64, weights_sha256=content_hash(j.key),
                  registration=content_hash(reg), inner_split=SPLIT, versions=reg["versions"],
                  windows=[[card, 2, 43200*10**9+2]], shuffle=["d"*64])
         write(root/"training"/(j.key+".json"), r)
@@ -74,11 +75,13 @@ def fixture(folder, include):
     base = audit.after_base(root, commit)
     write(root/"base.json", base)
     for j in d.screen_jobs(base["gcn"]):
-        row(j, 2800 + j.percent*int(include))
+        winner = 30 if j.kind == "a" else 20
+        extra = (60-abs(winner-j.percent)) if reference else j.percent
+        row(j, 2800 + extra*int(include))
     panel = audit.after_screen(root, commit)
     write(root/"panel.json", panel)
     chosen = panel["chosen"]
-    assert set(chosen["doses"].values()) == {50 if include else 0}
+    assert set(chosen["doses"].values()) == ({20, 30} if reference else {50 if include else 0})
     jobs = d.confirm_jobs(chosen)
     rows = {}
     for j in jobs:
@@ -98,7 +101,7 @@ def fixture(folder, include):
         write(root/"holdout"/(j.key+".json"), value)
     write(root/"seal.json", audit.finish(root, commit))
     write(folder/"receipt.json", dict(commit=commit, seal=lf(root/"seal.json"),
-                                     frozen=lf(root/"frozen.json")))
+                                     frozen=lf(root/"frozen.json"), exit=0))
     return root
 
 

@@ -38,7 +38,7 @@ def deterministic(model, device):
             model.train(training)
 
 
-def learn(job, root, registration, device, card, datasets):
+def learn(job, root, registration, device, card, datasets, *, builder=build):
     """只从头开跑一次，每轮落盘，故障保留现场。无覆盖、跳过或自动重试入口。"""
     commit = registration["commit"]
     folder, output = folders(root, job)
@@ -49,7 +49,7 @@ def learn(job, root, registration, device, card, datasets):
     seed_all(job.seed)
     stream = torch.Generator().manual_seed(job.seed)
     train, val = loaders(*datasets, cfg, stream, cuda)
-    model = build(job, cfg)
+    model = builder(job, cfg)
     count, params = parameters(model)
     model.to(device)
     opt, scheduler = optimizer(model, cfg)
@@ -109,7 +109,7 @@ def learn(job, root, registration, device, card, datasets):
     print("complete", job.key, len(history), "epochs", flush=True)
 
 
-def restore(root, job, reg, device, card):
+def restore(root, job, reg, device, card, *, builder=build):
     row = read_row(root, job, reg["commit"])
     folder, _ = folders(root, job)
     require(row["registration"] == content_hash(reg) and row["versions"] == reg["versions"]
@@ -117,7 +117,7 @@ def restore(root, job, reg, device, card):
             and row["last_sha256"] == sha256(folder/"last.pt"), "重载凭据不符")
     state = check_checkpoint(folder, row)
     seed_all(job.seed)
-    model = build(job, job.config())
+    model = builder(job, job.config())
     require(parameters(model) == (row["parameters"], row["init"]), "重建初值错误")
     model.load_state_dict(state, strict=True)
     return row, model.eval().to(device), state
@@ -144,9 +144,9 @@ def check_state(model, state):
                                                   for k, v in current.items()), "评估改变参数或 BN")
 
 
-def replay(root, job, reg, device, card, datasets):
+def replay(root, job, reg, device, card, datasets, *, builder=build):
     train, val = datasets
-    row, model, state = restore(root, job, reg, device, card)
+    row, model, state = restore(root, job, reg, device, card, builder=builder)
     observed = int(predict(model, val, device).sum())
     require(observed == validation_count(row["val_score"]), job.key+" 的 V 正确数不吻合")
     train_count = int(predict(model, train, device).sum())
@@ -156,9 +156,9 @@ def replay(root, job, reg, device, card, datasets):
                             epoch=row["selected_epoch"], val=observed, train=train_count, card=card))
 
 
-def holdout(root, job, reg, device, card, items, frozen_hash):
+def holdout(root, job, reg, device, card, items, frozen_hash, *, builder=build):
     """写独占开始凭据后只评一次。结束前不打印或交还任何分数。"""
-    row, model, state = restore(root, job, reg, device, card)
+    row, model, state = restore(root, job, reg, device, card, builder=builder)
     entry = dict(key=job.key, frozen=frozen_hash, training=content_hash(row),
                  weights=row["weights_sha256"], epoch=row["selected_epoch"], card=card,
                  start_ns=time.time_ns())
