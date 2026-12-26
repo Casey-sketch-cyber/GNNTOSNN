@@ -38,11 +38,13 @@
 
 ## 外部工作中的可比与不可比之处
 
+更广的[逐篇对照](../../results/spiking-evidence/README.md)列出各表的测量口径与反例。若关心事件数据换回同源普通图像或视频后能达到什么成绩，见[原始数据逐项核对](event-and-original.md)。
+
 ### 图卷积与图注意力
 
 - [DAS-GNN，表 1，第 7 页](https://openreview.net/pdf/ec9f485ce6786be42317ee40b70fd0f711a6687f.pdf#page=7)。核对公开匿名稿的原表文本，取普通版与常规 LIF 两行。IMDB-BINARY 上 GCN 从 56.80% 到 68.40%，GIN 从 73.30% 到 74.30%，GAT 从 54.80% 到 50.00%。这一例中最大的增量在 GCN。五个数据集里常规 LIF 的 GCN 有 2 个正差，GIN 有 1 个，GAT 为 0。作者另提的自适应方法不计入常规脉冲。详见[旧文献核对](gin-regularization.md)。这份匿名稿不能用作已发表会议的证明。
 - [Zhu 等，IJCAI 2022](https://www.ijcai.org/proceedings/2022/338)，核对[方法及表 2](https://www.ijcai.org/proceedings/2022/0338.pdf#page=5)。在 CiteSeer 节点分类中，两个划分下 SpikingGCN 对 GCN 分别高 2.70 和 4.06 点。该方法改变了特征传播和脉冲编码，表中还汇集已有文献的结果。它没有在完全同构的 GCN 上只替换 ReLU。
-- [SGNNBench v2，表 1 和附录数据划分](https://arxiv.org/pdf/2509.21342v2#page=6)。核对原表与划分说明。同名的 SpikingGCN 在该文 CiteSeer 上为 63.20%，GCN 为 73.14%，方向相反。两文基线和实验协议不能视为相同。以[作者标明的版本](https://arxiv.org/abs/2509.21342v2)为准，不据此判定某篇结果错误。
+- [SGNNBench v2，表 1 和附录数据划分](https://arxiv.org/pdf/2509.21342v2#page=6)。核对原表与划分说明。同名的 SpikingGCN 在该文 CiteSeer 上为 63.20%，GCN 为 73.14%，方向相反。两文基线和实验协议不能视为相同。[NeurIPS 2026 会议目录](https://neurips.cc/Downloads/2026#:~:text=SGNNBench)和[作者公开稿](https://arxiv.org/abs/2509.21342v2)可核，数值按 v2。未独立核实最终论文集版本，不据此判定某篇结果错误。
 
 ### 静态图像上的卷积网络
 
@@ -55,12 +57,12 @@
 
 两个数据集上，常规 LIF 的两种重置都低于 ReLU。改进的 KvLIF 在 CIFAR-100 高出 0.99 点，换成表中四步时只有 77.76%，低于 ReLU。表内未给出这些差值的配对区间。不能据此判断差异是否稳定，也不能把带泄漏和自适应的六步模型视为本项目的八步 IF。
 
-- 在静态 CIFAR-10 上，[Burst Spiking Neural Networks，§IV-B、表 III、表 VIII](https://arxiv.org/pdf/2607.11914#page=8)使用 Modified PLIF-Net，普通版 95.84%，常规六步 LIF 95.04%，改进四步 BuSNN 96.25%。核对方法、表格及[作者版本说明](https://arxiv.org/abs/2607.11914)。改进方法同时用簇发和动态权重约束。+0.41 点不能单归于脉冲，也看不出超过训练波动。这里按预印本引用。
+- 在静态 CIFAR-10 上，[Burst Spiking Neural Networks，§IV-B、表 III、表 VIII](https://arxiv.org/pdf/2607.11914#page=8)使用 Modified PLIF-Net，普通版 95.84%，常规六步 LIF 95.04%，改进四步 BuSNN 96.25%。核对方法、表格及[作者版本说明](https://arxiv.org/abs/2607.11914)。改进方法同时用簇发和动态权重约束。+0.41 点不能单归于脉冲，也看不出超过训练波动。后续核到 [IEEE TPAMI 于 2026 年 11 月 9 日在线发表](https://ieeexplore.ieee.org/abstract/document/11783191)。数值按作者公开稿。[同稿表 IX](https://arxiv.org/pdf/2607.11914#page=12)的二值与簇发开关只相差 0.17 点。
 - 另一个静态例子是 [Eng 2025，表 8 和图 11 后的作者说明](https://www.mdpi.com/2673-4117/6/11/304)。核对网络、训练和该表对应正文。VGG7 在 CIFAR-10 上普通版基线 83.60%，直接输入、四步的 IF 和 LIF 最高各 74.50%。取最大值的汇总与本项目多编号均值口径不同。
 
 ### 静态图像上的联邦训练
 
-Venkatesha 等用同一 VGG9 和平均池化比较普通版与脉冲版。核对[作者公开稿实验设置、表 I 与图 6](https://arxiv.org/html/2106.06579v1#S4.T1)。CIFAR-10 为静态 RGB 图像。在独立同分布划分、100 轮、重复 3 次取均值的条件下，只有一个客户端时，普通版 87.27%、脉冲版 77.54%。改用 100 个客户端且每轮抽 10 个时，两者分别降到 50.84%、67.54%。这里胜负反转伴随普通版下降更多。两侧学习率等训练设置不同，客户端增多也改变每个客户端可用的样本和每轮实际参与的样本。这个例子不能外推到集中训练的普通 CNN。
+Venkatesha 等用同一 VGG9 和平均池化比较普通版与脉冲版。核对[作者公开稿实验设置、表 I 与图 6](https://arxiv.org/html/2106.06579v1#S4.T1)。CIFAR-10 为静态 RGB 图像。在独立同分布划分、100 轮、重复 3 次取均值的条件下，按末轮验证准确率，只有一个客户端时，普通版 87.27%、脉冲版 77.54%。改用 100 个客户端且每轮抽 10 个时，两者分别降到 50.84%、67.54%。这里胜负反转伴随普通版下降更多。两侧学习率等训练设置不同，客户端增多也改变每个客户端可用的样本和每轮实际参与的样本。这个例子不能外推到集中训练的普通 CNN。
 
 ### 事件相机上的卷积网络
 
