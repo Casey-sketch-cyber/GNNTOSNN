@@ -171,12 +171,64 @@ A0、S0 为两侧原配方零档，Ap、Sp 为各自入选剂量。C0 为普通�
 
 {baselines(result)}
 
-## 可复现性
+{recovery_note(result)}## 可复现性
 
 - [审批](../../tasks/04j-reviewed.json)对应实施提交 `{result['commit']}`，服务器双卡，每份训练单卡。[预算预检](records/budget.json)估计 {elapsed:.2f} 小时，从分离数据至最后一次 H 评估共 {result['elapsed_seconds']/3600:.2f} 小时，包含阶段切换及复核。共训练 {result['count']} 份，H 评估 {result['unique_confirm']} 份。
 - [登记](records/registration.json) · [基础配方](records/base.json) · [选参及去重](records/panel.json) · [开 H 前冻结](records/frozen.json) · [全体封存](records/seal.json) · [回执](receipt.json)。原始图、权重和断点始终留在服务器。
 - 仓库根目录设置 Python 路径含 `src`，运行 `python -B scripts/report_gin_dose.py --check` 重算所有区间并核对报告。来源核验、调度重放和统计分别见[证据检查](../../scripts/gin_dose_audit.py)与[检验实现](../../scripts/gin_dose_stats.py)。
 """
+
+
+def recovery_info(report):
+    """只就独立留档核对恢复实施及时间。统计判据、估计和主次顺序不变。"""
+    import gin_recovery as r
+    folder = report/"records"
+    approval = read(r.PLAN.parent/"04j-recovery-reviewed.json")
+    receipt = read(report/"receipt.json")
+    binding = r.binding(folder, approval["commit"])
+    require(approval["original_commit"] == receipt["commit"] == r.ORIGINAL
+            and approval["plan_commit"] == r.LOCK and approval["recovery_plan_sha256"] == r.PLAN_SHA
+            and approval["evidence_sha256"] == r.WITNESS_SHA and receipt["first_exit"] == 1
+            and receipt["resume_exit"] == receipt["exit"] == 0
+            and all(receipt[k] == v for k, v in binding.items()), "续接实施审批或回执不符")
+    for part in ("frozen", "seal"):
+        saved = read(folder/(part+".json"))
+        require(all(saved[k] == v for k, v in binding.items()), "封存未绑定续接")
+    stamp = read(folder/"incident.json")
+    items = []
+    for job in r.JOBS:
+        row = read(folder/"training"/(job.key+".json"))
+        r.check_row(row, stamp)
+        before = row["recovery"]["epochs"]
+        items.append(dict(key=job.key, original_epochs=before, added_epochs=row["epochs"]-before,
+                          windows=row["windows"], finished_before=row["recovery"]["done"]))
+    affected = ["gcn-tuned", "interaction-tuned", "gcn-s-gain"]
+    return dict(**binding, jobs=items, affected=affected)
+
+
+def recovery_note(result):
+    info = result.get("recovery")
+    if not info:
+        return ""
+    rows = []
+    for item in info["jobs"]:
+        key, windows = item["key"], item["windows"]
+        gap = "仅收尾" if item["finished_before"] else f"{(windows[1][1]-windows[0][2])/6e10:.2f}"
+        rows.append([f"[{key}](records/training/{key}.json)", item["original_epochs"],
+                     item["added_epochs"], len(windows), gap])
+    return ("## 训练中断与续接\n\n"
+            "在尚未查看确认成绩时，卡 0 检查某个进程的工作目录失败，原训练协调器退出。"
+            "故障与同卡进程退场时间相邻，具体进程无法追认。"
+            "按三方事后锁定的[故障附则](../../tasks/04j-recovery.md)及"
+            "[单独审批](../../tasks/04j-recovery-reviewed.json)，仅三份 GCN Sp 使用原始轮末状态续接或收尾。"
+            "原先完成的 151 份训练、93 份重载及原失败记录保留。"
+            "没有重复已落盘的轮次，打断的未落盘片段可能重做。不能保证 GPU 轨迹与不中断时逐位相同。\n\n"
+            + table(["原训练键", "原完整轮", "追加轮", "训练时段数", "时段间隔（分）"], rows)
+            + "\n\n涉及的次要项为 GCN Sp − Ap、两架构的 Sp − Ap 增量差和 GCN Sp − S0。"
+            "三个 GIN 主检验都不使用这三份。04l 如执行，GCN L − Sp 也引用这组。"
+            f"恢复实施为 `{info['recovery_commit']}`。"
+            "[原始摘要](../../tasks/04j-interruption.json) · [续接凭据](records/incident.json)。"
+            "总墙钟包含停机与审查，逐份用时只累计实际训练和验证。\n\n")
 
 
 def runs(result, folder):
@@ -200,7 +252,8 @@ def runs(result, folder):
                 h_score = f"[{h['correct']/50:.2f}](records/holdout/{path.name})"
             else:
                 t_score, h_score = "未复测", "未评"
-            records.append([f"[{key}](records/training/{path.name})",
+            note = "（中断后收尾）" if row.get("recovery", {}).get("done") else "（续接）" if "recovery" in row else ""
+            records.append([f"[{key}](records/training/{path.name}){note}",
                             "、".join(groups.get(key, [cfg["family"]+"-"+cfg["kind"]])),
                             cfg["seed"], f"{cfg['lr_milli']*.001:.3f}", f"{cfg['l2_1e4']*.0001:.4f}",
                             f"{cfg['percent']}%", f"{row['selected_epoch']}/{row['epochs']}",
@@ -221,6 +274,8 @@ def main():
     parser.add_argument("--check", action="store_true", help="只核对归档，禁止覆盖")
     args = parser.parse_args()
     result = compute()
+    if (REPORT/"records/incident.json").exists():
+        result["recovery"] = recovery_info(REPORT)
     reports = {"summary.json": json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)+"\n",
                "summary.md": render(result, REPORT/"records"),
                "runs.md": runs(result, REPORT/"records")}
