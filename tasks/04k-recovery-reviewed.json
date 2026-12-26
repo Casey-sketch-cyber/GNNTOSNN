@@ -1,0 +1,16 @@
+{
+  "commit": "ab6724b184f9b1ed736529330d940534772eef31",
+  "original_commit": "040217e6859c4ade6672bdc3d52e33abfb34e637",
+  "plan_commit": "9876e751e9808d2e3a4c2c873ce79cda2574c8f6",
+  "recovery_plan": "56e341231cfc3c64094efd6b0cbdcd9650c492b0",
+  "recovery_plan_sha256": "36021ecf2151f1b5cf91ad2a5ef07fbf731c0b03c46069938c46c499d9493575",
+  "evidence_sha256": "f8bf6fb356f7770a6cf4b7f20139fa35905976f2a769038d99b71de9bd9c4a37",
+  "bundle_sha256": "fbf40ca3b23e7002db7fb14cf477695679f0ad680c0aa7a463142c5ca85ff37d",
+  "reviewed_by": [
+    "Codex",
+    "Claude Opus 5.6",
+    "Gemini Neon"
+  ],
+  "decision": "三方同意在 04j 完整封存且独立核验后，按原锁稿和事故附则启用本版。旧版只作来源，不运行。04j 双提交与事故指纹、冻结及封存清单都须相符。复用八个编号的原 GIN 对照，只新增 48 份。双卡空闲且预检时间足够才开始训练，重载复核全部通过后才各测一次内部留出。原统计和 2026-12-27 09:36:25 UTC 时间门不变。 本机 22 项、服务器 20 项合成或控制检查通过。",
+  "j_recovery": "d0720971eb3d501730a37ffc8732e03ade74cbf3"
+}
