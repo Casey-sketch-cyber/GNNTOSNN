@@ -1,0 +1,11 @@
+{
+  "stage": "prepare",
+  "protocol": "886cdac5022e9218fe509a5a39fa80ddf710fb59",
+  "version": "90bb5a9d88a17dae95ec247584161a52a5cb6cfb",
+  "approved": [
+    "Codex",
+    "Claude Opus 5.6",
+    "Gemini 4 Neon"
+  ],
+  "scope": "仅一次三库数据准备、核验和封存。禁止训练、推理或计分。"
+}

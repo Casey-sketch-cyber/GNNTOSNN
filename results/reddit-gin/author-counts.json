@@ -1,0 +1,28 @@
+{
+  "read_on_utc": "2026-12-27",
+  "source": "https://github.com/weihua916/powerful-gnns/blob/6bce28c8168b403f8c88814c1d81005cbd6ddfe7/dataset.zip",
+  "archive_bytes": 33449513,
+  "github_reported_blob": "e0ec83a65147ea685c2b12d92d336f05c4dffc7c",
+  "method": "仅用 HTTP Range 传输目录及各文件头到原实验室服务器。逐字节解压至首个换行，不读图或标签，不解压整包。",
+  "eocd": "bytes=-22",
+  "central_directory": "bytes=33432075-33449490",
+  "members": [
+    {
+      "file": "dataset/REDDITMULTI5K/REDDITMULTI5K.txt",
+      "range": "bytes=744-1255",
+      "first_line": "4999"
+    },
+    {
+      "file": "dataset/REDDITBINARY/REDDITBINARY.txt",
+      "range": "bytes=12290005-12290516",
+      "first_line": "2000"
+    },
+    {
+      "file": "dataset/NCI1/NCI1.txt",
+      "range": "bytes=31235599-31236110",
+      "first_line": "4110"
+    }
+  ],
+  "source_code": "https://github.com/weihua916/powerful-gnns/blob/6bce28c8168b403f8c88814c1d81005cbd6ddfe7/util.py#L35-L37",
+  "scope": "只核实作者公开文本首行声明的图数，不证明两来源逐图或历史版本一致。"
+}
