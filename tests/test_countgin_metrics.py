@@ -136,3 +136,19 @@ def test_old_choice_is_diagnostic_only():
     info = metrics.diagnosis(rows)["gin"]
     assert info["selection"] == [10, 0, 0, 0]
     assert info["screen_changed"] == 3 and info["selected_later"] == 30
+
+
+def test_unresolved_and_descriptive_are_distinct():
+    rows = training()
+    for r in rows:
+        if r["method"] in ("mean", "meand") and r["final"]:
+            r["train_correct"] = 51
+    x = metrics.evaluate([counts({"gind": 80})]*10, rows, False)
+    assert x["paired"]["gin"]["pass"] is None
+    assert x["paired"]["mean"]["status"] == "descriptive"
+    assert x["paired"]["meand"]["status"] == "unresolved"
+    assert x["decision"]["status"] == dict(strong="unresolved", sum="unresolved",
+                                            adjacency="unresolved")
+    assert set(x["contrasts"]["gap_reduction"]["limited_methods"]) == {"mean", "meand"}
+    y = metrics.evaluate([counts({"gind": 80, "ldp": 81})]*10, rows, True)
+    assert y["decision"]["status"]["strong"] == "mixed"

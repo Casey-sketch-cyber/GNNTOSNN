@@ -188,9 +188,25 @@ def evaluate(folds, trials, switch_ok):
         limited = diagnostics[CANDIDATE]["limited"] or diagnostics[other]["limited"]
         sufficient = other != "switch" or switch_ok
         gate = delta >= 2 and result["accuracy"]["lo"] > 0 and not limited and sufficient
-        result.update({"limited": limited, "pass": bool(gate), "switch_sufficient": sufficient})
+        registered = other in STRONG+ABLATED
+        status = "descriptive"
+        if registered:
+            status = "unresolved" if limited or not sufficient else ("met" if gate else "missed")
+        result.update({"limited": limited, "pass": bool(gate) if registered else None,
+                       "status": status, "switch_sufficient": sufficient})
         paired[other] = result
     interactions = {name: compare_methods(values, terms) for name, terms in CONTRASTS.items()}
+    for name, terms in CONTRASTS.items():
+        interactions[name]["limited_methods"] = [m for m in ALL if m in terms and diagnostics[m]["limited"]]
+
+    def overall(methods):
+        states = {paired[m]["status"] for m in methods}
+        if states == {"met"}:
+            return "met"
+        if "missed" in states:
+            return "mixed" if "unresolved" in states else "missed"
+        return "unresolved"
+
     leading = max(average(values[m]["accuracy"]) for m in ALL)
     top = [m for m in ALL if average(values[m]["accuracy"]) == leading]
     result = {
@@ -199,6 +215,8 @@ def evaluate(folds, trials, switch_ok):
         "strong": all(paired[m]["pass"] for m in STRONG),
         "strong_pass": [m for m in STRONG if paired[m]["pass"]],
         "top_by_mean": top,
+        "status": {"adjacency": overall(ABLATED), "sum": overall(("meand",)),
+                   "strong": overall(STRONG)},
     }
     return {"models": table, "diagnostics": diagnostics, "paired": paired,
             "contrasts": interactions, "decision": result}

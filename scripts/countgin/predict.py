@@ -21,11 +21,9 @@ def authorize():
     need(app["manifest"] == MANIFEST and app["closed"] == CLOSED, "封存包不匹配")
     before = app["fit"]
     subprocess.run(["git", "merge-base", "--is-ancestor", before, version], check=True, cwd=ROOT)
-    paths = ["__init__.py", "base.py", "batch.py", "spec.py", "network.py", "kernel.cpp", "graphs.py",
-             "features.py", "classic.py", "learn.py", "synthetic.py", "audit.py", "fit.py",
-             "isolation.py", "schedule.py", "runtime.py"]
-    subprocess.run(["git", "diff", "--exit-code", "--quiet", before, version, "--",
-                    *["scripts/countgin/"+name for name in paths]], check=True, cwd=ROOT)
+    additions = ("predict.py", "score.py", "metrics.py", "report.py", "recheck.py")
+    subprocess.run(["git", "diff", "--quiet", before, version, "--", "scripts/countgin",
+                    *[":(exclude)scripts/countgin/"+n for n in additions]], check=True, cwd=ROOT)
     need(set(assignment("predict")) == {f"{k}-{i}-{f}" for k in DATA for i in range(10)
                                         for f in ("cpu", "net")}, "推理任务不完整")
     return version, app
@@ -218,7 +216,7 @@ def main(s):
     receipts, totals = check_outputs(s, folder, version, plans)
     seal = record(folder/"sealed.json", {"receipts": receipts, "version": version,
                                          "start": digest(folder/"start.json"),
-                                         "H_closed": {str(p.relative_to(s)): metadata(p) for p in paths}})
+                                         "H_closed": {p.relative_to(s).as_posix(): metadata(p) for p in paths}})
     seal_state(s, "Y")
     print(record(s/"reports/predicted.json", {"start": digest(folder/"start.json"),
                                               "frozen_models": app["freeze"], "sealed": seal,

@@ -1,6 +1,7 @@
 """外折推理和唯一计分的保护条件。只用合成数据。"""
 import copy
 import sys
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -117,7 +118,11 @@ def test_all_targets_open_once_and_no_repeat(tmp_path, monkeypatch):
     args = target_fixture(tmp_path, monkeypatch)
     directory = tmp_path/"private/score01"
     opened, expected = score.monitor(tmp_path)
+    with pytest.raises(ValueError, match="越界"):
+        (tmp_path/"organize/rb/Y3.npz").read_bytes()
+    assert not opened
     result = score.pair_once(tmp_path, *args, directory)
+    assert len(list(directory.glob("*-*.json"))) == 30
     assert set(result) == set(DATA)
     assert len(opened) == len(set(opened)) == 30 and opened == expected
     assert all(isolation.metadata(p)[3] == 0 for p in (tmp_path/"organize").glob("*/*.npz"))
@@ -133,6 +138,8 @@ def test_group_overlap_blocks(tmp_path, monkeypatch):
         score.pair_once(tmp_path, *args, tmp_path/"private/score01")
     assert all(isolation.metadata(p)[3] == 0 for p in (tmp_path/"organize").glob("*/*.npz"))
     assert (tmp_path/"private/score01/started.json").is_file()
+    assert (tmp_path/"private/score01/rb-0.json").exists()
+    assert not (tmp_path/"private/score01/paired.json").exists()
 
 
 @pytest.mark.parametrize("event", ["interrupted", "hash", "extra", "ctime", "symlink", "alias"])
@@ -192,3 +199,49 @@ def test_prediction_failure_closes_all_inputs(tmp_path, monkeypatch):
     assert not (tmp_path/"reports/predicted.json").exists()
     with pytest.raises(ValueError, match="已有"):
         predict.main(tmp_path)
+
+
+def test_cross_commit_constraints(tmp_path, monkeypatch):
+    def git(*args):
+        return subprocess.check_output(
+            ["git", "-c", "user.name=Synthetic", "-c", "user.email=test@localhost",
+             "-c", "commit.gpgsign=false", *args], cwd=tmp_path, text=True).strip()
+
+    def change(name):
+        path = mod/name
+        path.write_text("fixture", encoding="utf8")
+        git("add", ".")
+        git("commit", "-m", "synthetic")
+        return git("rev-parse", "HEAD")
+
+    git("init", "-q")
+    mod = tmp_path/"scripts/countgin"
+    mod.mkdir(parents=True)
+    monkeypatch.setattr(predict, "ROOT", tmp_path)
+    monkeypatch.setattr(score, "ROOT", tmp_path)
+    fit = change("fit.py")
+    test = change("predict.py")
+    current = change("score.py")
+    model = change("network.py")
+    doc = {"manifest": isolation.MANIFEST, "closed": isolation.CLOSED, "fit": fit}
+    monkeypatch.setattr(predict, "guarded", lambda *_: (test, doc))
+    assert predict.authorize() == (test, doc)
+    score.check_version(test, current)
+    monkeypatch.setattr(predict, "guarded", lambda *_: (model, doc))
+    with pytest.raises(subprocess.CalledProcessError):
+        predict.authorize()
+    with pytest.raises(subprocess.CalledProcessError):
+        score.check_version(test, model)
+
+
+@pytest.mark.parametrize("visible", [None, "0", "1", "0,1"])
+def test_score_requires_hidden_gpu(tmp_path, monkeypatch, visible):
+    if visible is None:
+        monkeypatch.delenv("CUDA_VISIBLE_DEVICES", raising=False)
+    else:
+        monkeypatch.setenv("CUDA_VISIBLE_DEVICES", visible)
+    doc = {"manifest": score.MANIFEST, "closed": score.CLOSED}
+    monkeypatch.setattr(score, "guarded", lambda *_: ("dummy", doc))
+    with pytest.raises(ValueError, match="设备"):
+        score.main(tmp_path)
+    assert not list(tmp_path.iterdir())

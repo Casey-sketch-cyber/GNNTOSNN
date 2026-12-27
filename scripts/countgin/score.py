@@ -135,7 +135,7 @@ def pair_once(s, manifest, predictions, sealed, path):
     """外折一次，所有方法共享同一次标签读取。写入成功前禁止再进入。"""
     path.mkdir(mode=0o700)
     record(path/"started.json", {"start": stamp(), "folds": len(predictions)})
-    counts = {}
+    counts, fragments = {}, {}
     for key, (_, _, k, _, _) in DATA.items():
         info = manifest["datasets"][key]["split"]
         folds, seen = [], set()
@@ -149,22 +149,34 @@ def pair_once(s, manifest, predictions, sealed, path):
             ids = set(g.tolist())
             need(not seen.intersection(ids) and len(ids) == info["fold_groups"][fold], "签名跨折")
             seen.update(ids)
-            folds.append(grouped(y, g, predictions[(key, fold)], k))
+            summary = grouped(y, g, predictions[(key, fold)], k)
+            piece = f"{key}-{fold}.json"
+            fragments[piece] = record(path/piece, summary)
+            folds.append(summary)
         need(len(seen) == info["groups"], "组数不同")
         counts[key] = folds
+    for key in DATA:
+        for fold in FOLDS:
+            piece = f"{key}-{fold}.json"
+            need(load_json(path/piece, fragments[piece]) == counts[key][fold], "折级计数不符")
+    record(path/"paired.json", fragments)
     return counts
+
+
+def check_version(before, version):
+    subprocess.run(["git", "merge-base", "--is-ancestor", before, version],
+                   cwd=ROOT, check=True)
+    subprocess.run(["git", "diff", "--quiet", before, version, "--",
+                    "scripts/countgin", ":(exclude)scripts/countgin/score.py",
+                    ":(exclude)scripts/countgin/metrics.py", ":(exclude)scripts/countgin/report.py",
+                    ":(exclude)scripts/countgin/recheck.py"], check=True, cwd=ROOT)
 
 
 def main(s):
     version, app = guarded("score", "05b-score-approved.json", [HERE/"score.py", HERE/"metrics.py"])
     need(app["manifest"] == MANIFEST and app["closed"] == CLOSED
-         and not os.environ.get("CUDA_VISIBLE_DEVICES"), "封存来源或设备")
-    subprocess.run(["git", "merge-base", "--is-ancestor", app["predict"], version],
-                   cwd=ROOT, check=True)
-    subprocess.run(["git", "diff", "--quiet", app["predict"], version, "--",
-                    "scripts/countgin", ":(exclude)scripts/countgin/score.py",
-                    ":(exclude)scripts/countgin/metrics.py", ":(exclude)scripts/countgin/report.py",
-                    ":(exclude)scripts/countgin/recheck.py"], check=True, cwd=ROOT)
+         and os.environ.get("CUDA_VISIBLE_DEVICES") == "", "封存来源或设备")
+    check_version(app["predict"], version)
     dest, path = s/"reports", s/"private/score01"
     need(not path.exists() and dest.is_dir() and
          all(not (dest/n).exists() for n in ("counts.json", "trials.json", "scored.json")),
@@ -189,7 +201,8 @@ def main(s):
                   "finish": stamp(), "predicted": app["predicted"], "freeze": app["freeze"],
                   "sealed": app["sealed"], "counts": counts_sha, "trials": trials_sha,
                   "closed": True, "folds": len(predictions), "labels_opened_once": True,
-                  "opened": opened, "manifest": app["manifest"]}))
+                  "opened": opened, "manifest": app["manifest"],
+                  "fragments": load_json(path/"paired.json")}))
 
 
 if __name__ == "__main__":
