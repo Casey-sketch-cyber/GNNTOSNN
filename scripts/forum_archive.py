@@ -108,16 +108,21 @@ def quote(path):
 def audit(db, articles, comments, folder):
     db.execute(f"""create table paper as select distinct Article_Id::bigint a, Timestamp::bigint pub
                    from {READ}""", [articles])
-    ac, au, av = db.execute("select count(*),count(distinct a),count(pub) from paper").fetchone()
-    require(ac == au == av, "文章时间冲突或缺失")
+    ac, au, av = db.execute("""select count(*),count(distinct a),
+                    count(*) filter(where a>0 and pub>0) from paper""").fetchone()
+    require(ac == au == av and ac > 0, "文章时间冲突或缺失，或文章字段非正")
     # 仅读取建树所需列。不要读取作者的缺失状态、主题或最终票数。
-    db.execute(f"""copy (
+    copied, = db.execute(f"""copy (
         select Article_Id::bigint a, ('0x'||Comment_Id)::ubigint cid,
                ('0x'||Parent_Id)::ubigint par, ('0x'||Origin_Parent_Id)::ubigint root,
                Is_Reply::tinyint reply, Thread_Level::integer dep, Timestamp::bigint ts,
                (Article_Id::bigint % {PARTS})::int bucket
         from {READ}) to {quote(folder/"buckets")} (format parquet, partition_by (bucket), compression zstd)""",
-               [comments])
+               [comments]).fetchone()
+    # NULL 和负余数会生成普通循环没有覆盖的目录。还须核对实际读回的总行数。
+    allowed = {f"bucket={i}" for i in range(PARTS)}
+    require(copied > 0 and all(p.is_dir() and p.name in allowed for p in (folder/"buckets").iterdir()),
+            "异常分区，评论所属文章缺失或非法")
     raw = 0
     total = 0
     check = []
@@ -137,6 +142,7 @@ def audit(db, articles, comments, folder):
         db.execute(f"""copy (select q.*,p.pub from q left join paper p using (a)
                       order by a,root,ts,cid) to {quote(dest)} (format parquet,compression zstd)""")
         check.append(dict(part=i, count=n, sha256=sha(dest)))
+    require(raw == copied, "分区行数与原评论表不符")
     # 同一匿名评论键不能对应不同的文章。合并、去重在此之前完成。
     fragments = [str(p) for p in part_files(folder) if p.exists()]
     require(len(fragments) > 0, "无有效记录")

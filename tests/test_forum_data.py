@@ -179,7 +179,7 @@ def test_three_splits_never_pack_evaluation_labels_in_inputs(tmp_path, monkeypat
             pubs.append(f"{art}\tT\tB\tC\tD\t{stamp}")
             for j in range(35 if k%2 else 19):
                 p = f"{root+j-1:016x}" if j else "NA"
-                replies.append(f"{root+j:016x}\tNA\t{int(j>0)}\t{p}\t{j}\t{root:016x}\t{stamp+j}\t{art}\t0\t0")
+                replies.append(f"{root+j:016x}\tNA\t{int(j>0)}\t{p}\t{j}\t{root:X}\t{stamp+j}\t0{art}\t0\t0")
     src = []
     for name, items in (("articles", pubs), ("comments", replies)):
         path = tmp_path/(name+".tsv")
@@ -214,3 +214,28 @@ def test_reject_conflicting_fields(tmp_path):
                                for x in (101, 102)), encoding="utf8")
     with a.connect(tmp_path) as db, pytest.raises(ValueError, match="键冲突"):
         a.audit(db, [str(article)], [str(comment)], tmp_path)
+
+
+@pytest.mark.parametrize("art,stamp,other", [
+    ("NA", 100, "17"), ("-2", 100, "17"), ("17", -1, "17"), ("17", 0, "17"),
+    ("17", 100, "NA"), ("17", 100, "-5"), ("17", 100, "-32"), ("17", 100, "0")
+])
+def test_article_guard_even_when_key_repeats(tmp_path, art, stamp, other):
+    pytest.importorskip("duckdb")
+    pub, msg = tmp_path/"p.tsv", tmp_path/"m.tsv"
+    pub.write_text("\t".join(a.ARTICLES)+f"\n{art}\tt\tb\tc\td\t{stamp}\n", encoding="utf8")
+    msg.write_text("\t".join(a.COMMENTS)+"\n"+
+                   "".join(f"AB\tNA\t0\tNA\t0\tab\t101\t{k}\t0\t0\n" for k in ("17", other)),
+                   encoding="utf8")
+    with a.connect(tmp_path) as db, pytest.raises(ValueError, match="文章|分区"):
+        a.audit(db, [str(pub)], [str(msg)], tmp_path)
+
+
+def test_empty_part_does_not_add_a_group(tmp_path):
+    pytest.importorskip("duckdb")
+    from forum_tree import groups
+    part = tmp_path/"empty.parquet"
+    with a.connect(tmp_path) as db:
+        db.execute(f"""copy (select 1 a,1 root,1 pub,1 cid,0 par,0 reply,0 dep,2 ts where false)
+                       to {a.quote(part)} (format parquet)""")
+        assert list(groups(db, part)) == [(0, 0)]

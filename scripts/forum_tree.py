@@ -107,6 +107,9 @@ def groups(db, part):
     table = db.execute("""select a, root, coalesce(pub,-1) pub, cid, coalesce(par,0) par,
              reply, dep, ts from read_parquet(?) order by a,root,ts,cid""", [str(part)]).fetchnumpy()
     art, root, ts = table["a"], table["root"], table["ts"]
+    if len(ts) == 0:
+        yield 0, 0
+        return
     edges = np.flatnonzero((art[1:] != art[:-1]) | (root[1:] != root[:-1]))+1
     boundaries = np.r_[0, edges, len(ts)]
     mask = np.diff(boundaries) >= N

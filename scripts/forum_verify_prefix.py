@@ -94,14 +94,14 @@ def verify(folder, covered, dest):
     a, c = inputs(folder)
     with connect(dest) as db:
         found = locate(db, part_files(covered), set(anchors))
-        db.execute("create table wanted(i integer, article varchar, master varchar)")
+        db.execute("create table wanted(i integer, article bigint, master ubigint)")
         db.executemany("insert into wanted values (?,?,?)",
-                       [(i, str(found[h][0]), f"{found[h][1]:016x}") for i, h in enumerate(anchors)])
-        sql = r"read_csv(?, delim='\t', quote='', escape='', header=true, all_varchar=true, nullstr='NA')"
+                       [(i, int(found[h][0]), int(found[h][1])) for i, h in enumerate(anchors)])
+        sql = r"read_csv(?, delim='\t', quote='', escape='', header=true, all_varchar=true, nullstr='NA', strict_mode=true)"
         published = dict(db.execute(f"""select distinct i,Timestamp::bigint from {sql}
-                    inner join wanted on Article_Id=article""", [a]).fetchall())
+                    inner join wanted on Article_Id::bigint=article""", [a]).fetchall())
         rows = db.execute(f"""select distinct i, Timestamp::bigint, Comment_Id, Parent_Id from {sql}
-                inner join wanted on Origin_Parent_Id=master and Article_Id=article""", [c]).fetchall()
+                inner join wanted on ('0x'||Origin_Parent_Id)::ubigint=master and Article_Id::bigint=article""", [c]).fetchall()
     sets = [set() for _ in anchors]
     for i, sec, uid, pred in rows:
         sets[i].add((sec, int(uid, 16), int(pred or "0", 16)))
