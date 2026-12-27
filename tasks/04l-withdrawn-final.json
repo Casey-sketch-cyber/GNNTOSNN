@@ -1,0 +1,46 @@
+{
+  "pr": "https://github.com/Casey-sketch-cyber/GNNTOSNN/pull/34",
+  "initial_checked_utc_ns": "1798334621958282411",
+  "status": "owner_withdrew_current_round_before_unblinding",
+  "verified_prior_head": "50c02e337c6a8a6a06eb07c938145bc5e5c62ab1",
+  "verified_first_files": {
+    "tasks/04l-withdrawn.md": "d51cde7e01f0f8ad2973ffb54947dafa12309dd6a548bf5513b00b302f5ecb3c",
+    "tasks/04l-withdrawn.json": "cb4326713dd3e2b189d0e46e997a3325bc2a161cee3eccf348817bca8112832c"
+  },
+  "second_check": {
+    "checked_commits": [
+      "b5643d47c0a18e68fed8337724039fbb79881c8e",
+      "18061e24c8da50a3d93ad6e3975139fb453b1eae"
+    ],
+    "code_clean": true,
+    "commit": "18061e24c8da50a3d93ad6e3975139fb453b1eae",
+    "g4l_controls_absent": true,
+    "g4l_sessions_absent": true,
+    "observed_utc_ns": "1798335764300148299",
+    "output_absent": true,
+    "same_user_lif_entry_absent": true
+  },
+  "receipts": {
+    "j": {
+      "commit": "ee747cc7a5c67c7126363877c3202624e1623277",
+      "recovery": "d0720971eb3d501730a37ffc8732e03ade74cbf3",
+      "incident": "e0a815dfc0c6d71a54516885d96eeac823689e7e9383f94475a7df1bacb3cfcf",
+      "original_train_exit": 1,
+      "resume_exit": 0,
+      "assess_exit": 0,
+      "frozen": "cbe44d077e700ae3c03efd39fecb31c83dd52c6699f1e2e189d860c35c5cbd0d",
+      "seal": "263b9cdd2fcdc2a4c36ba789e857251c2775b07a019da4a64f3f27aebfe7050a",
+      "count": 96
+    },
+    "k": {
+      "commit": "ab6724b184f9b1ed736529330d940534772eef31",
+      "train_exit": 0,
+      "assess_exit": 0,
+      "frozen": "d0eba390082b6d2601990312f80337cf12e624b6f64142f3e9207b65d44c7586",
+      "seal": "e366b4063c28af9f0847e6bf3d65de0b3b7bf35065b568b51feb2f7652a9db53",
+      "count": 48
+    }
+  },
+  "real_lif_measurement": false,
+  "read_after": "independent commit verified on remote"
+}
