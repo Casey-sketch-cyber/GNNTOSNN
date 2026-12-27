@@ -121,11 +121,12 @@ def test_kernel_dictionary(tmp_path):
     lib = kernel_library(tmp_path)
     a, b = synthetic("n1", 11, 8, 700), synthetic("n1", 9, 8, 709)
     b["colors"][4, :4] = 97
+    ca, cb = ({k: v.copy() for k, v in p.items()} for p in (a, b))
     ans = kernels(lib, a, b)
     alt = kernels(lib, a, b, False)
     for k in ("wl", "oa"):
-        assert np.array_equal(ans[k][0], exact(a, a, k))
-        assert np.array_equal(ans[k][1], exact(b, a, k))
+        assert np.array_equal(ans[k][0], exact(ca, ca, k))
+        assert np.array_equal(ans[k][1], exact(cb, ca, k))
         assert np.array_equal(ans[k][1], alt[k][1])
     rng = np.random.default_rng(900)
     for level in range(6):

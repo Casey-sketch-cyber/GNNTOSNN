@@ -63,7 +63,11 @@ def postings(matrix):
 
 def counts(x, width):
     colors, ptr = x
-    a = csr_matrix((np.ones(len(colors), dtype=np.int32), colors, ptr),
+    need(len(ptr) > 1 and ptr[0] == 0 and ptr[-1] == len(colors)
+         and np.all(np.diff(ptr) > 0) and colors.min() >= 0 and colors.max() < width,
+         "图核计数边界")
+    # sum_duplicates 会原地排序、压缩 indices 并改写 indptr，绝不能借用图包内存。
+    a = csr_matrix((np.ones(len(colors), dtype=np.int32), colors.copy(), ptr.copy()),
                    shape=(len(ptr)-1, width))
     a.sum_duplicates()
     return a
@@ -97,7 +101,8 @@ def kernels(lib, train, other, include_train=True):
             step(len(active), nt, *left, *(left if part is train else right), *output)
     result = {}
     for i, (name, vt, vo) in enumerate((("wl", diag_t, diag_o),
-                                        ("oa", 5*np.diff(train["ptr"]), 5*np.diff(other["ptr"])))):
+                                        ("oa", 5*np.diff(train["ptr"].astype(np.int64)),
+                                         5*np.diff(other["ptr"].astype(np.int64))))):
         def normalize(x, diag, base):
             return x.astype(np.float64)/np.sqrt(np.outer(diag.astype(np.float64), base))
         km = normalize(outputs[-1][i], vo, vt)

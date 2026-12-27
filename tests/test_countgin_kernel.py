@@ -78,9 +78,11 @@ def test_consumers(library, key, dtype, readonly):
     shuffled = kernels(library, permute_graphs(original, t_order), permute_graphs(validation, v_order))
     ta, vb = copy_graph(original), copy_graph(validation)
     for h in range(6):
-        permutation = rng.permutation(100)
+        permutation = 2000-13*rng.permutation(100)
         ta["colors"][h] = permutation[original["colors"][h]]
         vb["colors"][h] = permutation[validation["colors"][h]]
+    ta["colors"][5].fill(0)
+    vb["colors"][5].fill(17)
     renamed = kernels(library, ta, vb)
     for name, (train, other) in results.items():
         assert np.array_equal(train, exact(original, original, name))
@@ -91,6 +93,9 @@ def test_consumers(library, key, dtype, readonly):
         assert np.array_equal(renamed[name][0], train)
         assert np.array_equal(renamed[name][1], other)
         state = svm_fit(name, train, a["y"], 1)
+        separate = svm_fit(name, exact(original, original, name), a["y"], 1)
+        assert np.array_equal(state["model"].support_, separate["model"].support_)
+        assert np.array_equal(predict(state, other), predict(separate, exact(validation, original, name)))
         assert np.array_equal(predict(state, other), predict(state, renamed[name][1]))
         assert np.array_equal(predict(state, other)[v_order],
                               predict(state, shuffled[name][1][:, np.argsort(t_order)]))
