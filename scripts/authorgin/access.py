@@ -2,12 +2,23 @@
 import os
 from pathlib import Path
 
+from threadpoolctl import threadpool_info
+
 from countgin.base import FOLDS, ROOT, check, digest, load_json, need
 from countgin.isolation import log_opens, metadata, names, open_inputs
 from .gate import DATA, admit, environment, git, root
 
 SPLIT_VERSION = "dd9f6f73360f290a1169e281f15daee82659979e"
 SPLIT_SHA = "83d22192e3cedbdbddacb273b43fc46f12487d3220dae54ecd2a6cac48380dd2"
+
+
+def worker_device(gpu):
+    need(os.environ["CUDA_VISIBLE_DEVICES"] == ("" if gpu is None else str(gpu)), "卡号")
+    need(all(t["num_threads"] == 1 for t in threadpool_info()), "CPU 应单线程")
+    if gpu is None:
+        return None
+    from .gate import configure
+    return configure()
 
 
 def home():

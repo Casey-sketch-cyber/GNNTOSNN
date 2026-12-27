@@ -1,5 +1,4 @@
 """B 的实图拟合只消费本折 T 与 V。每折每个模型家族独立进程。"""
-import os
 import sys
 
 import numpy as np
@@ -9,7 +8,7 @@ from countgin.base import (FOLDS, canonical, check, load_json, need,
 from countgin.runtime import compare
 from countgin.schedule import check_gpu, schedule
 from . import access, audit, fitting, traditional
-from .gate import DATA, configure, environment, official
+from .gate import DATA, environment, git, official
 from .recipes import ALL, NETS, ledger
 
 
@@ -27,7 +26,7 @@ def work(version, unit, raw, folder, stop, device, short=None, lib=None):
     t, v = raw["T"], raw["V"]
     need(set(raw) == {"T", "V"} and "y" in t and "y" in v, "选择阶段角色")
     if family == "cpu":
-        result = traditional.fit(lib, t, v, folder)
+        result = traditional.fit(lib, t, v, folder, stop)
     else:
         cls, _ = official()
         result = fitting.fit(cls, version, key, family, t, v, folder, device, stop, short)
@@ -44,9 +43,8 @@ def worker(location, unit):
     need(start["commit"] == version and start["lock"] == auth["lock"], "训练来源")
     compare(start["environment"], environment())
     key, fold, family, gpu = order()[unit]
-    need(os.environ["CUDA_VISIBLE_DEVICES"] == ("" if gpu is None else str(gpu)), "设备分配")
     record(run/(unit+".claim"), dict(started=stamp(), worker=unit))
-    device = None if gpu is None else configure()
+    device = access.worker_device(gpu)
     inputs, files, opened = access.inputs("fit", key, fold)
     result = work(version, unit, inputs, run/unit, run/"STOP", device, lib=access.kernel_path())
     need(opened == set(files), "越权访问")
@@ -102,6 +100,38 @@ def collect(run, version):
                 diagnostics={k: audit.diagnostics(rows) for k, rows in datasets.items()})
 
 
+def preflight(auth, base, env):
+    reports = auth["tests"]
+    expected = {"split-test", "operators", "fit-test", "cpu-cost", "chain", "exercise", "gpu-test"}
+    found = set()
+    for name, sha in reports.items():
+        need(name.endswith(".json") and "/" not in name and ".." not in name, "报告名")
+        r = load_json(base/"reports"/name, sha)
+        tag = name.rsplit("-", 1)[0]
+        rev = r["commit"]
+        need(tag in expected-found and r["synthetic"] is True and name == f"{tag}-{rev[:10]}.json"
+             and len(rev) == 40, "预检类型或重复")
+        git("merge-base", "--is-ancestor", rev, auth["lock"])
+        reference = env if tag in {"gpu-test", "exercise"} else dict(env, binaries=None)
+        need(r["environment"] == reference, "预检环境变动")
+        # 早期小测的训练记录后来增加审计和停止检查，最终两次须覆盖当前执行树。
+        fixed = {"split-test": ["partition", "check_split"],
+                 "operators": ["models", "inputs", "operators", "recipes", "check_ops"],
+                 "fit-test": ["check_fit", "inputs", "recipes", "models"],
+                 "cpu-cost": ["pressure", "recipes"],
+                 "chain": ["audit", "statistics_b", "recipes"]}
+        paths = (["scripts/authorgin/"+m+".py" for m in fixed[tag]] if tag in fixed
+                 else ["scripts/authorgin", "scripts/author_exercise.py"])
+        need(not git("diff", "--name-only", rev, auth["lock"], "--", *paths), "验收后代码变化")
+        if tag == "exercise":
+            need(r["jobs"] == [160, 40, 20] and r["verified"] is True, "全链演练")
+        if tag == "gpu-test":
+            need(len(r["activity"]) == 56 and r["extrema"] and
+                 sum(x["full"] and x["reloaded"] for x in r["activity"]) == 10, "GPU 验收")
+        found.add(tag)
+    need(found == expected, "缺预检")
+
+
 def main():
     ver, auth = access.frozen("fit")
     base = access.home()
@@ -115,11 +145,7 @@ def main():
                 n = f"{role}{f}.npz"
                 path = check(base/"organize"/k/n, rec["files"][n])
                 need(path.stat().st_mode & 0o777 == 0o400, "拟合包权限")
-    for name, sha in auth["tests"].items():
-        need(name.endswith(".json") and "/" not in name and ".." not in name, "报告名")
-        report = load_json(base/"reports"/name, sha)
-        need(report.get("synthetic") is True, "合成测试回执")
-    need(len(auth["tests"]) >= 4, "缺预检")
+    preflight(auth, base, env)
     devices = check_gpu()
     run = base/"fit"
     run.mkdir(mode=0o700)

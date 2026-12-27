@@ -1,5 +1,4 @@
 """只释放 H。每个模型只使用本折已锁的检查点，封存无标签预测。"""
-import os
 import sys
 
 import numpy as np
@@ -11,7 +10,7 @@ from countgin.isolation import metadata, names, release
 from countgin.runtime import compare
 from countgin.schedule import check_gpu, schedule
 from . import access, fitting, inputs, race, statistics_b, traditional
-from .gate import DATA, configure, environment, official
+from .gate import DATA, environment, official
 from .recipes import ALL, CLASSIC, NETS, REPEATS, SCREEN, ledger
 
 
@@ -99,7 +98,7 @@ def worker(location, unit):
     root = base/"blind"
     need(str(root) == location and unit in order(), "工作单元")
     key, f, role, gpu = order()[unit]
-    need(os.environ["CUDA_VISIBLE_DEVICES"] == ("" if gpu is None else str(gpu)), "分配显卡")
+    device = access.worker_device(gpu)
     start = load_json(root/"started.json")
     need(start["commit"] == ver and start["fitted"] == auth["fitted"], "启动来源")
     compare(start["environment"], environment())
@@ -110,7 +109,6 @@ def worker(location, unit):
     raw, files, opened = access.inputs(role, key, f)
     stem = f"{key}-{f}-"
     if role == "net":
-        device = configure()
         cls, _ = official()
         preds = neural(cls, key, stem, base/"fit", auth["trainer"], fold, raw["H"], device)
     else:

@@ -160,13 +160,14 @@ def fit_entry(method, cell, x, y, v, yv):
                        v_hash=fingerprint(pred)), trace
 
 
-def fit(lib, train, valid, dest):
+def fit(lib, train, valid, dest, stop=None):
     """每族所有格子跑齐才封存 V 胜者，绝不以 H 选择。"""
     dest.mkdir()
     trials = {m: {} for m in CLASSIC}
     leaders = {}
     for method, ids, x, v in matrices(lib, train, valid, True):
         for cell in ids:
+            need(stop is None or not stop.exists(), "排程中断")
             need(cell not in trials[method], "重复候选")
             state, row, history = fit_entry(method, cell, x, train["y"], v, valid["y"])
             trials[method][cell] = dict(row, history=history)
