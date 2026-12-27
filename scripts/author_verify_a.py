@@ -68,6 +68,8 @@ def verify(data, result):
             require(r["rounded_tenths"] == tenths and
                     r["close"] == (abs(100*maximum-target*den) <= 10*den) and
                     r["mean_matches"] == (tenths[0] == target) and
+                    r["sd_population_matches"] == (tenths[1] == target_sd) and
+                    r["sd_sample_matches"] == (tenths[2] == target_sd) and
                     r["population_matches"] == (tenths[:2] == [target, target_sd]) and
                     r["sample_matches"] == (tenths[::2] == [target, target_sd]), "印刷与差值")
             peaks.append(maximum)

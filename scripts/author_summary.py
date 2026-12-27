@@ -45,6 +45,8 @@ def cell_score(matrix, sizes, cell, target):
                      sd_population=sqrt(pop), sd_sample=sqrt(sample),
                      mean_delta=float(delta), close=abs(delta) <= 1,
                      rounded_tenths=r, mean_matches=r[0] == target[0],
+                     sd_population_matches=r[1] == target[1],
+                     sd_sample_matches=r[2] == target[1],
                      population_matches=r[:2] == list(target),
                      sample_matches=r[::2] == list(target))
 
@@ -82,7 +84,7 @@ def verify_lock(config):
     need(not gate.git("diff", "--name-only", config["lock"], "HEAD", "--",
                       "scripts/authorgin", "scripts/author_exercise.py",
                       "tasks/05c-race.md", "tasks/05c-fit.md", "tasks/05c-score.md",
-                      "tasks/05c-fit-checks.md"), "B 代码有变化")
+                      "tasks/05c-fit-checks.md", "tasks/05c-integration.md"), "B 代码有变化")
     need(not gate.git("diff", "--name-only", PROGRAM, "HEAD", "--",
                       *("scripts/authorgin/"+f+".py" for f in
                         ("curves", "exact", "legacy", "intake", "gate"))), "A 代码有变化")
@@ -98,6 +100,7 @@ def main():
     gate.git("merge-base", "--is-ancestor", checked, version)
     proof = load_json(reports/("summary-test-"+checked[:10]+".json"), auth["test"])
     need(proof["commit"] == checked and proof["synthetic"] is True and proof["negative"]
+         and proof["environment"] == gate.environment()
          and not gate.git("diff", "--name-only", checked, version, "--",
                           "scripts/author_summary.py", "scripts/author_check_summary.py",
                           "scripts/author_verify_a.py"), "A 的选择规则未经合成核验")
@@ -137,12 +140,12 @@ def main():
         grids = [[rows[curves.name(k, f, cell)] for f in FOLDS] for cell in range(4)]
         need(sum(sizes) == total and len(grids) == 4, "折或配置")
         data[k] = dict(fold_sizes=sizes, fold_hits_by_cell=grids)
-    result = summarize(data)
     need(all(metadata(p) == old for p, old in closed.items()) and
          all(metadata(p)[-1] == 0 for p in paths) and
          a["receipts"] == curves.receipts(run, PROGRAM, source), "重封")
     check(work/"once.json", start)
     counts = record(reports/"replication-counts.json", dict(program=PROGRAM, data=data))
+    result = summarize(data)
     report = dict(**claim, closed=stamp(), program=PROGRAM, counts=counts, results=result,
                   intake=INTAKE, opened_curves=80, total_steps=80*350*50, exposure="validation")
     print("counts", counts)

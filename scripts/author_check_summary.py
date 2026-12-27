@@ -3,7 +3,7 @@ from copy import deepcopy
 from fractions import Fraction
 import os
 
-from authorgin.gate import bound, root
+from authorgin.gate import bound, environment, root
 from author_summary import cell_score, rounded_tenth, summarize
 from author_verify_a import nearest, verify
 from countgin.base import need, record
@@ -58,6 +58,16 @@ def test():
     need(v["close"] and v["mean_delta"] == 1 and v["sd_sample"] == 0, "含边界")
     _, v = cell_score([[468]*350]*10, [500]*10, 0, (924, 25))
     need(not v["close"], "边界外")
+    for h, inside in ((457, True), (456, False)):
+        _, v = cell_score([[h]*350]*10, [500]*10, 0, (924, 25))
+        need(v["close"] is inside, "负方向边界")
+    for scores, flags in (([899, 949]*5, (True, True, False)),
+                          ([871, 977]+[924]*8, (True, False, True)),
+                          ([875, 925]*5, (False, True, False))):
+        _, v = cell_score([[h]*350 for h in scores], [1000]*10, 0, (924, 25))
+        need((v["mean_matches"], v["sd_population_matches"], v["sd_sample_matches"]) == flags
+             and v["population_matches"] == (flags[0] and flags[1]) and
+             v["sample_matches"] == (flags[0] and flags[2]), "均值与离散度分别判断")
     bad = deepcopy(x)
     bad["rb"]["fold_hits_by_cell"][2][3][110] = 201
     reject(lambda: summarize(bad))
@@ -68,4 +78,5 @@ if __name__ == "__main__":
     need(os.environ["CUDA_VISIBLE_DEVICES"] == "" and root().parent.name != "rank", "服务器 CPU")
     version = bound()
     print(record(root()/"reports"/("summary-test-"+version[:10]+".json"), dict(
-        commit=version, synthetic=True, tests=test(), negative=True, rounding_ties=1000)))
+        commit=version, synthetic=True, tests=test(), negative=True, rounding_ties=1000,
+        environment=environment())))
