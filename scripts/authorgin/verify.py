@@ -27,7 +27,7 @@ def close(name, expected, observed, exact=False):
     if exact or not expected.is_floating_point():
         need(torch.equal(observed, expected), name)
         return
-    diff = float((observed-expected).abs().max())
+    diff = float((observed.detach()-expected.detach()).abs().max())
     ERRORS[name] = max(ERRORS.get(name, 0.), diff)
     torch.testing.assert_close(observed, expected, atol=1e-5, rtol=1e-4,
                                msg=lambda msg: name+" "+msg)
@@ -121,6 +121,7 @@ def compare(cls, util, device, size, drop, classes):
     opt = a.LegacyAdam(fast)
     state = {}
     for t, e in enumerate([50, 50, 51, 51], 1):
+        print("batch", size, drop, classes, t, "previous max", max(ERRORS.values(), default=0.), flush=True)
         ids = a.batch_order(np.arange(len(items)), size)
         small = [items[i] for i in ids]
         batch = packed.batch(ids)

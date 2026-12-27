@@ -74,40 +74,16 @@ class LegacyAdam:
         torch._foreach_addcdiv_(self.params, self.m, denom, value=-scale)
 
 
-class Symmetric(torch.autograd.Function):
-    @staticmethod
-    def forward(ctx, x, adj):
-        ctx.save_for_backward(adj)
-        return torch.spmm(adj, x)
-
-    @staticmethod
-    def backward(ctx, grad):
-        # 仅限已核验无向且方阵对称的邻接。
-        return torch.spmm(ctx.saved_tensors[0], grad.contiguous()), None
-
-
-class Average(torch.autograd.Function):
-    @staticmethod
-    def forward(ctx, x, pool):
-        ctx.save_for_backward(pool)
-        return torch.spmm(pool, x)
-
-    @staticmethod
-    def backward(ctx, grad):
-        pool = ctx.saved_tensors[0]
-        return grad.index_select(0, pool.indices()[0])*pool.values()[:, None], None
-
-
 def forward(net, batch):
     """保留上游模块、读出顺序与五次独立 dropout 调用。"""
     h, adj, pool, _ = batch
     layers = [h]
-    for linear, norm in zip(net.mlps, net.batch_norms, strict=True):
-        h = F.relu(norm(linear(Symmetric.apply(h, adj))))
+    for i in range(net.num_layers-1):
+        h = net.next_layer(h, i, Adj_block=adj)
         layers.append(h)
     result = 0
     for x, head in zip(layers, net.linears_prediction, strict=True):
-        result = result+F.dropout(head(Average.apply(x, pool)), net.final_dropout,
+        result = result+F.dropout(head(torch.spmm(pool, x)), net.final_dropout,
                                   training=net.training)
     return result
 
