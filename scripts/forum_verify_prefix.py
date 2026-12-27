@@ -9,7 +9,7 @@ import statistics
 
 import numpy as np
 
-from forum_archive import connect, inputs, outside, part_files, read, require, save, sha, version
+from forum_archive import connect, inputs, outside, part_files, private_source, read, require, save, sha, version
 
 
 def locate(db, pieces, wanted):
@@ -127,10 +127,13 @@ def main():
     parser.add_argument("--prefix", type=Path, required=True)
     args = parser.parse_args()
     root, covered, dest = (outside(p) for p in (args.dir, args.coverage, args.prefix))
-    require(covered.parent == root and dest.parent == root, "目录异常")
+    require(covered.parent == dest.parent == root == private_source(), "目录异常")
     head = version(["source", "archive", "tree", "features", "prepare", "verify_prefix"])
     require(read(dest/"manifest.json")["commit"] == head, "复核须同版本")
-    record = verify(root, covered, dest)
+    require(read(covered/"coverage.json")["commit"] == head and
+            all((dest/name).stat().st_mode & 0o777 == 0 for name in ("H-input.npz", "H-local.npz")),
+            "覆盖版本或封存权限不符")
+    record = dict(commit=head, **verify(root, covered, dest))
     save(dest/"verified.json", record)
     print(record)
 

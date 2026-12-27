@@ -5,6 +5,8 @@ import csv
 from datetime import date, timedelta
 import hashlib
 import json
+import os
+import sys
 from pathlib import Path
 import subprocess
 
@@ -51,11 +53,33 @@ def version(names):
     return head
 
 
-def outside(root):
-    root = root.resolve(strict=True)
-    require(root.is_dir() and root.drive.upper() == "D:" and not root.is_relative_to(
-            Path(__file__).resolve().parents[1]), "只允许仓库外 D 盘目录")
+def private_source():
+    """正式入口只在实验室的个人挂载区内运行。"""
+    require(sys.platform == "linux" and os.geteuid() != 0, "仅限实验室 Linux 个人账户")
+    user = Path.home().name
+    root = Path("/mnt/lab/users") / user / "gnntosnn-05a-forum" / "ingest"
+    require(root == root.resolve(strict=True) and not root.is_relative_to(
+            Path(__file__).resolve().parents[1]), "源区异常")
+    for path in (root.parent, root):
+        st = path.stat()
+        require(path.is_dir() and st.st_uid == os.geteuid() and st.st_mode & 0o077 == 0,
+                "只允许本人私有目录")
     return root
+
+
+def outside(root):
+    source_dir = private_source()
+    real = root.resolve(strict=True)
+    require(root.absolute() == real and real.is_dir() and real.is_relative_to(source_dir),
+            "路径必须位于源区且不能重定向")
+    return real
+
+
+def new_folder(source_dir, target, prefix):
+    require(source_dir == private_source() and outside(target.parent) == source_dir
+            and target.name.startswith(prefix) and not target.is_symlink()
+            and not target.exists(), "输出须为全新私有子目录")
+    return source_dir/target.name
 
 
 def inputs(root):
@@ -179,12 +203,11 @@ def main():
     ap.add_argument("--output", type=Path, required=True)
     args = ap.parse_args()
     root = outside(args.dir)
-    dest = outside(args.output.parent)/args.output.name
-    require(dest.parent == root and dest.name.startswith("coverage-"), "输出须为独立子目录")
+    dest = new_folder(root, args.output, "coverage-")
     require(duckdb.__version__ == "1.4.3", "DuckDB 版本变化")
     head = version(["archive", "source"])
     a, c = inputs(root)
-    dest.mkdir()
+    dest.mkdir(mode=0o700)
     with connect(dest) as db:
         report = audit(db, a, c, dest)
     require(len(report["pieces"]) == PARTS, "分区缺失")

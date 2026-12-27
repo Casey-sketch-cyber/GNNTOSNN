@@ -1,10 +1,10 @@
-"""05a 只在已获批的覆盖核查后执行。本机 D 盘，模型端不接收留出标签或周分组。"""
+"""05a 只在已获批的覆盖核查后执行。服务器个人源区，模型端不接收留出标签或周分组。"""
 import argparse
 from pathlib import Path
 
 import numpy as np
 
-from forum_archive import connect, outside, part_files, read, require, save, sha, version, LOCK, PARTS
+from forum_archive import connect, new_folder, outside, part_files, read, require, save, sha, version, LOCK, PARTS
 from forum_features import NODE_NAMES, TIME_WIDTH, FULL_WIDTH, scaler, tensors
 from forum_tree import collect, select, SPLITS, DAY
 
@@ -33,11 +33,11 @@ def build(folder, coverage, data, parts, head):
             and len(observed["pieces"]) == PARTS, "核查来源不符")
     for i, (p, entry) in enumerate(zip(parts, observed["pieces"], strict=True)):
         require(p.resolve() == p and entry["part"] == i and entry["sha256"] == sha(p), "分区指纹不符")
-    data.mkdir()
+    data.mkdir(mode=0o700)
     with connect(data) as db:
         items, counts, rejects = collect(db, parts)
         arrays, details = select(items)
-    # 哈希排序后，用前 256 个训练键作第二条独立复核路径的查找条件。只存本机。
+    # 哈希排序后，用前 256 个训练键作第二条独立复核路径的查找条件。只存服务器个人源区。
     anchors = np.asarray([list(r[0]) for r in items["T"][:256]], dtype=np.uint8)
     del items
     pack(data/"local-train-anchors.npz", digests=anchors)
@@ -75,12 +75,16 @@ def main():
     ap.add_argument("--output", type=Path, required=True)
     args = ap.parse_args()
     root = outside(args.dir)
-    data = outside(args.output.parent)/args.output.name
+    data = new_folder(root, args.output, "prefix-")
     covered = outside(args.coverage)
     require(covered.parent == data.parent == root and data.name.startswith("prefix-"), "目录异常")
     require(sha(covered/"coverage.json") == args.approved_sha256, "仅允许事先核准的覆盖记录")
     head = version(["source", "archive", "tree", "features", "prepare", "verify_prefix"])
+    require(read(covered/"coverage.json")["commit"] == head, "覆盖和构建须使用同一提交")
     result = build(root, covered, data, part_files(covered), head)
+    # 只限制日常误读。项目所有者仍可改权限，原始记录与分步凭据须另行核对。
+    for name in ("H-input.npz", "H-local.npz"):
+        (data/name).chmod(0)
     print("registered", head, sha(data/"manifest.json"))
     print(result["counts"], result["exclusions"], {k: v["n"] for k, v in result["splits"].items()})
 
