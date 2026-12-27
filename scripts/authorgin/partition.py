@@ -5,7 +5,7 @@ import os
 import numpy as np
 from sklearn.model_selection import StratifiedGroupKFold
 
-from countgin.base import (FOLDS, digest, fingerprint, need, read_pack, record,
+from countgin.base import (FOLDS, digest, fingerprint, load_json, need, read_pack, record,
                            save_pack, stamp)
 from countgin.features import kernel_library
 from countgin.graphs import library, signatures, simple
@@ -110,6 +110,13 @@ def main():
     need(os.environ.get("CUDA_VISIBLE_DEVICES") == "", "仅 CPU")
     version, auth = admit("partition")
     base = root()
+    need(base.parent.name == "rank", "独立目录")
+    report = base/"reports"/("split-test-"+auth["version"][:10]+".json")
+    given = load_json(report, auth["test"])
+    need(given["synthetic"] is True and given["commit"] == auth["version"] and
+         [d["classes"] for d in given["checked"]] == [2, 5] and
+         all(d["groups"] == 100 for d in given["checked"]) and
+         given["environment"] == environment(), "合成核验")
     work = base/"organize"
     work.mkdir(mode=0o700)
     env = environment(True)

@@ -8,7 +8,7 @@ import numpy as np
 from countgin.base import FOLDS, fingerprint, need, read_pack, record
 from countgin.graphs import library
 from countgin.isolation import metadata
-from .gate import bound, root
+from .gate import bound, environment, root
 from .legacy import packed_arrays
 from .partition import assign, slice_graphs, structural, write_folds
 
@@ -61,8 +61,10 @@ def check(work, dll, c):
 if __name__ == "__main__":
     need(os.environ.get("CUDA_VISIBLE_DEVICES") == "", "限 CPU")
     version = bound()
+    env = environment()
+    need(root().parent.name == "rank" and (root()/"tmp").is_dir(), "独立目录")
     with tempfile.TemporaryDirectory(dir=root()/"tmp") as tmp:
         dll = library(tmp)
         results = [check(Path(tmp), dll, c) for c in (2, 5)]
     print(record(root()/"reports"/("split-test-"+version[:10]+".json"),
-                 dict(synthetic=True, commit=version, checked=results)))
+                 dict(synthetic=True, commit=version, environment=env, checked=results)))
