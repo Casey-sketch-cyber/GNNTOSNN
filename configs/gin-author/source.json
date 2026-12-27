@@ -1,0 +1,24 @@
+{
+  "commit": "9a2ce8ac3e99278307093a464a95caf0fb04b602",
+  "repository": "https://github.com/weihua916/powerful-gnns",
+  "blob": {
+    "README.md": "05d2286e3ba53ac3af43f7ea1b75e6b5e1ada339",
+    "LICENSE": "d55c77f209089e805a1123b75c30d3e59dbac54b",
+    "main.py": "d5cddb1bf976358405b67cc3c04b82193baac058",
+    "util.py": "69c534e1a7fbdc3835a277b4892f98d5d9289119",
+    "models/graphcnn.py": "f5de7dfd4eea5c992ffb76649c0867edfa2a3e5e",
+    "models/mlp.py": "1e6272bbcd0f31cba32e09f1ad7646a050ac570d",
+    "requirements.txt": "6d406960dd5eed92f09d34d07165223703f8dad8",
+    "dataset.zip": "e0ec83a65147ea685c2b12d92d336f05c4dffc7c"
+  },
+  "sha256": {
+    "dataset.zip": "644254dd26f66ad41f47f55aed2d31c20e8884c63629e6bf605e0f82aad76e99",
+    "README.md": "f146538129c1228d55592297d8db6c5f3bb7df05ce24fc40cc392326c70db6aa",
+    "main.py": "67c0f5341613534154a6a24398f204e29c2232796c9b2102896b226822c44c7c",
+    "models/graphcnn.py": "52e220fbd02c07d1ee8f108846204e6f5c5b1103bffad1252f155dc45757b5f8",
+    "models/mlp.py": "77619e81630235f13532fe876860a6c00228d661104f7f9374ba4b3b91c3bb38",
+    "util.py": "0a48a04a963819938aff2d180c1303dee10123de63a6bc73fbf088af7b29a16b",
+    "requirements.txt": "1516c02896e90aa7414004fee6dc2c5b8733946851f1ee20e80ba36e31bc7d9d",
+    "LICENSE": "87dfe1b06a305afd61fdbe93b1e1b401e95ad15b004f1827ab9abc52239ac97e"
+  }
+}
