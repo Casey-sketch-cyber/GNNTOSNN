@@ -122,7 +122,10 @@
    button.addEventListener('click',()=>select(button.closest('section').id.slice(4),button.dataset.cell,true));
  }
  function restore(state){select(state?.modelContent?.dataset,state?.modelContent?.cell,false)}
- window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+ window.addEventListener('openai:set_globals',e=>{
+   const globals = e.detail?.globals;
+   if (globals && Object.hasOwn(globals,'widgetState')) restore(globals.widgetState);
+ });
  restore(window.openai?.widgetState);
 })();
 </script>

@@ -147,7 +147,10 @@
   for (const b of buttons) b.addEventListener('click', () => select(b.dataset.key,true));
   limits.addEventListener('change',()=>select(buttons.find(b=>b.getAttribute('aria-pressed')==='true').dataset.key,true));
   function restore(state){select(state?.modelContent?.dataset,false,state?.privateContent?.limits===true)}
-  window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+  window.addEventListener('openai:set_globals',e=>{
+   const globals = e.detail?.globals;
+   if (globals && Object.hasOwn(globals,'widgetState')) restore(globals.widgetState);
+ });
   restore(window.openai?.widgetState);
 })();
 </script>
