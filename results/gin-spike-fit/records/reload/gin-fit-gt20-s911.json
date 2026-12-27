@@ -1,0 +1,9 @@
+{
+  "key": "gin-fit-gt20-s911",
+  "training": "fbe299248fc51f466983562bcfdeeae6be3629be9490b0aaeaed6a6e9dd3a33f",
+  "weights": "f3634c9aaa1985825045eb9a582133b0ad8969232feba3d21264b6eedd68a77e",
+  "epoch": 94,
+  "val": 3210,
+  "train": 31156,
+  "card": 0
+}

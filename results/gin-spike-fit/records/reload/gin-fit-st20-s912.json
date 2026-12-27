@@ -1,0 +1,9 @@
+{
+  "key": "gin-fit-st20-s912",
+  "training": "0bea1b3733213575390a02fcc928653d189701acffc94bc0a042c0c32ec97cdb",
+  "weights": "def9d72063573e11c64850024bf6bdf79efa8ebf67b017c84b8e7aa1cb295c9d",
+  "epoch": 94,
+  "val": 3333,
+  "train": 30808,
+  "card": 1
+}

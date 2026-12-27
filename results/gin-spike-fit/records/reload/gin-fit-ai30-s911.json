@@ -1,0 +1,9 @@
+{
+  "key": "gin-fit-ai30-s911",
+  "training": "c9ac5850fd70c63f6417bb32887b34b8092d1efd30323daf54157da22f7ed0ef",
+  "weights": "f3364cf52c96cc72b214403c324e018f899457cbddaa58048293cc5c065bdaee",
+  "epoch": 143,
+  "val": 3208,
+  "train": 31736,
+  "card": 0
+}

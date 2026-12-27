@@ -1,0 +1,9 @@
+{
+  "key": "gin-fit-at30-s911",
+  "training": "4f1fa7e331b8fd2da355cbd4ec8bb05d44250f9bd7d619c3b5d6d099c060a294",
+  "weights": "2c1e75848661948e324c79cb6a940807b7e0b3f71d4df6063a557534e3da55f3",
+  "epoch": 113,
+  "val": 3031,
+  "train": 32422,
+  "card": 0
+}

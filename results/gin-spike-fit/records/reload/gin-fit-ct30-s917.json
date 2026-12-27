@@ -1,0 +1,9 @@
+{
+  "key": "gin-fit-ct30-s917",
+  "training": "f5a53813d09b132988b3fa34919d53b1bb512c206766efb333033aedda172e2f",
+  "weights": "ce031805897289586d47e4d3002418157f079223da352f1ca934a73d081dac56",
+  "epoch": 104,
+  "val": 3030,
+  "train": 31839,
+  "card": 0
+}

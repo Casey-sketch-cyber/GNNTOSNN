@@ -1,0 +1,66 @@
+{
+  "commit": "ab6724b184f9b1ed736529330d940534772eef31",
+  "card": 0,
+  "measured": [
+    {
+      "side": "a",
+      "lanes": 8,
+      "keys": [
+        "gin-fit-at30-s911",
+        "gin-fit-at30-s913",
+        "gin-fit-at30-s915",
+        "gin-fit-at30-s917",
+        "gin-fit-ai30-s911",
+        "gin-fit-ai30-s913",
+        "gin-fit-ai30-s915",
+        "gin-fit-ai30-s917"
+      ],
+      "train_seconds": 2.0267604020191357,
+      "val_seconds": 0.5695977309951559,
+      "peak": 4016715264
+    },
+    {
+      "side": "a",
+      "lanes": 8,
+      "keys": [
+        "gin-fit-ct30-s911",
+        "gin-fit-ct30-s913",
+        "gin-fit-ct30-s915",
+        "gin-fit-ct30-s917",
+        "gin-fit-qt20-s911",
+        "gin-fit-qt20-s913",
+        "gin-fit-qt20-s915",
+        "gin-fit-qt20-s917"
+      ],
+      "train_seconds": 2.1605198349570855,
+      "val_seconds": 0.582372420001775,
+      "peak": 4328418816
+    },
+    {
+      "side": "s",
+      "lanes": 4,
+      "keys": [
+        "gin-fit-st20-s911",
+        "gin-fit-st20-s913",
+        "gin-fit-st20-s915",
+        "gin-fit-st20-s917"
+      ],
+      "train_seconds": 6.721209462033585,
+      "val_seconds": 1.4816473129903898,
+      "peak": 14280365568
+    },
+    {
+      "side": "s",
+      "lanes": 4,
+      "keys": [
+        "gin-fit-gt20-s911",
+        "gin-fit-gt20-s913",
+        "gin-fit-gt20-s915",
+        "gin-fit-gt20-s917"
+      ],
+      "train_seconds": 6.7036513349739835,
+      "val_seconds": 1.4822860030690208,
+      "peak": 14280365568
+    }
+  ]
+}

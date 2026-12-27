@@ -1,0 +1,9 @@
+{
+  "key": "gin-fit-qt20-s917",
+  "frozen": "24c156c697c09f2b830dc01bff23bbd7d06b2c5a873641f32b508be4db07d99a",
+  "training": "8b28bcbf770a72093ad71907a637de9b754d9d513bf28791f3cd4c7f7d5727ec",
+  "weights": "e114aa665334177ab6a74c38369ee22799d3d8c16ace3e3723b47caff5f994a2",
+  "epoch": 96,
+  "card": 0,
+  "start_ns": 1798335731478344571
+}
