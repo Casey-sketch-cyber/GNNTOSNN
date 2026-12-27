@@ -22,7 +22,7 @@ def data(factory, c):
     sizes = rng.integers(6, 24, size=count)
     p = artificial(sizes.tolist())
     p["y"] = (sizes % c).astype(np.int64)
-    d, _ = partition.structural(p, factory)
+    d, _ = partition.structural({k: p[k] for k in ("n", "m", "adj", "y")}, factory)
     idx = np.arange(count)
     return (partition.slice_graphs(d, idx < 160, True),
             partition.slice_graphs(d, (idx >= 160) & (idx < 200), True),
