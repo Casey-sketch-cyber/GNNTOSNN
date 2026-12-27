@@ -195,7 +195,7 @@ def test_statistics():
         need(np.isfinite(a[k]).all(), "特征非有限")
         np.testing.assert_allclose(a[k], b[k], atol=1.e-9, rtol=0.)
     # 6 个节点的星图，中心两步返回概率 1，叶为 1/5。
-    np.testing.assert_allclose(a["returns"][0, -4:], [1/5, 1., 1/3, np.sqrt(4/45)])
+    np.testing.assert_allclose(a["returns"][0, -4:], [1/3, np.sqrt(4/45), 1/5, 1.])
 
 
 def test_rules():
