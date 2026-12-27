@@ -1,4 +1,4 @@
-"""服务器合成演练。每个神经模型两轮，覆盖首尾不满批与重载。拒绝真实输入。"""
+"""服务器合成演练。每个神经模型两档各两轮，覆盖首尾不满批与重载。拒绝真实输入。"""
 import argparse
 import os
 from pathlib import Path
@@ -37,17 +37,19 @@ def main():
     fit.EPOCHS = 2
     a, b = synthetic(1537, 2231), synthetic(613, 3031)
     normal = scaler(a)
-    inits = {}
     print("toy", info["card"], info["name"], info["memory"])
-    for model in NEURAL:
-        trial = Trial(model, 3, 5101+info["card"])
-        result = fit.one_fit(trial, a, b, normal, "accuracy", out/trial.key, device)
-        require(result["reload_exact"] and len(result["epochs"]) == 2 and
-                result["epochs"][0]["max_grad"] > 0, "合成重载或梯度异常")
-        inits[model] = result["initial"]
-        print(model, result["parameters"], "exact", round((result["end_ns"]-result["start_ns"])*1.e-9, 3))
-    require(inits["ginmean"] == inits["gin"], "同编号 GIN 与均值版初值不一致")
-    print("checked", len(NEURAL), "peak_reserved", torch.cuda.max_memory_reserved())
+    for candidate in (3, 6):
+        inits = {}
+        for model in NEURAL:
+            trial = Trial(model, candidate, 5101+info["card"])
+            result = fit.one_fit(trial, a, b, normal, "accuracy", out/trial.key, device)
+            require(result["reload_exact"] and len(result["epochs"]) == 2 and
+                    result["epochs"][0]["max_grad"] > 0, "合成重载或梯度异常")
+            inits[model] = result["initial"]
+            print(model, result["parameters"], "exact", round((result["end_ns"]-result["start_ns"])*1.e-9, 3),
+                  "candidate", candidate, trial.config)
+        require(inits["ginmean"] == inits["gin"], "同编号 GIN 与均值版初值不一致")
+    print("checked", 2*len(NEURAL), "peak_reserved", torch.cuda.max_memory_reserved())
 
 
 if __name__ == "__main__":

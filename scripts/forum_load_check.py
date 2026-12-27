@@ -81,13 +81,55 @@ print("tree-load",idx,len(result["epochs"]),"exact",flush=True)
 REAL = subprocess.Popen
 
 
-def exercise(group, fail=False):
+# 故障注入仅用本次新建的 Python 空闲进程。正常负载仍走真实 lab-run。
+NEGATIVE = """
+import os, signal, sys, time
+from pathlib import Path
+lane, group, here = sys.argv[1:]
+parent = int(os.environ["FORUM_OWNER"])
+assert group in ("one-fails", "partial", "interrupt")
+assert parent == os.getppid() > 1 and os.getpgrp() == os.getpid()
+root = Path(here)
+if group == "one-fails" and lane == "net0-0":
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+else:
+    def check_halt(signum, frame):
+        raise SystemExit(45 if (root/"halt").is_file() else 46)
+    signal.signal(signal.SIGTERM, check_halt)
+(root/("ready-"+lane)).touch(exist_ok=False)
+if lane == "fixed" and group != "partial":
+    end=time.monotonic()+30
+    while len(list(root.glob("ready-*"))) != 17:
+        if time.monotonic() > end:
+            raise SystemExit(67)
+        time.sleep(.01)
+    if group == "one-fails":
+        raise SystemExit(23)
+    if parent != os.getppid():
+        raise SystemExit(68)
+    os.kill(parent, signal.SIGTERM)
+# 双重限时。正常情况下应由控制端提前回收。
+time.sleep(55)
+raise SystemExit(69)
+"""
+GIT_CHECK = """
+import os, subprocess
+assert os.getppid() == int(os.environ["FORUM_OWNER"]) > 1 and os.getpgrp() == os.getpid()
+assert os.environ["GIT_OPTIONAL_LOCKS"] == "0"
+assert not subprocess.check_output(["git", "--no-optional-locks", "status", "--porcelain"])
+"""
+
+
+def exercise(group):
     root = trial/group
     root.mkdir(mode=0o700)
     (root/"events").mkdir()
+    (root/"outputs").mkdir()
     save(root/"registered.json", dict(commit=head, versions=ctl.versions(), cards=cards,
                                      grid=digest(GRID), approval="synthetic-only"))
-    ran = []
+    ran = {}
+    fail = group != "load"
+
     def substitute(cmd, *args, **kwargs):
         if not isinstance(cmd, list) or "scripts/forum_execute.py" not in cmd:
             return REAL(cmd, *args, **kwargs)
@@ -96,36 +138,61 @@ def exercise(group, fail=False):
         require(cmd[slot+1] == "worker" and cmd[cmd.index("--root")+1] == str(root)
                 and cmd[cmd.index("--step")+1] == "screen", "测试路径意外")
         env = kwargs["env"]
-        ran.append(lane)
-        if fail:
-            fake = ["-c", "raise SystemExit(23)" if lane == "fixed" else "pass"]
-        elif lane.startswith("net"):
+        require(env["GIT_OPTIONAL_LOCKS"] == "0" and env["FORUM_OWNER"] == str(os.getpid())
+                and kwargs["start_new_session"] and lane not in ran, "会话隔离或主控登记错误")
+        if lane.startswith("net"):
             require(cmd[:2] == ["lab-run", lane[3]] and env["FORUM_CARD"] == lane[3]
                     and ctl.card_hashes({lane[3]: env["FORUM_CARD_UUID"]})[lane[3]] == cards[lane[3]],
                     "卡映射变化")
-            fake = ["-u", "scripts/forum_hardware_check.py", "--check", str(BASE/("toy-"+NAME+"-"+lane))]
         else:
             require(env["CUDA_VISIBLE_DEVICES"] == "" and cmd[0] == sys.executable, "CPU 通道变化")
-            fake = ["-c", FIXED] if lane == "fixed" else ["-c", TREE, lane[4:], str(root)]
-        return REAL(cmd[:slot]+fake, *args, **kwargs)
+        if fail:
+            if group == "partial" and len(ran) == 4:
+                end = time.monotonic()+20
+                while len(list(root.glob("ready-*"))) != 4 and time.monotonic() < end:
+                    time.sleep(.01)
+                require(len(list(root.glob("ready-*"))) == 4, "半途启动故障未准备好")
+                raise OSError("合成启动失败")
+            fake = [sys.executable, "-B", "-c", NEGATIVE, lane, group, str(root)]
+        elif lane.startswith("net"):
+            fake = cmd[:slot]+["-u", "-c", GIT_CHECK+"\nfrom forum_hardware_check import main\nmain()",
+                               "--check", str(BASE/("toy-"+NAME+"-"+lane))]
+        elif lane == "fixed":
+            fake = cmd[:slot]+["-c", GIT_CHECK+FIXED]
+        else:
+            fake = cmd[:slot]+["-c", GIT_CHECK+TREE, lane[4:], str(root)]
+        proc = REAL(fake, *args, **kwargs)
+        ran[lane] = proc
+        return proc
+
+    caught = False
     try:
         subprocess.Popen = substitute
         ctl.launch(root, head, "screen")
-    except ValueError as e:
-        require(fail and str(e) == "工作进程中止", "合成通道发生意外中止")
+    except (ValueError, OSError) as e:
+        require(fail and str(e) == {"one-fails": "工作进程中止", "partial": "合成启动失败",
+                                    "interrupt": "主控中断"}[group], "合成通道发生意外中止")
+        caught = True
     finally:
         subprocess.Popen = REAL
-    require(sorted(ran) == ctl.phase_lanes("screen") and len(ran) == 17, "漏通道")
+    count = 4 if group == "partial" else 17
+    require(caught == fail and sorted(ran) == ctl.phase_lanes("screen")[:count] and len(ran) == count,
+            "漏通道或未捕获模拟故障")
+    require(all(p.returncode is not None and not ctl.group_exists(p.pid) for p in ran.values()), "残留进程组")
     if fail:
         require((root/"halt").exists() and not (root/"screen-done.json").exists(), "未停止")
+        require(len(list(root.glob("ready-*"))) == count, "通道未就绪")
+        for lane, proc in ran.items():
+            expected = {"fixed": 23, "net0-0": -signal.SIGKILL}.get(lane, 45) if group == "one-fails" else 45
+            require(proc.returncode == expected, "信号顺序不符或超时")
     else:
         ctl.completed(root, "screen")
         require(not (root/"halt").exists(), "正常演练中止")
-    print("launcher ok", group, "lanes", len(ran), "halt", fail, flush=True)
+    print("launcher ok", group, "lanes", len(ran), "halt", fail, "residual", 0, flush=True)
 
 
 tick = time.monotonic()
-exercise("negative", fail=True)
-exercise("load")
+for group in ("one-fails", "partial", "interrupt", "load"):
+    exercise(group)
 print("elapsed", round(time.monotonic()-tick, 3), "max_child_kib",
       resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss)

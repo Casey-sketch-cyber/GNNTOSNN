@@ -3,6 +3,7 @@ import argparse
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -11,7 +12,7 @@ import numpy as np
 
 from forum_archive import LOCK, private_source, read, require, save, sha, version
 from forum_metrics import score_all
-from forum_runs import (audit_fits, audit_predictions, check_quiet, freeze, get_reg, phase_lanes,
+from forum_runs import (audit_fits, audit_predictions, authorize_fit, check_quiet, freeze, get_reg, phase_lanes,
                         run_lane, seal_predictions, select, versions)
 from forum_specs import GRID, SPLITS, digest, load_train, unpack, check_tensor, trials
 
@@ -79,12 +80,24 @@ def stage(root, commit, approval, ap_sha, cards, base):
 def closed_read(path, expected, action):
     """只在提前登记的阶段临时开放指定文件，异常时也恢复为 000。"""
     require(path.stat().st_mode & 0o777 == 0 and not path.is_symlink(), "封存状态异常")
-    path.chmod(0o400)
+    # 短暂开放期间只记信号，避免异常正好打断恢复权限的 finally。
+    interrupted = []
+    old = {}
     try:
-        require(sha(path) == expected, "留出来源不符")
-        return action(path)
+        for sig in (signal.SIGHUP, signal.SIGTERM, signal.SIGINT):
+            old[sig] = signal.signal(sig, lambda signum, frame: interrupted.append(signum))
+        try:
+            path.chmod(0o400)
+            require(sha(path) == expected, "留出来源不符")
+            value = action(path)
+        finally:
+            path.chmod(0)
     finally:
-        path.chmod(0)
+        for sig, handler in old.items():
+            signal.signal(sig, handler)
+    if interrupted:
+        raise InterruptedError("读取时收到中止信号，已重封")
+    return value
 
 
 def release_input(root, commit, base, proof, expected_freeze):
@@ -112,6 +125,7 @@ def release_input(root, commit, base, proof, expected_freeze):
     n = m["splits"]["H"]["n"]
     check_tensor(unpack(dest, h), n, False)
     save(root/"released.json", dict(commit=commit, freeze=expected_freeze, input=h, n=n,
+                                    reclosed_ns=(base/"H-input.npz").stat().st_ctime_ns,
                                     opened=sha(root/"input-opened.json"), time_ns=time.time_ns()))
 
 
@@ -124,6 +138,8 @@ def score(root, commit, base, proof, expected_seal):
     sealed = read(root/"sealed.json")
     require(sealed["entries"] == files and sealed["release"] == sha(root/"released.json") and
             sealed["commit"] == commit and sealed["time_ns"] < time.time_ns(), "预测来源变化")
+    require(read(root/"released.json")["reclosed_ns"] == (base/"H-input.npz").stat().st_ctime_ns,
+            "匿名输入再次封存的时间改变")
     key = manifest["files"]["H-local.npz"]
     save(root/"label-opened.json", dict(time_ns=time.time_ns(), seal=expected_seal, outcome=key))
     local = closed_read(base/"H-local.npz", key, lambda p: unpack(p, key))
@@ -158,55 +174,125 @@ def card_hashes(cards):
     return {k: digest(v.removeprefix("GPU-").lower()) for k, v in cards.items()}
 
 
+def child_status(proc):
+    """只观察不回收。直至组清理结束，进程号都仍由本次工作者占有。"""
+    status = os.waitid(os.P_PID, proc.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+    if status is None:
+        return None
+    return status.si_status if status.si_code == os.CLD_EXITED else -status.si_status
+
+
+def group_exists(pid):
+    try:
+        os.killpg(pid, 0)
+    except ProcessLookupError:
+        return False
+    return True
+
+
+def stop_owned(procs, timeout=8.):
+    """仅处理本控制器用 start_new_session 创建且尚未回收的子进程组。"""
+    def notify(sig):
+        for proc in procs:
+            try:
+                if proc.returncode is None and os.getpgid(proc.pid) == proc.pid:
+                    os.killpg(proc.pid, sig)
+            except ProcessLookupError:
+                pass
+    notify(signal.SIGTERM)
+    end = time.monotonic()+timeout
+    def active():
+        if any(child_status(p) is None for p in procs):
+            return True
+        # 组长保留到最后，确保组号不会被复用。只查是否还有同组子进程。
+        leaders = {p.pid for p in procs}
+        if leaders:
+            for entry in os.listdir("/proc"):
+                if entry.isdigit() and int(entry) not in leaders:
+                    try:
+                        if os.getpgid(int(entry)) in leaders:
+                            return True
+                    except (ProcessLookupError, PermissionError):
+                        pass
+        return False
+    while time.monotonic() < end and active():
+        time.sleep(.05)
+    if active():
+        notify(signal.SIGKILL)
+    for proc in procs:
+        proc.wait(timeout=30)
+    confirm_gone(procs)
+
+
+def confirm_gone(procs):
+    for _ in range(100):
+        if not any(group_exists(p.pid) for p in procs):
+            return
+        time.sleep(.05)
+    raise RuntimeError("本次工作者组仍有成员，保留现场等待核对")
+
+
 def launch(root, commit, step):
-    """所有工作者独立进程。任意一例异常，整批停止并保留现场。"""
-    from concurrent.futures import ThreadPoolExecutor, as_completed
     reg = get_reg(root, commit)
+    if step != "infer":
+        authorize_fit(root, step)
     lanes = phase_lanes(step)
     cards = cards_available()
     require(card_hashes(cards) == reg["cards"] and len(os.sched_getaffinity(0)) >= 64
             and shutil.disk_usage(root).free > 12_000_000_000, "显卡映射、CPU 或空间变化")
     require(not any((root/"events").glob(step+"-*")), "同一阶段不得重复启动")
-    start = time.time_ns()
     receipt = root/(step+"-start.json")
-    save(receipt, dict(time_ns=start, registration=sha(root/"registered.json"), lanes=lanes,
-                       stage=step, dependency=manifest_dependency(root, step)))
-    run = {}
-    try:
-        with ThreadPoolExecutor(max_workers=len(lanes)) as signals:
-            pending = {}
-            for lane in lanes:
-                env = os.environ.copy()
-                env.update(CUDA_VISIBLE_DEVICES="", CUBLAS_WORKSPACE_CONFIG=":4096:8", OMP_NUM_THREADS="1",
-                           OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1")
-                cmd = [sys.executable, "-B", "scripts/forum_execute.py", "worker",
-                       "--root", str(root), "--proof", reg["approval"], "--step", step, "--lane", lane]
-                if lane.startswith("net"):
-                    idx = lane[3]
-                    env.update(FORUM_CARD_UUID=cards[idx], FORUM_CARD=idx)
-                    cmd = ["lab-run", idx, *cmd]
-                try:
-                    run[lane] = subprocess.Popen(cmd, env=env)
-                except BaseException:
-                    (root/"halt").touch(exist_ok=True)
-                    raise
-                pending[signals.submit(run[lane].wait)] = lane
-            for event in as_completed(pending):
-                if event.result():
-                    (root/"halt").touch(exist_ok=True)
-                    print("halted", step, pending[event], flush=True)
-        require(all(proc.returncode == 0 for proc in run.values()), "工作进程中止")
+    require(not receipt.exists() and not (root/(step+"-done.json")).exists(), "已有阶段记录")
+    run, signals = {}, []
+    old = {s: signal.signal(s, lambda signum, frame: signals.append(signum))
+           for s in (signal.SIGHUP, signal.SIGTERM, signal.SIGINT)}
+    def observe():
+        if signals:
+            raise InterruptedError("主控中断")
         check_quiet(root)
+        for lane, proc in run.items():
+            code = child_status(proc)
+            if code:
+                print("halted", step, lane, code, flush=True)
+                raise ValueError("工作进程中止")
+    try:
+        save(receipt, dict(time_ns=time.time_ns(), registration=sha(root/"registered.json"), lanes=lanes,
+                           stage=step, dependency=manifest_dependency(root, step)))
+        for lane in lanes:
+            observe()
+            env = os.environ.copy()
+            env.update(CUDA_VISIBLE_DEVICES="", CUBLAS_WORKSPACE_CONFIG=":4096:8", OMP_NUM_THREADS="1",
+                       OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1",
+                       GIT_OPTIONAL_LOCKS="0", FORUM_OWNER=str(os.getpid()))
+            cmd = [sys.executable, "-B", "scripts/forum_execute.py", "worker",
+                   "--root", str(root), "--proof", reg["approval"], "--step", step, "--lane", lane]
+            if lane.startswith("net"):
+                idx = lane[3]
+                env.update(FORUM_CARD_UUID=cards[idx], FORUM_CARD=idx)
+                cmd = ["lab-run", idx, *cmd]
+            run[lane] = subprocess.Popen(cmd, env=env, start_new_session=True)
+        while True:
+            observe()
+            if all(child_status(p) is not None for p in run.values()):
+                break
+            time.sleep(.1)
+        observe()
+        require(all(p.wait() == 0 for p in run.values()), "未收齐成功退出码")
+        confirm_gone(run.values())
+        check_quiet(root)
+        if signals:
+            raise InterruptedError("主控中断")
         save(root/(step+"-done.json"), dict(start=sha(receipt), lanes=lanes,
              registration=sha(root/"registered.json"), time_ns=time.time_ns()))
     except BaseException:
-        (root/"halt").touch(exist_ok=True)
-        for proc in run.values():
-            if proc.poll() is None:
-                proc.terminate()
-        for proc in run.values():
-            proc.wait()
+        try:
+            (root/"halt").touch(exist_ok=True)
+        finally:
+            stop_owned([p for p in run.values() if p.returncode is None])
         raise
+    finally:
+        for sig, handler in old.items():
+            signal.signal(sig, handler)
 
 
 def manifest_dependency(root, step):
@@ -215,6 +301,9 @@ def manifest_dependency(root, step):
 
 def permit_worker(root, commit, step, lane):
     get_reg(root, commit)
+    if os.environ.get("FORUM_OWNER") is not None:
+        require(os.getppid() == int(os.environ["FORUM_OWNER"]) > 1 and os.getpgrp() == os.getpid(),
+                "主控与独立进程组不符")
     launch_info = read(root/(step+"-start.json"))
     require(launch_info["registration"] == sha(root/"registered.json")
             and launch_info["stage"] == step and launch_info["lanes"] == phase_lanes(step)
@@ -237,6 +326,21 @@ def completed(root, step):
             and a["lanes"] == b["lanes"] == phase_lanes(step), "阶段时间戳或凭据不符")
 
 
+def interruptible(function, *args):
+    """主控收到可捕获的终止信号时，保证进入 closed_read 的 finally。"""
+    interrupted = []
+    def stop(signum, frame):
+        if not interrupted:
+            interrupted.append(signum)
+            raise InterruptedError("主控在解封阶段中断")
+    old = {s: signal.signal(s, stop) for s in (signal.SIGHUP, signal.SIGTERM, signal.SIGINT)}
+    try:
+        function(*args)
+    finally:
+        for sig, handler in old.items():
+            signal.signal(sig, handler)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("action", choices=("stage", "screen", "select", "confirm", "freeze", "release",
@@ -257,7 +361,7 @@ def main():
     if action != "worker":
         require(os.environ.get("CUDA_VISIBLE_DEVICES") == "" and not args.lane and not args.step,
                 "控制端不可见显卡")
-    require(not subprocess.check_output(["git", "status", "--porcelain"]), "拒绝工作区修改")
+    require(not subprocess.check_output(["git", "--no-optional-locks", "status", "--porcelain"]), "拒绝工作区修改")
     path = zone/"stage"/("approved-"+commit+".json")
     require(not path.is_symlink() and sha(path) == args.proof, "审批指纹不符")
     proof = read(path)
@@ -271,6 +375,8 @@ def main():
         if action in ("screen", "confirm", "infer"):
             launch(root, commit, action)
         elif action == "worker":
+            require(os.environ.get("FORUM_OWNER") and os.environ.get("GIT_OPTIONAL_LOCKS") == "0",
+                    "工作者缺主控或 Git 隔离设置")
             permit_worker(root, commit, args.step, args.lane)
         elif action in ("select", "freeze", "seal"):
             prior, task = {"select": ("screen", select), "freeze": ("confirm", freeze),
@@ -280,7 +386,11 @@ def main():
         else:
             require(args.checkpoint is not None, "须先核准封存凭据")
             func = release_input if action == "release" else score
-            func(root, commit, private_source()/proof["prefix"], proof, args.checkpoint)
+            try:
+                interruptible(func, root, commit, private_source()/proof["prefix"], proof, args.checkpoint)
+            except BaseException:
+                (root/"halt").touch(exist_ok=True)
+                raise
     print("finished", action, commit, flush=True)
 
 

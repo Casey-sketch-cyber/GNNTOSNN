@@ -33,6 +33,49 @@ def check_quiet(root):
     require(not (root/"halt").exists(), "出现异常，整批停核")
 
 
+def authorize_fit(root, step):
+    """训练阶段每个入口都拒绝进入选择之后的旧阶段和任何解封残留。"""
+    check_quiet(root)
+    forbidden = ("input-opened.json", "input.npz", "released.json", "infer-start.json", "infer-done.json",
+                 "sealed.json", "label-opened.json", "weekly.json", "results.json", "frozen.json")
+    if step in ("screen", "select"):
+        forbidden += ("chosen.json", "confirm-start.json", "confirm-done.json")
+        require(not any((root/"events").glob("confirm-*")), "发现确认记录")
+    else:
+        require(step in ("confirm", "freeze") and (root/"chosen.json").is_file(), "缺少选择表")
+    require(not any(os.path.lexists(root/name) for name in forbidden)
+            and not any((root/"outputs").iterdir()) and not any((root/"events").glob("infer-*")),
+            "存在解封或后续阶段记录")
+
+
+def stopping(scores, chosen, limit, wait):
+    """独立推导唯一合法停止点与首次最高轮。训练过程不调用。"""
+    require(1 <= len(scores) <= limit and all(0. <= v <= 1. for v in scores), "轮数或分数错误")
+    best = 0
+    expected = limit
+    for i, value in enumerate(scores):
+        if value > scores[best]:
+            best = i
+        if i-best == wait:
+            expected = i+1
+            break
+    require(chosen == best+1 and len(scores) == expected, "最优轮或早停不符")
+
+
+def expected_tree(t):
+    """只供独立审核，逐项固定，调用训练代码可能让同一处错误通过两次。"""
+    return dict(objective="binary", metric="auc", num_threads=4, deterministic=True,
+                force_col_wise=True, verbosity=-1, seed=t.seed, data_random_seed=t.seed,
+                bagging_seed=t.seed, feature_fraction_seed=t.seed, bagging_fraction=.85,
+                feature_fraction=.85, bagging_freq=1, feature_pre_filter=False, **t.config)
+
+
+def check_owner():
+    parent = os.environ.get("FORUM_OWNER")
+    if parent is not None:
+        require(int(parent) == os.getppid() and os.getppid() > 1, "主控进程变化")
+
+
 def get_reg(root, commit):
     check_quiet(root)
     reg = read(root/"registered.json")
@@ -119,7 +162,7 @@ def run_lane(root, commit, step, lane):
                  dependency=dependency, registration=digest(reg))
     save(log/"start.json", dict(**stamp, started=time.time_ns(), work=[t.key for t in work]))
     if step != "infer":
-        require(not (root/"released.json").exists(), "开放预测后禁止训练")
+        authorize_fit(root, step)
         train, val, normal, primary = load_train(root/"training", reg["source"])
     else:
         release = read(root/"released.json")
@@ -128,6 +171,7 @@ def run_lane(root, commit, step, lane):
         check_tensor(x, release["n"], False)
     log_files = {}
     for t in work:
+        check_owner()
         check_quiet(root)
         if step == "infer":
             doc = locked_load(root, reg, t, normal, x, device)
@@ -139,6 +183,7 @@ def run_lane(root, commit, step, lane):
         save(file, dict(**stamp, **doc))
         log_files[t.key] = sha(file)
         print(step, lane, "completed", t.key, len(log_files), "of", len(work), flush=True)
+    check_owner()
     require(dependency == manifest_stage(root, step)[1], "阶段依赖中途变化")
     save(log/"done.json", dict(**stamp, ended=time.time_ns(), start=sha(log/"start.json"),
                               files=log_files))
@@ -217,23 +262,16 @@ def audit_fits(root, reg, include_confirm):
                         streams.setdefault((t.seed, h["epoch"]), h["shuffle"]) == h["shuffle"], "打乱流不符")
         elif t.model in TREE:
             limit, wait = BOOST, BOOST_WAIT
-            require(row["params"]["bagging_seed"] == row["params"]["feature_fraction_seed"] == t.seed
-                    and row["params"]["bagging_fraction"] == row["params"]["feature_fraction"] == .85,
-                    "未启用约定抽样")
+            require(row["params"] == expected_tree(t), "树参数与拟合清单不符")
         else:
             require(len(hist) == 1 and t.seed == 0, "固定模型重复训练")
             continue
-        last = 0
-        for i in range(len(scores)):
-            if scores[i] > scores[last]:
-                last = i
-            require(i-last < wait or i == len(scores)-1, "提前停止后仍继续")
-        require(len(hist) <= limit and (len(hist) == limit or len(hist)-row["chosen"] == wait),
-                "轮数或停止时点不符")
+        stopping(scores, row["chosen"], limit, wait)
     return files, rows, choose({t.key: rows[t.key] for t in trials()})
 
 
 def select(root, commit):
+    authorize_fit(root, "select")
     reg = get_reg(root, commit)
     entries, _, selected = audit_fits(root, reg, False)
     save(root/"chosen.json", dict(commit=commit, registration=sha(root/"registered.json"),
@@ -241,6 +279,7 @@ def select(root, commit):
 
 
 def freeze(root, commit):
+    authorize_fit(root, "freeze")
     reg = get_reg(root, commit)
     files, _, choice = audit_fits(root, reg, True)
     prior = read(root/"chosen.json")

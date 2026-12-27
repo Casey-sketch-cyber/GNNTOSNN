@@ -127,6 +127,19 @@ def test_panel_seal_and_score(tmp_path, monkeypatch):
     assert len(read(root/"sealed.json")["entries"]) == 90
     with pytest.raises(ValueError):
         controller.score(root, commit, base, proof, "bad")
+    earlier = (base/"H-input.npz").stat().st_ctime_ns
+    assert earlier == read(root/"released.json")["reclosed_ns"]
+    with monkeypatch.context() as m:
+        def invalid_read(path):
+            data = read(path)
+            if path.name == "released.json":
+                data["reclosed_ns"] = earlier+1
+            return data
+        m.setattr(controller, "read", invalid_read)
+        with pytest.raises(ValueError, match="再次封存的时间"):
+            controller.score(root, commit, base, proof, sha(root/"sealed.json"))
+    assert not (root/"label-opened.json").exists()
+    assert (base/"H-local.npz").stat().st_ctime_ns == proof["closed_ns"]["H-local.npz"]
     controller.score(root, commit, base, proof, sha(root/"sealed.json"))
     assert (base/"H-local.npz").stat().st_mode & 0o777 == 0
     with pytest.raises(ValueError):
