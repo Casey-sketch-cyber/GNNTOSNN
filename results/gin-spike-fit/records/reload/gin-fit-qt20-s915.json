@@ -1,0 +1,9 @@
+{
+  "key": "gin-fit-qt20-s915",
+  "training": "fe248b82ec898a22b64dbd2be3d28096f5718adb65efd52035c77c810c7227a3",
+  "weights": "8f9788964b77dd0e66c787897c07a2a116519d0953ffecd617ae208575103885",
+  "epoch": 84,
+  "val": 3300,
+  "train": 32409,
+  "card": 0
+}

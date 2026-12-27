@@ -44,9 +44,13 @@ def cases():
 
 def one(arch, side, lane, train, val, device, barrier):
     job = Dose(arch, side, *(BASES[3] if side == "a" else (4, 0)), 30, 901)
+    return time_model(job, build, lane, train, val, device, barrier)
+
+
+def time_model(job, builder, lane, train, val, device, barrier):
     cfg = job.config()
     seed_all(41100+lane)
-    model = build(job, cfg).to(device)
+    model = builder(job, cfg).to(device)
     opt, _ = optimizer(model, cfg)
     stream = torch.Generator().manual_seed(808+lane)
     loader = make_loader(train, 128, stream)

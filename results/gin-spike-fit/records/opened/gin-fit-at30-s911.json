@@ -1,0 +1,9 @@
+{
+  "key": "gin-fit-at30-s911",
+  "frozen": "24c156c697c09f2b830dc01bff23bbd7d06b2c5a873641f32b508be4db07d99a",
+  "training": "4f1fa7e331b8fd2da355cbd4ec8bb05d44250f9bd7d619c3b5d6d099c060a294",
+  "weights": "2c1e75848661948e324c79cb6a940807b7e0b3f71d4df6063a557534e3da55f3",
+  "epoch": 113,
+  "card": 0,
+  "start_ns": 1798335724236452227
+}

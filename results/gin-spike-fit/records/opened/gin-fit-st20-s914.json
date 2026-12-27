@@ -1,0 +1,9 @@
+{
+  "key": "gin-fit-st20-s914",
+  "frozen": "24c156c697c09f2b830dc01bff23bbd7d06b2c5a873641f32b508be4db07d99a",
+  "training": "7d9e70f4f29f3c309d3b82f74dbafff59d2482b0977c79e52c72a04322eab208",
+  "weights": "7a64fa6f553dd834bf205308fab3a478bfe110f58c4a075a7fc2712059e5a5ce",
+  "epoch": 146,
+  "card": 1,
+  "start_ns": 1798335734644982124
+}

@@ -1,0 +1,9 @@
+{
+  "key": "gin-fit-gt20-s914",
+  "frozen": "24c156c697c09f2b830dc01bff23bbd7d06b2c5a873641f32b508be4db07d99a",
+  "training": "278b1f5af3da3854a7428aaeff6955806a2dea91e72c03ecab27ad171d82442c",
+  "weights": "2689a59e8d40a63ad4921b4fb9545188df56c2c4b0a024df1bdfe5d3838dd089",
+  "epoch": 134,
+  "card": 1,
+  "start_ns": 1798335737457298112
+}
