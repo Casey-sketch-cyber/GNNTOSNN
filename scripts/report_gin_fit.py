@@ -64,21 +64,40 @@ def comparisons(result):
 def headline(result):
     base = [LABEL[k] for k in CANDIDATES if result["gates"][k]["second_open"]]
     all_four = [LABEL[k] for k in CANDIDATES if result["gates"][k]["all_four"]]
-    first = ("达到预设标准、领先普通 A30 的候选为"+"、".join(base)+"。" if base else
+    first = ("达到预设标准、领先普通 A30 的候选为 "+"、".join(base)+"。" if base else
              "三个候选均未达到超过普通 A30 的预设标准。")
-    second = ("其中"+"、".join(all_four)+" 同时通过了四个普通对照。" if all_four else
+    second = ("其中 "+"、".join(all_four)+" 同时通过了四个普通对照。" if all_four else
               "没有一个候选同时通过全部四个普通对照，按方案结束本轮尺度、屏蔽和替代斜率搜索。")
     return first+second
 
 
 def render(result, folder):
     first, more, margins, extra = comparisons(result)
+    interpretation, caution = "", ""
+    if "withdrawal" in result:
+        by_key = {v["key"]: v for v in result["tests"]}
+        main, static = by_key["st20-a30"], by_key["st20-qt20"]
+        changed = by_key["gt20-a30"]
+        require(result["gates"]["st20"]["all_four"] and
+                static["crossed"]["nominal"][0] < 0 < static["crossed"]["nominal"][1] and
+                changed["raw"] == "左侧领先" and changed["verdict"] == "未定", "解读与原始结果不符")
+        interpretation = (
+            f"八步 IF 加 20% 分支 dropout 并把输出除以 100，较普通 A30 高 {main['delta']:.3f} 点，"
+            f"较只缩小读出初值的 A30init 高 {by_key['st20-ai30']['delta']:.3f} 点。"
+            f"单步静态九档在相同剂量和缩放下达到 {result['groups']['qt20']['h_mean']:.3f}%。"
+            f"IF 比它高 {static['delta']:.3f} 点，95% 交叉重抽区间为 {interval(static['crossed']['nominal'])}，"
+            f"Welch 区间为 {interval(static['welch']['nominal'])}。两种方法对是否排除零结论不同。"
+            "这些结果支持整套训练配方，尚不足以把优势归因于脉冲时序。"
+            "相对 A30 还改变了激活、优化设置和 dropout。未覆盖连续有界激活的全部调参机会。\n\n")
+        caution = (f"Gτ20 对 A30 的原始差为 {signed(changed['delta'])} 点，"
+                   f"每份允许变动一张后点差下界为 {changed['sensitivity']['points'][0]:.3f}，"
+                   "低于 1 点门槛，因此首门未定。\n\n")
     b = read(folder/"budget.json")
     return f"""# 八步脉冲 GIN 能否超过调好 dropout 的普通 GIN
 
 [锁定任务](../../tasks/04k-codex-gin-spike-fit.md) · [04j 的剂量与跨架构对照](../gin-dose/summary.md) · [机器结果](summary.json) · [逐份记录](runs.md)
 
-**{headline(result)}** 本页只讨论 CIFAR10-SP 上的标准 GIN。A 表示普通 ReLU，S 表示八步 IF，G 在 S 的基础上调整替代梯度，数字代表分支 dropout 的百分比。所有差值均为左减右，单位为百分点。未定不表示打平。过关也只针对列出的配方和这一份内部留出。
+**{headline(result)}**\n\n{interpretation}本页只讨论 CIFAR10-SP 上的标准 GIN。A 表示普通 ReLU，S 表示八步 IF，G 在 S 的基础上调整替代梯度，数字代表分支 dropout 的百分比。所有差值均为左减右，单位为百分点。未定不表示打平。过关也只针对列出的配方和这一份内部留出。
 
 ## 对照怎样构造
 
@@ -96,7 +115,7 @@ def render(result, folder):
 
 {first}
 
-第二门沿用各自首门的区间水平，仅用于合取判断。以下保留所有数值，包括首门未开启的路径。不根据第二门中的单项做胜负宣称，也不将各区间解释为九项同时覆盖。
+{caution}第二门沿用各自首门的区间水平，仅用于合取判断。以下保留所有数值，包括首门未开启的路径。不根据第二门中的单项做胜负宣称，也不将各区间解释为九项同时覆盖。
 
 {more}
 
