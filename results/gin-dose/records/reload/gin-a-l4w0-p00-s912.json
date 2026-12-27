@@ -1,0 +1,9 @@
+{
+  "key": "gin-a-l4w0-p00-s912",
+  "training": "76b60c1e6541379bad042b7737ea26351e2c492001f2363552ae4809b12d2ce2",
+  "weights": "108d7d490820e8b85529742ef4a23aefc9cef02175743d205de9e5dc9d3eea05",
+  "epoch": 71,
+  "val": 2942,
+  "train": 28889,
+  "card": 1
+}

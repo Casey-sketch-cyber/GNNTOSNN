@@ -1,0 +1,9 @@
+{
+  "key": "gin-grid-l4w0-p20-s916",
+  "frozen": "99cc74f6d0ed9b8d9fa2fe29653a2aff96aa44a6699c6a34d7838dcf0decd355",
+  "training": "55940d6c0efee7e43f131fa1bd1dcb8bdb6c0080bfaf2e4317e96c9e1180cf6e",
+  "weights": "e99c2b419307ca0f545acb3a85db8cabc21d2dc8d84726993c5be5c58b288d85",
+  "epoch": 99,
+  "card": 1,
+  "start_ns": 1798325253755101619
+}

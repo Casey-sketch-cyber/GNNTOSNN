@@ -1,6 +1,7 @@
 """04j · 本地复核封存材料并生成中文报告，不加载图或模型。"""
 import argparse
 import json
+from pathlib import Path
 
 from direct_export import read
 from gin_dose import BASES, PCTS, REPORT, SEARCH, Dose
@@ -173,6 +174,8 @@ A0、S0 为两侧原配方零档，Ap、Sp 为各自入选剂量。C0 为普通�
 
 {recovery_note(result)}## 可复现性
 
+负责人在两批确认成绩公布前暂停 LIF。三方按[撤项条款](../../tasks/04l-withdrawn.md)调整了原定查看条件，仍等 04j、04k 都完成单次留出评估，核对两个 LIF 版本没有启动，确认[首次记录](../../tasks/04l-withdrawn.json)与[封存后记录](../../tasks/04l-withdrawn-final.json)均已推送，才读取两批确认成绩。两次登记提交为 50c02e3、71254a8。其他判断条件不变，本轮没有 LIF 实测结论。
+
 - [审批](../../tasks/04j-reviewed.json)对应实施提交 `{result['commit']}`，服务器双卡，每份训练单卡。[预算预检](records/budget.json)估计 {elapsed:.2f} 小时，从分离数据至最后一次 H 评估共 {result['elapsed_seconds']/3600:.2f} 小时，包含阶段切换及复核。共训练 {result['count']} 份，H 评估 {result['unique_confirm']} 份。
 - [登记](records/registration.json) · [基础配方](records/base.json) · [选参及去重](records/panel.json) · [开 H 前冻结](records/frozen.json) · [全体封存](records/seal.json) · [回执](receipt.json)。原始图、权重和断点始终留在服务器。
 - 仓库根目录设置 Python 路径含 `src`，运行 `python -B scripts/report_gin_dose.py --check` 重算所有区间并核对报告。来源核验、调度重放和统计分别见[证据检查](../../scripts/gin_dose_audit.py)与[检验实现](../../scripts/gin_dose_stats.py)。
@@ -273,7 +276,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="只核对归档，禁止覆盖")
     args = parser.parse_args()
+    release = None
+    if REPORT.resolve() == Path("results/gin-dose").resolve():
+        from gin_withdrawn import check_release
+        release = check_release("j", REPORT)
     result = compute()
+    if release:
+        result["withdrawal"] = release
     if (REPORT/"records/incident.json").exists():
         result["recovery"] = recovery_info(REPORT)
     reports = {"summary.json": json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)+"\n",

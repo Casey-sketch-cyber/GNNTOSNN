@@ -1,0 +1,9 @@
+{
+  "key": "gcn-s-l4w0-p10-s912",
+  "training": "68ac0800181bc51a78fa4855f0f54f5d7f0bf0bb0bdc855031408199821a0aa6",
+  "weights": "5488dff94c2e48153a44413bc52f455c412ce22f6a4d7185d6e3eee93d2bc978",
+  "epoch": 205,
+  "val": 2899,
+  "train": 25198,
+  "card": 1
+}
