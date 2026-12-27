@@ -1,0 +1,15 @@
+{
+  "stage": "partition",
+  "protocol": "975e436f303cbe28f7d7c61e0c064a2164d44ed2",
+  "version": "0eab6c71dc47b54c102f300bdaad0280768dcba1",
+  "approved": [
+    "Codex",
+    "Claude Opus 5.6",
+    "Gemini 4 Neon"
+  ],
+  "member": {
+    "rb": "bcb6e72c03caf669a605ea6755644ae707d408aaeb5fe821a5474a953c63099a",
+    "r5": "2f350fa2e0c345ab82ab74d0d0c055ee5b8d54681ebb43cbabbde9c1e391e70e"
+  },
+  "test": "76f3f07bd6fe24157bf299826ba797e4dbae955871dc6bf45c239c37293fc1a5"
+}
