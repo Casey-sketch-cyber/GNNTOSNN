@@ -1,0 +1,77 @@
+{
+  "status": "owner_withdrew_current_round_before_unblinding",
+  "instruction_utc_minute": "2026-12-27T01:18Z",
+  "prior_commits": {
+    "tasks/04j-codex-gin-dose.md": {
+      "commit": "f788c57e3781c2c8a389ea03bde45fb1145e2bb5",
+      "sha256": "a7f036349ba2942a2d52e40a7a2e036e6fa94be2cc27ef6e698c8e3638d5cae8"
+    },
+    "tasks/04j-recovery.md": {
+      "commit": "56e341231cfc3c64094efd6b0cbdcd9650c492b0",
+      "sha256": "36021ecf2151f1b5cf91ad2a5ef07fbf731c0b03c46069938c46c499d9493575"
+    },
+    "tasks/04j-recovery-reviewed.json": {
+      "commit": "c8b61f257226ef69c0c9e1e7a2f25f5b7860f1a3",
+      "sha256": "1a0d66e6160acc0f684a371c8036fc9335513bdaa1049dae34e4eff5c0fd732d"
+    },
+    "tasks/04k-codex-gin-spike-fit.md": {
+      "commit": "9876e751e9808d2e3a4c2c873ce79cda2574c8f6",
+      "sha256": "72aafefaaaa908bc245db22b9f6151bd1ffaf49b8e898346fbb680c9d2059fd9"
+    },
+    "tasks/04k-recovery-reviewed.json": {
+      "commit": "22ed9f5b26a5f34869d4012313699bbe1c661c2e",
+      "sha256": "4b9e94ea35e9b7c14bfdf01336eb9a164fe559b477d27bf438aa46aa5f93667b"
+    },
+    "tasks/04l-codex-gin-lif.md": {
+      "commit": "88f84f4e0f66c98e02f7482d8b8e79f097c3bc72",
+      "sha256": "14562b0c443ca8190a3b28c7de79edcade25a56e3892d7a6175ad9ae4777d287"
+    },
+    "tasks/04l-reviewed.json": {
+      "commit": "28f0e3c48b36b812b52a73976ef8e7cd3e1e8340",
+      "sha256": "9f087d9e0090affe4b4c938230097d57b12d83b4f923a9fff59c06a04ec55711"
+    },
+    "tasks/04l-recovery-reviewed.json": {
+      "commit": "423625727866432c83d2b4850f31fff681bf34d4",
+      "sha256": "e13f7c9a34c303c34effd5db7cb0a155b6bbebf352b90d3ec9049bd2e0e08143"
+    }
+  },
+  "start_04j": "ee747cc7a5c67c7126363877c3202624e1623277",
+  "recovery_04j": "d0720971eb3d501730a37ffc8732e03ade74cbf3",
+  "frozen_04j": "cbe44d077e700ae3c03efd39fecb31c83dd52c6699f1e2e189d860c35c5cbd0d",
+  "seal_04j": "263b9cdd2fcdc2a4c36ba789e857251c2775b07a019da4a64f3f27aebfe7050a",
+  "incident_04j": "e0a815dfc0c6d71a54516885d96eeac823689e7e9383f94475a7df1bacb3cfcf",
+  "implementation_04k": "ab6724b184f9b1ed736529330d940534772eef31",
+  "withdrawn_04l": [
+    "b5643d47c0a18e68fed8337724039fbb79881c8e",
+    "18061e24c8da50a3d93ad6e3975139fb453b1eae"
+  ],
+  "reviewers": [
+    "Codex",
+    "Claude Opus 5.6",
+    "Gemini Neon"
+  ],
+  "active_batch": "04k",
+  "latest_verified_04k_train_count_at_instruction": 40,
+  "prior_screen_04j": {
+    "gin-a": 30,
+    "gin-s": 20,
+    "gcn-a": 20,
+    "gcn-s": 10
+  },
+  "observations_before_signature": {
+    "checked_commits": [
+      "b5643d47c0a18e68fed8337724039fbb79881c8e",
+      "18061e24c8da50a3d93ad6e3975139fb453b1eae"
+    ],
+    "code_clean": true,
+    "commit": "18061e24c8da50a3d93ad6e3975139fb453b1eae",
+    "g4l_controls_absent": true,
+    "g4l_sessions_absent": true,
+    "observed_utc_ns": "1798334621958282411",
+    "output_absent": true,
+    "same_user_lif_entry_absent": true
+  },
+  "requires_both_seals": true,
+  "requires_remote_confirmation": true,
+  "real_lif_measurement": false
+}
