@@ -1,0 +1,791 @@
+{
+  "articles": 248297,
+  "before_article": 472,
+  "commit": "d755cb67bc7dc51300d461183a3f4e432bd0a65c",
+  "dates": [
+    {
+      "articles": 5574,
+      "later_than_day": 4070,
+      "median_seconds": 275861.0,
+      "month_key": "2018-01",
+      "p90_seconds": 3861862.5999999987,
+      "with_comments": 5049
+    },
+    {
+      "articles": 5145,
+      "later_than_day": 3697,
+      "median_seconds": 265020.0,
+      "month_key": "2018-02",
+      "p90_seconds": 3550215.0,
+      "with_comments": 4661
+    },
+    {
+      "articles": 5517,
+      "later_than_day": 4070,
+      "median_seconds": 289685.0,
+      "month_key": "2018-03",
+      "p90_seconds": 3820063.7000000044,
+      "with_comments": 4970
+    },
+    {
+      "articles": 5191,
+      "later_than_day": 3797,
+      "median_seconds": 262677.0,
+      "month_key": "2018-04",
+      "p90_seconds": 4330141.0,
+      "with_comments": 4711
+    },
+    {
+      "articles": 5139,
+      "later_than_day": 3843,
+      "median_seconds": 282772.0,
+      "month_key": "2018-05",
+      "p90_seconds": 3906829.600000001,
+      "with_comments": 4687
+    },
+    {
+      "articles": 5083,
+      "later_than_day": 3799,
+      "median_seconds": 275946.0,
+      "month_key": "2018-06",
+      "p90_seconds": 4508312.000000018,
+      "with_comments": 4635
+    },
+    {
+      "articles": 4868,
+      "later_than_day": 3738,
+      "median_seconds": 291270.5,
+      "month_key": "2018-07",
+      "p90_seconds": 4130018.8000000045,
+      "with_comments": 4458
+    },
+    {
+      "articles": 4811,
+      "later_than_day": 3694,
+      "median_seconds": 322801.0,
+      "month_key": "2018-08",
+      "p90_seconds": 4335614.6000000015,
+      "with_comments": 4417
+    },
+    {
+      "articles": 4787,
+      "later_than_day": 3668,
+      "median_seconds": 288885.0,
+      "month_key": "2018-09",
+      "p90_seconds": 4570883.300000004,
+      "with_comments": 4404
+    },
+    {
+      "articles": 5056,
+      "later_than_day": 3845,
+      "median_seconds": 312285.0,
+      "month_key": "2018-10",
+      "p90_seconds": 4920322.800000001,
+      "with_comments": 4603
+    },
+    {
+      "articles": 5010,
+      "later_than_day": 3804,
+      "median_seconds": 277561.5,
+      "month_key": "2018-11",
+      "p90_seconds": 4542724.200000004,
+      "with_comments": 4568
+    },
+    {
+      "articles": 4323,
+      "later_than_day": 3385,
+      "median_seconds": 333957.0,
+      "month_key": "2018-12",
+      "p90_seconds": 3611424.800000002,
+      "with_comments": 3999
+    },
+    {
+      "articles": 4948,
+      "later_than_day": 3738,
+      "median_seconds": 285320.0,
+      "month_key": "2019-01",
+      "p90_seconds": 3205692.6,
+      "with_comments": 4532
+    },
+    {
+      "articles": 4494,
+      "later_than_day": 3449,
+      "median_seconds": 300988.0,
+      "month_key": "2019-02",
+      "p90_seconds": 3161889.800000002,
+      "with_comments": 4127
+    },
+    {
+      "articles": 4943,
+      "later_than_day": 3854,
+      "median_seconds": 283905.0,
+      "month_key": "2019-03",
+      "p90_seconds": 3391561.0,
+      "with_comments": 4591
+    },
+    {
+      "articles": 4669,
+      "later_than_day": 3559,
+      "median_seconds": 302374.5,
+      "month_key": "2019-04",
+      "p90_seconds": 3108451.5,
+      "with_comments": 4276
+    },
+    {
+      "articles": 4842,
+      "later_than_day": 3678,
+      "median_seconds": 271867.0,
+      "month_key": "2019-05",
+      "p90_seconds": 2671512.0000000014,
+      "with_comments": 4473
+    },
+    {
+      "articles": 4319,
+      "later_than_day": 3373,
+      "median_seconds": 295965.0,
+      "month_key": "2019-06",
+      "p90_seconds": 2752786.700000001,
+      "with_comments": 3998
+    },
+    {
+      "articles": 4407,
+      "later_than_day": 3291,
+      "median_seconds": 261748.0,
+      "month_key": "2019-07",
+      "p90_seconds": 2523109.5,
+      "with_comments": 4056
+    },
+    {
+      "articles": 3893,
+      "later_than_day": 3193,
+      "median_seconds": 344495.5,
+      "month_key": "2019-08",
+      "p90_seconds": 2467945.2,
+      "with_comments": 3678
+    },
+    {
+      "articles": 4064,
+      "later_than_day": 3242,
+      "median_seconds": 303489.0,
+      "month_key": "2019-09",
+      "p90_seconds": 2476292.9,
+      "with_comments": 3822
+    },
+    {
+      "articles": 4223,
+      "later_than_day": 3374,
+      "median_seconds": 336555.0,
+      "month_key": "2019-10",
+      "p90_seconds": 2525511.0,
+      "with_comments": 3946
+    },
+    {
+      "articles": 4034,
+      "later_than_day": 3238,
+      "median_seconds": 317217.5,
+      "month_key": "2019-11",
+      "p90_seconds": 2304714.6,
+      "with_comments": 3792
+    },
+    {
+      "articles": 3446,
+      "later_than_day": 2996,
+      "median_seconds": 351136.5,
+      "month_key": "2019-12",
+      "p90_seconds": 2200165.5,
+      "with_comments": 3446
+    },
+    {
+      "articles": 4035,
+      "later_than_day": 3282,
+      "median_seconds": 363185.0,
+      "month_key": "2020-01",
+      "p90_seconds": 2516337.2000000007,
+      "with_comments": 3803
+    },
+    {
+      "articles": 3830,
+      "later_than_day": 3113,
+      "median_seconds": 354227.0,
+      "month_key": "2020-02",
+      "p90_seconds": 2511249.0,
+      "with_comments": 3581
+    },
+    {
+      "articles": 3790,
+      "later_than_day": 3041,
+      "median_seconds": 362993.5,
+      "month_key": "2020-03",
+      "p90_seconds": 2801027.400000005,
+      "with_comments": 3584
+    },
+    {
+      "articles": 3366,
+      "later_than_day": 2738,
+      "median_seconds": 457381.0,
+      "month_key": "2020-04",
+      "p90_seconds": 3050939.0,
+      "with_comments": 3146
+    },
+    {
+      "articles": 3310,
+      "later_than_day": 2749,
+      "median_seconds": 469054.5,
+      "month_key": "2020-05",
+      "p90_seconds": 2959475.0,
+      "with_comments": 3086
+    },
+    {
+      "articles": 3604,
+      "later_than_day": 2921,
+      "median_seconds": 427061.0,
+      "month_key": "2020-06",
+      "p90_seconds": 2676363.1999999997,
+      "with_comments": 3365
+    },
+    {
+      "articles": 3750,
+      "later_than_day": 3081,
+      "median_seconds": 444874.5,
+      "month_key": "2020-07",
+      "p90_seconds": 2612874.400000003,
+      "with_comments": 3504
+    },
+    {
+      "articles": 3428,
+      "later_than_day": 2821,
+      "median_seconds": 401263.0,
+      "month_key": "2020-08",
+      "p90_seconds": 2490896.8000000017,
+      "with_comments": 3223
+    },
+    {
+      "articles": 3891,
+      "later_than_day": 3125,
+      "median_seconds": 363685.0,
+      "month_key": "2020-09",
+      "p90_seconds": 2426197.4000000013,
+      "with_comments": 3629
+    },
+    {
+      "articles": 4027,
+      "later_than_day": 3221,
+      "median_seconds": 349828.0,
+      "month_key": "2020-10",
+      "p90_seconds": 2186544.1999999997,
+      "with_comments": 3785
+    },
+    {
+      "articles": 3868,
+      "later_than_day": 3114,
+      "median_seconds": 392077.0,
+      "month_key": "2020-11",
+      "p90_seconds": 2089148.6,
+      "with_comments": 3632
+    },
+    {
+      "articles": 3698,
+      "later_than_day": 2973,
+      "median_seconds": 371232.0,
+      "month_key": "2020-12",
+      "p90_seconds": 1645631.0,
+      "with_comments": 3481
+    },
+    {
+      "articles": 3739,
+      "later_than_day": 3012,
+      "median_seconds": 425659.0,
+      "month_key": "2021-01",
+      "p90_seconds": 3075216.2000000123,
+      "with_comments": 3529
+    },
+    {
+      "articles": 3727,
+      "later_than_day": 3006,
+      "median_seconds": 372796.5,
+      "month_key": "2021-02",
+      "p90_seconds": 2794611.900000004,
+      "with_comments": 3534
+    },
+    {
+      "articles": 4096,
+      "later_than_day": 3318,
+      "median_seconds": 418053.5,
+      "month_key": "2021-03",
+      "p90_seconds": 2923100.5,
+      "with_comments": 3876
+    },
+    {
+      "articles": 3905,
+      "later_than_day": 3207,
+      "median_seconds": 399425.0,
+      "month_key": "2021-04",
+      "p90_seconds": 2779409.000000001,
+      "with_comments": 3707
+    },
+    {
+      "articles": 3947,
+      "later_than_day": 3166,
+      "median_seconds": 361817.0,
+      "month_key": "2021-05",
+      "p90_seconds": 2823308.0,
+      "with_comments": 3701
+    },
+    {
+      "articles": 3888,
+      "later_than_day": 3119,
+      "median_seconds": 379230.0,
+      "month_key": "2021-06",
+      "p90_seconds": 2552328.0,
+      "with_comments": 3656
+    },
+    {
+      "articles": 3688,
+      "later_than_day": 3067,
+      "median_seconds": 441839.0,
+      "month_key": "2021-07",
+      "p90_seconds": 2768935.6000000006,
+      "with_comments": 3504
+    },
+    {
+      "articles": 3465,
+      "later_than_day": 2884,
+      "median_seconds": 435392.0,
+      "month_key": "2021-08",
+      "p90_seconds": 2481146.5,
+      "with_comments": 3276
+    },
+    {
+      "articles": 3817,
+      "later_than_day": 3134,
+      "median_seconds": 406980.0,
+      "month_key": "2021-09",
+      "p90_seconds": 2589320.2,
+      "with_comments": 3597
+    },
+    {
+      "articles": 3776,
+      "later_than_day": 3085,
+      "median_seconds": 418171.0,
+      "month_key": "2021-10",
+      "p90_seconds": 2508601.5,
+      "with_comments": 3570
+    },
+    {
+      "articles": 3734,
+      "later_than_day": 3034,
+      "median_seconds": 357542.5,
+      "month_key": "2021-11",
+      "p90_seconds": 2409593.9000000004,
+      "with_comments": 3554
+    },
+    {
+      "articles": 3457,
+      "later_than_day": 2840,
+      "median_seconds": 439353.5,
+      "month_key": "2021-12",
+      "p90_seconds": 2487394.0,
+      "with_comments": 3276
+    },
+    {
+      "articles": 3549,
+      "later_than_day": 2910,
+      "median_seconds": 460889.0,
+      "month_key": "2022-01",
+      "p90_seconds": 4022212.3999999976,
+      "with_comments": 3305
+    },
+    {
+      "articles": 3438,
+      "later_than_day": 2811,
+      "median_seconds": 448560.0,
+      "month_key": "2022-02",
+      "p90_seconds": 3614303.6000000006,
+      "with_comments": 3217
+    },
+    {
+      "articles": 4046,
+      "later_than_day": 2989,
+      "median_seconds": 404550.5,
+      "month_key": "2022-03",
+      "p90_seconds": 3227736.6,
+      "with_comments": 3484
+    },
+    {
+      "articles": 3701,
+      "later_than_day": 2738,
+      "median_seconds": 416439.0,
+      "month_key": "2022-04",
+      "p90_seconds": 3035918.0,
+      "with_comments": 3181
+    },
+    {
+      "articles": 4115,
+      "later_than_day": 2950,
+      "median_seconds": 360877.0,
+      "month_key": "2022-05",
+      "p90_seconds": 2596667.0,
+      "with_comments": 3490
+    },
+    {
+      "articles": 3737,
+      "later_than_day": 2756,
+      "median_seconds": 454820.0,
+      "month_key": "2022-06",
+      "p90_seconds": 3484351.3999999994,
+      "with_comments": 3165
+    },
+    {
+      "articles": 3768,
+      "later_than_day": 2685,
+      "median_seconds": 431493.0,
+      "month_key": "2022-07",
+      "p90_seconds": 2616515.0,
+      "with_comments": 3081
+    },
+    {
+      "articles": 3742,
+      "later_than_day": 2661,
+      "median_seconds": 404604.0,
+      "month_key": "2022-08",
+      "p90_seconds": 2613083.6,
+      "with_comments": 3078
+    },
+    {
+      "articles": 3973,
+      "later_than_day": 2829,
+      "median_seconds": 387257.0,
+      "month_key": "2022-09",
+      "p90_seconds": 2693610.9,
+      "with_comments": 3330
+    },
+    {
+      "articles": 3832,
+      "later_than_day": 2841,
+      "median_seconds": 381730.0,
+      "month_key": "2022-10",
+      "p90_seconds": 2593137.200000001,
+      "with_comments": 3247
+    },
+    {
+      "articles": 4068,
+      "later_than_day": 3023,
+      "median_seconds": 381929.0,
+      "month_key": "2022-11",
+      "p90_seconds": 2356399.8000000003,
+      "with_comments": 3543
+    },
+    {
+      "articles": 3706,
+      "later_than_day": 2708,
+      "median_seconds": 364506.0,
+      "month_key": "2022-12",
+      "p90_seconds": 2376958.0,
+      "with_comments": 3206
+    }
+  ],
+  "duckdb": "1.4.3",
+  "duplicates": 132671,
+  "inventory": "2f8eeade5ed823e8e6a0003fff4cfe1687417a0b67617e0a8de6feac3d67b0b4",
+  "kept": 44767857,
+  "missing_article": 375158,
+  "missing_roots": {
+    "articles": 18,
+    "chains": {
+      "B": 57,
+      "C": 14,
+      "X": 8
+    },
+    "classes": {
+      "A": 56,
+      "B": 19,
+      "C": 3,
+      "X": 1
+    },
+    "complete_root_edges": {
+      "depth_wrong": 0,
+      "parent_absent": 0,
+      "parent_later": 0,
+      "parent_same_second": 0,
+      "replies": 31904154,
+      "root_differs": 0
+    },
+    "distinct_known_roots": 18,
+    "known_uses_missing_as_par": 0,
+    "known_uses_missing_as_root": 0,
+    "maximum": 20,
+    "n": 79,
+    "october_rows": 1137,
+    "signature": "58d00c5a862fff50a1308bb38d14b4f75a0dffea0c18b47cbbf5a53e1b5ff554",
+    "years_BCXA": {
+      "2018": [
+        6,
+        0,
+        0,
+        16
+      ],
+      "2019": [
+        1,
+        1,
+        1,
+        18
+      ],
+      "2020": [
+        3,
+        0,
+        0,
+        2
+      ],
+      "2021": [
+        7,
+        0,
+        0,
+        20
+      ],
+      "2022": [
+        2,
+        2,
+        0,
+        0
+      ]
+    }
+  },
+  "pieces": [
+    {
+      "count": 1344108,
+      "part": 0,
+      "sha256": "10891d951130c79f1a0da6f1d0e7e90ffc8fcbc939042a8c2b0c21707e646b6c"
+    },
+    {
+      "count": 1366702,
+      "part": 1,
+      "sha256": "ee275e4e5ee113e14765d8fcd01c11fe798ede5bae553f8c65e13e182c626967"
+    },
+    {
+      "count": 1413035,
+      "part": 2,
+      "sha256": "858ec06659a2e6dcedbfd13df4988437e4d6a18b567929b76135c0ab1107e879"
+    },
+    {
+      "count": 1405652,
+      "part": 3,
+      "sha256": "bb801e93cfc710beaf41d6258f346168cc5d59ce322750c65c413468efa3536f"
+    },
+    {
+      "count": 1398774,
+      "part": 4,
+      "sha256": "66e6f801e91862a48088d039e1378061da76000e64506fe7e9724c7c9abec198"
+    },
+    {
+      "count": 1448665,
+      "part": 5,
+      "sha256": "e67fa541e33214c37c6237f09b672db6c28a0a439c423ca59402e0a38d9ce139"
+    },
+    {
+      "count": 1333716,
+      "part": 6,
+      "sha256": "7ed476767369f50ec642dc3cc72a1e436c1c5138cbbadb124b9c1ad9cf91966b"
+    },
+    {
+      "count": 1440406,
+      "part": 7,
+      "sha256": "57692bf89af2fe0cc2d0cc1dbe7882d59a51d177708342926c58a4c0e9456264"
+    },
+    {
+      "count": 1357732,
+      "part": 8,
+      "sha256": "041166e47fd8c72f9733e58d910a80b89859015d57ee83b2ffa6086ca013babe"
+    },
+    {
+      "count": 1377805,
+      "part": 9,
+      "sha256": "8e6e3c15657ee449ef134bc97b0f52699cf4010818f744f4bf9dcf00c95c60a2"
+    },
+    {
+      "count": 1382140,
+      "part": 10,
+      "sha256": "dbbad971a200bcd12f8bcc0ddcdaf77e20dd71b642a15ad0e41e38c52eb6b7e9"
+    },
+    {
+      "count": 1371261,
+      "part": 11,
+      "sha256": "5240189bba5f487d79605167150fe7c53769231fa72bb0773911aff837e3bf5f"
+    },
+    {
+      "count": 1497273,
+      "part": 12,
+      "sha256": "b00dcbf47bfad1beaa86d7d3990225abfe08d8a0f1f0cd0ca9515809fcb01ef6"
+    },
+    {
+      "count": 1352289,
+      "part": 13,
+      "sha256": "58820381223daaa08c94b4a362c68130bf04e9efe818e09710c0896c9f3cabfd"
+    },
+    {
+      "count": 1449714,
+      "part": 14,
+      "sha256": "5a20a7aa3ae6dd5ea869806273e3840ad70ba565f5974dc145904a0da918dd48"
+    },
+    {
+      "count": 1345411,
+      "part": 15,
+      "sha256": "15b741d1308d7c97944a6d7ddfe09ef28a4fd07b2455c45c489cb7687022d9f7"
+    },
+    {
+      "count": 1402773,
+      "part": 16,
+      "sha256": "590b2fd2c5baebb77e524e858e1069f87ae464f29cf739b5cfabe9a623707d82"
+    },
+    {
+      "count": 1494506,
+      "part": 17,
+      "sha256": "974685f3fb2f131053c50bc716977242d03ab4ab1866593da6f58a48d863a8be"
+    },
+    {
+      "count": 1315430,
+      "part": 18,
+      "sha256": "2ea4af128144eb504d9eb4bc6c8bb53e16e577d973e491a2c920f4a3d9793c1a"
+    },
+    {
+      "count": 1366066,
+      "part": 19,
+      "sha256": "b75564f7bcd93c39183ef8ef9711b2c56b740e1b8b807bc126ac1b443bb8fed0"
+    },
+    {
+      "count": 1360660,
+      "part": 20,
+      "sha256": "34aced6785aaa5c13eec2175ee301d3e3c88591eab29129f4e803d1fe83c8b59"
+    },
+    {
+      "count": 1510437,
+      "part": 21,
+      "sha256": "2eabd07b7a651c1c4421cd565d4677fd749b003a1e1df0abb42ff044c55220ba"
+    },
+    {
+      "count": 1414289,
+      "part": 22,
+      "sha256": "5c4a18c5e1c5daf7023e74e33c99888978905105505e3bf562d5165151c7198e"
+    },
+    {
+      "count": 1414933,
+      "part": 23,
+      "sha256": "9d6464310e4c480584484b2dfc49907db926a72f0d970a1d3e61c4759e476e47"
+    },
+    {
+      "count": 1405963,
+      "part": 24,
+      "sha256": "dd97c0075a2fe0eda69815099e3c8652439de1ac84dfeb54002aa9084a88d6c3"
+    },
+    {
+      "count": 1443311,
+      "part": 25,
+      "sha256": "7170b87f94c85df18dd3b40c29fdca98eefb8ffac09850ae2e04a47d81acd167"
+    },
+    {
+      "count": 1407636,
+      "part": 26,
+      "sha256": "3a4e2c380ba6ad6e6f2e93b2549de8358b8174d63d811cf6b0cd22c8eddfe6f8"
+    },
+    {
+      "count": 1394884,
+      "part": 27,
+      "sha256": "b2f0302dbaf6ef9eea2a19d11bf4d667dcfb4b066c7403fc827ebcbe19ef29eb"
+    },
+    {
+      "count": 1366971,
+      "part": 28,
+      "sha256": "63b9ead22e96f0e1519f5e86367b1e148c7fe0fdd4fa3417cc2b7813769d4a59"
+    },
+    {
+      "count": 1305293,
+      "part": 29,
+      "sha256": "0df3fba8bf3e888dd434801dcde19cb589e899e0ad1113724dbfb133067e4ec9"
+    },
+    {
+      "count": 1438914,
+      "part": 30,
+      "sha256": "8a60042b362335c49f7dd56eabe62b797a5344ad184bb4951520b1b60d951839"
+    },
+    {
+      "count": 1441108,
+      "part": 31,
+      "sha256": "0cac49eac3ee8135185fd06f870c74614b096358b56ed5613b5c862d284dc32c"
+    }
+  ],
+  "plan": "b5bb3ad666d4f5eac79f4db9c52e1d37d580bc18",
+  "replies_in_later_or_earlier_month": 1312985,
+  "root_flag_conflicts": 0,
+  "rows": 44900528,
+  "shifts": [
+    {
+      "label": "2018-03-25",
+      "missing_parent": 0,
+      "replies": 44595,
+      "reversed_edges": 0,
+      "reversed_in_hour": 0
+    },
+    {
+      "label": "2018-10-28",
+      "missing_parent": 0,
+      "replies": 41058,
+      "reversed_edges": 6,
+      "reversed_in_hour": 6
+    },
+    {
+      "label": "2019-03-31",
+      "missing_parent": 0,
+      "replies": 43313,
+      "reversed_edges": 0,
+      "reversed_in_hour": 0
+    },
+    {
+      "label": "2019-10-27",
+      "missing_parent": 0,
+      "replies": 40750,
+      "reversed_edges": 1,
+      "reversed_in_hour": 1
+    },
+    {
+      "label": "2020-03-29",
+      "missing_parent": 0,
+      "replies": 57935,
+      "reversed_edges": 0,
+      "reversed_in_hour": 0
+    },
+    {
+      "label": "2020-10-25",
+      "missing_parent": 0,
+      "replies": 53903,
+      "reversed_edges": 3,
+      "reversed_in_hour": 3
+    },
+    {
+      "label": "2021-03-28",
+      "missing_parent": 0,
+      "replies": 60556,
+      "reversed_edges": 0,
+      "reversed_in_hour": 0
+    },
+    {
+      "label": "2021-10-31",
+      "missing_parent": 0,
+      "replies": 50903,
+      "reversed_edges": 7,
+      "reversed_in_hour": 7
+    },
+    {
+      "label": "2022-03-27",
+      "missing_parent": 0,
+      "replies": 31741,
+      "reversed_edges": 0,
+      "reversed_in_hour": 0
+    },
+    {
+      "label": "2022-10-30",
+      "missing_parent": 0,
+      "replies": 29733,
+      "reversed_edges": 2,
+      "reversed_in_hour": 2
+    }
+  ]
+}

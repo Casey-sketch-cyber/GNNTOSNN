@@ -1,0 +1,17 @@
+{
+  "implementation": "d755cb67bc7dc51300d461183a3f4e432bd0a65c",
+  "amendment": "36f98c8f05a1b4830a15d7b1e029ce93a3a3b970",
+  "approval_utc": "2026-12-27 02:38:48 UTC",
+  "scope": "新目录一次覆盖检查。三方核查完整报告指纹后才能同提交构建和独立验证。禁止训练及打开留出集。",
+  "decisions": [
+    "Codex 同意。26 个数据合成测试全部通过，0 跳过。旧目录原样保留。",
+    "Claude Opus 5.6 同意。新目录独立核对，退出码、原始规模和结构门槛都必须检查。",
+    "Gemini Neon 同意。核准覆盖指纹时也要核查末月，执行同一提交。"
+  ],
+  "tests": 26,
+  "skips": 0,
+  "inventory": "2f8eeade5ed823e8e6a0003fff4cfe1687417a0b67617e0a8de6feac3d67b0b4",
+  "amendment_sha256": "ce0b6d471e873179b230526c783929203028906494a18d54e02ce77aa5aa3122",
+  "independent_sha256": "6d77371d0303cc77d9227c644b9888065025354686c4e61cce0c6beb6474b0a7",
+  "gates_sha256": "ce28635a108ececd5f5f2485c00792007767fe8c9ec3bd29086fe992c4399e1e"
+}

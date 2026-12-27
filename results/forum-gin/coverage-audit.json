@@ -1,0 +1,158 @@
+{
+  "started_utc": "2026-12-27 02:38:55",
+  "ended_utc": "2026-12-27 02:39:56",
+  "exit_code": 0,
+  "checks": {
+    "32_parts": true,
+    "65_files": true,
+    "article_months_add_up": true,
+    "comment_rows_equal": true,
+    "dedup_adds_up": true,
+    "stop_rule_a": true,
+    "used_months_present": true
+  },
+  "notes": {
+    "absent_months": [],
+    "clock_windows": [
+      {
+        "label": "2018-03-25",
+        "missing_parent": 0,
+        "replies": 44595,
+        "reversed_edges": 0,
+        "reversed_in_hour": 0
+      },
+      {
+        "label": "2018-10-28",
+        "missing_parent": 0,
+        "replies": 41058,
+        "reversed_edges": 6,
+        "reversed_in_hour": 6
+      },
+      {
+        "label": "2019-03-31",
+        "missing_parent": 0,
+        "replies": 43313,
+        "reversed_edges": 0,
+        "reversed_in_hour": 0
+      },
+      {
+        "label": "2019-10-27",
+        "missing_parent": 0,
+        "replies": 40750,
+        "reversed_edges": 1,
+        "reversed_in_hour": 1
+      },
+      {
+        "label": "2020-03-29",
+        "missing_parent": 0,
+        "replies": 57935,
+        "reversed_edges": 0,
+        "reversed_in_hour": 0
+      },
+      {
+        "label": "2020-10-25",
+        "missing_parent": 0,
+        "replies": 53903,
+        "reversed_edges": 3,
+        "reversed_in_hour": 3
+      },
+      {
+        "label": "2021-03-28",
+        "missing_parent": 0,
+        "replies": 60556,
+        "reversed_edges": 0,
+        "reversed_in_hour": 0
+      },
+      {
+        "label": "2021-10-31",
+        "missing_parent": 0,
+        "replies": 50903,
+        "reversed_edges": 7,
+        "reversed_in_hour": 7
+      },
+      {
+        "label": "2022-03-27",
+        "missing_parent": 0,
+        "replies": 31741,
+        "reversed_edges": 0,
+        "reversed_in_hour": 0
+      },
+      {
+        "label": "2022-10-30",
+        "missing_parent": 0,
+        "replies": 29733,
+        "reversed_edges": 2,
+        "reversed_in_hour": 2
+      }
+    ],
+    "commit": "d755cb67bc7dc51300d461183a3f4e432bd0a65c",
+    "coverage_articles": 248297,
+    "coverage_rows": 44900528,
+    "coverage_sha256": "1dafdc2b88fdec9106ca490fdace1e12264a1f24509764b2e68f671088579280",
+    "duckdb": "1.4.3",
+    "explain_if_nonzero": {
+      "before_article": 472,
+      "missing_article": 375158,
+      "root_flag_conflicts": 0
+    },
+    "late_reply_share": {
+      "10": {
+        "ok": true,
+        "y2021": 0.86415,
+        "y2022": 0.87496
+      },
+      "11": {
+        "ok": true,
+        "y2021": 0.85369,
+        "y2022": 0.85323
+      },
+      "01": {
+        "ok": true,
+        "y2021": 0.8535,
+        "y2022": 0.88048
+      },
+      "02": {
+        "ok": true,
+        "y2021": 0.85059,
+        "y2022": 0.8738
+      },
+      "03": {
+        "ok": true,
+        "y2021": 0.85604,
+        "y2022": 0.85792
+      },
+      "04": {
+        "ok": true,
+        "y2021": 0.86512,
+        "y2022": 0.86074
+      },
+      "05": {
+        "ok": true,
+        "y2021": 0.85544,
+        "y2022": 0.84527
+      },
+      "06": {
+        "ok": true,
+        "y2021": 0.85312,
+        "y2022": 0.87077
+      },
+      "07": {
+        "ok": true,
+        "y2021": 0.87529,
+        "y2022": 0.87147
+      },
+      "08": {
+        "ok": true,
+        "y2021": 0.88034,
+        "y2022": 0.86452
+      },
+      "09": {
+        "ok": true,
+        "y2021": 0.87128,
+        "y2022": 0.84955
+      }
+    },
+    "raw_article_lines": 248297,
+    "raw_comment_lines": 44900528
+  }
+}
