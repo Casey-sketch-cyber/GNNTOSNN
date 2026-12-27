@@ -1,11 +1,14 @@
 """只读取 05b 仓库中的匿名文件，生成统计结果和可逐项核对的中文表。"""
+import hashlib
+import re
+import subprocess
 import sys
 from pathlib import Path
 
-from .base import DATA, ROOT, check, code_version, digest, load_json, need, record
+from .base import DATA, PROTOCOL, ROOT, canonical, check, code_version, digest, load_json, need, record
 from .isolation import CLOSED, MANIFEST
 from .metrics import CONTRASTS, NAMES, evaluate
-from .spec import ABLATED, ALL, CANDIDATE, NETS, STRONG
+from .spec import ALL, CANDIDATE, NETS
 
 CONTRAST_NAMES = {
     "plain_gap": "无 D，邻居和 − 均值",
@@ -29,21 +32,43 @@ CONTRAST_NAMES = {
 }
 
 
+def check_revision(score, head, parent):
+    """报告可增加收据与文字，不得更改计分时已经批准的任何实现。"""
+    need(all(re.fullmatch("[a-f0-9]{40}", v) for v in (score, head, parent)), "提交号")
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+    git("merge-base", "--is-ancestor", score, head)
+    need(git("rev-parse", score+"^") == parent, "计分版本的父提交")
+    name = "tasks/05b-score-approved.json"
+    need(git("diff", "--name-only", parent, score) == name, "批准计分时有额外改动")
+    git("diff", "--quiet", score, head, "--", "scripts/countgin", name,
+        "tasks/05b-predict-approved.json")
+
+
 def verified(root):
     """摘要链从两个审批表和已公开的回执开始。没有访问服务器私有目录的功能。"""
     a, b = [load_json(ROOT/"tasks"/f"05b-{phase}-approved.json") for phase in ("predict", "score")]
+    need(all(doc["stage"] == stage and doc["protocol"] == PROTOCOL and
+             doc["approved"] == ["Codex", "Claude Opus 5.6", "Gemini 4 Neon"]
+             for doc, stage in ((a, "predict"), (b, "score"))), "缺批准记录")
     need(a["manifest"] == b["manifest"] == MANIFEST and a["closed"] == b["closed"] == CLOSED
          and all(a[k] == b[k] for k in ("fit", "fitted", "freeze")), "两阶段审批来源不符")
+    receipt = root/"score.sha256"
+    need(receipt.is_file() and not receipt.is_symlink() and
+         re.fullmatch(rb"[a-f0-9]{64}\n", receipt.read_bytes()), "计分进程的标准输出")
+    external = receipt.read_text("ascii").strip()
     links = {}
     data = {}
     for name, expected in (("manifest", MANIFEST), ("fitted", a["fitted"]),
-                           ("predicted", b["predicted"]), ("scored", None),
+                           ("predicted", b["predicted"]), ("scored", external),
                            ("counts", None), ("trials", None)):
         path = root/f"{name}.json"
         if name in ("counts", "trials"):
             expected = data["scored"][name]
         links[name] = digest(path)
-        data[name] = load_json(check(path, expected or links[name]))
+        data[name] = load_json(check(path, expected))
     fit, pred, score = (data[n] for n in ("fitted", "predicted", "scored"))
     need(fit["version"] == a["fit"] and pred["version"] == b["predict"]
          and fit["freeze"] == pred["frozen_models"] == score["freeze"] == b["freeze"]
@@ -56,6 +81,10 @@ def verified(root):
     need(fit["H_and_Y_unopened"] and fit["all_candidates_verified"]
          and pred["H_closed"] and pred["Y_unopened"] and len(pred["receipts"]) == 60
          and len(fit["tasks"]) == 120, "过程不完整")
+    need(score["fragments"] == {f"{k}-{i}.json": hashlib.sha256(canonical(v)+b"\n").hexdigest()
+                                for k, folds in data["counts"].items() for i, v in enumerate(folds)},
+         "片段摘要")
+    check_revision(score["version"], code_version(), b["version"])
     return data, links
 
 
@@ -93,11 +122,14 @@ def interval(info):
 
 
 def status(pair):
-    if pair["limited"]:
-        return "未定（训练受限）"
-    if not pair["switch_sufficient"]:
-        return "未定（换边不足）"
-    return "达标" if pair["pass"] else "未达标"
+    if pair["status"] == "unresolved":
+        why = []
+        if pair["limited"]:
+            why.append("训练受限")
+        if not pair["switch_sufficient"]:
+            why.append("换边不足")
+        return "未定（"+"、".join(why)+"）"
+    return {"descriptive": "仅展示", "met": "达标", "missed": "未达标"}[pair["status"]]
 
 
 def factors(name):
@@ -126,7 +158,10 @@ def render(results):
         "未校正多项选择，无跨库确认结论。加粗行标明全表均值最高，不能直接解释为可靠领先。", "",
         "原定 12 个对手和两个组织对照上，达标要求均差至少 +2 点且区间下界大于零，双方训练未受限。"
         "保度换边另须满足改动幅度。其余行只展示差值。平衡准确率和签名加权结果用于敏感性检查。"
-        "所有判定按舍入前数值进行。"
+        "所有判定按舍入前数值进行。未达标不能证明等效或对手更强。", "",
+        "两个 Reddit 库的无 D 邻居均值加图均值分支，在无孤立点、常数输入时理论上给出相同表示。"
+        "这种退化来自输入和计算方式，相关差距不能代表对其他强架构的优势。"
+        "未定项不计为可靠胜负。这些结论只适用于本轮普通模型与数据，不外推到脉冲网络或所有图任务。"
     ]
     for key, (title, *_rest) in DATA.items():
         x = results[key]
@@ -163,18 +198,18 @@ def render(results):
             p = x["paired"][m]
             a = p["accuracy"]
             pos, tie = a["positive"], a["tied"]
-            flag = status(p) if m in STRONG+ABLATED else "仅展示"
+            flag = status(p)
             rows.append(row(NAMES[m], signed(a["mean"]), interval(a), f"{pos} / {tie} / {10-pos-tie}",
                             signed(p["balanced"]["mean"]), signed(p["group"]["mean"]), flag))
 
         rows += ["", "### 度数、邻居聚合、图读出和树模型", "",
                  "换成图求和指图求和减图均值。凡参与的网络有训练受限标记，仅作描述。"
                  "NCI1 的度统计树同时加入节点类别分布。"]
-        table(rows, "范围", "比较", "准确率差", "近似区间", "正 / 平 / 负", "受限")
+        table(rows, "范围", "比较", "准确率差", "近似区间", "正 / 平 / 负", "受限方法")
         for name, terms in CONTRASTS.items():
             a = x["contrasts"][name]["accuracy"]
             pos, tie = a["positive"], a["tied"]
-            flag = "是" if x["contrasts"][name]["limited_methods"] else "否"
+            flag = "、".join(NAMES[m] for m in x["contrasts"][name]["limited_methods"]) or "无"
             rows.append(row(factors(name), CONTRAST_NAMES[name], signed(a["mean"]), interval(a),
                             f"{pos} / {tie} / {10-pos-tie}", flag))
 

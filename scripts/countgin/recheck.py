@@ -125,6 +125,12 @@ def verify_inputs(key, counts, trials, info):
                         and all(0 <= r[s] < math.inf for s in ("v_loss", "train_loss"))
                         and all(len(r[s]) == 64 for s in ("initial", "weights", "order")),
                         "新旧选轮或数值")
+            elif r["method"] in ("size", "degree", "local"):
+                require(r["stopped"] <= 400 and 0 <= r["v_loss"] < math.inf and
+                        (r["stopped"] == 400 or r["stopped"] == r["chosen"]+45
+                         or r["terminal"]), "树的轮数或验证损失")
+            else:
+                require(r["chosen"] == r["stopped"] == 1 and r["v_loss"] is None, "SVM 数值")
         for seed in (5211, 5212, 5213):
             initials = {r["initial"] for r in part if r["seed"] == seed and
                         r["method"] in NET[:8]+EDGES}
@@ -219,6 +225,7 @@ def reproduce(key, ds, counts, trials, crit):
         benchmark[name], registry[name] = models(name, counts, ds, SETS[key][1])
         info[name] = training(name, trials)
     change = ds["switch"]
+    require(ds["edges"] > 0 and change["input_identical"], "换边前置条件")
     enough = (Q(change["unchanged"], ds["graphs"]) < Q(1, 2)
               and Q(change["removed"], ds["edges"]) >= Q(1, 5))
     require(change["sufficient"] == enough, "换边强度")
@@ -291,8 +298,15 @@ def verify(root, report):
             {"counts", "trials", "manifest", "predicted", "fitted", "scored"}, "清单")
     for key, expected in summary["inputs"].items():
         require(sha(root/(key+".json")) == expected, "文件摘要 "+key)
+    require((root/"score.sha256").read_bytes() == (summary["inputs"]["scored"]+"\n").encode(),
+            "计分程序独立输出摘要")
     marker, records, trials, meta = (unpack(root/(key+".json"))
                                     for key in ("scored", "counts", "trials", "manifest"))
+    f, p = (unpack(root/n) for n in ("fitted.json", "predicted.json"))
+    require(marker["folds"] == 30 and marker["opened"] ==
+            [f"{k}/Y{i}.npz" for k in SETS for i in range(10)]
+            and f["freeze"] == p["frozen_models"] == marker["freeze"]
+            and p["sealed"] == marker["sealed"], "阶段回执")
     require(marker["counts"] == summary["inputs"]["counts"] and
             marker["trials"] == summary["inputs"]["trials"]
             and marker["predicted"] == summary["inputs"]["predicted"]

@@ -1,7 +1,7 @@
 """构造手工匿名账本，不打开任何数据集。独立复算与主程序不得共享计分代码。"""
 import ast
 import hashlib
-import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -20,6 +20,7 @@ def fixture(folder, monkeypatch):
     (folder/"tasks").mkdir()
     monkeypatch.setattr(report, "ROOT", folder)
     monkeypatch.setattr(report, "code_version", lambda: "demo")
+    monkeypatch.setattr(report, "check_revision", lambda *_: None)
     ref = {}
     counts, trials, blocks, pieces = {}, {}, {}, {}
     rng = np.random.default_rng(5361)
@@ -57,6 +58,8 @@ def fixture(folder, monkeypatch):
                             row["train_correct"] = row["majority"]
                     elif method in ("ldp", "wl", "oa"):
                         row.update(chosen=1, stopped=1, v_loss=None)
+                    else:
+                        row.update(stopped=65, terminal=False)
                     trials[key].append(row)
                 z = rng.integers(0, k, (3 if method in NETS else 1, size))
                 if method in ("gind", "deepsets"):
@@ -80,13 +83,16 @@ def fixture(folder, monkeypatch):
         "Y_unopened": True, "receipts": list(range(60)), "totals": {k: 510 for k in DATA}})
     ref["counts"] = record(path/"counts.json", counts)
     ref["trials"] = record(path/"trials.json", trials)
-    record(path/"scored.json", dict(ref, started=4, finish=5, closed=True, folds=30,
+    score_sha = record(path/"scored.json", dict(ref, version="demo", started=4, finish=5, closed=True, folds=30,
            opened=[f"{k}/Y{i}.npz" for k in DATA for i in FOLDS], labels_opened_once=True,
            freeze="sealed-models", sealed="sealed-preds", fragments=pieces))
-    approval = dict(ref, closed=report.CLOSED, fit="F", predict="P", freeze="sealed-models",
+    (path/"score.sha256").write_bytes((score_sha+"\n").encode())
+    approval = dict(ref, version="demo-parent", closed=report.CLOSED, fit="F", predict="P", freeze="sealed-models",
                     sealed="sealed-preds")
     for phase in ("predict", "score"):
-        record(folder/"tasks"/f"05b-{phase}-approved.json", approval)
+        record(folder/"tasks"/f"05b-{phase}-approved.json",
+               dict(approval, stage=phase, protocol=report.PROTOCOL,
+                    approved=["Codex", "Claude Opus 5.6", "Gemini 4 Neon"]))
     return path
 
 
@@ -144,3 +150,47 @@ def test_reject_inconsistent_counts(tmp_path, monkeypatch, name):
         t[4]["old"] = [1, 8]
     with pytest.raises(ValueError):
         recheck.reproduce("rb", ds, f, t, recheck.quantile_t9())
+
+
+def test_score_receipt_anchor(tmp_path, monkeypatch):
+    p = fixture(tmp_path, monkeypatch)
+    bundled = load_json(p/"scored.json")
+    bundled["finish"] = 6
+    (p/"scored.json").write_bytes(canonical(bundled)+b"\n")
+    with pytest.raises(ValueError, match="来源不符"):
+        report.verified(p)
+    (p/"score.sha256").write_text("bad")
+    with pytest.raises(ValueError, match="标准输出"):
+        report.verified(p)
+
+
+def test_report_cannot_change_statistics_after_scoring(tmp_path, monkeypatch):
+    def git(*args):
+        return subprocess.check_output(["git", "-c", "user.name=Fixture", "-c",
+                                        "user.email=test@localhost", "-c", "commit.gpgsign=false",
+                                        *args], text=True, cwd=tmp_path).strip()
+
+    def commit(name, value):
+        p = tmp_path/name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(value)
+        git("add", ".")
+        git("commit", "-m", "synthetic")
+        return git("rev-parse", "HEAD")
+
+    git("init", "-q")
+    monkeypatch.setattr(report, "ROOT", tmp_path)
+    parent = commit("scripts/countgin/metrics.py", "cut=2")
+    scored = commit("tasks/05b-score-approved.json", "{}")
+    reviewed = commit("results/example", "ok")
+    report.check_revision(scored, reviewed, parent)
+    with pytest.raises(ValueError, match="父提交"):
+        report.check_revision(scored, reviewed, scored)
+    changed = commit("scripts/countgin/metrics.py", "cut=1.5")
+    with pytest.raises(subprocess.CalledProcessError):
+        report.check_revision(scored, changed, parent)
+
+
+def test_two_reasons():
+    assert report.status(dict(limited=True, switch_sufficient=False, status="unresolved")) == \
+        "未定（训练受限、换边不足）"
