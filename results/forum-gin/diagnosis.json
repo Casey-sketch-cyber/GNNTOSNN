@@ -1,0 +1,83 @@
+{
+  "scope": "首次 32 分区只读无标签诊断。含独立路径和按全局父键的补充拆分。",
+  "independent": {
+    "classes": [
+      {
+        "kind": "A_descendant",
+        "n": 56
+      },
+      {
+        "kind": "B1_parent_later_within_hour",
+        "n": 19
+      },
+      {
+        "kind": "C_parent_absent",
+        "n": 3
+      },
+      {
+        "kind": "X_parent_in_other_article",
+        "n": 1
+      }
+    ],
+    "closure": {
+      "known_root_under_missing": 0,
+      "root_is_missing_row": 0
+    },
+    "complete_root_edges": {
+      "depth_wrong": 0,
+      "parent_absent": 0,
+      "parent_later": 0,
+      "parent_same_second": 0,
+      "replies": 31904154,
+      "root_differs": 0
+    },
+    "descendants_by_head": [
+      {
+        "distinct_rows": 65,
+        "heads": 20,
+        "kind": "B",
+        "n_rows": 65
+      },
+      {
+        "distinct_rows": 14,
+        "heads": 3,
+        "kind": "C",
+        "n_rows": 14
+      }
+    ],
+    "duckdb": "1.4.3",
+    "head_parent_agrees_with_dictionary": {
+      "heads": 20,
+      "parent_is_reply": 13,
+      "parent_is_root": 7
+    },
+    "joined_rows": 79,
+    "known_root_flags": {
+      "depth_vs_reply": 0,
+      "parent_vs_reply": 0,
+      "self_root_vs_reply": 0
+    },
+    "later_parent_heads_in_october_clock_change": {
+      "both_inside": 19,
+      "either_inside": 19,
+      "heads": 20
+    },
+    "missing_root": {
+      "articles": 18,
+      "n_keys": 79,
+      "n_rows": 79
+    },
+    "most_missing_in_one_article": 20,
+    "repeated_keys_global": 0,
+    "rows_in_october_clock_change": 1137,
+    "total": 44767857
+  },
+  "global_parent_audit": [
+    "head and descendants by global links",
+    "[('absent', 3, 14, 12), ('other', 1, 8, 8), ('same', 19, 57, 16)]",
+    "other: different article, valid parent root, later parent, same time",
+    "(1, 1, 0, 0)",
+    "origin: year, B, absent, other article, descendants, all",
+    "[('2018', 6, 0, 0, 16, 22), ('2019', 1, 1, 1, 18, 21), ('2020', 3, 0, 0, 2, 5), ('2021', 7, 0, 0, 20, 27), ('2022', 2, 2, 0, 0, 4)]"
+  ]
+}
