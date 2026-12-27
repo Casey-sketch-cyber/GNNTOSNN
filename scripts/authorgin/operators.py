@@ -92,7 +92,8 @@ class Attention(nn.Module):
         e = F.leaky_relu(send(sender, b)+receive(center, b), .2)
         root = F.leaky_relu(sender+center, .2)
         with torch.no_grad():
-            peak = torch.maximum(segments(e, b.deg, "max"), root)
+            peak = torch.where(b.deg[:, None] > 0, segments(e, b.deg, "max"), root)
+            peak = torch.maximum(peak, root)
         other = (e-peak.index_select(0, b.row)).exp()
         own = (root-peak).exp()
         norm = (own+aggregate(other, b)).clamp_min(1.e-10)
@@ -167,8 +168,9 @@ class GraphTransformer(nn.Module):
         self.local = nn.Linear(w, w)
         self.norm = nn.LayerNorm(w)
         self.proj = nn.Linear(w, 3*w)
-        self.q = nn.LayerNorm(w//4)
-        self.k = nn.LayerNorm(w//4)
+        self.heads = w//8
+        self.q = nn.LayerNorm(8)
+        self.k = nn.LayerNorm(8)
         self.out = nn.Linear(w, w)
         self.ffn = nn.Sequential(nn.LayerNorm(w), nn.Linear(w, w*2), nn.GELU(),
                                  nn.Dropout(p), nn.Linear(w*2, w))
@@ -176,7 +178,7 @@ class GraphTransformer(nn.Module):
 
     def forward(self, x, b):
         y = self.norm(x)
-        q, k, v = self.proj(y).view(len(y), 3, 4, -1).unbind(1)
+        q, k, v = self.proj(y).view(len(y), 3, self.heads, -1).unbind(1)
         attn = kernel_attention(self.q(q), self.k(k), v, b)
         fused = self.local(gcn(y, b))+self.out(attn.flatten(1))
         x = x+self.drop(fused)

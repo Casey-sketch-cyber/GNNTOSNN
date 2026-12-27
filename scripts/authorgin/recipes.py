@@ -10,8 +10,8 @@ NETS = ("gin", "gcn", "sage", "gat", "pna", "gated", "gt")
 CLASSIC = ("wl", "oa", "svm", "tree")
 RIVALS = NETS[1:]+CLASSIC
 ALL = NETS+("original",)+CLASSIC
-CS = (.01, .1, 1., 10., 100., 1000.)
-SCALES = (1/32, 1/8, 1/4, 1., 4., 16.)
+CS = (.001, .01, .1, 1., 10., 100., 1000., 10000.)
+SCALES = (1/128, 1/32, 1/8, 1/4, 1., 4., 16., 64.)
 KERNELS = tuple(product((1, 2, 3, 4), CS))
 RBF = tuple(product(("local", "returns"), CS, SCALES))
 TREES = tuple(product(("local", "returns"), (7, 31), (5, 25)))
@@ -89,12 +89,12 @@ SHARED = (("D", 4, "mean", .003, .4, 0., False),
           ("D", 3, "mom", .001, .25, .1, True),
           ("L", 4, "sum", .002, .4, 0., True),
           ("L", 3, "mom", .002, .3, .05, True))
-WIDTH = {"gin": 64, "gcn": 64, "sage": 64, "gat": 64, "pna": 32, "gated": 48, "gt": 32}
+WIDTH = {"gin": 64, "gcn": 64, "sage": 64, "gat": 64, "pna": 48, "gated": 48, "gt": 48}
 
 
 def recipe(name, i):
     need(name in NETS and i in range(8), "候选")
-    width = WIDTH[name]
+    width = 64 if i in (1, 4, 7) else WIDTH[name]
     if name == "gin" and i < 4:
         bs, drop = GRID[i]
         return Recipe(name, i, "upstream", "constant", 4, 64, "layers", bs, .01, drop)

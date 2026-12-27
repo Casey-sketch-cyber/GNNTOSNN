@@ -155,8 +155,68 @@ def test_gated():
     y = a+incidence@(m[b.col]*gates)/(incidence@gates+1.e-6)
     compare_grad(layer(x, e, b)[0], y, (x, e, *layer.parameters()))
 
-def test_recipes(cls, device):
+def test_pna():
     p = artificial()
+    b = inputs.Bank(p, "cpu").batch(np.arange(4))
+    width = 16
+    x = torch.randn(len(b.x), width, dtype=torch.float64, requires_grad=True)
+    layer = op.PNA(width, .22).double()
+    messages = layer.msg(x)
+    direct = []
+    for i in range(len(x)):
+        z = messages[b.col[b.row == i]]
+        if len(z):
+            mu = z.mean(0)
+            sd = ((z-mu).square().mean(0)+1e-5).sqrt()
+            vals = torch.stack((mu, sd, z.amin(0), z.amax(0)))
+        else:
+            vals = x.new_zeros(4, width)
+        power = min(4., max(.25, np.log1p(len(z))/.22))
+        all_vals = torch.cat((x[i:i+1], vals, vals*power, vals/power))
+        blocks = [F.relu(v.flatten()@layer.weight[j]+layer.bias[j])
+                  for j, v in enumerate(all_vals.chunk(4, dim=1))]
+        direct.append(torch.cat(blocks))
+    compare_grad(layer(x, b), layer.mix(torch.stack(direct)), (x, *layer.parameters()))
+
+
+def test_statistics():
+    p = artificial()
+    a = inputs.classic_input(p)
+    # 在每个图内分别反转编号，只比较图内统计。
+    q = p.copy()
+    edge = []
+    for i, n in enumerate(p["n"]):
+        lo, hi = p["eptr"][i:i+2]
+        u, v = 2*p["ptr"][i]+n-1-p["edge"][:, lo:hi]
+        edge.append(np.stack((v, u)))
+    q["edge"] = np.concatenate(edge, 1)
+    b = inputs.classic_input(q)
+    for k in ("local", "returns"):
+        need(np.isfinite(a[k]).all(), "特征非有限")
+        np.testing.assert_allclose(a[k], b[k], atol=1.e-9, rtol=0.)
+    # 6 个节点的星图，中心两步返回概率 1，叶为 1/5。
+    np.testing.assert_allclose(a["returns"][0, -4:], [1/5, 1., 1/3, np.sqrt(4/45)])
+
+
+def test_rules():
+    from .recipes import selection
+    cfg = recipe("gin", 4)
+    lr = cfg.rate
+    for epoch in range(1, 37):
+        lr = cfg.lr(epoch, 0 if epoch == 1 else 1, lr)
+        expected = cfg.rate*(.25 if epoch >= 26 else .5 if epoch >= 14 else 1.)
+        need(lr == expected and cfg.stop(epoch, 1) == (epoch >= 36), "现代调度")
+    step = recipe("gin", 0)
+    need(not step.stop(119, 1) and step.stop(120, 55) and not step.stop(120, 56) and
+         step.lr(51, 20, .01) == .005 and step.lr(50, 1, .01) == .01, "原式调度")
+    rows = [dict(hits=h, loss=l, best=e, cell=i) for i, (h, l, e) in
+            enumerate([(2, .1, 1), (3, .2, 1), (3, .1, 2), (3, .1, 1), (3, .1, 1)])]
+    need(min(reversed(rows), key=selection)["cell"] == 3, "选择顺序")
+
+
+def test_recipes(cls, device, classes):
+    p = artificial()
+    p["y"] = np.arange(len(p["n"])) % classes
     bank = inputs.Bank(p, device)
     baseline = inputs.AuthorBank(p, device)
     result = {}
@@ -166,7 +226,7 @@ def test_recipes(cls, device):
             legacy.init_random(11)
             cfg = recipe(name, cell)
             source = baseline if cfg.author else bank
-            net = models.build(cls, "rb", cfg, 2, bank.avg_log, device)
+            net = models.build(cls, "rb" if classes == 2 else "r5", cfg, classes, bank.avg_log, device)
             net.train()
             idx = np.arange(8, dtype=np.int64)
             batch = source.batch(idx)
@@ -198,6 +258,7 @@ def main():
     from countgin.base import record
     from .gate import bound, environment, official, root
     need(os.environ.get("CUDA_VISIBLE_DEVICES") == "", "只用服务器 CPU")
+    need(root().parent.name == "rank", "独立目录")
     version, env = bound(), environment()
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
@@ -208,10 +269,13 @@ def main():
     test_gat()
     test_attention()
     test_gated()
-    sizes = test_recipes(cls, torch.device("cpu"))
+    test_pna()
+    test_statistics()
+    test_rules()
+    sizes = {str(c): test_recipes(cls, torch.device("cpu"), c) for c in (2, 5)}
     print(record(root()/"reports"/("operators-"+version[:10]+".json"), dict(
         commit=version, synthetic=True, environment=env, nodes=size, parameters=sizes,
-        pna_ties=True, gated=True, attention=True, gat=True, degree=True,
+        pna_ties=True, pna_dense=True, rules=True, statistics=True, gated=True, attention=True, gat=True, degree=True,
         graph_isolation=True)))
 
 
