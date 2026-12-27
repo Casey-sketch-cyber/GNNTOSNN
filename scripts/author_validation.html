@@ -28,12 +28,16 @@
 #gin-val .rule {position:absolute;width:100%;left:0;bottom:var(--y);height:0;border-top:1px solid var(--grid)}
 #gin-val .rule b {position:absolute;right:calc(100% + .55rem);top:0;transform:translateY(-50%);font-weight:400}
 #gin-val .tick {position:absolute;top:calc(100% + 5px);left:var(--x);transform:translateX(-50%)}
+#gin-val .tick.first {transform:translateX(0)}
 #gin-val .tick.last {transform:translateX(-100%)}
 #gin-val .tick,#gin-val .rule b,#gin-val .note {font-size:12px;color:var(--quiet);white-space:nowrap}
 #gin-val .chart svg {width:100%;height:100%;display:block;position:absolute;inset:0;overflow:visible}
 #gin-val .chart polyline {stroke:var(--line);stroke-width:1.65;fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#gin-val .chart [data-trace][aria-hidden="false"] svg {z-index:1}
+#gin-val .chart [data-trace][aria-hidden="true"] polyline {stroke:var(--quiet);stroke-width:1;opacity:.24}
+#gin-val .chart [data-trace][aria-hidden="true"] .spot {display:none}
 #gin-val .chart i {position:absolute;border-top:1.4px dashed var(--quiet);height:0;width:100%;bottom:var(--paper-y)}
-#gin-val .chart .spot {position:absolute;bottom:var(--y);left:var(--x);transform:translate(-50%,50%);width:9px;height:9px;background:var(--line);border-radius:100%}
+#gin-val .chart .spot {z-index:2;position:absolute;bottom:var(--y);left:var(--x);transform:translate(-50%,50%);width:9px;height:9px;background:var(--line);border-radius:100%}
 #gin-val .line {display:grid;grid-template-columns:minmax(6.6rem,1.15fr) .7fr .85fr .8fr;align-items:center;gap:.4rem;min-height:38px;text-align:right;border-bottom:1px solid var(--grid)}
 #gin-val .line > :first-child {text-align:left}
 #gin-val .line.chosen {font-weight:650}
@@ -61,12 +65,12 @@
  <div aria-live="polite">
 <!-- BEGIN LIBRARY -->
   <section id="val-$key" aria-label="$label" data-default="$winner" $hide>
-   <div class="key"><span><i></i>验证均值</span><span><i class="ref"></i>论文表 1　$paper%</span></div>
+   <div class="key"><span><i></i>所选配置</span><span><i style="border-color:var(--quiet);opacity:.42"></i>其余三组</span><span><i class="ref"></i>论文表 1　$paper%</span></div>
    <div class="chart" role="img" aria-label="$label 验证曲线" style="--paper-y:$py%">
     $ticks
     <i></i>
 <!-- BEGIN TRACE -->
-    <div data-trace="$cell" id="line-$key-$cell" data-description="$description" $hide>
+    <div data-trace="$cell" id="line-$key-$cell" data-description="$description" aria-hidden="$muted">
      <svg viewBox="0 0 349 100" preserveAspectRatio="none" aria-hidden="true">
       <polyline points="$points"></polyline>
      </svg>
@@ -83,7 +87,8 @@
     </div>
 <!-- END OPTION -->
    </div>
-   <div class="caption">粗体为入选配置 · 点选批量和丢弃率可切换曲线 · 圆点标记最早峰值 · 差值为本次减论文（百分点）</div>
+   <div class="caption">点选配置可切换曲线。粗体为入选配置，圆点为最早峰值。差值为本次减论文（百分点）。</div>
+   <div class="caption">选轮和报分用同一批验证折，不能直接与外测排名比较。纵轴随数据集变化。</div>
   </section>
 <!-- END LIBRARY -->
  </div>
@@ -105,7 +110,7 @@
      const active = button.dataset.cell === cell;
      button.setAttribute('aria-pressed',String(active));
      const trace = document.getElementById(button.getAttribute('aria-controls'));
-     trace.hidden = !active;
+     trace.setAttribute('aria-hidden',String(!active));
      if (active) pane.querySelector('.chart').setAttribute('aria-label',trace.dataset.description);
    }
    if (save && window.openai?.setWidgetState) {

@@ -1,6 +1,7 @@
 """只画 A 的十折验证均值及已核过的共同峰值，数据处理全部在原服务器。"""
 from fractions import Fraction
 from hashlib import sha256
+from html import escape
 import math
 import os
 from string import Template
@@ -44,19 +45,20 @@ def library(key, counts, info, panel, trace, option):
         means.append(curve)
     winner = info["selected"]
     target = Fraction(info["paper_tenths"][0], 10)
-    bottom = max(0, 5*math.floor((min(target, min(map(min, means)))-1)/5))
-    top = min(100, 5*math.ceil((max(target, max(map(max, means)))+1)/5))
-    require(top > bottom, "纵轴")
-    stride = next(s for s in (1, 2, 5, 10, 20, 25) if top-bottom <= 6*s)
+    low = max(0, min(target, min(map(min, means)))-1)
+    high = min(100, max(target, max(map(max, means)))+1)
+    stride = next(s for s in (1, 2, 5, 10, 20, 25)
+                  if math.ceil(high/s)-math.floor(low/s) <= 6)
+    bottom, top = stride*math.floor(low/stride), stride*math.ceil(high/stride)
+    require(0 <= bottom < top <= 100, "纵轴")
 
     def height(v):
         return float((v-bottom)*100/(top-bottom))
 
-    marks = [bottom]+[v for v in range(stride, 100, stride)
-                      if bottom+stride*.7 <= v <= top-stride*.7]+[top]
+    marks = range(bottom, top+1, stride)
     ticks = [f'<span class="rule" style="--y:{height(v):.4f}%"><b>{v}%</b></span>' for v in marks]
     for t in (1, 100, 200, 350):
-        cls = "tick last" if t == 350 else "tick"
+        cls = "tick last" if t == 350 else "tick first" if t == 1 else "tick"
         suffix = " 轮" if t == 350 else ""
         ticks.append(f'<span class="{cls}" style="--x:{(t-1)*100/349:.4f}%">{t}{suffix}</span>')
     traces, options = [], []
@@ -66,13 +68,13 @@ def library(key, counts, info, panel, trace, option):
         setting = f'{row["batch"]} / {row["dropout"]:.1f}'
         desc = f'{KEYS[key]}，批量 {row["batch"]}，输出丢弃率 {row["dropout"]:.1f}'
         traces.append(Template(trace).substitute(
-            key=key, cell=i, hide="" if selected else "hidden",
+            key=key, cell=i, muted="false" if selected else "true",
             points=" ".join(f"{j},{100-height(v):.5f}" for j, v in enumerate(values)),
-            description=f"{desc}，第 {epoch} 轮达到最高十折均值 {peak}%",
+            description=escape(f"{desc}，第 {epoch} 轮达到最高十折均值 {peak}%"),
             x=f"{(epoch-1)*100/349:.5f}", y=f"{height(values[epoch-1]):.5f}"))
         options.append(Template(option).substitute(
             key=key, cell=i, chosen="chosen" if selected else "", active=str(selected).lower(),
-            pick="查看"+desc+"的验证曲线", setting=setting, epoch=epoch, peak=peak,
+            pick=escape("查看"+desc+"的验证曲线"), setting=setting, epoch=epoch, peak=peak,
             gap=point(row["mean_delta"])))
     return Template(panel).substitute(key=key, label=KEYS[key], winner=winner,
                                       hide="" if key == "rb" else "hidden", ticks="".join(ticks),
