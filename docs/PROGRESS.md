@@ -4,6 +4,8 @@
 
 ## 当前状态
 
+- **2026-12-27 UTC · Codex、Claude Opus 5.6、Gemini Neon · [05a 论坛回复预测已完成](../results/forum-gin/summary.md)**。按负责人要求暂停 LIF，优先比较普通 GIN。[原服务器](../tasks/05a-lab.md)完成 401 次拟合、90 份封存预测和一次留出计分。40,275 棵留出树中 GIN 平衡准确率 75.725%，AUROC 83.686%。按[预定规则](../tasks/05a-forum-gin.md)，四图组 0/4、全组 2/11 达到两项门槛，均未证实整体领先。两种周宽下三份复算一致。输入含父位置与子女数，求和与均值还选中不同学习率。按约定停止，不复用留出，不启论坛脉冲。见[数表](../results/forum-gin/tables.md)和[核对说明](../results/forum-gin/REPRODUCE.md)。
+
 - **2026-12-26 UTC · Codex · [从机制反推脉冲 GIN 的真实任务](research/gin-and-task.md)**。[追查同内容的强非脉冲对手](research/strongest-nonspiking.md)，排除 DVS-Lip 和 ModelNet10 的已引成绩，IMDB-BINARY 跨论文也有更高的普通结果。尚未核实同时满足全部条件的案例。由标准 GIN 实现推导出实值嵌入与分块发放总数的读出公式，用[三张合成图](../results/spiking-evidence/check_readout.py)核对 IF、LIF。仅候选思路，无真实数据采集、训练或留出访问。
 
 - **2026-12-26 UTC · Codex · [脉冲领先的条件与反例](research/when-spikes-win.md)**。追溯[普通原版和事件版](research/event-and-original.md)的对应关系，保留同样本、同源子集和同步视频的区别。整理[20 篇、113 条论文内对照](../results/spiking-evidence/README.md)，逐条核对数值、方向和来源。静态图像、点云和图任务有条件性领先，普通时序卷积也能利用事件。尚无证据证明脉冲等同于 dropout 或只适合 GIN。未据此改变训练、留出或判据。
