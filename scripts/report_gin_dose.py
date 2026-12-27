@@ -116,8 +116,12 @@ def render(result, folder):
     edge = [name for name, p in doses.items() if p in (0, 50)]
     if recipe[0] in (1, 4):
         edge.append("普通 GCN 学习率")
+    if recipe[1] in (0, 1):
+        edge.append("普通 GCN 的 L2")
     choice = ("本轮"+"、".join(edge)+"触及搜索边界，未扩档。" if edge
               else "入选概率、GCN 学习率均在搜索范围内部。")
+    if list(recipe) == [4, 1]:
+        choice += "入选学习率 0.004 和 L2 0.0001 都处在各自网格的上限。"
     comparison = (f"普通 GIN 选中 {doses['gin-a']}% dropout" if doses["gin-a"] else
                   "普通 GIN 选中 0%，没有加入 dropout")
     zero = [k for k, p in doses.items() if p == 0]
@@ -128,7 +132,7 @@ def render(result, folder):
 
 [冻结方案](../../tasks/04j-codex-gin-dose.md) · [完整结果](summary.json) · [逐份训练与复核](runs.md) · [跨架构文献](../../docs/research/gin-architecture-contrasts.md)
 
-{comparison}，脉冲 GIN 选中 {doses['gin-s']}%。**普通入选配方对未加屏蔽、未改输出尺度的脉冲 GIN 差 {signed(tests['fixed']['delta'])} 点，双方都选剂量后脉冲减普通为 {signed(tests['tuned']['delta'])} 点。** {stress} 普通版上次有利的读出初值调整未在本轮重试。
+{comparison}，脉冲 GIN 选中 {doses['gin-s']}%。**普通入选配方对未加屏蔽、未改输出尺度的脉冲 GIN 差 {signed(tests['fixed']['delta'])} 点，双方都选剂量后脉冲减普通为 {signed(tests['tuned']['delta'])} 点。** {stress} 普通版的读出初值调整在配套的 04k 中另作对照。此处 Sp 未调整输出尺度。
 
 ## 留出确认
 
@@ -178,7 +182,7 @@ A0、S0 为两侧原配方零档，Ap、Sp 为各自入选剂量。C0 为普通�
 
 - [审批](../../tasks/04j-reviewed.json)对应实施提交 `{result['commit']}`，服务器双卡，每份训练单卡。[预算预检](records/budget.json)估计 {elapsed:.2f} 小时，从分离数据至最后一次 H 评估共 {result['elapsed_seconds']/3600:.2f} 小时，包含阶段切换及复核。共训练 {result['count']} 份，H 评估 {result['unique_confirm']} 份。
 - [登记](records/registration.json) · [基础配方](records/base.json) · [选参及去重](records/panel.json) · [开 H 前冻结](records/frozen.json) · [全体封存](records/seal.json) · [回执](receipt.json)。原始图、权重和断点始终留在服务器。
-- 仓库根目录设置 Python 路径含 `src`，运行 `python -B scripts/report_gin_dose.py --check` 重算所有区间并核对报告。来源核验、调度重放和统计分别见[证据检查](../../scripts/gin_dose_audit.py)与[检验实现](../../scripts/gin_dose_stats.py)。
+- 以原服务器 Linux 环境的结果为准。跨平台浮点尾数可见差异，Windows 上四个次要区间端点相差不超过 4.5 × 10⁻¹⁶ 点。\n- 仓库根目录设置 Python 路径含 `src`，运行 `python -B scripts/report_gin_dose.py --check` 重算所有区间并核对报告。来源核验、调度重放和统计分别见[证据检查](../../scripts/gin_dose_audit.py)与[检验实现](../../scripts/gin_dose_stats.py)。
 """
 
 
@@ -219,6 +223,8 @@ def recovery_note(result):
         gap = "仅收尾" if item["finished_before"] else f"{(windows[1][1]-windows[0][2])/6e10:.2f}"
         rows.append([f"[{key}](records/training/{key}.json)", item["original_epochs"],
                      item["added_epochs"], len(windows), gap])
+    detail = ("编号 911、915、917 分别选中第 200、159、184 轮，都不晚于中断前最后一个完整轮次。"
+              if "withdrawal" in result else "")
     return ("## 训练中断与续接\n\n"
             "在尚未查看确认成绩时，卡 0 检查某个进程的工作目录失败，原训练协调器退出。"
             "故障与同卡进程退场时间相邻，具体进程无法追认。"
@@ -228,7 +234,7 @@ def recovery_note(result):
             "没有重复已落盘的轮次，打断的未落盘片段可能重做。不能保证 GPU 轨迹与不中断时逐位相同。\n\n"
             + table(["原训练键", "原完整轮", "追加轮", "训练时段数", "时段间隔（分）"], rows)
             + "\n\n涉及的次要项为 GCN Sp − Ap、两架构的 Sp − Ap 增量差和 GCN Sp − S0。"
-            "三个 GIN 主检验都不使用这三份。04l 如执行，GCN L − Sp 也引用这组。"
+            f"三个 GIN 主检验都不使用这三份。{detail}"
             f"恢复实施为 `{info['recovery_commit']}`。"
             "[原始摘要](../../tasks/04j-interruption.json) · [续接凭据](records/incident.json)。"
             "总墙钟包含停机与审查，逐份用时只累计实际训练和验证。\n\n")
