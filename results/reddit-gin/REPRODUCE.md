@@ -41,3 +41,26 @@ cmp "$srcdir/tables.md" "$OUT/tables.md"
 - [进程演练](../../tests/countgin_dry_release.py)使用全新的随机图和模拟分折，在测试内部替换审批和训练轮数，仅两轮。覆盖 30 折、120 次分组拟合任务、60 次无标签外推任务、一次配对以及重复调用被拒。CPU 版限制两路并发，不占正式训练的显卡。模拟流程通过不能代替真实审批与正式版本核验。
 - [保护测试](../../tests/test_countgin_release.py)用模拟数据检查重载、顺序、越折、权限及失败后的状态。[指标测试](../../tests/test_countgin_metrics.py)包括折大小不同、先集成的错误口径、刚好跨过 2 点和 15 次受限的边界。[报告测试](../../tests/test_countgin_report.py)构造自洽的三库匿名计数，用篡改对比、摘要和脚本的反例测试双重检查。
 - 所有 SHA256 都用于发现文件差异，不能替代身份认证。T/V 与 H/Y 是外折中的角色。其他折会把同一张图用于不同角色。文件权限和程序检查用于防误用，并不创造相互独立的新数据。
+
+## 核对本轮汇总与用时
+
+[数据与时间线](intake.md)列出执行顺序。[无标签推理许可](../../tasks/05b-predict-approved.json)与[预测回执](predicted.json)、[唯一计分许可](../../tasks/05b-score-approved.json)与[输出摘要](score.sha256)逐项对应。[合成反传核查](extrema.md)只在原环境使用人工图，不能用来推算实图准确率。以上所有涉及实图的步骤均已结束，不再运行。
+
+[研究总结](summary.md)里的计时来自[拟合回执](fitted.json)与[逐次训练记录](trials.json)。下面为已经使用过的统计口径，仅涉及匿名记录。各单次用时含[训练函数](../../scripts/countgin/learn.py)内初始化、训练、验证、保存、重载以及训练集复查，未含进程外排队。计时只描述本轮。
+
+```bash
+python -B - <<'PY'
+import json, statistics, datetime, pathlib
+d=pathlib.Path('results/reddit-gin')
+r=json.loads((d/'fitted.json').read_text())
+t=datetime.datetime.fromisoformat
+print('fitting elapsed', t(r['frozen'])-t(r['started']))
+tr=json.loads((d/'trials.json').read_text())
+for k in ('rb','r5','n1'):
+ for m in ('gin','gind'):
+  v=[x for x in tr[k] if x['final'] and x['method']==m]
+  assert len(v)==30 and all(x['seed'] in (5211,5212,5213) for x in v)
+  sec=[x['seconds'] for x in v]
+  print(k,m,'median_s',round(statistics.median(sec),2),'min',round(min(sec),2),'max',round(max(sec),2),'median_epochs',statistics.median(x['stopped'] for x in v))
+PY
+```
