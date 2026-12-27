@@ -6,7 +6,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from .base import DATA, FOLDS, check, digest, load_json, need
+from .base import BINS, DATA, FOLDS, TAGS, check, digest, load_json, need
 from .isolation import CLOSED, MANIFEST, get_manifest, sources
 from .schedule import GROUPS, assignment
 from .spec import (ALL, CLASSIC, CONFIRM, EPOCHS, FACTOR, NETS, PATIENCE, ROUNDS, SCREEN,
@@ -115,7 +115,6 @@ def audit_run(s, root, version):
             for t in trials:
                 expected.update((t["file"], t["file"].split(".")[0]+".json"))
                 if method in NETS:
-                    from .base import BINS, TAGS
                     width = (TAGS if key == "n1" else 1)+1+BINS
                     idx = key, method, t["seed"], t["config"]
                     if idx not in initial:

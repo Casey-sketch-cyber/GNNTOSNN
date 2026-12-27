@@ -36,7 +36,7 @@ def tree_fit(k, z, y, v, yv, cfg):
     if k > 2:
         params["num_class"] = k
     tr = lgb.Dataset(z, label=y, params=params)
-    va = lgb.Dataset(v, label=yv, reference=tr)
+    va = lgb.Dataset(v, label=yv, reference=tr, params=params)
     model = lgb.Booster(params=params, train_set=tr)
     model.add_valid(va, "V")
     past, best_idx, best_score, best_state = [], 0, None, None

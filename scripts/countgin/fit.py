@@ -12,7 +12,7 @@ from .schedule import GROUPS, assignment, check_gpu, schedule
 from .spec import CLASSIC, CONFIRM, SCREEN
 
 
-def fit_family(folder, key, family, packs, lib):
+def fit_family(folder, key, family, packs, lib, *, device="cuda"):
     from .learn import select
 
     def mark(name, t):
@@ -41,7 +41,7 @@ def fit_family(folder, key, family, packs, lib):
         from .batch import Bank
         from .learn import fit_net
 
-        train, valid = Bank(t, key, "cuda"), Bank(v, key, "cuda")
+        train, valid = Bank(t, key, device), Bank(v, key, device)
         for method in GROUPS[family]:
             trial = []
             for cfg in range(4):
