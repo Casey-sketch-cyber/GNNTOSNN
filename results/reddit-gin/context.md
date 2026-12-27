@@ -55,7 +55,7 @@
 
 最后一行只给了均值版本的新成绩。不能把它和第一行直接叫作双方都输入度数的比较。表 1 的 NCI1 上 GIN-0 是 82.7%，WL 子树核是 86.0%。这是为什么保留一个原文中 GIN 没拿第一的任务。
 
-[原文第 7 节](https://arxiv.org/pdf/1810.00826#page=9)使用含输入共五层、社交图取图均值，在十折平均成绩上选择共同轮次。[作者实现](https://github.com/weihua916/powerful-gnns/blob/master/models/graphcnn.py#L88-L93)在不学习自身系数时加入自环，随后[均值分支](https://github.com/weihua916/powerful-gnns/blob/master/models/graphcnn.py#L157-L168)把中心节点也放入均值。05b 固定三次更新，均值版本保留独立的自身项，使用各外折自己的内层验证集。五分类图数见[数据核验](intake.md)。这是新对照，不能用数值差异直接指控旧论文有误。
+[原文第 7 节](https://arxiv.org/pdf/1810.00826#page=9)使用含输入共五层、社交图取图均值，在十折平均成绩上选择共同轮次。[作者实现](https://github.com/weihua916/powerful-gnns/blob/master/models/graphcnn.py#L88-L93)在不学习自身系数时加入自环，随后[均值分支](https://github.com/weihua916/powerful-gnns/blob/master/models/graphcnn.py#L157-L168)把中心节点也放入均值。05b 固定三次更新，均值版本保留独立的自身项，使用各外折自己的内层验证集。按[作者对十折的说明](https://github.com/weihua916/powerful-gnns#cross-validation-strategy-in-the-paper)，原研究没有再划出同折独立于选轮的测试集。五分类在论文表中写作 5,000，作者公开文本和本次 TU 版均为 [4,999](intake.md)。这是新对照，不能用数值差异直接指控旧论文有误。
 
 ## 为什么要加入这些对手
 
