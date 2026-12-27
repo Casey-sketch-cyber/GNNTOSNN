@@ -1,6 +1,7 @@
 """05a 数据覆盖核查。这里只处理表结构、文章时间和去重，不产生预测样本或标签。"""
 import argparse
 import calendar
+from collections import Counter
 import csv
 from datetime import date, timedelta
 import hashlib
@@ -11,6 +12,7 @@ from pathlib import Path
 import subprocess
 
 import forum_source as source
+import forum_missing as missing
 
 PLAN = Path("tasks/05a-forum-gin.md")
 LOCK = "b5bb3ad666d4f5eac79f4db9c52e1d37d580bc18"
@@ -150,6 +152,7 @@ def audit(db, articles, comments, folder):
     raw = 0
     total = 0
     check = []
+    edges = Counter()
     for i, dest in enumerate(part_files(folder)):
         bucket = folder/"buckets"/f"bucket={i}"
         if not bucket.is_dir():
@@ -159,9 +162,10 @@ def audit(db, articles, comments, folder):
         raw += db.execute("select count(*) from r").fetchone()[0]
         db.execute("create or replace temp table q as select distinct a,cid,par,root,reply,dep,ts from r")
         n, unique, valid = db.execute("""select count(*), count(distinct cid), count(*) filter
-                    (where cid>0 and a>0 and root>0 and ts>0 and dep>=0 and reply in (0,1)
+                    (where cid>0 and a>0 and (root is null or root>0) and ts>0 and dep>=0 and reply in (0,1)
                     and (par is null or par>0)) from q""").fetchone()
         require(n == unique == valid, f"分区 {i} 的匿名评论键冲突或基本字段缺失")
+        edges.update(missing.edge_counts(db))
         total += n
         db.execute(f"""copy (select q.*,p.pub from q left join paper p using (a)
                       order by a,root,ts,cid) to {quote(dest)} (format parquet,compression zstd)""")
@@ -175,7 +179,8 @@ def audit(db, articles, comments, folder):
     require(kept == seen == total, "跨分区评论键冲突")
     complete = summary(db.execute("""select count(*) filter(where pub is null) missing_article,
         count(*) filter(where ts<pub) before_article,
-        count(*) filter(where (par is null)<>(reply=0) or (cid=root)<>(reply=0)) root_flag_conflicts,
+        count(*) filter(where root is not null and ((par is null)<>(reply=0)
+             or (cid=root)<>(reply=0) or (dep=0)<>(reply=0))) root_flag_conflicts,
         count(*) filter(where strftime(make_timestamp(pub*1000000),'%Y-%m')
             <> strftime(make_timestamp(ts*1000000),'%Y-%m')) replies_in_later_or_earlier_month from c"""))[0]
     monthly = summary(db.execute("""with latest as (select a,pub,max(ts)-pub duration from c
@@ -190,10 +195,10 @@ def audit(db, articles, comments, folder):
        on x.ts>=lo and x.ts<hi where x.reply=1)
        select label,count(*) replies,count(*) filter(where p.cid is null) missing_parent,
          count(*) filter(where t.ts<p.ts) reversed_edges,
-         count(*) filter(where t.ts between p.ts-3600 and p.ts-1) reversed_in_hour
+         count(*) filter(where t.ts>p.ts-3600 and t.ts<p.ts) reversed_in_hour
        from t left join c p on t.par=p.cid and t.a=p.a group by label order by label"""))
     return dict(articles=ac, rows=raw, kept=kept, duplicates=raw-kept, dates=monthly, shifts=clocks,
-                pieces=check, **complete)
+                pieces=check, missing_roots=missing.audit_missing(db, edges), **complete)
 
 
 def main():
@@ -205,7 +210,7 @@ def main():
     root = outside(args.dir)
     dest = new_folder(root, args.output, "coverage-")
     require(duckdb.__version__ == "1.4.3", "DuckDB 版本变化")
-    head = version(["archive", "source"])
+    head = version(["archive", "source", "missing"])
     a, c = inputs(root)
     dest.mkdir(mode=0o700)
     with connect(dest) as db:
@@ -213,6 +218,7 @@ def main():
     require(len(report["pieces"]) == PARTS, "分区缺失")
     report.update(commit=head, plan=LOCK, inventory=sha(root/"inventory.json"), duckdb=duckdb.__version__)
     save(dest/"coverage.json", report)
+    missing.check_coverage(report, (t[0] for t in timestamps()))
     print("coverage", head, sha(dest/"coverage.json"), report["kept"], report["duplicates"])
 
 

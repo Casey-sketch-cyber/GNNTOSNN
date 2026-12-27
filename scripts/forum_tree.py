@@ -7,6 +7,7 @@ import struct
 import numpy as np
 
 from forum_archive import require
+from forum_missing import clock_exposure, EMPTY_CLOCK
 
 DAY = 86400
 WEEK = 7*DAY
@@ -77,7 +78,7 @@ def ordered_prefix(root, rows):
     return parents, times
 
 
-def sample(article, root, pub, rows):
+def sample(article, root, pub, rows, missing=None):
     """每条输入已按秒升序。看完前缀前不用后续信息，跨同秒边界按该秒结束时处理。"""
     if pub is None:
         return "missing_article"
@@ -97,6 +98,8 @@ def sample(article, root, pub, rows):
     valid = ordered_prefix(root, rows[:N])
     if isinstance(valid, str):
         return valid
+    if missing and any(missing.get((article, r[0]), cutoff+1) <= cutoff for r in rows[:N]):
+        return "visible_root_conflict"
     parents, times = valid
     # 时间排序、同秒判定和完整随访已保证。第 32 条回复是含根的第 33 个点。
     outcome = int(len(rows) >= 33 and cutoff < rows[32][4] <= cutoff+DAY)
@@ -105,7 +108,7 @@ def sample(article, root, pub, rows):
 
 def groups(db, part):
     table = db.execute("""select a, root, coalesce(pub,-1) pub, cid, coalesce(par,0) par,
-             reply, dep, ts from read_parquet(?) order by a,root,ts,cid""", [str(part)]).fetchnumpy()
+             reply, dep, ts from read_parquet(?) where root is not null order by a,root,ts,cid""", [str(part)]).fetchnumpy()
     art, root, ts = table["a"], table["root"], table["ts"]
     if len(ts) == 0:
         yield 0, 0
@@ -122,7 +125,9 @@ def groups(db, part):
         yield int(art[a]), int(root[a]), pub if pub != -1 else None, rows
 
 
-def collect(db, paths):
+def collect(db, paths, missing=None, disclosure=None):
+    conflicts = {tag: [] for tag in SPLITS}
+    windows = {tag: Counter(EMPTY_CLOCK) for tag in SPLITS}
     items = {tag: [] for tag in SPLITS}
     audit = Counter()
     rejects = {tag: Counter() for tag in SPLITS}
@@ -132,17 +137,25 @@ def collect(db, paths):
         audit["all_keys"] += count
         audit["under_17"] += count-long
         for article, root, pub, rows in seq:
-            row = sample(article, root, pub, rows)
+            row = sample(article, root, pub, rows, missing)
             if isinstance(row, str):
                 audit[row] += 1
                 if pub is not None:
                     for tag, (first, last) in SPLITS.items():
                         if first <= pub < last:
                             rejects[tag][row] += 1
+                            if row == "visible_root_conflict":
+                                conflicts[tag].append(rank_key(article, root))
             else:
                 items[row[0]].append(row[1:])
+                windows[row[0]].update(clock_exposure(pub, row[3]))
                 audit["eligible"] += 1
     require(audit["all_keys"] == sum(audit.values())-audit["all_keys"], "入排计数不符")
+    if disclosure is not None:
+        for tag in SPLITS:
+            ids = conflicts[tag]
+            disclosure[tag] = dict(exposures=dict(windows[tag]), conflicts=len(ids),
+                                   digest=hashlib.sha256(b"".join(sorted(ids))).hexdigest())
     return items, dict(audit), {k: dict(v) for k, v in rejects.items()}
 
 

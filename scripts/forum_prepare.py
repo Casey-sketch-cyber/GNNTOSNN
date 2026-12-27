@@ -5,6 +5,8 @@ from pathlib import Path
 import numpy as np
 
 from forum_archive import connect, new_folder, outside, part_files, read, require, save, sha, version, LOCK, PARTS
+from forum_missing import check_coverage, read_missing
+from forum_archive import timestamps
 from forum_features import NODE_NAMES, TIME_WIDTH, FULL_WIDTH, scaler, tensors
 from forum_tree import collect, select, SPLITS, DAY
 
@@ -34,8 +36,10 @@ def build(folder, coverage, data, parts, head):
     for i, (p, entry) in enumerate(zip(parts, observed["pieces"], strict=True)):
         require(p.resolve() == p and entry["part"] == i and entry["sha256"] == sha(p), "分区指纹不符")
     data.mkdir(mode=0o700)
+    disclosure = {}
     with connect(data) as db:
-        items, counts, rejects = collect(db, parts)
+        missing = read_missing(db, parts, observed["missing_roots"])
+        items, counts, rejects = collect(db, parts, missing, disclosure)
         arrays, details = select(items)
     # 哈希排序后，用前 256 个训练键作第二条独立复核路径的查找条件。只存服务器个人源区。
     anchors = np.asarray([list(r[0]) for r in items["T"][:256]], dtype=np.uint8)
@@ -59,6 +63,7 @@ def build(folder, coverage, data, parts, head):
     schema = dict(nodes=list(NODE_NAMES), time_width=TIME_WIDTH, full_width=FULL_WIDTH)
     result = dict(commit=head, plan=LOCK, coverage_sha256=sha(coverage/"coverage.json"),
                   counts=counts, exclusions=rejects, splits=details, files=files, schema=schema,
+                  missing_and_clock=disclosure,
                   primary=primary, numpy=np.__version__)
     save(data/"manifest.json", result)
     safe = dict(commit=head, plan=LOCK, splits={k: v["n"] for k, v in details.items() if k != "H"},
@@ -79,12 +84,20 @@ def main():
     covered = outside(args.coverage)
     require(covered.parent == data.parent == root and data.name.startswith("prefix-"), "目录异常")
     require(sha(covered/"coverage.json") == args.approved_sha256, "仅允许事先核准的覆盖记录")
-    head = version(["source", "archive", "tree", "features", "prepare", "verify_prefix"])
+    head = version(["source", "archive", "tree", "features", "prepare", "verify_prefix", "missing"])
     require(read(covered/"coverage.json")["commit"] == head, "覆盖和构建须使用同一提交")
-    result = build(root, covered, data, part_files(covered), head)
-    # 只限制日常误读。项目所有者仍可改权限，原始记录与分步凭据须另行核对。
-    for name in ("H-input.npz", "H-local.npz"):
-        (data/name).chmod(0)
+    check_coverage(read(covered/"coverage.json"), (t[0] for t in timestamps()))
+    try:
+        result = build(root, covered, data, part_files(covered), head)
+    finally:
+        # 只限制日常误读。异常也封存，完整性由分步凭据另核。
+        for name in ("H-input.npz", "H-local.npz"):
+            if (data/name).exists():
+                (data/name).chmod(0)
+    for tag in SPLITS:
+        faults = sum(result["exclusions"][tag].get(r, 0) for r in
+                     ("invalid_parent", "wrong_depth", "missing_or_late_root"))
+        require(faults*20 <= faults+result["splits"][tag]["eligible"], "结构错误超限")
     print("registered", head, sha(data/"manifest.json"))
     print(result["counts"], result["exclusions"], {k: v["n"] for k, v in result["splits"].items()})
 
