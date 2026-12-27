@@ -93,6 +93,29 @@ def test_batch_and_fit(method, tmp_path):
         assert torch.isfinite(forward(net, z)).all()
 
 
+def test_evaluation_order_and_restore(monkeypatch):
+    data = synthetic("n1", 211, 10, 7510)
+    bank = Bank(data, "n1", DEV)
+    net = init_model("n1", "gind", 0, 5212, bank.width, bank.degree_mean)[0].to(DEV)
+    ordered, original = [], bank.batches
+
+    def observed(order, with_d, switched):
+        ordered.append(order.copy())
+        yield from original(order, with_d, switched)
+
+    monkeypatch.setattr(bank, "batches", observed)
+    once = forward(net, bank)
+    again = forward(net, bank)
+    expected = np.random.default_rng(5204).permutation(bank.count)
+    assert len(ordered) == 2 and not np.array_equal(expected, np.arange(bank.count))
+    assert all(np.array_equal(a, expected) for a in ordered)
+    assert np.array_equal(np.sort(expected), np.arange(bank.count))
+    assert torch.equal(once, again)
+    with torch.no_grad():
+        raw = torch.cat([net(b) for b in original(expected, net.with_d, net.switched)])
+    assert torch.equal(once[torch.from_numpy(expected).to(DEV)], raw)
+
+
 def test_stop_ties():
     trials = [{"config": i, "val": [[n, loss]], "chosen": 1} for i, (n, loss) in
               enumerate(((2, .2), (3, .9), (3, .4), (3, .4)))]

@@ -54,9 +54,11 @@ def reload_net(path, info, key, bank):
 @torch.no_grad()
 def forward(net, bank):
     net.eval()
-    out = torch.cat([net(b) for b in bank.batches(np.arange(bank.count), net.with_d, net.switched)])
+    order = np.random.default_rng(5204).permutation(bank.count)
+    out = torch.cat([net(b) for b in bank.batches(order, net.with_d, net.switched)])
     need(out.shape[0] == bank.count and torch.isfinite(out).all().item(), "预测数量或非有限")
-    return out
+    back = torch.from_numpy(np.argsort(order)).to(bank.dev)
+    return out.index_select(0, back)
 
 
 @torch.no_grad()
