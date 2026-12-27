@@ -1,0 +1,115 @@
+{
+  "commit": "d755cb67bc7dc51300d461183a3f4e432bd0a65c",
+  "counts": {
+    "all_keys": 12863624,
+    "before_publication": 7,
+    "eligible": 314872,
+    "incomplete_day": 1125,
+    "missing_article": 5757,
+    "outside_article_date": 7673,
+    "tie_at_cut": 121,
+    "under_17": 12534066,
+    "visible_root_conflict": 3
+  },
+  "coverage_sha256": "1dafdc2b88fdec9106ca490fdace1e12264a1f24509764b2e68f671088579280",
+  "exclusions": {
+    "H": {
+      "before_publication": 1,
+      "incomplete_day": 233,
+      "tie_at_cut": 13
+    },
+    "T": {
+      "before_publication": 6,
+      "incomplete_day": 424,
+      "tie_at_cut": 73
+    },
+    "V": {
+      "incomplete_day": 468,
+      "tie_at_cut": 35,
+      "visible_root_conflict": 3
+    }
+  },
+  "files": {
+    "H-input.npz": "1344aa7c06dbd8285f4be8b475a0158878aa1ba58aede62568c05db1a8846593",
+    "H-local.npz": "afe5acdb4fe95821f8e0054ff9218a1b856515298787853716f9b3dacb1e5804",
+    "T.npz": "53468fb8dc1a93bd15c504b8206879c2511c35593d78d1c3e673fc5b0583fcc4",
+    "V.npz": "083881645e542c66e749fc0501f67c76fb3f907718c4b190d00ba4a28aee284b",
+    "stats.npz": "890895ebb84f08505baf9a199c39d1511392c7bb11e2877f1bcbe8599051ebf3"
+  },
+  "missing_and_clock": {
+    "H": {
+      "conflicts": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exposures": {
+        "cutoff": 1,
+        "label_end": 2,
+        "other_input": 12,
+        "prefix": 81,
+        "span": 150
+      }
+    },
+    "T": {
+      "conflicts": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exposures": {
+        "cutoff": 6,
+        "label_end": 6,
+        "other_input": 37,
+        "prefix": 467,
+        "span": 866
+      }
+    },
+    "V": {
+      "conflicts": 3,
+      "digest": "82982f34d42d1d6a7d3634457aa816878690ce841a83d8b91bd50982a27e0481",
+      "exposures": {
+        "cutoff": 2,
+        "label_end": 1,
+        "other_input": 18,
+        "prefix": 227,
+        "span": 429
+      }
+    }
+  },
+  "numpy": "2.5.5",
+  "plan": "b5bb3ad666d4f5eac79f4db9c52e1d37d580bc18",
+  "primary": "balanced",
+  "schema": {
+    "full_width": 293,
+    "nodes": [
+      "age",
+      "since_root",
+      "since_prev",
+      "to_cut",
+      "hour_sin",
+      "hour_cos",
+      "week_sin",
+      "week_cos",
+      "root",
+      "rank",
+      "parent",
+      "rank_jump",
+      "depth",
+      "children",
+      "since_parent"
+    ],
+    "time_width": 152
+  },
+  "splits": {
+    "H": {
+      "eligible": 40275,
+      "n": 40275,
+      "order": "f36c54a339c964109a93cc973c247157c5f2cdfde0c4636b79866d2b3d8370e0"
+    },
+    "T": {
+      "eligible": 187045,
+      "n": 100000,
+      "order": "eb76c3c4c4a695c17109e61caf2a8cffeee32a954fdcc0fd5afa4b6b2a4c3731"
+    },
+    "V": {
+      "eligible": 87552,
+      "n": 87552,
+      "order": "588628dccd98fa6318bba3313b564d2ab703337e72cd546d7352b44f43a6c956"
+    }
+  }
+}
