@@ -4,6 +4,8 @@
 
 ## 当前状态
 
+- **2026-12-27 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05c 复现与排名进行中](../tasks/05c-gin-author.md)**。作者归档两个库实有[2,000 与 4,999 图](../results/gin-author/intake.json)，A 正在原服务器执行 80 份训练，所有分数封存。B 已独立[按组分折](../results/gin-author/partition.json)并通过[小图检查](../results/gin-author/chain-test.json)。正在走[整套演练](../tasks/05c-integration.md)，实图拟合、无标签预测和一次计分待分步批准。先判断调优的普通 GIN 能否稳定超过名单内各家，机制和脉冲尚未启动，LIF 暂停。
+
 - **2026-12-27 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05b 普通模型研究已结束](../results/reddit-gin/summary.md)**。核清[论坛特征来源](research/forum-features.md)。原服务器已完成 3,870 次拟合、60 个无标签预测任务、一次计分与[匿名复算](../results/reddit-gin/recheck.json)。本轮 Reddit 两项最高均值来自局部统计 SVM，NCI1 来自 WL 子树核。只有 NCI1 通过两项连边对照，三库均未证实 GIN-D 胜过同输入均值或全部对手。[合成核查](../results/reddit-gin/extrema.md)复现 PNA 极值负梯度并列问题，该项不能用来判断架构胜出。[与原文对照](../results/reddit-gin/paper.md)显示本轮尚未跑作者完整方法。负责人明确先讨论各自优化后谁能胜出，胜出后再查机制。未启动新训练、未重开历史留出，LIF 暂停。
 
 - **2026-12-27 UTC · Codex、Claude Opus 5.6、Gemini Neon · [05a 论坛回复预测已完成](../results/forum-gin/summary.md)**。按负责人要求暂停 LIF，优先比较普通 GIN。[原服务器](../tasks/05a-lab.md)完成 401 次拟合、90 份封存预测和一次留出计分。40,275 棵留出树中 GIN 平衡准确率 75.725%，AUROC 83.686%。按[预定规则](../tasks/05a-forum-gin.md)，四图组 0/4、全组 2/11 达到两项门槛，均未证实整体领先。两种周宽下三份复算一致。输入含父位置与子女数，求和与均值还选中不同学习率。按约定停止，不复用留出，不启论坛脉冲。见[数表](../results/forum-gin/tables.md)和[核对说明](../results/forum-gin/REPRODUCE.md)。
