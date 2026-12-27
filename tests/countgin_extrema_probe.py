@@ -1,4 +1,5 @@
 """仅合成输入。核对 05b 所用极值聚合的并列反传，不训练、不改已封存的程序。"""
+import os
 import sys
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from countgin.base import ROOT, digest, guarded, load_json, need, record, stamp
 from countgin.batch import Bank
 from countgin.network import Block, Classifier, WIDTH, adjacent, mean_adjacent, multi, pool, segments
 from countgin.runtime import versions
+from countgin.schedule import check_gpu
 from countgin.synthetic import setup
 
 
@@ -119,7 +121,7 @@ def star_run(device, dtype, leaf, sign):
         return torch.stack([u[0, 0], v[0]])
 
     close(grad(raw[-1].sum()), torch.zeros(2, device=device, dtype=dtype))
-    # 同时给三个不同统计通道相反方向的上游梯度，含零导数的孤立点。
+    # 同时给中心节点的三个统计通道混合符号，仅断言两种参照相符，原版另记。
     def mix(y):
         return y[0, 2*WIDTH] - y[0, 3*WIDTH]/2 + y[0, 0]/4
     close(grad(mix(equal)), grad(mix(ref)))
@@ -255,6 +257,13 @@ def main(path):
          app["evidence"] == "c4cdd26c7106fb8331de856683666833b4c321a4", "范围")
     need(not path.exists() and path.parent.is_dir() and not path.resolve().is_relative_to(ROOT),
          "仅允许仓库外的新文件")
+    options = dict(CUDA_VISIBLE_DEVICES="0", CUDA_DEVICE_ORDER="PCI_BUS_ID",
+                   CUBLAS_WORKSPACE_CONFIG=":4096:8", OMP_NUM_THREADS="1",
+                   MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
+    need(all(os.environ.get(k) == v for k, v in options.items()), "启动环境不符")
+    # 在分配 CUDA 张量前，使用与正式训练相同的双卡空闲和进程检查。
+    gpu_check = check_gpu()
+    print("GPU preflight", gpu_check, flush=True)
     root = ROOT/"results/reddit-gin"
     env = versions(load_json(root/"manifest.json", app["manifest"])["packages"], full=True)
     need(env == load_json(root/"fitted.json", app["fitted"])["environment"], "不可换环境")
@@ -262,7 +271,8 @@ def main(path):
     need(torch.cuda.device_count() == 1 and torch.cuda.get_device_name(0) == "NVIDIA RTX 6000D",
          "验证须同机且仅一张可见显卡")
     report = {"synthetic": True, "optimizer_steps": 0, "version": version, "environment": env,
-              "seed": app["seed"], "probe": digest(__file__), "start": stamp()}
+              "seed": app["seed"], "probe": digest(__file__), "start": stamp(),
+              "options": options, "free_devices_checked": len(gpu_check)}
     out = [investigate(device, dtype) for device in ("cpu", "cuda")
            for dtype in (torch.float32, torch.float64)]
     report.update(checks=out, finish=stamp())
