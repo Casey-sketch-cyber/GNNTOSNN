@@ -5,7 +5,7 @@ from html import escape
 import math
 import os
 from pathlib import Path
-from statistics import median
+from statistics import fmean, median
 from string import Template
 import sys
 
@@ -101,6 +101,8 @@ def one_panel(template, row_template, score, k, extent):
     if table["status"] == "behind":
         gap = float(values[order[0]]-values["gin"])
         summary = compact_names(table["winners"])+" 均值第一，调优 GIN 低 "+fmt(gap)+" 个百分点"
+    if table["status"] == "unresolved" and table["lower_bound_nonpositive"]:
+        summary += " · "+str(len(table["lower_bound_nonpositive"]))+" 个区间下界不大于零"
     if table["limited"]:
         summary += " · "+str(len(table["limited"]))+" 个模型触发调参或训练限制"
     note = f"十折中，调优 GIN 有 {old} 折选中原版，{10-old} 折选中定制配置。"
@@ -149,7 +151,7 @@ def preamble(a):
         "[匿名曲线计数](replication-counts.json) · [复现汇总](replication.json) · "
         "[独立复算](check-replication.json) · [训练回执](curves.json)",
         "",
-        "| 任务 | 格 | 批量 | 输出丢弃 | 共同轮次 | 验证均值 | 总体标准差 | 样本标准差 | 论文均值 | 差值 |",
+        "| 任务 | 格 | 批量 | 输出丢弃 | 共同轮次 | 验证均值 | 总体标准差 | 样本标准差 | 论文均值 | 本次减论文 |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for k, name in KEYS.items():
@@ -162,6 +164,18 @@ def preamble(a):
                          f'{r["epoch"]} | {label} | {r["sd_population"]:.4f} | '
                          f'{r["sd_sample"]:.4f} | {info["paper_tenths"][0]/10:.1f} | '
                          f'{point(r["mean_delta"], 4)} |')
+    lines += ["", "### 与论文印刷数值的比较", "",
+              "按每库选中的配置，未舍入的均值差绝对值不超过 1 个百分点记为数值接近。"
+              "后三列逐项比较保留一位小数后的印刷值，不据此判定统计等效。", "",
+              "| 任务 | 原文均值 ± 标准差 | 数值接近 | 均值相同 | 总体标准差相同 | 样本标准差相同 |",
+              "|---|---:|---:|---:|---:|---:|"]
+    for k, name in KEYS.items():
+        info = a["results"][k]
+        r = info["cells"][info["selected"]]
+        paper = " ± ".join(fmt(n/10, 1) for n in info["paper_tenths"])
+        matches = ["是" if r[flag] else "否" for flag in
+                   ("close", "mean_matches", "sd_population_matches", "sd_sample_matches")]
+        lines.append("| "+" | ".join([name, paper, *matches])+" |")
     lines += ["", "### 各格共同轮的十折正确数", "",
               "| 任务 | 格 | "+" | ".join("折 "+str(i) for i in range(10))+" |",
               "|---|"+"---:|"*11]
@@ -376,6 +390,7 @@ if __name__ == "__main__":
     tables = report(*inputs)
     require(len(figure.encode("utf8")) < 900000, "图表大小")
     write(target/(prefix+"ranking.html"), figure)
-    if not demo:
-        write(target/(prefix+"tables.md"), tables)
+    if demo:
+        tables = tables.replace("# 05c", "# 人造数据，仅验证排版 · 05c", 1)
+    write(target/(prefix+"tables.md"), tables)
     print("layout verified", version)

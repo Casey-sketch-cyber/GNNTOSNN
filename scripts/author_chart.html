@@ -6,9 +6,9 @@
 <title>Reddit 两套图分类数据的 GIN 对照</title>
 <style>
 #reddit-gin {
- --tone:var(--chart-1,var(--primary)); --up:var(--success); --down:var(--destructive);
- --dim:color-mix(in srgb,var(--foreground) 72%,var(--background));
- --mut:color-mix(in srgb,var(--foreground) 48%,var(--background));
+ --tone:var(--chart-1,var(--primary,LinkText)); --up:var(--success,var(--chart-2,LinkText)); --down:var(--destructive,var(--chart-3,VisitedText));
+ --dim:color-mix(in srgb,var(--foreground,CanvasText) 72%,var(--background,Canvas));
+ --mut:color-mix(in srgb,var(--foreground,CanvasText) 48%,var(--background,Canvas));
  --columns:1.75rem minmax(7.25rem,1.1fr) 4.55rem minmax(7.5rem,2fr) 3.9rem 7.5rem;
  font:14px/1.45 var(--font-sans,system-ui);
  font-variant-numeric:tabular-nums; color:var(--foreground);
@@ -111,14 +111,14 @@
   <section class="replicate">
     <h3>作者 GIN-0 · 十折验证择峰</h3>
     <table>
-      <thead><tr><th>任务</th><th>论文表 1</th><th>本次复现</th><th>差值（点）</th><th>轮次</th></tr></thead>
+      <thead><tr><th>任务</th><th>论文表 1</th><th>本次复现</th><th>复现−论文</th><th>轮次</th></tr></thead>
       <tbody>
 <!-- BEGIN PAPER -->
         <tr><td>$label</td><td>$reported%</td><td>$observed%</td><td>$delta</td><td>$epoch</td></tr>
 <!-- END PAPER -->
       </tbody>
     </table>
-    <div class="caption note">各配置取十折平均最高的共同轮次。这里只看验证集，外测排名见上方。</div>
+    <div class="caption note">各配置取十折平均最高的共同轮次。差值为本次复现减论文表 1，单位为百分点。</div>
   </section>
 </div>
 <script>
