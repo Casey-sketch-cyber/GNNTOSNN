@@ -1,0 +1,15 @@
+{
+  "stage": "extrema",
+  "protocol": "886cdac5022e9218fe509a5a39fa80ddf710fb59",
+  "version": "c89851d45113ddc0ac7d827e7367962d960fd59d",
+  "approved": [
+    "Codex",
+    "Claude Opus 5.6",
+    "Gemini 4 Neon"
+  ],
+  "scope": "synthetic-only",
+  "seed": 5305,
+  "evidence": "c4cdd26c7106fb8331de856683666833b4c321a4",
+  "manifest": "955af0b4540e0a0a52e6776e04e5da5055ae34d78e0bb958d739a467cd3d2421",
+  "fitted": "47020cbbd64d728d4adf3e8985623fd3abc43fe019eabef96a029366b86d4f96"
+}
