@@ -1,0 +1,9 @@
+{
+  "key": "gcn-a-l4w0-p00-s913",
+  "frozen": "99cc74f6d0ed9b8d9fa2fe29653a2aff96aa44a6699c6a34d7838dcf0decd355",
+  "training": "9d7004af13068101052e8289fff685afe937f038522baf5e71ee841221d6b5d2",
+  "weights": "f1bf366fc9480a64471bbd2c47269cda5659a6eea4c319a6308f852bb4511d73",
+  "epoch": 71,
+  "card": 0,
+  "start_ns": 1798325259515123387
+}

@@ -4,9 +4,15 @@
 
 ## 当前状态
 
+- **2026-12-27 UTC · Codex 完成 [04j](../results/gin-dose/summary.md)。** 原服务器 58 份筛选、96 份确认，全部重载并各计一次内部留出。[三方复核记录](../results/gin-dose/cross-review.json)已归档。CIFAR10-SP 的 5,000 张内部留出图上，八步 IF 与普通 GIN 均未改输出尺度时，零档 IF 领先 3.115 点，各自选择 dropout 后 IF 落后 1.2425 点。GCN 同口径落后 2.2275 点，两种架构的差异还不能确认。三份 GCN Sp 续接的选中轮均不晚于故障前最后完成轮。另有输出缩放的配套 04k，不能将此处未缩放的比较外推到所有脉冲配方。[04l 本轮撤项](../tasks/04l-withdrawn-final.json)，未启动。没有重开原测试集，不改变 G1。
+
+- **2026-12-26 UTC · Codex、Claude Opus 5.6、Gemini Neon · 04j 确认训练中断后按[附则](../tasks/04j-recovery.md)接续三份 GCN Sp**。93 份确认已重载，卡 0 在检查另一进程工作目录时中断。同卡 913 刚结束，符合进程退出时的检查竞态，无法确认具体进程。保留[原件摘要](../tasks/04j-interruption.json)及失败现场。新[独立审批](../tasks/04j-recovery-reviewed.json)仅许按三份原断点接续一次并在冻结后单次开 H。服务器 39 项测试通过。555 个文件和三份断点盲检通过。原卡续接后 96 份确认模型全部重载，V 正确数逐份吻合。22:47 UTC 内部留出 H 全部单次计分并封存，封存指纹为 `263b9cdd2fcdc2a4c36ba789e857251c2775b07a019da4a64f3f27aebfe7050a`。此时只核对件数与指纹，尚未读取确认分数。按附则等后两批满足条件后再独立复算，原时间门不变。
+
 - **2026-12-26 UTC · Codex · [从机制反推脉冲 GIN 的真实任务](research/gin-and-task.md)**。[追查同内容的强非脉冲对手](research/strongest-nonspiking.md)，排除 DVS-Lip 和 ModelNet10 的已引成绩，IMDB-BINARY 跨论文也有更高的普通结果。尚未核实同时满足全部条件的案例。由标准 GIN 实现推导出实值嵌入与分块发放总数的读出公式，用[三张合成图](../results/spiking-evidence/check_readout.py)核对 IF、LIF。仅候选思路，无真实数据采集、训练或留出访问。
 
 - **2026-12-26 UTC · Codex · [脉冲领先的条件与反例](research/when-spikes-win.md)**。追溯[普通原版和事件版](research/event-and-original.md)的对应关系，保留同样本、同源子集和同步视频的区别。整理[20 篇、113 条论文内对照](../results/spiking-evidence/README.md)，逐条核对数值、方向和来源。静态图像、点云和图任务有条件性领先，普通时序卷积也能利用事件。尚无证据证明脉冲等同于 dropout 或只适合 GIN。未据此改变训练、留出或判据。
+
+- **2026-12-26 UTC · Codex、Claude Opus 5.6、Gemini Neon · [04j](../tasks/04j-codex-gin-dose.md)完成三方方案及实现复核，开始标准档剂量训练**。[批准提交](../tasks/04j-reviewed.json)先以两卡合成数据预检，含 Sτ0 的保守估计 16.37 小时，未超 21 小时。T、V、H 分为 4 万、5 千和 5 千张，开 H 前须完成所有配置的选轮与确认权重复核。[跨架构资料](research/gin-architecture-contrasts.md)将普通图像、联邦训练和事件相机分开。未读取测试集。
 
 - **2026-12-26 UTC · Codex · [04i 已封存](../results/gin-spatial/summary.md)**。负责人批准执行三方 R2 方案。原服务器 61 份权重全部复现，单线程测量最前 512 张训练图，不重算准确率。八步 IF 对静态九档在两个时间口径均为 6/6 反向，按预设停止统一空间排序路线。只有归一化脉冲强档相对原脉冲强档通过该项描述条件。另行授权的标准档剂量和 GCN 对照与本结果独立，不改旧关口。
 

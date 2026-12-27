@@ -1,0 +1,14 @@
+{
+  "commit": "ee747cc7a5c67c7126363877c3202624e1623277",
+  "plan_commit": "f788c57e3781c2c8a389ea03bde45fb1145e2bb5",
+  "base": "7d10f6cd67fdac503abc71b4c94aefbff50a9204",
+  "date_utc": "2026-12-26",
+  "scope": "一次双卡合成预检、真实训练和封存后单次留出。只有预计墙钟不超过 21 小时才按任务规则进入训练。不得读取测试图、回传权重或改变原结果。",
+  "reviewed_by": [
+    "Codex",
+    "Claude Opus 5.6",
+    "Gemini Neon"
+  ],
+  "outcome": "三方均同意实施提交。首版 40f6182 通过 24 项合成测试，修正了并发分道尾部与两卡会合时间的低估，审阅者再次核对后同意使用本版。含预算反例的 25 项测试通过。",
+  "snapshot": "服务器副本来自校验过的本机 Git bundle，实施提交、bundle 的 origin/codex/gin-dose 引用及本机提交一致。审批记录在单独的后继提交。"
+}

@@ -1,0 +1,57 @@
+{
+  "scope": "04j 与 04k 封存记录的独立复算。无新的训练、图像推理或留出评估。按 04l 撤项附则在两次检查和终态登记后才读取结果。",
+  "lab": "原 Linux 环境，隐藏显卡。正式两批报告各生成并用 --check 复算，20 项报告、存档与训练配置测试通过。2026-12-27 01:54:49 UTC 后按负责人要求所有核验计算都在服务器完成。",
+  "records": {
+    "dose": {
+      "seal": "263b9cdd2fcdc2a4c36ba789e857251c2775b07a019da4a64f3f27aebfe7050a",
+      "summary_sha256_lf": "e4e848e6e875e2dc03dc67958ccd91499e31830506131756ced9b7024a1079f8",
+      "screen": 58,
+      "confirmation": 96
+    },
+    "fit": {
+      "seal": "e366b4063c28af9f0847e6bf3d65de0b3b7bf35065b568b51feb2f7652a9db53",
+      "summary_sha256_lf": "d94cd5fa8c08c4b2dd62e0b288782ed615158e81b041dc725c7e54ba4c168ef6",
+      "additional_confirmation": 48
+    }
+  },
+  "comparisons": 33,
+  "reviewers": [
+    {
+      "name": "Codex",
+      "source_sha256": [
+        "32ca02e678b667d15d044c01c16ebf2d970da4bebc6aa2dcb895d85fdb39ddcc",
+        "1f06afdb1215126b9db27607cde6840fe7dba24412ca380bb34c966eb48e0d70"
+      ],
+      "mode": "两份独立程序，在服务器对照原始 JSON，从各确认模型 5000 位对错重算。04k 第二个根路径显式传入 04j 服务器报告目录。"
+    },
+    {
+      "name": "claude-opus-5-6",
+      "mode": "先独立复算，再交换结果。原始脚本及仅适配路径的 Linux 版本分别记录指纹。原始脚本使用自己的临时目录，未收录绝对路径。",
+      "checks": [
+        {
+          "file": "check.py",
+          "before": "bcfe2d4ea6a10a0adc79f78ad177fe89b24def4687c0e03acd2784be547118b7",
+          "linux": "76e556409cff0fcdbf0534fe2b68a8f5b0e35e064e02a9079ba94a332ce0f8a2",
+          "change": "用相对路径 ../repo/results 下的 gin-dose 和 gin-spike-fit 替换独立工作树目录。npz 输出改为当前临时目录的 data.npz。"
+        },
+        {
+          "file": "stat_own.py",
+          "before": "c8751ef22843c43d2f1688af91e222f43c0aa888add6509325694f7d623716d9",
+          "linux": "d7636acfd82f6858085778fe8b316adef94665aaeae332573557f59be0d79120",
+          "change": "去掉 data.npz 和 res{w}.json 的本机目录前缀，改用服务器个人临时目录。数值逻辑不变。"
+        }
+      ],
+      "max_endpoint_abs_difference": 6.5503158452884236e-15,
+      "decision": "同意归档。明确 GCN 基筛两项上边界、续接选轮、静态九档反例和敏感性保护。"
+    },
+    {
+      "name": "gemini-4-neon-xhigh",
+      "source_sha256": [
+        "a7f90eee5b44a0a13ce19a533db37ed2e74a45e4549a1c11bf0f89038da358cd"
+      ],
+      "mode": "未读统计与汇总代码先编写独立脚本，服务器隔离副本运行并锁定结论后交叉检查。",
+      "decision": "同意归档。组合对照不能拆成时序贡献百分比，调替代梯度会同时改变多个因素。"
+    }
+  ],
+  "limitation": "独立的是代码与数值核验，三方读取同一批封存结果。复核人不独立连接服务器。无外部测试，无新划分。首轮本机 Windows CPU 版无法重建 04k 相同初值，原 Linux 环境隐藏 GPU 后逐位匹配。04j 仅 4 个次要 Welch 区间端点浮点尾数不同，最大 4.44e-16 点，保留服务器版本。"
+}

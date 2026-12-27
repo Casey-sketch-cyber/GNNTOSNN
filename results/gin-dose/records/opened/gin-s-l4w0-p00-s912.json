@@ -1,0 +1,9 @@
+{
+  "key": "gin-s-l4w0-p00-s912",
+  "frozen": "99cc74f6d0ed9b8d9fa2fe29653a2aff96aa44a6699c6a34d7838dcf0decd355",
+  "training": "9df0982369023f1df33651a8cd18b12ac7792b923cb7b8391fd03cacb6aee5e4",
+  "weights": "97f80de0def80006b13ab73aba1cf58e598046d5dff55b938089206908a92c71",
+  "epoch": 124,
+  "card": 1,
+  "start_ns": 1798325244630330160
+}

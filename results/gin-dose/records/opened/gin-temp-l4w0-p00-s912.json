@@ -1,0 +1,9 @@
+{
+  "key": "gin-temp-l4w0-p00-s912",
+  "frozen": "99cc74f6d0ed9b8d9fa2fe29653a2aff96aa44a6699c6a34d7838dcf0decd355",
+  "training": "8d3b5f5bf67f5f90e0913e1e871af16e985e4762d6994707a1c23157b1d86df1",
+  "weights": "6382bdc91e2a14b1cf3a8b76776bd2ef0c8d95f9b88705655a3396746f8c8853",
+  "epoch": 66,
+  "card": 1,
+  "start_ns": 1798325254654351432
+}

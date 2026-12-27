@@ -1,0 +1,9 @@
+{
+  "key": "gin-grid-l4w0-p20-s914",
+  "training": "0b7bc8e4764ee6e502cc58799930bf0f374c627c405cf2dce1bb664e6d47136b",
+  "weights": "33d81937f2a2a188321e5870580f28a944d6b3f32bd857491cbd4faf7600d10a",
+  "epoch": 138,
+  "val": 3219,
+  "train": 33228,
+  "card": 1
+}

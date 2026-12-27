@@ -1,0 +1,96 @@
+{
+  "commit": "ee747cc7a5c67c7126363877c3202624e1623277",
+  "card": 1,
+  "measured": [
+    {
+      "arch": "gin",
+      "side": "a",
+      "lanes": 4,
+      "card": 1,
+      "train_seconds": 1.02422379294876,
+      "val_seconds": 0.28077450208365917,
+      "peak": 2013477376
+    },
+    {
+      "arch": "gin",
+      "side": "a",
+      "lanes": 8,
+      "card": 1,
+      "train_seconds": 2.0400875749764964,
+      "val_seconds": 0.5610670379828662,
+      "peak": 4020845568
+    },
+    {
+      "arch": "gin",
+      "side": "s",
+      "lanes": 1,
+      "card": 1,
+      "train_seconds": 3.767307778005488,
+      "val_seconds": 0.34265745896846056,
+      "peak": 3585846272
+    },
+    {
+      "arch": "gin",
+      "side": "s",
+      "lanes": 2,
+      "card": 1,
+      "train_seconds": 4.283993375021964,
+      "val_seconds": 0.7474024530965835,
+      "peak": 7152569344
+    },
+    {
+      "arch": "gin",
+      "side": "s",
+      "lanes": 4,
+      "card": 1,
+      "train_seconds": 6.924561446066946,
+      "val_seconds": 1.4841720999684185,
+      "peak": 14237984256
+    },
+    {
+      "arch": "gcn",
+      "side": "a",
+      "lanes": 4,
+      "card": 1,
+      "train_seconds": 1.0087726479396224,
+      "val_seconds": 0.3896578949643299,
+      "peak": 2203806720
+    },
+    {
+      "arch": "gcn",
+      "side": "a",
+      "lanes": 8,
+      "card": 1,
+      "train_seconds": 2.023290265002288,
+      "val_seconds": 0.7804475269513205,
+      "peak": 4407222272
+    },
+    {
+      "arch": "gcn",
+      "side": "s",
+      "lanes": 1,
+      "card": 1,
+      "train_seconds": 5.522693905979395,
+      "val_seconds": 0.4124474610434845,
+      "peak": 3441340928
+    },
+    {
+      "arch": "gcn",
+      "side": "s",
+      "lanes": 2,
+      "card": 1,
+      "train_seconds": 5.00734158908017,
+      "val_seconds": 0.9016186129301786,
+      "peak": 6864031232
+    },
+    {
+      "arch": "gcn",
+      "side": "s",
+      "lanes": 4,
+      "card": 1,
+      "train_seconds": 7.61756514699664,
+      "val_seconds": 1.814534937031567,
+      "peak": 13669202944
+    }
+  ]
+}

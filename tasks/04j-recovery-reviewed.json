@@ -1,0 +1,15 @@
+{
+  "commit": "d0720971eb3d501730a37ffc8732e03ade74cbf3",
+  "original_commit": "ee747cc7a5c67c7126363877c3202624e1623277",
+  "plan_commit": "56e341231cfc3c64094efd6b0cbdcd9650c492b0",
+  "recovery_plan": "56e341231cfc3c64094efd6b0cbdcd9650c492b0",
+  "recovery_plan_sha256": "36021ecf2151f1b5cf91ad2a5ef07fbf731c0b03c46069938c46c499d9493575",
+  "evidence_sha256": "f8bf6fb356f7770a6cf4b7f20139fa35905976f2a769038d99b71de9bd9c4a37",
+  "bundle_sha256": "5b072316522bd86ac6f631521d69e28deccb84ae16b5a1f7f7c914ef55bf8ad9",
+  "reviewed_by": [
+    "Codex",
+    "Claude Opus 5.6",
+    "Gemini Neon"
+  ],
+  "decision": "三方按附则逐项核对后同意。仅限从锁定的三份原断点在原卡续接一次，冻结核验通过后使用同版测一次原留出。合成 37 项通过，另核实多进程异常会中止同步。CPU 中断与连续轨迹逐项相同，GPU 不作逐位等价保证。旧失败标记、退出码和原记录保留。04k 与 04l 另审。 本机全套 545 项通过、6 项跳过。服务器同一提交 39 项通过，包括两项 Linux 专用测试。"
+}
