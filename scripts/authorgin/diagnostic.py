@@ -31,7 +31,7 @@ class Average(torch.autograd.Function):
 
     @staticmethod
     def backward(ctx, grad):
-        pool = ctx.saved_tensors[0]
+        pool = ctx.saved_tensors[0].coalesce()
         return grad.index_select(0, pool.indices()[0])*pool.values()[:, None], None
 
 
