@@ -1,0 +1,238 @@
+{
+  "scope": "只用合成数据。T、V 件数与正式规模一致。此处数值不描述论坛真实标签比例。",
+  "commit": "182a3d0eeb7889d7f2a73c223c63ebf1f4496f4c",
+  "from_utc": "2026-12-27 02:59:20",
+  "to_utc": "2026-12-27 03:00:03",
+  "exit_code": 0,
+  "records": [
+    {
+      "family": "logit",
+      "n_train": 100000,
+      "rate": 0.11312
+    },
+    {
+      "family": "logit",
+      "c": 0.0001,
+      "original_gradient": 2.2628241807183256e-8,
+      "iterations": 13,
+      "objective": 0.29985491078090776,
+      "gradient": 2.2628241807183256e-8,
+      "status": 0,
+      "time_s": 1.1066819370025769
+    },
+    {
+      "family": "logit",
+      "c": 0.001,
+      "original_gradient": 1.2232690574442984e-8,
+      "iterations": 15,
+      "objective": 0.2934774209399293,
+      "gradient": 1.2232690574442986e-8,
+      "status": 0,
+      "time_s": 1.1543013410409912
+    },
+    {
+      "family": "logit",
+      "c": 0.01,
+      "original_gradient": 2.5600370730671783e-8,
+      "iterations": 17,
+      "objective": 0.29210375704096175,
+      "gradient": 2.5600370730671786e-8,
+      "status": 0,
+      "time_s": 1.356591307092458
+    },
+    {
+      "family": "logit",
+      "c": 0.1,
+      "original_gradient": 5.746716247987393e-9,
+      "iterations": 19,
+      "objective": 0.2918029048734905,
+      "gradient": 5.746716247987394e-9,
+      "status": 0,
+      "time_s": 1.3508759839460254
+    },
+    {
+      "family": "logit",
+      "c": 1,
+      "original_gradient": 7.803957785226245e-9,
+      "iterations": 19,
+      "objective": 0.2917038548342305,
+      "gradient": 7.803957785226246e-9,
+      "status": 0,
+      "time_s": 1.3893895350629464
+    },
+    {
+      "family": "logit",
+      "c": 10,
+      "original_gradient": 9.64957403619661e-9,
+      "iterations": 19,
+      "objective": 0.2916277250992389,
+      "gradient": 9.649574036196608e-9,
+      "status": 0,
+      "time_s": 1.3826827859738842
+    },
+    {
+      "family": "logit",
+      "c": 100,
+      "original_gradient": 6.730589526167375e-9,
+      "iterations": 18,
+      "objective": 0.29154366936892795,
+      "gradient": 6.7305895261673755e-9,
+      "status": 0,
+      "time_s": 1.2753774079028517
+    },
+    {
+      "family": "logit",
+      "c": 1000,
+      "original_gradient": 9.427974444317093e-9,
+      "iterations": 17,
+      "objective": 0.2914546080920008,
+      "gradient": 9.427974444317093e-9,
+      "status": 0,
+      "time_s": 1.2401971379294991
+    },
+    {
+      "family": "time",
+      "n_train": 100000,
+      "rate": 0.11312
+    },
+    {
+      "family": "time",
+      "n_val": 87552,
+      "rate": 0.11143092105263158
+    },
+    {
+      "auc_memory_delta": 0,
+      "auc_reload_delta": 0,
+      "changed": 0,
+      "drift": 0,
+      "family": "time",
+      "it": 1,
+      "leaves": 127,
+      "reload_changed": 0,
+      "threshold_changed": false
+    },
+    {
+      "auc_memory_delta": 0,
+      "auc_reload_delta": 0,
+      "changed": 0,
+      "drift": 0,
+      "family": "time",
+      "it": 12,
+      "leaves": 127,
+      "reload_changed": 0,
+      "threshold_changed": false
+    },
+    {
+      "auc_memory_delta": 0,
+      "auc_reload_delta": 0,
+      "changed": 0,
+      "drift": 0,
+      "family": "time",
+      "it": 40,
+      "leaves": 127,
+      "reload_changed": 0,
+      "threshold_changed": false
+    },
+    {
+      "auc_memory_delta": 0,
+      "auc_reload_delta": 0,
+      "changed": 0,
+      "drift": 0,
+      "family": "time",
+      "it": 200,
+      "leaves": 127,
+      "reload_changed": 0,
+      "threshold_changed": false
+    },
+    {
+      "auc_memory_delta": 0,
+      "auc_reload_delta": 0,
+      "changed": 0,
+      "drift": 0,
+      "family": "time",
+      "it": 450,
+      "leaves": 127,
+      "reload_changed": 0,
+      "threshold_changed": false
+    },
+    {
+      "family": "time",
+      "official_steps": 51,
+      "best": 11,
+      "exact": true,
+      "seconds": 23.42241878795903
+    },
+    {
+      "family": "full",
+      "n_train": 100000,
+      "rate": 0.11312
+    },
+    {
+      "family": "full",
+      "n_val": 87552,
+      "rate": 0.11143092105263158
+    },
+    {
+      "auc_memory_delta": 0,
+      "auc_reload_delta": 0,
+      "changed": 0,
+      "drift": 0,
+      "family": "full",
+      "it": 1,
+      "leaves": 127,
+      "reload_changed": 0,
+      "threshold_changed": false
+    },
+    {
+      "auc_memory_delta": 0,
+      "auc_reload_delta": 0,
+      "changed": 0,
+      "drift": 0,
+      "family": "full",
+      "it": 40,
+      "leaves": 127,
+      "reload_changed": 0,
+      "threshold_changed": false
+    },
+    {
+      "auc_memory_delta": 0,
+      "auc_reload_delta": 0,
+      "changed": 0,
+      "drift": 0,
+      "family": "full",
+      "it": 42,
+      "leaves": 127,
+      "reload_changed": 0,
+      "threshold_changed": false
+    },
+    {
+      "auc_memory_delta": 0,
+      "auc_reload_delta": 0,
+      "changed": 0,
+      "drift": 0,
+      "family": "full",
+      "it": 200,
+      "leaves": 127,
+      "reload_changed": 0,
+      "threshold_changed": false
+    },
+    {
+      "auc_memory_delta": 0,
+      "auc_reload_delta": 0,
+      "changed": 0,
+      "drift": 0,
+      "family": "full",
+      "it": 450,
+      "leaves": 127,
+      "reload_changed": 0,
+      "threshold_changed": false
+    },
+    {
+      "family": "full",
+      "official_steps": 72,
+      "best": 32,
+      "exact": true,
+      "seconds": 33.840861525037326
+    }
+  ]
+}

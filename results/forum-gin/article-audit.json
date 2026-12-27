@@ -1,0 +1,76 @@
+{
+  "coverage": "1dafdc2b88fdec9106ca490fdace1e12264a1f24509764b2e68f671088579280",
+  "totals": [
+    {
+      "absent_root": 0,
+      "articles": 86,
+      "n": 472,
+      "reason": "before_article",
+      "root_rows": 217
+    },
+    {
+      "absent_root": 0,
+      "articles": 985,
+      "n": 375158,
+      "reason": "missing_article",
+      "root_rows": 53876
+    }
+  ],
+  "years": [
+    {
+      "before_article": 92,
+      "comment_year": "2007",
+      "missing_article": 0
+    },
+    {
+      "before_article": 6,
+      "comment_year": "2008",
+      "missing_article": 0
+    },
+    {
+      "before_article": 3,
+      "comment_year": "2009",
+      "missing_article": 0
+    },
+    {
+      "before_article": 4,
+      "comment_year": "2014",
+      "missing_article": 0
+    },
+    {
+      "before_article": 1,
+      "comment_year": "2015",
+      "missing_article": 2
+    },
+    {
+      "before_article": 132,
+      "comment_year": "2018",
+      "missing_article": 9070
+    },
+    {
+      "before_article": 101,
+      "comment_year": "2019",
+      "missing_article": 19480
+    },
+    {
+      "before_article": 0,
+      "comment_year": "2020",
+      "missing_article": 164282
+    },
+    {
+      "before_article": 133,
+      "comment_year": "2021",
+      "missing_article": 133603
+    },
+    {
+      "before_article": 0,
+      "comment_year": "2022",
+      "missing_article": 48672
+    },
+    {
+      "before_article": 0,
+      "comment_year": "2023",
+      "missing_article": 49
+    }
+  ]
+}

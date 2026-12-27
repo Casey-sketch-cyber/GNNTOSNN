@@ -1,0 +1,394 @@
+{
+  "verification": {
+    "commit": "ed6c7d7cb7b1428b5b758d45409a75c6c106ea98",
+    "fits": 401,
+    "hyperparameters": {
+      "constant": {
+        "config": {},
+        "edges": {},
+        "n_final": 1,
+        "screened": 1,
+        "selected": 0
+      },
+      "full": {
+        "config": {
+          "lambda_l2": 5,
+          "learning_rate": 0.04,
+          "min_data_in_leaf": 200,
+          "num_leaves": 31
+        },
+        "edges": {
+          "lambda_l2": "max",
+          "learning_rate": "min",
+          "min_data_in_leaf": "max",
+          "num_leaves": "inside"
+        },
+        "n_final": 8,
+        "screened": 40,
+        "selected": 21
+      },
+      "gatv2": {
+        "config": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "edges": {
+          "dropout": "max",
+          "lr": "inside"
+        },
+        "n_final": 8,
+        "screened": 8,
+        "selected": 3
+      },
+      "gcn": {
+        "config": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "edges": {
+          "dropout": "max",
+          "lr": "inside"
+        },
+        "n_final": 8,
+        "screened": 8,
+        "selected": 5
+      },
+      "gin": {
+        "config": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "edges": {
+          "dropout": "max",
+          "lr": "inside"
+        },
+        "n_final": 8,
+        "screened": 8,
+        "selected": 3
+      },
+      "ginmean": {
+        "config": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "edges": {
+          "dropout": "max",
+          "lr": "inside"
+        },
+        "n_final": 8,
+        "screened": 8,
+        "selected": 5
+      },
+      "gru": {
+        "config": {
+          "dropout": 0,
+          "lr": 0.001
+        },
+        "edges": {
+          "dropout": "min",
+          "lr": "inside"
+        },
+        "n_final": 8,
+        "screened": 8,
+        "selected": 2
+      },
+      "logit": {
+        "config": {
+          "C": 1000
+        },
+        "edges": {
+          "C": "max"
+        },
+        "n_final": 1,
+        "screened": 8,
+        "selected": 7
+      },
+      "pna": {
+        "config": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "edges": {
+          "dropout": "max",
+          "lr": "inside"
+        },
+        "n_final": 8,
+        "screened": 8,
+        "selected": 3
+      },
+      "sage": {
+        "config": {
+          "dropout": 0,
+          "lr": 0.003
+        },
+        "edges": {
+          "dropout": "min",
+          "lr": "inside"
+        },
+        "n_final": 8,
+        "screened": 8,
+        "selected": 4
+      },
+      "sets": {
+        "config": {
+          "dropout": 0,
+          "lr": 0.003
+        },
+        "edges": {
+          "dropout": "min",
+          "lr": "inside"
+        },
+        "n_final": 8,
+        "screened": 8,
+        "selected": 4
+      },
+      "time": {
+        "config": {
+          "lambda_l2": 5,
+          "learning_rate": 0.04,
+          "min_data_in_leaf": 200,
+          "num_leaves": 31
+        },
+        "edges": {
+          "lambda_l2": "max",
+          "learning_rate": "min",
+          "min_data_in_leaf": "max",
+          "num_leaves": "inside"
+        },
+        "n_final": 8,
+        "screened": 40,
+        "selected": 21
+      },
+      "transformer": {
+        "config": {
+          "dropout": 0,
+          "lr": 0.0003
+        },
+        "edges": {
+          "dropout": "min",
+          "lr": "min"
+        },
+        "n_final": 8,
+        "screened": 8,
+        "selected": 0
+      }
+    },
+    "max_auc_error": 0,
+    "outcome_opened": false,
+    "receipt": "341a7804fa4aeff29f7ba219d2ec62bc9dc2a159d034cbf6d661b8a85c733610",
+    "registration": "0998f7924b66459f7c7097143f12d2bac623ddceabaafdab2e705ceccb006ea4",
+    "selected": 90,
+    "stage": "frozen"
+  },
+  "checks": {
+    "anchor": "341a7804fa4aeff29f7ba219d2ec62bc9dc2a159d034cbf6d661b8a85c733610",
+    "chosen": "850e3e2332d61f21f906d3999f75811c78d7a56fc7b718f660794fad446c7beb",
+    "classes": {
+      "T": {
+        "n": 100000,
+        "positive": 17756,
+        "positive_pct": 17.756
+      },
+      "V": {
+        "n": 87552,
+        "positive": 17112,
+        "positive_pct": 19.544956140350877
+      },
+      "majority_prediction": "negative",
+      "primary": "balanced"
+    },
+    "clean_intervals": 5,
+    "commit": "ed6c7d7cb7b1428b5b758d45409a75c6c106ea98",
+    "completed": 401,
+    "events": {
+      "confirm": {
+        "lanes": 16,
+        "seconds": 352.398923937,
+        "utc_done": "2026-12-27T03:34:46.569611+00:00",
+        "utc_start": "2026-12-27T03:28:54.170687+00:00"
+      },
+      "screen": {
+        "lanes": 17,
+        "seconds": 649.835188162,
+        "utc_done": "2026-12-27T03:28:38.672137+00:00",
+        "utc_start": "2026-12-27T03:17:48.836949+00:00"
+      }
+    },
+    "frozen": "341a7804fa4aeff29f7ba219d2ec62bc9dc2a159d034cbf6d661b8a85c733610",
+    "halt": false,
+    "live_workers": 0,
+    "modes": {
+      "H-input.npz": {
+        "mode": "0o0",
+        "ns": "1798339575831072310"
+      },
+      "H-local.npz": {
+        "mode": "0o0",
+        "ns": "1798339575831072310"
+      }
+    },
+    "opened_label": false,
+    "outputs": 0,
+    "registered": "0998f7924b66459f7c7097143f12d2bac623ddceabaafdab2e705ceccb006ea4",
+    "review": {
+      "constant": {
+        "auc": 0.5,
+        "config": {},
+        "edges": {},
+        "index": 0
+      },
+      "full": {
+        "auc": 0.823136264514722,
+        "config": {
+          "lambda_l2": 5,
+          "learning_rate": 0.04,
+          "min_data_in_leaf": 200,
+          "num_leaves": 31
+        },
+        "edges": {
+          "lambda_l2": "max",
+          "learning_rate": "min",
+          "min_data_in_leaf": "max",
+          "num_leaves": "inside"
+        },
+        "index": 21
+      },
+      "gatv2": {
+        "auc": 0.8244273055888731,
+        "config": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "edges": {
+          "dropout": "max",
+          "lr": "inside"
+        },
+        "index": 3
+      },
+      "gcn": {
+        "auc": 0.8238263687954617,
+        "config": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "edges": {
+          "dropout": "max",
+          "lr": "inside"
+        },
+        "index": 5
+      },
+      "gin": {
+        "auc": 0.8240253354142226,
+        "config": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "edges": {
+          "dropout": "max",
+          "lr": "inside"
+        },
+        "index": 3
+      },
+      "ginmean": {
+        "auc": 0.8241494855418914,
+        "config": {
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "edges": {
+          "dropout": "max",
+          "lr": "inside"
+        },
+        "index": 5
+      },
+      "gru": {
+        "auc": 0.8245430692824691,
+        "config": {
+          "dropout": 0,
+          "lr": 0.001
+        },
+        "edges": {
+          "dropout": "min",
+          "lr": "inside"
+        },
+        "index": 2
+      },
+      "logit": {
+        "auc": 0.8180529024267152,
+        "config": {
+          "C": 1000
+        },
+        "edges": {
+          "C": "max"
+        },
+        "index": 7
+      },
+      "pna": {
+        "auc": 0.8243812236528876,
+        "config": {
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "edges": {
+          "dropout": "max",
+          "lr": "inside"
+        },
+        "index": 3
+      },
+      "sage": {
+        "auc": 0.8240473799033604,
+        "config": {
+          "dropout": 0,
+          "lr": 0.003
+        },
+        "edges": {
+          "dropout": "min",
+          "lr": "inside"
+        },
+        "index": 4
+      },
+      "sets": {
+        "auc": 0.8243880752875998,
+        "config": {
+          "dropout": 0,
+          "lr": 0.003
+        },
+        "edges": {
+          "dropout": "min",
+          "lr": "inside"
+        },
+        "index": 4
+      },
+      "time": {
+        "auc": 0.807032488002349,
+        "config": {
+          "lambda_l2": 5,
+          "learning_rate": 0.04,
+          "min_data_in_leaf": 200,
+          "num_leaves": 31
+        },
+        "edges": {
+          "lambda_l2": "max",
+          "learning_rate": "min",
+          "min_data_in_leaf": "max",
+          "num_leaves": "inside"
+        },
+        "index": 21
+      },
+      "transformer": {
+        "auc": 0.8238222308519427,
+        "config": {
+          "dropout": 0,
+          "lr": 0.0003
+        },
+        "edges": {
+          "dropout": "min",
+          "lr": "min"
+        },
+        "index": 0
+      }
+    },
+    "stage": "frozen",
+    "warning_lines": 0
+  }
+}

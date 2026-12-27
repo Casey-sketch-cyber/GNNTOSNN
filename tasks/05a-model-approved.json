@@ -1,0 +1,35 @@
+{
+  "run": "fit-01",
+  "prefix": "prefix-01",
+  "commit": "ed6c7d7cb7b1428b5b758d45409a75c6c106ea98",
+  "data_commit": "d755cb67bc7dc51300d461183a3f4e432bd0a65c",
+  "approved": [
+    "Codex",
+    "Claude",
+    "Gemini"
+  ],
+  "protocol": "b5bb3ad666d4f5eac79f4db9c52e1d37d580bc18",
+  "launch_rules": "9b3f14ef0d7e812895775bdd2389014111c1726d",
+  "versions": {
+    "cuda": "12.8",
+    "lightgbm": "4.6.0",
+    "numpy": "2.5.5",
+    "python": [
+      3,
+      12,
+      16
+    ],
+    "scipy": "1.18.1",
+    "torch": "2.10.0+cu128"
+  },
+  "grid": "3248c635140131438fe1edd60a55ed8154ec8f3cb61d3651d65b52029e975f25",
+  "manifest": "1165585a42e868b3af8a6c6357b66c6fe029edff11d2f1920a979c447afc33e0",
+  "verified": "a43edbef6c103af571cefc1caabeb5f2834ac6ed7c99fec9bbb27a0143099254",
+  "coverage": "1dafdc2b88fdec9106ca490fdace1e12264a1f24509764b2e68f671088579280",
+  "source": "32a2e54914f3e4c0ce3d13fe19656d592a301dce418535cd73d904b0399bf587",
+  "closed_ns": {
+    "H-input.npz": "1798339575831072310",
+    "H-local.npz": "1798339575831072310"
+  },
+  "scope": "仅允许在原服务器准备训练目录、筛选、选型、确认和冻结。无权开放留出输入或标签，后续各须三方再次核实。"
+}

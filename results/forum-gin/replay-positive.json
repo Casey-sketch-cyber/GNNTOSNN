@@ -1,0 +1,60 @@
+{
+  "scope": "在实验室服务器构造的两组合成信号，用于核对通过分支和常数基线。无真实论坛观察或成绩。",
+  "commit": "ed6c7d7cb7b1428b5b758d45409a75c6c106ea98",
+  "script": {
+    "name": "forum_replay_check.py",
+    "hash": "e8b68f9bd3ae038961fbea7b5980902eac73bc9a638a06164d6d71d9edfb440e"
+  },
+  "cases": [
+    {
+      "all_rivals": true,
+      "flat_constant": true,
+      "graph": true,
+      "matched_gin": "ginmean",
+      "n": 768,
+      "positive": 96,
+      "primary": "balanced",
+      "reports": {
+        "codex": {
+          "passed": true,
+          "script": "318eaebd8c95ca8fe888d406beca85c280c45afcd69223d1f20fa3a5b7025b19"
+        },
+        "gemini": {
+          "passed": true,
+          "script": "4a6f586aff245ed4471b6b98425b30bb5a0ebbe5f7456887f86cffbf3457f130"
+        },
+        "opus": {
+          "passed": true,
+          "script": "29c7e7c74cb151ed85d5f7a6e98b1816f2c94218b40f1e15cf3a8e64610bb92a"
+        }
+      },
+      "result": "8c84eeb11ab9cf826858045c4cf7e73e1ff917ff23a62205eaa7be23ef9ba2a2",
+      "weekly": "47d623348b53fbaef305dcbb80d28e8644db00085c6bc9cc4c8645442e18ebca"
+    },
+    {
+      "all_rivals": false,
+      "flat_constant": true,
+      "graph": true,
+      "matched_gin": "full",
+      "n": 768,
+      "positive": 288,
+      "primary": "accuracy",
+      "reports": {
+        "codex": {
+          "passed": true,
+          "script": "318eaebd8c95ca8fe888d406beca85c280c45afcd69223d1f20fa3a5b7025b19"
+        },
+        "gemini": {
+          "passed": true,
+          "script": "4a6f586aff245ed4471b6b98425b30bb5a0ebbe5f7456887f86cffbf3457f130"
+        },
+        "opus": {
+          "passed": true,
+          "script": "29c7e7c74cb151ed85d5f7a6e98b1816f2c94218b40f1e15cf3a8e64610bb92a"
+        }
+      },
+      "result": "785c46a5137c938051025d2b267fbfff8a17a3244519a1e239577dd2534f2f38",
+      "weekly": "ede5537e276224e0fa7becb6908c64dd6093c992538dd67daacc5fa222f4e072"
+    }
+  ]
+}

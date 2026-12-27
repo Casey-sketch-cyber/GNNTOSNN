@@ -1,0 +1,111 @@
+{
+  "commit": "182a3d0eeb7889d7f2a73c223c63ebf1f4496f4c",
+  "grid": "3248c635140131438fe1edd60a55ed8154ec8f3cb61d3651d65b52029e975f25",
+  "versions": {
+    "cuda": "12.8",
+    "lightgbm": "4.6.0",
+    "numpy": "2.5.5",
+    "python": [
+      3,
+      12,
+      16
+    ],
+    "scipy": "1.18.1",
+    "torch": "2.10.0+cu128"
+  },
+  "tests": [
+    "52 passed, 2 warnings in 29.40s",
+    "559 passed, 4 skipped, 3 warnings in 207.02s (0:03:27)"
+  ],
+  "skips": [
+    "SKIPPED [4] tests/test_graphs.py:64: 设置 GNN2SNN_DATA 以重算全部图的统计"
+  ],
+  "test_status": "ok",
+  "dual_smoke": [
+    "toy 0 NVIDIA RTX 6000D 89173131264",
+    "gin 43268 exact 1.301",
+    "gcn 30401 exact 0.074",
+    "sage 42689 exact 0.06",
+    "gatv2 43265 exact 0.158",
+    "pna 190337 exact 0.182",
+    "ginmean 43268 exact 0.082",
+    "sets 43265 exact 0.07",
+    "gru 92417 exact 0.09",
+    "transformer 117953 exact 0.142",
+    "checked 9 peak_reserved 618659840",
+    "toy 1 NVIDIA RTX 6000D 89173131264",
+    "gin 43268 exact 1.28",
+    "gcn 30401 exact 0.074",
+    "sage 42689 exact 0.058",
+    "gatv2 43265 exact 0.154",
+    "pna 190337 exact 0.18",
+    "ginmean 43268 exact 0.086",
+    "sets 43265 exact 0.07",
+    "gru 92417 exact 0.09",
+    "transformer 117953 exact 0.141",
+    "checked 9 peak_reserved 618659840"
+  ],
+  "concurrency": [
+    "lab-run 23, direct exec and SIGTERM confirmed",
+    "launcher ok negative lanes 17 halt True",
+    "tree-load 2 21 exact",
+    "tree-load 6 21 exact",
+    "tree-load 4 21 exact",
+    "tree-load 7 21 exact",
+    "tree-load 1 21 exact",
+    "tree-load 3 21 exact",
+    "tree-load 5 21 exact",
+    "tree-load 0 21 exact",
+    "logistic 0.0001 10 4.570575634943452e-09 seconds 0.857",
+    "logistic 0.001 16 6.167229742466417e-09 seconds 1.115",
+    "logistic 0.01 23 4.770134309164397e-09 seconds 1.337",
+    "logistic 0.1 34 1.1464844293054277e-08 seconds 1.562",
+    "logistic 1.0 49 5.944658027694505e-09 seconds 2.272",
+    "logistic 10.0 70 6.318673090309687e-09 seconds 2.959",
+    "logistic 100.0 84 7.111499474928788e-09 seconds 3.384",
+    "logistic 1000.0 100 1.073024998902798e-08 seconds 4.348",
+    "fixed rss_kib 1275968",
+    "launcher ok load lanes 17 halt False",
+    "elapsed 22.624 max_child_kib 2142540"
+  ],
+  "score_scale": {
+    "n": 40275,
+    "weeks": 47,
+    "draws": 50000,
+    "predictions": 90,
+    "wall_seconds": 7.93367470591329,
+    "peak_kib": 215920
+  },
+  "scope": "服务器合成测试。并发演练用原启动器，替换合成负载。先验证故意非零退出时停核，再验证完整负载。单进程峰值以 KiB 计。仅用随机输入，未拟合真实模型。",
+  "extra": {
+    "validation_control": [
+      "tested_frozen 401",
+      "tested_seal 90",
+      "synthetic_no_labels"
+    ],
+    "stats": {
+      "draws": 50000,
+      "main": {
+        "all_rivals": false,
+        "contrasts": 12,
+        "graph": false,
+        "groups": 13,
+        "matched": true,
+        "max_error_pp": 1.6431300764452317e-14,
+        "width": 1
+      },
+      "results": "2bb9a1711f1333272e2123d7b5817e5abdc3518b3c85d42b18946cef8d948629",
+      "sensitivity": {
+        "all_rivals": false,
+        "contrasts": 12,
+        "graph": false,
+        "groups": 7,
+        "matched": true,
+        "max_error_pp": 1.6431300764452317e-14,
+        "width": 4
+      },
+      "weekly": "a871013c48d3ea873567e7efb578c6bd1f074abeab8ca97ac6b6f892314c90ed"
+    },
+    "export_with_only_synthetic_records": "ok"
+  }
+}

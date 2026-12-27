@@ -1,0 +1,61 @@
+{
+  "scope": "服务器私有源区内的覆盖检查。覆盖报告另经三方核准后才能执行一次构建和独立复核。没有训练或计分授权。",
+  "protocol": "b5bb3ad666d4f5eac79f4db9c52e1d37d580bc18",
+  "implementation": "237a4c65d80b1a6ca75741308387c74ac27fe32e",
+  "files": {
+    "tasks/05a-forum-gin.md": "82f8f754ca241d15afc8038f3056df1f9a2583d501fc865387386f5278b301f7",
+    "tasks/05a-forum-data.md": "d68dba1a51591e5d936fc845edc70b9893ae8227bd641bfd557c7df54aae64a6",
+    "tasks/05a-lab.md": "f6decba2929cf3ad4e1156b1036090d1e16357f77f57b81da67c988bb354b4a9"
+  },
+  "prepared_utc": "2026-12-27 02:08:23 UTC",
+  "reviewers": [
+    {
+      "name": "Codex",
+      "decision": "批准，在服务器运行，已验目录、来源版本和 22 项合成测试。真实文件传完须先验证清单。"
+    },
+    {
+      "name": "claude-opus-5-6",
+      "settings": [
+        {
+          "id": "effort",
+          "value": "ultrathink"
+        },
+        {
+          "id": "ultracode",
+          "value": true
+        }
+      ],
+      "decision": "批准。按挂载区实测权限、核对版本与空间，异常保留并锁住未完成的留出文件。"
+    },
+    {
+      "name": "gemini-4-neon-xhigh",
+      "settings": [
+        {
+          "id": "thought_level",
+          "value": "xhigh"
+        }
+      ],
+      "decision": "批准。使用干净版本、私有目录和空显卡列表，留存封存权限与时间。"
+    }
+  ],
+  "changes": [
+    "拒绝非法分区、失效文章、分区行数变化。按数值键复核，空分区不计数。",
+    "执行地点转至服务器，限制源区，隔离特征与结果。此前配置批准不作为训练授权。"
+  ],
+  "conditions": [
+    "2022 年 1 到 11 月逐月晚于一天占比低于 2021 年同月一半、时段不全或分母为零时停止。核对十月与三月倒序。",
+    "结构异常三类占三类加截取前入选数超过 5% 时停止，留出标签保持封存。"
+  ],
+  "server": {
+    "python": "3.12.16",
+    "pytorch": "2.10.0+cu128",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "test_count": 22,
+    "skipped": 0,
+    "wheels": {
+      "duckdb-1.4.3-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl": "4f868a7e6d9b37274a1aa34849ea92aa964e9bd59a5237d6c17e8540533a1e4f",
+      "lightgbm-4.6.0-py3-none-manylinux_2_28_x86_64.whl": "cb19b5afea55b5b61cbb2131095f50538bd608a00655f23ad5d25ae3e3bf1c8d"
+    }
+  }
+}

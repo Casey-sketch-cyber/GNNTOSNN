@@ -1,0 +1,17 @@
+{
+  "anchors": "e06963d946ff92316be9a9af25a37dc0f2b3d92d362ea9fbbf24255591b5f523",
+  "commit": "d755cb67bc7dc51300d461183a3f4e432bd0a65c",
+  "manifest": "1165585a42e868b3af8a6c6357b66c6fe029edff11d2f1920a979c447afc33e0",
+  "max_float32_difference": 0.0,
+  "mismatches": 0,
+  "n": 256,
+  "rechecked": {
+    "conflicts": {
+      "H": 0,
+      "T": 0,
+      "V": 3
+    },
+    "n_affected": 18,
+    "n_missing": 79
+  }
+}

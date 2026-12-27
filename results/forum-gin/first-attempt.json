@@ -1,0 +1,40 @@
+{
+  "status": "stopped_before_labels",
+  "implementation": "237a4c65d80b1a6ca75741308387c74ac27fe32e",
+  "start_utc": "2026-12-27T02:20:07Z",
+  "exit": 1,
+  "inventory_sha256": "2f8eeade5ed823e8e6a0003fff4cfe1687417a0b67617e0a8de6feac3d67b0b4",
+  "official_files": 65,
+  "total_bytes": 4352839451,
+  "part_0": {
+    "raw": 1348458,
+    "distinct": 1344108,
+    "unique_comment_keys": 1344108,
+    "absent_root": 5
+  },
+  "error": "分区 0 的匿名评论键冲突或基本字段缺失",
+  "coverage_ready": false,
+  "diagnostic": {
+    "chains": {
+      "reaches_nonmissing_or_unavailable": 79
+    },
+    "counts": {
+      "bad_fields": 0,
+      "distinct_in_bucket": 44767857,
+      "kept": 44767857,
+      "known_claims_bad_chain_head": 18,
+      "known_uses_missing_as_par": 0,
+      "known_uses_missing_as_root": 0,
+      "missing_nonreply": 0,
+      "missing_root_articles": 18,
+      "missing_root_rows": 79,
+      "raw": 44900528
+    },
+    "patterns": {
+      "no_parent:depth_zero=True,matches_declared_depth=False": 4,
+      "parent_in_future:depth_zero=True,matches_declared_depth=False": 19,
+      "parent_missing_root:depth_zero=False,matches_declared_depth=True": 56
+    },
+    "signature": "58d00c5a862fff50a1308bb38d14b4f75a0dffea0c18b47cbbf5a53e1b5ff554"
+  }
+}

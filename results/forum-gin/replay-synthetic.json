@@ -1,0 +1,226 @@
+{
+  "kind": "服务器合成周矩阵交叉复算。正常输入含空周、分数相同、合成常数模型使用随机分数。flag 翻转 GCN 的 AUROC 判定，score 改动 GIN 一个周对的两倍一致数，missing 移除 GraphSAGE。负例同步重算文件指纹。三份程序每个案例的输入文件完全相同。退出码 0 为认可，非零为拒绝。",
+  "scripts": [
+    {
+      "name": "forum_recount.py",
+      "hash": "318eaebd8c95ca8fe888d406beca85c280c45afcd69223d1f20fa3a5b7025b19"
+    },
+    {
+      "name": "forum_replay_opus.py",
+      "hash": "29c7e7c74cb151ed85d5f7a6e98b1816f2c94218b40f1e15cf3a8e64610bb92a"
+    },
+    {
+      "name": "forum_replay_gemini.py",
+      "hash": "4a6f586aff245ed4471b6b98425b30bb5a0ebbe5f7456887f86cffbf3457f130"
+    }
+  ],
+  "codex": {
+    "flag": {
+      "exit": 1,
+      "inputs": {
+        "results.json": "7f9ff84fbdb5af674dd070c814752da1cc9877e07049c60cd2cf352b89686444",
+        "weekly.json": "c1cfe0bd30f3967e5da3c90d1ca193c3c8eb9ed6dbf2ef97fde8a6b0e4870c79"
+      },
+      "report": {
+        "rejected": true
+      }
+    },
+    "missing": {
+      "exit": 1,
+      "inputs": {
+        "results.json": "261edb232048ffd1ac27f2474d16143ef6ba72115e2a8840b7b4ce6bcf92c4d7",
+        "weekly.json": "fb627b036deabaa3b1e14cdc0b67bccc13478f69688a3350ed7adef5d6206627"
+      },
+      "report": {
+        "rejected": true
+      }
+    },
+    "ok": {
+      "exit": 0,
+      "inputs": {
+        "results.json": "2bb9a1711f1333272e2123d7b5817e5abdc3518b3c85d42b18946cef8d948629",
+        "weekly.json": "a871013c48d3ea873567e7efb578c6bd1f074abeab8ca97ac6b6f892314c90ed"
+      },
+      "report": {
+        "draws": 50000,
+        "main": {
+          "all_rivals": false,
+          "contrasts": 12,
+          "graph": false,
+          "groups": 13,
+          "matched": true,
+          "max_error_pp": 1.6431300764452317e-14,
+          "width": 1
+        },
+        "results": "2bb9a1711f1333272e2123d7b5817e5abdc3518b3c85d42b18946cef8d948629",
+        "sensitivity": {
+          "all_rivals": false,
+          "contrasts": 12,
+          "graph": false,
+          "groups": 7,
+          "matched": true,
+          "max_error_pp": 1.6431300764452317e-14,
+          "width": 4
+        },
+        "weekly": "a871013c48d3ea873567e7efb578c6bd1f074abeab8ca97ac6b6f892314c90ed"
+      }
+    },
+    "score": {
+      "exit": 1,
+      "inputs": {
+        "results.json": "1e9e65c0101422b85105b7e8621952a4af80b0056d4258e210742ed68b4dc9ac",
+        "weekly.json": "dcca235a9725c0c4f70e1f7ed8f3fe5d489a61c924c995a78adfb9fe8d4a6258"
+      },
+      "report": {
+        "rejected": true
+      }
+    }
+  },
+  "opus": [
+    {
+      "mode": "ok",
+      "exit": 0,
+      "details": {
+        "ok": true,
+        "checks": 1312,
+        "failed_count": 0,
+        "failed": [],
+        "max_score_error": 1.1102230246251565e-16,
+        "max_point_error_pp": 1.4654943925052066e-14,
+        "malformed": null,
+        "constant_is_flat": false,
+        "n": 2093,
+        "draws": 50000
+      }
+    },
+    {
+      "mode": "flag",
+      "exit": 1,
+      "details": {
+        "ok": false,
+        "checks": 1312,
+        "failed_count": 1,
+        "failed": [
+          "main:gcn:auc:passed"
+        ],
+        "max_score_error": 1.1102230246251565e-16,
+        "max_point_error_pp": 1.4654943925052066e-14,
+        "malformed": null,
+        "constant_is_flat": false,
+        "n": 2093,
+        "draws": 50000
+      }
+    },
+    {
+      "mode": "score",
+      "exit": 1,
+      "details": {
+        "ok": false,
+        "checks": 1312,
+        "failed_count": 127,
+        "failed": [
+          "score:gin:0:auc",
+          "main:gcn:auc:delta",
+          "main:gcn:auc:radius",
+          "main:gcn:auc:p025",
+          "main:gcn:auc:p975",
+          "main:gcn:auc:bottom",
+          "main:gcn:auc:top",
+          "main:sage:auc:delta",
+          "main:sage:auc:radius",
+          "main:sage:auc:p975",
+          "main:sage:auc:bottom",
+          "main:sage:auc:top",
+          "main:gatv2:auc:delta",
+          "main:gatv2:auc:radius",
+          "main:gatv2:auc:p025",
+          "main:gatv2:auc:bottom",
+          "main:gatv2:auc:top",
+          "main:pna:auc:delta",
+          "main:pna:auc:radius",
+          "main:pna:auc:bottom"
+        ],
+        "max_score_error": 4.5661850256450975e-7,
+        "max_point_error_pp": 0.00005388258975935756,
+        "malformed": null,
+        "constant_is_flat": false,
+        "n": 2093,
+        "draws": 50000
+      }
+    },
+    {
+      "mode": "missing",
+      "exit": 2,
+      "details": {
+        "ok": false,
+        "checks": null,
+        "failed_count": null,
+        "failed": null,
+        "max_score_error": null,
+        "max_point_error_pp": null,
+        "malformed": "model_list",
+        "constant_is_flat": null,
+        "n": null,
+        "draws": null
+      }
+    }
+  ],
+  "gemini": [
+    {
+      "mode": "ok",
+      "exit": 0,
+      "details": {
+        "ok": true,
+        "error": null,
+        "n": 2093,
+        "draws": 50000,
+        "max_metric_err": 1.1102230246251565e-16,
+        "weekly_sha_verified": true
+      },
+      "main": 0,
+      "four": 0
+    },
+    {
+      "mode": "flag",
+      "exit": 1,
+      "details": {
+        "ok": false,
+        "error": "gcn.auc passed 判定不符",
+        "n": null,
+        "draws": null,
+        "max_metric_err": null,
+        "weekly_sha_verified": null
+      },
+      "main": null,
+      "four": null
+    },
+    {
+      "mode": "score",
+      "exit": 1,
+      "details": {
+        "ok": false,
+        "error": "gin[0] weekly.auc 差值超限: 4.5661850256450975e-07",
+        "n": null,
+        "draws": null,
+        "max_metric_err": null,
+        "weekly_sha_verified": null
+      },
+      "main": null,
+      "four": null
+    },
+    {
+      "mode": "missing",
+      "exit": 1,
+      "details": {
+        "ok": false,
+        "error": "weekly 模型名单不符",
+        "n": null,
+        "draws": null,
+        "max_metric_err": null,
+        "weekly_sha_verified": null
+      },
+      "main": null,
+      "four": null
+    }
+  ]
+}
