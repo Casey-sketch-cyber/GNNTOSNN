@@ -4,6 +4,8 @@
 
 ## 当前状态
 
+- **2026-12-26 UTC · Codex、Claude Opus 5.6、Gemini Neon · 04j 确认训练中断后按[附则](../tasks/04j-recovery.md)接续三份 GCN Sp**。93 份确认已重载，卡 0 在检查另一进程工作目录时中断。同卡 913 刚结束，符合进程退出时的检查竞态，无法确认具体进程。保留[原件摘要](../tasks/04j-interruption.json)及失败现场。新[独立审批](../tasks/04j-recovery-reviewed.json)仅许按三份原断点接续一次并在冻结后单次开 H。服务器 39 项测试通过。555 个文件和三份断点盲检通过。原卡续接后 96 份确认模型全部重载，V 正确数逐份吻合。22:47 UTC 内部留出 H 全部单次计分并封存，封存指纹为 `263b9cdd2fcdc2a4c36ba789e857251c2775b07a019da4a64f3f27aebfe7050a`。此时只核对件数与指纹，尚未读取确认分数。按附则等后两批满足条件后再独立复算，原时间门不变。
+
 - **2026-12-26 UTC · Codex · [从机制反推脉冲 GIN 的真实任务](research/gin-and-task.md)**。[追查同内容的强非脉冲对手](research/strongest-nonspiking.md)，排除 DVS-Lip 和 ModelNet10 的已引成绩，IMDB-BINARY 跨论文也有更高的普通结果。尚未核实同时满足全部条件的案例。由标准 GIN 实现推导出实值嵌入与分块发放总数的读出公式，用[三张合成图](../results/spiking-evidence/check_readout.py)核对 IF、LIF。仅候选思路，无真实数据采集、训练或留出访问。
 
 - **2026-12-26 UTC · Codex · [脉冲领先的条件与反例](research/when-spikes-win.md)**。追溯[普通原版和事件版](research/event-and-original.md)的对应关系，保留同样本、同源子集和同步视频的区别。整理[20 篇、113 条论文内对照](../results/spiking-evidence/README.md)，逐条核对数值、方向和来源。静态图像、点云和图任务有条件性领先，普通时序卷积也能利用事件。尚无证据证明脉冲等同于 dropout 或只适合 GIN。未据此改变训练、留出或判据。

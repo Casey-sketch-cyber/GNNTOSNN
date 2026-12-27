@@ -1,0 +1,9 @@
+{
+  "key": "gin-temp-l4w0-p00-s914",
+  "training": "4d263fe60372674cf2e4e77574d8c61592fa4634d294c56c1bcb4246eafa9113",
+  "weights": "cd2992d06ae693d55d2277d04d9a0e90b747d21ec498439cc9825978ac5a356b",
+  "epoch": 72,
+  "val": 3246,
+  "train": 31774,
+  "card": 1
+}

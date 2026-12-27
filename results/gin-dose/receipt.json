@@ -1,0 +1,11 @@
+{
+  "commit": "ee747cc7a5c67c7126363877c3202624e1623277",
+  "seal": "263b9cdd2fcdc2a4c36ba789e857251c2775b07a019da4a64f3f27aebfe7050a",
+  "frozen": "cbe44d077e700ae3c03efd39fecb31c83dd52c6699f1e2e189d860c35c5cbd0d",
+  "exit": 0,
+  "recovery_commit": "d0720971eb3d501730a37ffc8732e03ade74cbf3",
+  "incident": "e0a815dfc0c6d71a54516885d96eeac823689e7e9383f94475a7df1bacb3cfcf",
+  "first_exit": 1,
+  "resume_exit": 0,
+  "transport": "4df71c4566cc39ebcb39a215dcb30e332afa6523b2739955d333d5daa5ef8f5f"
+}
