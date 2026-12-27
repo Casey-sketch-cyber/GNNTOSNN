@@ -8,6 +8,7 @@ import numpy as np
 from .base import HERE, check, digest, guarded, load_json, need, record, stamp
 from .isolation import (CLOSED, MANIFEST, get_manifest, log_opens, open_inputs, seal_state,
                         sources)
+from .runtime import compare, versions
 from .schedule import GROUPS, assignment, check_gpu, schedule
 from .spec import CLASSIC, CONFIRM, SCREEN
 
@@ -62,9 +63,11 @@ def fit_family(folder, key, family, packs, lib, *, device="cuda"):
 
 def worker(s, unit):
     out = s/"private/fit01"
-    head, approval = guarded("fit", "05b-fit-approved.json", [HERE/"fit.py"])
+    head, approval = guarded("fit2", "05b-fit2-approved.json", [HERE/"fit.py"])
     started = load_json(out/"start.json")
     need(started["version"] == head and approval["manifest"] == MANIFEST, "未放行")
+    env = versions(get_manifest(s)["packages"])
+    compare(started["environment"], env)
     key, fold, family, dev = assignment("fit")[unit]
     need(os.environ["CUDA_VISIBLE_DEVICES"] == ("" if dev is None else str(dev)), "显卡选择")
     if dev is not None:
@@ -80,32 +83,34 @@ def worker(s, unit):
     lib = check(out/"kernel05b.so", started["kernel"])
     info.update(fit_family(folder, key, family, packs, lib))
     need(opened == set(allowed), "开包记录不同")
-    info.update(opened=sorted(opened), finish=stamp())
+    info.update(opened=sorted(opened), finish=stamp(), environment=env)
     record(folder/"receipt.json", info)
 
 
-def main(s):
-    import importlib.metadata
-
-    from .audit import audit_run
-    from .features import kernel_library
-
-    version, approval = guarded("fit", "05b-fit-approved.json", [HERE/"fit.py"])
+def preflight(s, approval):
+    need((s/"reports").is_dir() and not (s/"reports/fitted.json").exists()
+         and not (s/"private/fit01").exists(), "输出位置不存在或已使用")
     need(approval["manifest"] == MANIFEST and approval["closed"] == CLOSED, "数据清单")
     manifest = get_manifest(s)
     need(manifest["version"] == approval["prepare"], "来源版本")
-    packages = dict(manifest["packages"], torch="2.10.0+cu128")
-    need(sys.version_info[:3] == (3, 12, 16) and all(importlib.metadata.version(k) == v
-                                                  for k, v in packages.items()), "依赖指纹")
+    env = versions(manifest["packages"], full=True)
     seal_state(s)
-    devices = check_gpu()
+    return manifest, env, check_gpu()
+
+
+def main(s):
+    from .audit import audit_run
+    from .features import kernel_library
+
+    version, approval = guarded("fit2", "05b-fit2-approved.json", [HERE/"fit.py", HERE/"runtime.py"])
+    manifest, env, devices = preflight(s, approval)
     folder = s/"private/fit01"
     folder.mkdir(mode=0o700)
     lib = kernel_library(folder)
     jobs = assignment("fit")
     record(folder/"start.json", {"version": version, "manifest": MANIFEST, "started": stamp(),
                                  "data": manifest["version"], "closed": CLOSED, "jobs": jobs,
-                                 "devices": devices, "packages": packages, "kernel": digest(lib)})
+                                 "devices": devices, "environment": env, "kernel": digest(lib)})
     schedule("fit", s, "countgin.fit", folder, jobs)
     seal_state(s)
     summary, complete = audit_run(s, folder, version)

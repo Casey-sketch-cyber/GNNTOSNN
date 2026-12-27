@@ -8,6 +8,7 @@ import numpy as np
 
 from .base import BINS, DATA, FOLDS, TAGS, check, digest, load_json, need
 from .isolation import CLOSED, MANIFEST, get_manifest, sources
+from .runtime import compare, verify_parent
 from .schedule import GROUPS, assignment
 from .spec import (ALL, CLASSIC, CONFIRM, EPOCHS, FACTOR, NETS, PATIENCE, ROUNDS, SCREEN,
                    SVM, TREE_WAIT, TREES)
@@ -74,6 +75,7 @@ def audit_run(s, root, version):
 
     manifest = get_manifest(s)
     start = load_json(root/"start.json")
+    verify_parent(manifest["packages"], start["environment"])
     check(root/"kernel05b.so", start["kernel"])
     need(start["version"] == version and start["manifest"] == MANIFEST and
          start["closed"] == CLOSED and start["jobs"] == {k: list(v) for k, v in
@@ -83,6 +85,7 @@ def audit_run(s, root, version):
     for unit, (key, fold, family, device) in assignment("fit").items():
         path = root/unit
         receipt = load_json(path/"receipt.json")
+        compare(start["environment"], receipt["environment"])
         allowed = sources(s, key, fold, "fit")
         need(receipt["opened"] == sorted(allowed) and receipt["inputs"] == allowed and
              receipt["version"] == version and receipt["unit"] == unit and
@@ -133,6 +136,6 @@ def audit_run(s, root, version):
             paired = [pack[m]["selected"][pos]["initial"] for m in FACTOR+("switch", "broadcast")]
             need(len(set(paired)) == 1, "不成对初值")
     return ({"version": version, "start": digest(root/"start.json"), "manifest": MANIFEST,
-             "closed": CLOSED, "started": start["started"], "tasks": tasks, "totals": totals,
+             "closed": CLOSED, "environment": start["environment"], "started": start["started"], "tasks": tasks, "totals": totals,
              "H_and_Y_unopened": True, "all_candidates_verified": True},
             {"version": version, "models": complete, "tasks": tasks})
