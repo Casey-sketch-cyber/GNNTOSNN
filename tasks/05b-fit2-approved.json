@@ -1,0 +1,17 @@
+{
+  "stage": "fit2",
+  "protocol": "886cdac5022e9218fe509a5a39fa80ddf710fb59",
+  "version": "e8dbaae6c5d178c672a0e6b9b5464adc8dad006e",
+  "approved": [
+    "Codex",
+    "Claude Opus 5.6",
+    "Gemini 4 Neon"
+  ],
+  "manifest": "955af0b4540e0a0a52e6776e04e5da5055ae34d78e0bb958d739a467cd3d2421",
+  "closed": "61f13d1d79afe4265f8a7f8f8124ef41a826d64b541b92b53fa52a172e8e9da8",
+  "prepare": "bed29d6a9a3f827d7f7c01983bf04eade1ae488a",
+  "budget": "8d8b7c9883aa731133f0cd9e2e9a9c74c1db3fd5",
+  "preflight_task": "fd38d8c6d2a0106fbd7dc38f53d5a8aa419c60e6",
+  "preflight": "62a09493edce8889117d6d7fd15d5031368432060c6a0c568ce7aa630eb1d8ab",
+  "drylog": "43dc113a078057bf892b81db4c1952a4fac4cbcd0f26d10177b6a2fa50ec3321"
+}
