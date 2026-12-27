@@ -1,0 +1,342 @@
+{
+  "draws": 50000,
+  "draws_is_50000": true,
+  "main": {
+    "all_rivals": false,
+    "contrasts": {
+      "constant": {
+        "auc": {
+          "delta_pp": 33.685881,
+          "envelope_pp": [
+            33.046431,
+            34.325331
+          ],
+          "passed": true,
+          "reverse": false
+        },
+        "balanced": {
+          "delta_pp": 25.72519,
+          "envelope_pp": [
+            24.953806,
+            26.496573
+          ],
+          "passed": true,
+          "reverse": false
+        }
+      },
+      "full": {
+        "auc": {
+          "delta_pp": -0.119114,
+          "envelope_pp": [
+            -0.260236,
+            0.022008
+          ],
+          "passed": false,
+          "reverse": false
+        },
+        "balanced": {
+          "delta_pp": -0.13495,
+          "envelope_pp": [
+            -0.46518,
+            0.19528
+          ],
+          "passed": false,
+          "reverse": false
+        }
+      },
+      "gatv2": {
+        "auc": {
+          "delta_pp": -0.132257,
+          "envelope_pp": [
+            -0.25987,
+            -0.004644
+          ],
+          "passed": false,
+          "reverse": false
+        },
+        "balanced": {
+          "delta_pp": -0.082017,
+          "envelope_pp": [
+            -0.349371,
+            0.185336
+          ],
+          "passed": false,
+          "reverse": false
+        }
+      },
+      "gcn": {
+        "auc": {
+          "delta_pp": 0.030926,
+          "envelope_pp": [
+            -0.094787,
+            0.15664
+          ],
+          "passed": false,
+          "reverse": false
+        },
+        "balanced": {
+          "delta_pp": -0.056746,
+          "envelope_pp": [
+            -0.303737,
+            0.190245
+          ],
+          "passed": false,
+          "reverse": false
+        }
+      },
+      "ginmean": {
+        "auc": {
+          "delta_pp": -0.050019,
+          "envelope_pp": [
+            -0.185841,
+            0.085802
+          ],
+          "passed": false,
+          "reverse": false
+        },
+        "balanced": {
+          "delta_pp": -0.065689,
+          "envelope_pp": [
+            -0.366399,
+            0.23502
+          ],
+          "passed": false,
+          "reverse": false
+        }
+      },
+      "gru": {
+        "auc": {
+          "delta_pp": -0.22315,
+          "envelope_pp": [
+            -0.356136,
+            -0.090164
+          ],
+          "passed": false,
+          "reverse": false
+        },
+        "balanced": {
+          "delta_pp": -0.301654,
+          "envelope_pp": [
+            -0.606769,
+            0.003461
+          ],
+          "passed": false,
+          "reverse": false
+        }
+      },
+      "logit": {
+        "auc": {
+          "delta_pp": 0.266689,
+          "envelope_pp": [
+            0.084382,
+            0.448996
+          ],
+          "passed": false,
+          "reverse": false
+        },
+        "balanced": {
+          "delta_pp": 0.093062,
+          "envelope_pp": [
+            -0.279772,
+            0.465896
+          ],
+          "passed": false,
+          "reverse": false
+        }
+      },
+      "pna": {
+        "auc": {
+          "delta_pp": -0.121539,
+          "envelope_pp": [
+            -0.263902,
+            0.020823
+          ],
+          "passed": false,
+          "reverse": false
+        },
+        "balanced": {
+          "delta_pp": -0.135835,
+          "envelope_pp": [
+            -0.406558,
+            0.134889
+          ],
+          "passed": false,
+          "reverse": false
+        }
+      },
+      "sage": {
+        "auc": {
+          "delta_pp": -0.046153,
+          "envelope_pp": [
+            -0.207014,
+            0.114708
+          ],
+          "passed": false,
+          "reverse": false
+        },
+        "balanced": {
+          "delta_pp": -0.100268,
+          "envelope_pp": [
+            -0.372724,
+            0.172187
+          ],
+          "passed": false,
+          "reverse": false
+        }
+      },
+      "sets": {
+        "auc": {
+          "delta_pp": -0.060591,
+          "envelope_pp": [
+            -0.191076,
+            0.069893
+          ],
+          "passed": false,
+          "reverse": false
+        },
+        "balanced": {
+          "delta_pp": -0.035976,
+          "envelope_pp": [
+            -0.2882,
+            0.216248
+          ],
+          "passed": false,
+          "reverse": false
+        }
+      },
+      "time": {
+        "auc": {
+          "delta_pp": 1.037202,
+          "envelope_pp": [
+            0.733274,
+            1.34113
+          ],
+          "passed": true,
+          "reverse": false
+        },
+        "balanced": {
+          "delta_pp": 0.647695,
+          "envelope_pp": [
+            0.114657,
+            1.180733
+          ],
+          "passed": true,
+          "reverse": false
+        }
+      },
+      "transformer": {
+        "auc": {
+          "delta_pp": -0.054013,
+          "envelope_pp": [
+            -0.178557,
+            0.070531
+          ],
+          "passed": false,
+          "reverse": false
+        },
+        "balanced": {
+          "delta_pp": -0.061549,
+          "envelope_pp": [
+            -0.358024,
+            0.234926
+          ],
+          "passed": false,
+          "reverse": false
+        }
+      }
+    },
+    "draws": 50000,
+    "ginmean_passed": false,
+    "graph": false,
+    "max_err_pp": 0.0,
+    "passed_all_rivals_count": 2,
+    "passed_graph_count": 0,
+    "weeks": 47
+  },
+  "max_metric_err": 1.1102230246251565e-16,
+  "model_means": {
+    "constant": {
+      "accuracy": 0.83203,
+      "auc": 0.5,
+      "balanced": 0.5
+    },
+    "full": {
+      "accuracy": 0.74316,
+      "auc": 0.83805,
+      "balanced": 0.758601
+    },
+    "gatv2": {
+      "accuracy": 0.744966,
+      "auc": 0.838181,
+      "balanced": 0.758072
+    },
+    "gcn": {
+      "accuracy": 0.737036,
+      "auc": 0.83655,
+      "balanced": 0.757819
+    },
+    "gin": {
+      "accuracy": 0.732337,
+      "auc": 0.836859,
+      "balanced": 0.757252
+    },
+    "ginmean": {
+      "accuracy": 0.742179,
+      "auc": 0.837359,
+      "balanced": 0.757909
+    },
+    "gru": {
+      "accuracy": 0.742719,
+      "auc": 0.83909,
+      "balanced": 0.760268
+    },
+    "logit": {
+      "accuracy": 0.72869,
+      "auc": 0.834192,
+      "balanced": 0.756321
+    },
+    "pna": {
+      "accuracy": 0.737309,
+      "auc": 0.838074,
+      "balanced": 0.75861
+    },
+    "sage": {
+      "accuracy": 0.738116,
+      "auc": 0.83732,
+      "balanced": 0.758255
+    },
+    "sets": {
+      "accuracy": 0.745292,
+      "auc": 0.837465,
+      "balanced": 0.757612
+    },
+    "time": {
+      "accuracy": 0.719534,
+      "auc": 0.826487,
+      "balanced": 0.750775
+    },
+    "transformer": {
+      "accuracy": 0.739423,
+      "auc": 0.837399,
+      "balanced": 0.757867
+    }
+  },
+  "n": 40275,
+  "ok": true,
+  "positive": 6765,
+  "primary": "balanced",
+  "results_sha256": "c94c26639a1110a0698ea40c5f25931e4ae6be054b277a65162bbeb550dfaf4f",
+  "sensitivity": {
+    "all_rivals": false,
+    "descriptive_only": true,
+    "draws": 50000,
+    "ginmean_passed": false,
+    "graph": false,
+    "max_err_pp": 0.0,
+    "passed_all_rivals_count": 1,
+    "passed_graph_count": 0,
+    "weeks": 12
+  },
+  "weekly_sha256": "f7d105546f6c36534c084b0f296ff12969d41b5054b002054e29d2df8174f199",
+  "weekly_sha_verified": true
+}

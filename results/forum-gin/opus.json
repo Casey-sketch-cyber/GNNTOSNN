@@ -1,0 +1,530 @@
+{
+ "checks": 1312,
+ "constant_is_flat": true,
+ "draws": 50000,
+ "failed": [],
+ "failed_count": 0,
+ "main": {
+  "all_rivals": false,
+  "contrasts": {
+   "constant": {
+    "auc": {
+     "delta": 33.685881,
+     "high": 34.325331,
+     "low": 33.046431,
+     "near_edge": false,
+     "passed": true,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": 25.72519,
+     "high": 26.496573,
+     "low": 24.953806,
+     "near_edge": false,
+     "passed": true,
+     "reverse": false
+    }
+   },
+   "full": {
+    "auc": {
+     "delta": -0.119114,
+     "high": 0.022008,
+     "low": -0.260236,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.13495,
+     "high": 0.19528,
+     "low": -0.46518,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "gatv2": {
+    "auc": {
+     "delta": -0.132257,
+     "high": -0.004644,
+     "low": -0.25987,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.082017,
+     "high": 0.185336,
+     "low": -0.349371,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "gcn": {
+    "auc": {
+     "delta": 0.030926,
+     "high": 0.15664,
+     "low": -0.094787,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.056746,
+     "high": 0.190245,
+     "low": -0.303737,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "ginmean": {
+    "auc": {
+     "delta": -0.050019,
+     "high": 0.085802,
+     "low": -0.185841,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.065689,
+     "high": 0.23502,
+     "low": -0.366399,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "gru": {
+    "auc": {
+     "delta": -0.22315,
+     "high": -0.090164,
+     "low": -0.356136,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.301654,
+     "high": 0.003461,
+     "low": -0.606769,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "logit": {
+    "auc": {
+     "delta": 0.266689,
+     "high": 0.448996,
+     "low": 0.084382,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": 0.093062,
+     "high": 0.465896,
+     "low": -0.279772,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "pna": {
+    "auc": {
+     "delta": -0.121539,
+     "high": 0.020823,
+     "low": -0.263902,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.135835,
+     "high": 0.134889,
+     "low": -0.406558,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "sage": {
+    "auc": {
+     "delta": -0.046153,
+     "high": 0.114708,
+     "low": -0.207014,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.100268,
+     "high": 0.172187,
+     "low": -0.372724,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "sets": {
+    "auc": {
+     "delta": -0.060591,
+     "high": 0.069893,
+     "low": -0.191076,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.035976,
+     "high": 0.216248,
+     "low": -0.2882,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "time": {
+    "auc": {
+     "delta": 1.037202,
+     "high": 1.34113,
+     "low": 0.733274,
+     "near_edge": false,
+     "passed": true,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": 0.647695,
+     "high": 1.180733,
+     "low": 0.114657,
+     "near_edge": false,
+     "passed": true,
+     "reverse": false
+    }
+   },
+   "transformer": {
+    "auc": {
+     "delta": -0.054013,
+     "high": 0.070531,
+     "low": -0.178557,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.061549,
+     "high": 0.234926,
+     "low": -0.358024,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   }
+  },
+  "graph": false,
+  "groups": 47,
+  "redrawn": 0
+ },
+ "max_point_error_pp": 2.5590640717609858e-14,
+ "max_score_error": 1.1102230246251565e-16,
+ "means": {
+  "constant": {
+   "accuracy": 0.83203,
+   "auc": 0.5,
+   "balanced": 0.5
+  },
+  "full": {
+   "accuracy": 0.74316,
+   "auc": 0.83805,
+   "balanced": 0.758601
+  },
+  "gatv2": {
+   "accuracy": 0.744966,
+   "auc": 0.838181,
+   "balanced": 0.758072
+  },
+  "gcn": {
+   "accuracy": 0.737036,
+   "auc": 0.83655,
+   "balanced": 0.757819
+  },
+  "gin": {
+   "accuracy": 0.732337,
+   "auc": 0.836859,
+   "balanced": 0.757252
+  },
+  "ginmean": {
+   "accuracy": 0.742179,
+   "auc": 0.837359,
+   "balanced": 0.757909
+  },
+  "gru": {
+   "accuracy": 0.742719,
+   "auc": 0.83909,
+   "balanced": 0.760268
+  },
+  "logit": {
+   "accuracy": 0.72869,
+   "auc": 0.834192,
+   "balanced": 0.756321
+  },
+  "pna": {
+   "accuracy": 0.737309,
+   "auc": 0.838074,
+   "balanced": 0.75861
+  },
+  "sage": {
+   "accuracy": 0.738116,
+   "auc": 0.83732,
+   "balanced": 0.758255
+  },
+  "sets": {
+   "accuracy": 0.745292,
+   "auc": 0.837465,
+   "balanced": 0.757612
+  },
+  "time": {
+   "accuracy": 0.719534,
+   "auc": 0.826487,
+   "balanced": 0.750775
+  },
+  "transformer": {
+   "accuracy": 0.739423,
+   "auc": 0.837399,
+   "balanced": 0.757867
+  }
+ },
+ "n": 40275,
+ "numpy": "2.5.5",
+ "ok": true,
+ "positive": 6765,
+ "primary": "balanced",
+ "sensitivity_descriptive_only": {
+  "all_rivals": false,
+  "contrasts": {
+   "constant": {
+    "auc": {
+     "delta": 33.685881,
+     "high": 34.227684,
+     "low": 33.144078,
+     "near_edge": false,
+     "passed": true,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": 25.72519,
+     "high": 26.513292,
+     "low": 24.937088,
+     "near_edge": false,
+     "passed": true,
+     "reverse": false
+    }
+   },
+   "full": {
+    "auc": {
+     "delta": -0.119114,
+     "high": 0.027631,
+     "low": -0.26586,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.13495,
+     "high": 0.21875,
+     "low": -0.48865,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "gatv2": {
+    "auc": {
+     "delta": -0.132257,
+     "high": 0.002144,
+     "low": -0.266658,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.082017,
+     "high": 0.220451,
+     "low": -0.384486,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "gcn": {
+    "auc": {
+     "delta": 0.030926,
+     "high": 0.16306,
+     "low": -0.101207,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.056746,
+     "high": 0.198674,
+     "low": -0.312165,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "ginmean": {
+    "auc": {
+     "delta": -0.050019,
+     "high": 0.098637,
+     "low": -0.198675,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.065689,
+     "high": 0.264642,
+     "low": -0.396021,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "gru": {
+    "auc": {
+     "delta": -0.22315,
+     "high": -0.076332,
+     "low": -0.369968,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.301654,
+     "high": 0.041238,
+     "low": -0.644546,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "logit": {
+    "auc": {
+     "delta": 0.266689,
+     "high": 0.470617,
+     "low": 0.062761,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": 0.093062,
+     "high": 0.510279,
+     "low": -0.324155,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "pna": {
+    "auc": {
+     "delta": -0.121539,
+     "high": 0.007281,
+     "low": -0.25036,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.135835,
+     "high": 0.140509,
+     "low": -0.412178,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "sage": {
+    "auc": {
+     "delta": -0.046153,
+     "high": 0.125809,
+     "low": -0.218115,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.100268,
+     "high": 0.207267,
+     "low": -0.407803,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "sets": {
+    "auc": {
+     "delta": -0.060591,
+     "high": 0.07794,
+     "low": -0.199123,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.035976,
+     "high": 0.23036,
+     "low": -0.302312,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "time": {
+    "auc": {
+     "delta": 1.037202,
+     "high": 1.508547,
+     "low": 0.565857,
+     "near_edge": false,
+     "passed": true,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": 0.647695,
+     "high": 1.387226,
+     "low": -0.091836,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   },
+   "transformer": {
+    "auc": {
+     "delta": -0.054013,
+     "high": 0.08456,
+     "low": -0.192586,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    },
+    "balanced": {
+     "delta": -0.061549,
+     "high": 0.26981,
+     "low": -0.392909,
+     "near_edge": false,
+     "passed": false,
+     "reverse": false
+    }
+   }
+  },
+  "graph": false,
+  "groups": 12,
+  "redrawn": 0
+ },
+ "weeks": 47
+}

@@ -1,0 +1,23 @@
+{
+  "draws": 50000,
+  "main": {
+    "all_rivals": false,
+    "contrasts": 12,
+    "graph": false,
+    "groups": 47,
+    "matched": true,
+    "max_error_pp": 3.247402347028583e-14,
+    "width": 1
+  },
+  "results": "c94c26639a1110a0698ea40c5f25931e4ae6be054b277a65162bbeb550dfaf4f",
+  "sensitivity": {
+    "all_rivals": false,
+    "contrasts": 12,
+    "graph": false,
+    "groups": 12,
+    "matched": true,
+    "max_error_pp": 3.247402347028583e-14,
+    "width": 4
+  },
+  "weekly": "f7d105546f6c36534c084b0f296ff12969d41b5054b002054e29d2df8174f199"
+}
