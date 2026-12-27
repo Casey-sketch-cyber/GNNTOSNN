@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit 两套图分类数据的 GIN 对照</title>
+<style>
+#reddit-gin {
+ --tone:var(--chart-1,var(--primary)); --up:var(--success); --down:var(--destructive);
+ --dim:color-mix(in srgb,var(--foreground) 72%,var(--background));
+ --mut:color-mix(in srgb,var(--foreground) 48%,var(--background));
+ --columns:1.75rem minmax(7.25rem,1.1fr) 4.55rem minmax(7.5rem,2fr) 3.9rem 7.5rem;
+ font:14px/1.45 var(--font-sans,system-ui);
+ font-variant-numeric:tabular-nums; color:var(--foreground);
+}
+#reddit-gin * {box-sizing:border-box}
+#reddit-gin h3 {font-size:1.03rem;font-weight:600;margin:0 0 .65rem;line-height:1.4}
+#reddit-gin .note {color:var(--dim);font-size:12px}
+#reddit-gin .nav {display:flex;width:100%;gap:.4rem;margin:.3rem 0 .6rem;flex-wrap:wrap}
+#reddit-gin button {
+ font:inherit;color:var(--foreground);border:1px solid var(--border);background:transparent;
+ min-height:38px;padding:.42rem .72rem;border-radius:var(--radius);white-space:nowrap
+}
+#reddit-gin button[aria-pressed="true"] {background:var(--secondary);color:var(--secondary-foreground);font-weight:600}
+#reddit-gin .status {font-size:13px;font-weight:500;margin-block:.15rem .7rem}
+#reddit-gin .line {
+ display:grid;grid-template-columns:var(--columns);column-gap:.4rem;align-items:center;
+ min-height:32px;border-bottom:1px solid var(--border);
+}
+#reddit-gin .line:last-child {border-bottom:0}
+#reddit-gin .line.base {background:color-mix(in srgb,var(--tone) 9%,transparent);font-weight:600}
+#reddit-gin .ordinal {color:var(--dim);text-align:center;font-size:12px}
+#reddit-gin .leader .ordinal, #reddit-gin .leader .method, #reddit-gin .leader .acc {font-weight:650;color:var(--foreground)}
+#reddit-gin .method {overflow-wrap:anywhere}
+#reddit-gin .acc, #reddit-gin .val, #reddit-gin .range {text-align:right;white-space:nowrap}
+#reddit-gin .range {font-size:12px;color:var(--dim)}
+#reddit-gin .axis {display:flex;align-items:center;justify-content:space-between;white-space:nowrap}
+#reddit-gin .axis span {text-align:center;width:33%}
+#reddit-gin .axis span:first-child {text-align:left}
+#reddit-gin .axis span:last-child {text-align:right}
+#reddit-gin .track {height:100%;min-height:29px;position:relative;overflow:visible}
+#reddit-gin .track::before {content:"";position:absolute;height:100%;width:1px;left:50%;top:0;background:var(--mut)}
+#reddit-gin .band {position:absolute;top:calc(50% - 1px);height:2px;background:var(--ink);left:var(--lo);width:var(--width)}
+#reddit-gin .mark {position:absolute;top:calc(50% - 4px);left:calc(var(--loc) - 4px);width:8px;height:8px;background:var(--ink);border-radius:100%}
+#reddit-gin .uncertain {--ink:var(--dim)}
+#reddit-gin .uncertain .band {opacity:.68}
+#reddit-gin .below {--ink:var(--down)}
+#reddit-gin .above {--ink:var(--up)}
+#reddit-gin .base {--ink:var(--tone)}
+#reddit-gin .base .mark {border-radius:0;transform:rotate(45deg)}
+#reddit-gin .direction {display:flex;justify-content:space-between;font-size:12px;color:var(--dim);gap:.25rem;flex-wrap:wrap}
+#reddit-gin .reference .method {font-size:13px}
+#reddit-gin .caption {margin:.42rem 0 0}
+#reddit-gin .replicate {margin-top:1.15rem}
+#reddit-gin table {border-collapse:collapse;width:100%;text-align:right;font-size:13px}
+#reddit-gin th {font-size:12px;font-weight:400;color:var(--dim)}
+#reddit-gin th, #reddit-gin td {padding:.34rem .1rem;border-bottom:1px solid var(--border);text-align:right}
+#reddit-gin th:first-child, #reddit-gin td:first-child {text-align:left}
+#reddit-gin td:nth-child(3) {font-weight:600}
+#reddit-gin .sr {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+@media(max-width:615px){
+ #reddit-gin {--columns:1.25rem minmax(6.2rem,1fr) 3.9rem minmax(6rem,1.2fr) 3.3rem;font-size:13px}
+ #reddit-gin .range {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ #reddit-gin .line {column-gap:.3rem;min-height:33px}
+ #reddit-gin .nav button {font-size:13px;min-height:44px;flex:1 1 44%;padding:.2rem .3rem}
+}
+@media(max-width:410px){
+ #reddit-gin {--columns:1rem minmax(5.4rem,1.3fr) 3.55rem minmax(3.85rem,1fr) 2.95rem;font-size:12px}
+ #reddit-gin .line {column-gap:.18rem}
+ #reddit-gin .status {font-size:12px}
+ #reddit-gin .ordinal,#reddit-gin .reference .method,#reddit-gin th,#reddit-gin .axis {font-size:11.5px}
+ #reddit-gin table {font-size:12px}
+}
+</style>
+</head>
+<body>
+<div id="reddit-gin">
+  <h3>Reddit 外测准确率 · 各模型独立调优</h3>
+  <div class="nav" role="group" aria-label="切换数据集">
+    <button type="button" aria-pressed="true" aria-controls="reddit-rb" data-key="rb">二分类 · GIN 第 $rank_rb 名</button>
+    <button type="button" aria-pressed="false" aria-controls="reddit-r5" data-key="r5">五分类 · GIN 第 $rank_r5 名</button>
+  </div>
+  <div aria-live="polite">
+<!-- BEGIN DATASET -->
+    <section id="reddit-$key" aria-label="$label" $hide>
+      <div class="status">$status</div>
+      <div class="direction"><span>← 对手更高</span><span>差值为 GIN 减对手（百分点）</span><span>GIN 更高 →</span></div>
+      <div role="table" aria-label="${label}外测及配对差异">
+        <div class="line note" role="row">
+          <div role="columnheader" class="ordinal">#</div><div role="columnheader">模型</div>
+          <div role="columnheader" class="acc">准确率</div>
+          <div role="columnheader" class="axis"><span>−$extent</span><span>0</span><span>+$extent</span></div>
+          <div role="columnheader" class="val">差值</div><div role="columnheader" class="range">95% 区间</div>
+        </div>
+<!-- BEGIN ROW -->
+        <div role="row" class="line $style">
+          <div role="cell" class="ordinal">$position</div><div role="cell" class="method">$name</div>
+          <div role="cell" class="acc">$acc%</div>
+          <div role="cell" class="track" aria-label="$description" style="--lo:$left%;--width:$length%;--loc:$location%">
+            <span class="band"></span><span class="mark"></span>
+          </div>
+          <div role="cell" class="val">$gap</div><div role="cell" class="range">$interval</div>
+        </div>
+<!-- END ROW -->
+      </div>
+      <div class="caption note">十折等权均值 · 横线为折间相关性修正后的近似 95% 配对区间 · ◆ 表示比较基准。原四格仅供参照。</div>
+      <div class="note">$selection</div>
+    </section>
+<!-- END DATASET -->
+  </div>
+  <section class="replicate">
+    <h3>作者 GIN-0 · 十折验证择峰</h3>
+    <table>
+      <thead><tr><th>任务</th><th>论文表 1</th><th>本次复现</th><th>差值（点）</th><th>轮次</th></tr></thead>
+      <tbody>
+<!-- BEGIN PAPER -->
+        <tr><td>$label</td><td>$reported%</td><td>$observed%</td><td>$delta</td><td>$epoch</td></tr>
+<!-- END PAPER -->
+      </tbody>
+    </table>
+    <div class="caption note">各配置取十折平均最高的共同轮次。这里只看验证集，外测排名见上方。</div>
+  </section>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('reddit-gin');
+  const buttons = Array.from(root.querySelectorAll('button[data-key]'));
+  function select(value, save) {
+    const key = value === 'r5' ? 'r5' : 'rb';
+    for (const b of buttons) {
+      const active = b.dataset.key === key;
+      b.setAttribute('aria-pressed', String(active));
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !active;
+    }
+    if (save && window.openai?.setWidgetState) {
+      window.openai.setWidgetState({modelContent: {dataset:key},privateContent:null}).catch(() => {});
+    }
+  }
+  for (const b of buttons) b.addEventListener('click', () => select(b.dataset.key,true));
+  window.addEventListener('openai:set_globals', e => select(e.detail?.globals?.widgetState?.modelContent?.dataset,false));
+  select(window.openai?.widgetState?.modelContent?.dataset,false);
+})();
+</script>
+</body>
+</html>
