@@ -1,0 +1,24 @@
+{
+  "stage": "fit",
+  "protocol": "975e436f303cbe28f7d7c61e0c064a2164d44ed2",
+  "version": "8845b2cbec3c79bcc12c0597f5b813ed9465e1f2",
+  "approved": [
+    "Codex",
+    "Claude Opus 5.6",
+    "Gemini 4 Neon"
+  ],
+  "lock": "8845b2cbec3c79bcc12c0597f5b813ed9465e1f2",
+  "partition": "83d22192e3cedbdbddacb273b43fc46f12487d3220dae54ecd2a6cac48380dd2",
+  "tests": {
+    "split-test-0eab6c71dc.json": "76f3f07bd6fe24157bf299826ba797e4dbae955871dc6bf45c239c37293fc1a5",
+    "operators-3db125f6b6.json": "f6bed6adcce41db5ced06d12db5905d0a21825dfdfecc9d657de195a0e23013d",
+    "fit-test-30defd2dab.json": "0c76b0f8bc77b0415813185b8037fc4eeca5f4621c393e6f00d452ba778e0c12",
+    "cpu-cost-929bafb6d6.json": "8563c853abb4c088e8e9345c3379224f31af9de6fbe22e2caa469c2140cccf0f",
+    "chain-eb97f9ab29.json": "f92a7fe9b2cb3912723691223f04f15f162b2682d6aebd3080662f503dd0bc13",
+    "exercise-826f627c79.json": "905f75262977404472b7af7f89c822c7ec9deb0675469102f8838afcccc246b5",
+    "gpu-test-826f627c79.json": "a75be8d83f5d21ba9bd1b138adc791f4278f473ec3aef7de207b83c1bfdf75c4"
+  },
+  "ready": "453d1a230c38be93a78423419dc7db9e37324fd42a5aa5739e76ea02c061fe2f",
+  "checker": "faa242fabeee82e27787b15bd57d96467cd27d6046013d7ff373883aa06112a1",
+  "audit": "214ccf51a1bea136297dcb4d7c034fb9a66593be4301265ca61d0726ff9b3b60"
+}
