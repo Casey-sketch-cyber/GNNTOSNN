@@ -1,0 +1,12 @@
+{
+  "stage": "curves",
+  "protocol": "975e436f303cbe28f7d7c61e0c064a2164d44ed2",
+  "version": "b1c27c2e17cb5e105df95f94496104dcde9d71f8",
+  "approved": [
+    "Codex",
+    "Claude Opus 5.6",
+    "Gemini 4 Neon"
+  ],
+  "preparation": "149f53085dddaf147df120746e1e73c018995d88",
+  "intake": "baefb0eee1c5b28a6b8f485df207ca65a39e4b5c47e4402bef6beda8b310e075"
+}
