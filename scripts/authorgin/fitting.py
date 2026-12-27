@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from countgin.base import check, digest, fingerprint, need
+from countgin.base import check, digest, fingerprint, need, record
 from . import inputs, legacy, models
 from .curves import params
 from .gate import DATA
@@ -34,6 +34,20 @@ class Optimizer:
             for group in self.optimizer.param_groups:
                 group["lr"] = self.rate
         self.net.train()
+
+    @torch.no_grad()
+    def finite(self):
+        # 每轮同时检查权重、BN、梯度和两阶矩，二阶矩溢出不一定会立即污染输出。
+        tensors = list(self.net.state_dict().values())
+        tensors.extend(p.grad for p in self.net.parameters() if p.grad is not None)
+        if self.cfg.author:
+            tensors.extend(self.optimizer.m)
+            tensors.extend(self.optimizer.v)
+        else:
+            for state in self.optimizer.state.values():
+                tensors.extend((state["exp_avg"], state["exp_avg_sq"]))
+        return torch.isfinite(torch.cat([t.reshape(-1) for t in tensors
+                                        if t.is_floating_point()])).all()
 
     def update(self, batch):
         self.net.zero_grad(set_to_none=True)
@@ -112,8 +126,10 @@ def trial(cls, key, cfg, seed, source, checkpoints, version, stop, short=None):
             need(len(order) == cfg.batch, "训练样本不足")
             picks.update(order.tobytes())
             losses.append(optimizer.update(train.batch(order)))
-        need(bool(torch.isfinite(torch.stack(losses)).all()), "非有限训练损失")
+        need(bool(torch.isfinite(torch.stack(losses)).all() & optimizer.finite()),
+             "训练损失、权重、梯度或矩状态非有限")
         hits, ce, code = summarize(infer(net, cfg, valid), labels)
+        need(np.isfinite(ce), "验证交叉熵")
         trace.append([hits, ce, optimizer.rate])
         if best is None or (-hits, ce) < best:
             best, selected, v_hash = (-hits, ce), epoch, code
@@ -165,7 +181,10 @@ def fit(cls, version, key, name, train, valid, dest, device, stop, short=None):
         cfg = recipe(name, i)
         row, trace = trial(cls, key, cfg, seed, data[cfg.author], dest, version, stop, short)
         records.append(dict(row, history=trace))
-        print("trial", name, i, seed, round(row["seconds"], 2), flush=True)
+        note = dest/(row["file"]+".json")
+        record(note, records[-1])
+        note.chmod(0o400)
+        print("trial", name, len(records), round(row["seconds"], 2), flush=True)
         return row
 
     screen = [run(i, SCREEN) for i in range(8)]

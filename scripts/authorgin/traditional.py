@@ -7,7 +7,7 @@ import numpy as np
 from scipy.spatial.distance import cdist
 from sklearn.svm import SVC
 
-from countgin.base import fingerprint, need
+from countgin.base import fingerprint, need, record
 from countgin.classic import curve, reload_model, save_model, tree_label
 from countgin.features import counts, postings
 from .inputs import classic_input
@@ -129,7 +129,7 @@ def tree_fit(x, y, v, yv, cell):
             best, chosen, saved = (-hits, ce), e, engine.model_to_string()
         if finished or e-chosen >= TREE_WAIT:
             break
-    return saved, trace, chosen, not finished and e-chosen < TREE_WAIT and e == TREE_LIMIT
+    return saved, trace, chosen, bool(finished)
 
 
 def predict(method, model, matrix):
@@ -138,23 +138,25 @@ def predict(method, model, matrix):
         return tree_label(out).astype(np.int64)
     return model.predict(matrix).astype(np.int64)
 
+
 def fit_entry(method, cell, x, y, v, yv):
     start = time.monotonic()
     if method == "tree":
-        state, trace, best, capped = tree_fit(x, y, v, yv, cell)
+        state, trace, best, finished = tree_fit(x, y, v, yv, cell)
+        capped = (not finished and len(trace)-best < TREE_WAIT and len(trace) == TREE_LIMIT)
     else:
         c = TRAD[method][cell][1]
         state = SVC(C=c, kernel="precomputed", cache_size=384, random_state=SCREEN).fit(x, y)
         need(state.fit_status_ == 0 and np.isfinite(state.dual_coef_).all() and
              np.isfinite(state.intercept_).all(), "未收敛")
         trace = [[int((predict(method, state, v) == yv).sum()), 0.]]
-        best, capped = 1, False
+        best, capped, finished = 1, False, True
     pred = predict(method, state, v)
     hits, tie = trace[best-1]
     need(hits == int((pred == yv).sum()), "重算与记录不一致")
     return state, dict(method=method, cell=cell, seed=SCREEN, best=best,
                        epochs=len(trace), hits=hits, loss=tie if method == "tree" else 0.,
-                       capped=capped, seconds=time.monotonic()-start,
+                       capped=capped, finished=finished, seconds=time.monotonic()-start,
                        v_hash=fingerprint(pred)), trace
 
 
@@ -168,6 +170,9 @@ def fit(lib, train, valid, dest):
             need(cell not in trials[method], "重复候选")
             state, row, history = fit_entry(method, cell, x, train["y"], v, valid["y"])
             trials[method][cell] = dict(row, history=history)
+            note = dest/f"{method}-{cell}.json"
+            record(note, trials[method][cell])
+            note.chmod(0o400)
             if method not in leaders or selection(row) < selection(leaders[method][0]):
                 row["train_hits"] = int((predict(method, state, x) == train["y"]).sum())
                 leaders[method] = row, state
