@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-- **2026-12-27 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05c 复现与排名进行中](../tasks/05c-gin-author.md)**。A 按作者配方在原服务器训练，曲线和权重仍封存。B 已独立[按组分折](../results/gin-author/partition.json)，[两库演练](../tasks/05c-exercise-receipt.md)的 160 个拟合、40 个预测和 20 个计分单元、独立复算与排序反例检查均通过。下一步等 A 退出后核对合成图显卡表现与实际运行环境，锁定并启动 B 后再单独汇总 A。真实排名、机制与脉冲均未开始，LIF 暂停。
+- **2026-12-27 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05c 复现与排名进行中](../tasks/05c-gin-author.md)**。原服务器已完成并核对 [A 的 80 次训练回执](../results/gin-author/curves.json)，曲线、权重和输入全部封存。B [分折](../results/gin-author/partition.json)与[人造两库演练及反例](../tasks/05c-exercise-receipt.md)通过。待核对合成图显卡表现与实际运行环境。锁定并启动 B 后再单独汇总 A，真实外测、机制与脉冲尚未开始，LIF 暂停。
 
 - **2026-12-27 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05b 普通模型研究已结束](../results/reddit-gin/summary.md)**。核清[论坛特征来源](research/forum-features.md)。原服务器已完成 3,870 次拟合、60 个无标签预测任务、一次计分与[匿名复算](../results/reddit-gin/recheck.json)。本轮 Reddit 两项最高均值来自局部统计 SVM，NCI1 来自 WL 子树核。只有 NCI1 通过两项连边对照，三库均未证实 GIN-D 胜过同输入均值或全部对手。[合成核查](../results/reddit-gin/extrema.md)复现 PNA 极值负梯度并列问题，该项不能用来判断架构胜出。[与原文对照](../results/reddit-gin/paper.md)显示本轮尚未跑作者完整方法。负责人明确先讨论各自优化后谁能胜出，胜出后再查机制。未启动新训练、未重开历史留出，LIF 暂停。
 
