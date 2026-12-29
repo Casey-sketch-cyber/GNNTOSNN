@@ -57,3 +57,10 @@ python -B -m unittest discover -s tests -p test_authorgin_release.py -v
 - 真正执行的图形共存许可为 3351a38，原许可 7f66aa0 未使用。[资源检查说明](../../tasks/05c-predict-graphics.md)与[实际采样及外部波动](../../tasks/05c-score-ready.md)一并保留。原服务器的 `resume-8e82785f42.json` 和 `graphics-3351a38465-1798557304782145186.json` 在仓库分别记为 [resume.json](resume.json) 和 [graphics.json](graphics.json)，字节相同。
 - [计分表](scored.json)中 `evaluated` 给出排序和区间，`counts` 是独立复算输入。每折包含 7 个参赛神经模型和 1 个参照各 3 行、4 个经典模型各 1 行，共 28 行。复用同一预测的参照不会增加样本量。
 - 生成程序于原服务器的 `c1f202029bd324113b0fad12fc6cbae60004d29a` 读取匿名文件后退出码为 0。原始表格 SHA256 为 `1254779c0740a7a6c9609fcdbc8ade182839c8f13881386be082aff22b5d91bd`，交互图 SHA256 为 `2e9bfd94f3be53a5604ebed8f3070fe9236a7df8ec15425cde57714778727c40`。两者均已在传回时核验。
+
+### 交付验收
+
+2026-12-29 UTC，三方复核后在原实验室服务器的干净检出 `3f7bc49973cee791e6f980835cd8288f94091c6c` 完成上述命令。七项均执行并通过，跳过零项，退出码为 0。内存重建的表格和图与已登记版本一致，故意逆序的排名副本被拒绝。没有打开任何外测图、标签或预测包。检查 30 份文档中的本轮内容，共 315 个本地链接与 32 个表格或行组，没有缺失目标、列数不齐或空单元格。测试后复核工作树干净。
+
+- 验收程序 SHA256 为 `4f093ff365e05e92e94a86b921d46af64ae0948e62601f4482c2ba6d569ee3b0`。
+- 服务器验收日志 SHA256 为 `eb66499aa5808ff3badf8e44732f238883e8640017049b7bb05d38ab3a5c8085`。
