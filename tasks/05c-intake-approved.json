@@ -1,0 +1,12 @@
+{
+  "stage": "intake",
+  "protocol": "975e436f303cbe28f7d7c61e0c064a2164d44ed2",
+  "version": "ebaef6d11261cde7473d4bb03e96101c53315103",
+  "approved": [
+    "Codex",
+    "Claude Opus 5.6",
+    "Gemini 4 Neon"
+  ],
+  "parity_file": "equivalence-6e4f57927f.json",
+  "parity": "bb5565e774a7f266857a30911e7f05b0bb6747a0cad5c1c6da900512a7af8c64"
+}

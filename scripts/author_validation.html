@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIN-0 每轮十折验证准确率</title>
+<style>
+#gin-val {
+ --ink:var(--foreground,CanvasText);--paper:var(--background,Canvas);
+ --line:var(--chart-1,var(--primary,LinkText));--quiet:color-mix(in srgb,var(--ink) 72%,var(--paper));
+ --grid:var(--border,color-mix(in srgb,var(--ink) 18%,var(--paper)));
+ --active:var(--secondary,color-mix(in srgb,var(--ink) 8%,var(--paper)));
+ --corner:var(--radius,.45rem);
+ font:14px/1.45 var(--font-sans,system-ui);color:var(--ink);font-variant-numeric:tabular-nums;
+}
+#gin-val * {box-sizing:border-box}
+#gin-val [hidden] {display:none!important}
+#gin-val h3 {font-size:1.05rem;margin:0 0 .65rem;font-weight:600}
+#gin-val button {font:inherit;color:inherit;min-height:40px;background:transparent;border:1px solid var(--grid);border-radius:var(--corner)}
+#gin-val button[aria-pressed="true"] {background:var(--active);font-weight:600}
+#gin-val .options {display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.7rem}
+#gin-val .options button {padding:.35rem .85rem}
+#gin-val .key {display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;font-size:13px}
+#gin-val .key span {display:inline-flex;align-items:center;gap:.4rem}
+#gin-val .key i {display:inline-block;width:1.25rem;border-top:2px solid var(--line)}
+#gin-val .key .ref {border-top:1.4px dashed var(--quiet)}
+#gin-val .chart {position:relative;height:181px;margin:20px .7rem 2.1rem 3.1rem}
+#gin-val .rule {position:absolute;width:100%;left:0;bottom:var(--y);height:0;border-top:1px solid var(--grid)}
+#gin-val .rule b {position:absolute;right:calc(100% + .55rem);top:0;transform:translateY(-50%);font-weight:400}
+#gin-val .tick {position:absolute;top:calc(100% + 5px);left:var(--x);transform:translateX(-50%)}
+#gin-val .tick.first {transform:translateX(0)}
+#gin-val .tick.last {transform:translateX(-100%)}
+#gin-val .tick,#gin-val .rule b,#gin-val .note {font-size:12px;color:var(--quiet);white-space:nowrap}
+#gin-val .chart svg {width:100%;height:100%;display:block;position:absolute;inset:0;overflow:visible}
+#gin-val .chart polyline {stroke:var(--line);stroke-width:1.65;fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#gin-val .chart [data-trace][aria-hidden="false"] svg {z-index:1}
+#gin-val .chart [data-trace][aria-hidden="true"] polyline {stroke:var(--quiet);stroke-width:1;opacity:.24}
+#gin-val .chart [data-trace][aria-hidden="true"] .spot {display:none}
+#gin-val .chart i {position:absolute;border-top:1.4px dashed var(--quiet);height:0;width:100%;bottom:var(--paper-y)}
+#gin-val .chart .spot {z-index:2;position:absolute;bottom:var(--y);left:var(--x);transform:translate(-50%,50%);width:9px;height:9px;background:var(--line);border-radius:100%}
+#gin-val .line {display:grid;grid-template-columns:minmax(6.6rem,1.15fr) .7fr .85fr .8fr;align-items:center;gap:.4rem;min-height:38px;text-align:right;border-bottom:1px solid var(--grid)}
+#gin-val .line > :first-child {text-align:left}
+#gin-val .line.chosen {font-weight:650}
+#gin-val .line button {display:flex;align-items:center;justify-content:space-between;padding:.2rem .45rem;gap:.1rem;border:0;width:100%}
+#gin-val .line button[aria-pressed="true"] {font-weight:inherit}
+#gin-val .line button[aria-pressed="true"]::after {content:'●';font-size:11px;color:var(--line)}
+#gin-val .caption {margin:.55rem 0 0;font-size:12px;color:var(--quiet)}
+@media(max-width:475px) {
+ #gin-val {font-size:13px}
+ #gin-val .options button {flex:1;padding:.25rem}
+ #gin-val .line {gap:.22rem;grid-template-columns:minmax(5.85rem,1.05fr) .72fr .78fr .78fr}
+ #gin-val .line button {padding:.2rem}
+ #gin-val .line.note {font-size:11.5px}
+ #gin-val button {min-height:44px}
+ #gin-val .key {font-size:12px;gap:.35rem .7rem}
+}
+</style></head>
+<body>
+<div id="gin-val">
+ <h3>${prefix}原版 GIN-0 · 十折平均验证准确率</h3>
+ <div class="options" role="group" aria-label="切换数据集">
+  <button type="button" data-key="rb" aria-pressed="true" aria-controls="val-rb">二分类 · $top_rb%</button>
+  <button type="button" data-key="r5" aria-pressed="false" aria-controls="val-r5">五分类 · $top_r5%</button>
+ </div>
+ <div aria-live="polite">
+<!-- BEGIN LIBRARY -->
+  <section id="val-$key" aria-label="$label" data-default="$winner" $hide>
+   <div class="key"><span><i></i>所选配置</span><span><i style="border-color:var(--quiet);opacity:.42"></i>其余三组</span><span><i class="ref"></i>论文表 1　$paper%</span></div>
+   <div class="chart" role="img" aria-label="$label 验证曲线" style="--paper-y:$py%">
+    $ticks
+    <i></i>
+<!-- BEGIN TRACE -->
+    <div data-trace="$cell" id="line-$key-$cell" data-description="$description" aria-hidden="$muted">
+     <svg viewBox="0 0 349 100" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points="$points"></polyline>
+     </svg>
+     <span class="spot" style="--x:$x%;--y:$y%"></span>
+    </div>
+<!-- END TRACE -->
+   </div>
+   <div role="table" aria-label="各配置十折共同峰值">
+    <div class="line note" role="row"><span role="columnheader">批量 / 丢弃率</span><span role="columnheader">峰值轮次</span><span role="columnheader">准确率</span><span role="columnheader">与论文差</span></div>
+<!-- BEGIN OPTION -->
+    <div role="row" class="line $chosen">
+     <span role="cell"><button type="button" data-cell="$cell" aria-pressed="$active" aria-label="$pick" aria-controls="line-$key-$cell">$setting</button></span>
+     <span role="cell">$epoch</span><span role="cell">$peak%</span><span role="cell">$gap</span>
+    </div>
+<!-- END OPTION -->
+   </div>
+   <div class="caption">点选配置可切换曲线。粗体为入选配置，圆点为最早峰值。差值为本次减论文（百分点）。</div>
+   <div class="caption">选轮和报分用同一批验证折，不能直接与外测排名比较。纵轴随数据集变化。</div>
+  </section>
+<!-- END LIBRARY -->
+ </div>
+</div>
+<script>
+(() => {
+ const root = document.getElementById('gin-val');
+ const choices = Array.from(root.querySelectorAll('button[data-key]'));
+ function select(value, requested, save) {
+   const key = value === 'r5' ? 'r5' : 'rb';
+   for (const button of choices) {
+     const active = button.dataset.key === key;
+     button.setAttribute('aria-pressed',String(active));
+     document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+   }
+   const pane = document.getElementById('val-'+key);
+   const cell = ['0','1','2','3'].includes(requested) ? requested : pane.dataset.default;
+   for (const button of pane.querySelectorAll('button[data-cell]')) {
+     const active = button.dataset.cell === cell;
+     button.setAttribute('aria-pressed',String(active));
+     const trace = document.getElementById(button.getAttribute('aria-controls'));
+     trace.setAttribute('aria-hidden',String(!active));
+     if (active) pane.querySelector('.chart').setAttribute('aria-label',trace.dataset.description);
+   }
+   if (save && window.openai?.setWidgetState) {
+     window.openai.setWidgetState({modelContent:{dataset:key,cell},privateContent:null}).catch(() => {});
+   }
+ }
+ for (const button of choices) button.addEventListener('click',()=>select(button.dataset.key,null,true));
+ for (const button of root.querySelectorAll('button[data-cell]')) {
+   button.addEventListener('click',()=>select(button.closest('section').id.slice(4),button.dataset.cell,true));
+ }
+ function restore(state){select(state?.modelContent?.dataset,state?.modelContent?.cell,false)}
+ window.addEventListener('openai:set_globals',e=>{
+   const globals = e.detail?.globals;
+   if (globals && Object.hasOwn(globals,'widgetState')) restore(globals.widgetState);
+ });
+ restore(window.openai?.widgetState);
+})();
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "tested": "4ab5e71fd8d4e2fe7b3f862ecc1cda5ae595e181",
+  "entry": "9ea70d483f8af45421b061cffaff529360c8b57ad834aa10e626361ab25072fe",
+  "suite": "8b96b7ee879402229102790b3ea070b551b49e7e5f904546e50f2f48c624af2f",
+  "log": "3f3bebdb081cdf570b902cb0619ed7d34cd9929f4ba791dd7ef16251900e2b1a",
+  "cases": 14,
+  "device": "cpu",
+  "success": true
+}

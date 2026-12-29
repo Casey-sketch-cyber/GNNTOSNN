@@ -1,0 +1,22 @@
+{
+  "stage": "predict",
+  "protocol": "975e436f303cbe28f7d7c61e0c064a2164d44ed2",
+  "version": "cb9e58d06413aa6249652ef12831ae54cb7a3221",
+  "approved": [
+    "Codex",
+    "Claude Opus 5.6",
+    "Gemini 4 Neon"
+  ],
+  "lock": "8845b2cbec3c79bcc12c0597f5b813ed9465e1f2",
+  "partition": "83d22192e3cedbdbddacb273b43fc46f12487d3220dae54ecd2a6cac48380dd2",
+  "trainer": "efba4f8432c76b24a22470f4b1c5ed8ebb7c546f",
+  "fitted": "9f72f26494338128930c1807748b3e5f52ae9b88dd985b98ceee2a28230018e6",
+  "graphics": {
+    "replaces": "7f66aa0b92edc49a26c7d69ab7b6a8a2030721af",
+    "plan": "50e7f85789e5bdd475774f6b473cfe04e00ebebe",
+    "tested": "4ab5e71fd8d4e2fe7b3f862ecc1cda5ae595e181",
+    "entry": "9ea70d483f8af45421b061cffaff529360c8b57ad834aa10e626361ab25072fe",
+    "suite": "8b96b7ee879402229102790b3ea070b551b49e7e5f904546e50f2f48c624af2f",
+    "evidence": "9744d07bdd3332e502413c75aa2fd6e3a208e47ec128022cfdd57ae89d478d5b"
+  }
+}

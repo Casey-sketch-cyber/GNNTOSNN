@@ -1,0 +1,15 @@
+{
+  "stage": "summary",
+  "protocol": "975e436f303cbe28f7d7c61e0c064a2164d44ed2",
+  "version": "d267eec6fceacbcfd1dbbb4dbe3b141e9bf6ab2b",
+  "approved": [
+    "Codex",
+    "Claude Opus 5.6",
+    "Gemini 4 Neon"
+  ],
+  "trainer": "efba4f8432c76b24a22470f4b1c5ed8ebb7c546f",
+  "lock": "8845b2cbec3c79bcc12c0597f5b813ed9465e1f2",
+  "checked": "1054ca02d57f34312bdfa6d40b6142c5e995bfa3",
+  "test": "cc7d8cca058567e047998e4ee2f03b053000427260c32ca29260952d9520fe22",
+  "curves": "ef2841fdd32abd150e77652287c415e1675546bea42c84040b1d4ae59a775c2c"
+}
