@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-- **2026-12-28 UTC · Codex · [05c 续跑](../tasks/05c-resume-started.md)**。原服务器清点和模拟恢复通过。19:36 UTC 已按原双卡安排继续 B 的 132 个单元。完成后核对 160 个单元、4,128 次旧记录和 40 份外测封存，独立复算选参。无标签预测和一次计分分别审查。A 的[验证峰值](../results/gin-author/replication.md)不作外测结果。未启动机制、脉冲或 LIF。
+- **2026-12-29 UTC · Codex · [05c 拟合核对完毕](../tasks/05c-predict-ready.md)**。原服务器完成 160 个单元、5567 次拟合，含保留的 4,128 次。独立复算通过。外测图、标签仍封存。先审查无标签预测，另审唯一计分和匿名复算。暂不进入机制和脉冲研究。
 
 - **2026-12-27 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05b 普通模型研究已结束](../results/reddit-gin/summary.md)**。核清[论坛特征来源](research/forum-features.md)。原服务器已完成 3,870 次拟合、60 个无标签预测任务、一次计分与[匿名复算](../results/reddit-gin/recheck.json)。本轮 Reddit 两项最高均值来自局部统计 SVM，NCI1 来自 WL 子树核。只有 NCI1 通过两项连边对照，三库均未证实 GIN-D 胜过同输入均值或全部对手。[合成核查](../results/reddit-gin/extrema.md)复现 PNA 极值负梯度并列问题，该项不能用来判断架构胜出。[与原文对照](../results/reddit-gin/paper.md)显示本轮尚未跑作者完整方法。负责人明确先讨论各自优化后谁能胜出，胜出后再查机制。未启动新训练、未重开历史留出，LIF 暂停。
 
