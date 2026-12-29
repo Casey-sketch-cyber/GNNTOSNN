@@ -1,0 +1,16 @@
+{
+  "stage": "score",
+  "protocol": "975e436f303cbe28f7d7c61e0c064a2164d44ed2",
+  "version": "49c67635facbad2279906ce1b8818b85cedf791c",
+  "approved": [
+    "Codex",
+    "Claude Opus 5.6",
+    "Gemini 4 Neon"
+  ],
+  "lock": "8845b2cbec3c79bcc12c0597f5b813ed9465e1f2",
+  "partition": "83d22192e3cedbdbddacb273b43fc46f12487d3220dae54ecd2a6cac48380dd2",
+  "trainer": "efba4f8432c76b24a22470f4b1c5ed8ebb7c546f",
+  "fitted": "9f72f26494338128930c1807748b3e5f52ae9b88dd985b98ceee2a28230018e6",
+  "predictor": "3351a3846576e265c8483f0ad8fc225e68776d05",
+  "predicted": "a579b48f1329ea0471fed6913c58cb3b380157fce6210e3236b9bfd5189aa417"
+}
