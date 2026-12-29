@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-- **2026-12-29 UTC · Codex · [05c 无标签预测已封存](../tasks/05c-score-ready.md)**。原服务器 [5,567 次拟合](../tasks/05c-predict-ready.md)已复算，按新资源条件完成 40 份推断。H 已重封，Y 未动。仅申请原规则的一次计分与独立匿名复算，未启动机制或脉冲训练。
+- **2026-12-29 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05c 完成](../results/gin-author/summary.md)**。[作者 GIN-0 十折验证复现](../results/gin-author/replication.md)为 92.9500% 和 57.2112%。[各家调优后统一外测](../results/gin-author/tables.md)的最高均值均为 GAT，二分类 92.87%、五分类 56.92%。调优 GIN 为 91.10%（第 8）和 56.23%（第 5）。服务器 [5,567 次拟合](../results/gin-author/check-fitted.json)、40 个无标签预测单元、20 折一次计分和[独立复算](../results/gin-author/check-scored.json)均已完成，外测文件已重封。两库都不进入机制或脉冲实验，LIF 仍暂停。[复核方法](../results/gin-author/REPRODUCE.md)。
 
 - **2026-12-27 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05b 普通模型研究已结束](../results/reddit-gin/summary.md)**。核清[论坛特征来源](research/forum-features.md)。原服务器已完成 3,870 次拟合、60 个无标签预测任务、一次计分与[匿名复算](../results/reddit-gin/recheck.json)。本轮 Reddit 两项最高均值来自局部统计 SVM，NCI1 来自 WL 子树核。只有 NCI1 通过两项连边对照，三库均未证实 GIN-D 胜过同输入均值或全部对手。[合成核查](../results/reddit-gin/extrema.md)复现 PNA 极值负梯度并列问题，该项不能用来判断架构胜出。[与原文对照](../results/reddit-gin/paper.md)显示本轮尚未跑作者完整方法。负责人明确先讨论各自优化后谁能胜出，胜出后再查机制。未启动新训练、未重开历史留出，LIF 暂停。
 

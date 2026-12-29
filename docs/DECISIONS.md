@@ -4,6 +4,7 @@
 
 | 日期 | 决策 | 原因 | 放弃的方案 | 记录者 |
 |---|---|---|---|---|
+| 2026-12-29 | [05c 两库](../results/gin-author/summary.md)按原规则结束。普通 GIN 在二分类第 8、五分类第 5，没有进入机制或脉冲训练 | 负责人同意低占用时继续。预先审定仅对短时推断[允许少量图形进程共用](../tasks/05c-predict-graphics.md)，预测和计分各一次。[匿名复算](../results/gin-author/check-scored.json)确认两库 GAT 平均准确率最高 | 不把 A 的验证峰值放入 B 排名，不按 B 结果更换主角或删对手，不据此断定 GAT 稳定第一或推断脉冲效果 | Codex、Claude、Gemini |
 | 2026-12-27 | 负责人批准[05c 先复现作者 GIN-0 再分别调优排名](../tasks/05c-gin-author.md)，只有普通 GIN 对[十名对手](../tasks/05c-race.md)稳定第一才研究对应库机制与脉冲 | A 复现原论文十折验证择峰，B 按签名分组、分开选参和外测，逐库报告主角与原四格参照。[稀疏数值审查](../tasks/05c-parity.md)和[集成验收](../tasks/05c-integration.md)保留适用边界 | 不用机制条件选任务，不以作者验证成绩直接对比独立外测，不重开 05a、05b、视觉留出或教师，不启动 LIF | 负责人、Codex、Claude、Gemini |
 | 2026-12-28 | 负责人同意继续 05c。按[暂停处置](../tasks/05c-resume.md)核对并保留已完成的 4,128 次拟合，按原配置原种子重做八次尚未完成的单次训练 | [只读核对](../results/gin-author/pause-check.json)和[独立演练](../tasks/05c-resume-ready.md)通过。资源变化时在派发前暂缓[同一调度进程](../tasks/05c-resume-started.md)，双卡空闲后继续 | 介入时已知 A 的峰值，未看 B 的成绩。未更改候选、预算、选参或门槛。预测与计分另审 | 负责人、Codex、Claude、Gemini |
 | 2026-12-27 | [05b 实测](../results/reddit-gin/summary.md)按原规则结束。原计数保留，PNA-D 项不作为 GIN 架构胜出的证据 | [合成核查](../results/reddit-gin/extrema.md)复现了负梯度在并列极值上重复计算。其余多项对手也未通过。三方同意保持封存。[本轮训练](../results/reddit-gin/paper.md)与原论文有差异，未检验其完整配方 | 不重开、改判、重训或把机制对照直接当成任务筛选规则。负责人要求先讨论普通 GIN 与各自优化的对手谁能赢，尚未决定任何新实验 | Codex、Claude、Gemini |

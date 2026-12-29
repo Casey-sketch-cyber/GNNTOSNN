@@ -36,3 +36,24 @@
 | B 独立制作分组折 | [partition](../../tasks/05c-partition-approved.json) · [dd9f6f7](../../scripts/authorgin/partition.py) |
 | B 启动全部拟合 | [fit](../../tasks/05c-fit-approved.json) · [efba4f8](../../scripts/authorgin/race.py) |
 | A 汇总并独立复算 | [summary](../../tasks/05c-summary-approved.json) · [14716d9](../../scripts/author_summary.py) · [独立复算](../../scripts/author_verify_a.py) |
+| B 原任务续跑 | [resume](../../tasks/05c-resume-approved.json) · [8e82785](../../scripts/author_resume.py) · [暂停检查](pause-check.json) · [恢复回执](resume.json) |
+| B 无标签预测 | [predict](../../tasks/05c-predict-approved.json) · [3351a38](../../scripts/author_graphics.py) · [原推断器](../../scripts/authorgin/blind.py) · [设备读数](graphics.json) · [封存回执](predicted.json) |
+| B 唯一计分 | [score](../../tasks/05c-score-approved.json) · [63e6d3d](../../scripts/authorgin/pair.py) · [独立程序](../../scripts/author_verify_b.py) · [复算回执](check-scored.json) |
+| 匿名汇总 | [c1f2020](../../tasks/05c-release.md) · [生成程序](../../scripts/author_report.py) · [完整数表](tables.md) · [结论](summary.md) |
+
+### 仅复核已交付文件
+
+在原实验室服务器的干净 Linux 检出中，使用原 Python 环境。只需仓库中的匿名材料，无需设置训练目录。禁止再次运行真实预测、配对或训练。以下命令从仓库根目录执行，禁用字节码缓存和 GPU。
+
+```bash
+export CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+unset GNN2SNN_DATA
+python -B -m unittest discover -s tests -p test_authorgin_release.py -v
+```
+
+[交付测试](../../tests/test_authorgin_release.py)核对[九份匿名记录](../../tasks/05c-release.md)与训练、预测、计分审批的一致性，检查[暂停](pause.md)和[恢复](resume.json)的衔接、资源检查与预测设备读数，用独立复算程序重建训练选择与配对统计。它在内存生成报告并核对输出，还会反转一份内存副本的排名，验证复算器能拒绝该错误。无需访问逐图样本、预测或权重。权限与现场行为只能通过当时的收据追溯。
+
+- [拟合记录](fitted.json)与[训练复算](check-fitted.json)对应[二分类](trials-rb.json)和[五分类](trials-r5.json)的匿名训练轨迹。权重摘要供追溯，不能用于恢复权重。
+- 真正执行的图形共存许可为 3351a38，原许可 7f66aa0 未使用。[资源检查说明](../../tasks/05c-predict-graphics.md)与[实际采样及外部波动](../../tasks/05c-score-ready.md)一并保留。原服务器的 `resume-8e82785f42.json` 和 `graphics-3351a38465-1798557304782145186.json` 在仓库分别记为 [resume.json](resume.json) 和 [graphics.json](graphics.json)，字节相同。
+- [计分表](scored.json)中 `evaluated` 给出排序和区间，`counts` 是独立复算输入。每折包含 7 个参赛神经模型和 1 个参照各 3 行、4 个经典模型各 1 行，共 28 行。复用同一预测的参照不会增加样本量。
+- 生成程序于原服务器的 `c1f202029bd324113b0fad12fc6cbae60004d29a` 读取匿名文件后退出码为 0。原始表格 SHA256 为 `1254779c0740a7a6c9609fcdbc8ade182839c8f13881386be082aff22b5d91bd`，交互图 SHA256 为 `2e9bfd94f3be53a5604ebed8f3070fe9236a7df8ec15425cde57714778727c40`。两者均已在传回时核验。
