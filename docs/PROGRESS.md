@@ -4,6 +4,8 @@
 
 ## 当前状态
 
+- **2026-12-30 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05d 合成数据验收](../results/gin-synthetic/summary.md)**。按[冻结定义](../tasks/05d-gin-synthetic.md)在原实验室服务器完成 [14 项独立测试](../results/gin-synthetic/smoke.json)及一次构图。[逐对复核](../results/gin-synthetic/audit.json)通过，7,168 对主任务图按 1、1、2、3 轮首次分开，12 对边界图保持不可分，留出及配对表已封存。[逐层推导](../results/gin-synthetic/expressivity.md)给出每项普通 GIN-0 的可行解。未训练，尚无准确率或领先证据。下一步需商定各模型独立调优和未见规模的比较办法，LIF 继续暂停。
+
 - **2026-12-29 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05c 完成](../results/gin-author/summary.md)**。[作者 GIN-0 十折验证复现](../results/gin-author/replication.md)为 92.9500% 和 57.2112%。[各家调优后统一外测](../results/gin-author/tables.md)的最高均值均为 GAT，二分类 92.87%、五分类 56.92%。调优 GIN 为 91.10%（第 8）和 56.23%（第 5）。服务器 [5,567 次拟合](../results/gin-author/check-fitted.json)、40 个无标签预测单元、20 折一次计分和[独立复算](../results/gin-author/check-scored.json)均已完成，外测文件已重封。两库都不进入机制或脉冲实验，LIF 仍暂停。[复核方法](../results/gin-author/REPRODUCE.md)。
 
 - **2026-12-27 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05b 普通模型研究已结束](../results/reddit-gin/summary.md)**。核清[论坛特征来源](research/forum-features.md)。原服务器已完成 3,870 次拟合、60 个无标签预测任务、一次计分与[匿名复算](../results/reddit-gin/recheck.json)。本轮 Reddit 两项最高均值来自局部统计 SVM，NCI1 来自 WL 子树核。只有 NCI1 通过两项连边对照，三库均未证实 GIN-D 胜过同输入均值或全部对手。[合成核查](../results/reddit-gin/extrema.md)复现 PNA 极值负梯度并列问题，该项不能用来判断架构胜出。[与原文对照](../results/reddit-gin/paper.md)显示本轮尚未跑作者完整方法。负责人明确先讨论各自优化后谁能胜出，胜出后再查机制。未启动新训练、未重开历史留出，LIF 暂停。

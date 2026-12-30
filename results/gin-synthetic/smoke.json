@@ -1,0 +1,48 @@
+{
+  "code": "5f3abe4dc0f264e864c65042b6b05727f629ab17",
+  "device": "CPU",
+  "elapsed_seconds": 1.164,
+  "partitions": {
+    "held": [
+      8,
+      [
+        20
+      ]
+    ],
+    "large": [
+      8,
+      [
+        28
+      ]
+    ],
+    "train": [
+      8,
+      [
+        20
+      ]
+    ],
+    "validation": [
+      8,
+      [
+        20
+      ]
+    ]
+  },
+  "python": "3.12.16",
+  "seed": 905401,
+  "sources": {
+    "scripts/gin_synthetic/audit.py": "34dcced4bf5c4b7e43a7f88adbd1092d9269436ebc45b7c4c1dd64e368384f48",
+    "scripts/gin_synthetic/build.py": "e83c3a8f0ddc669bd4472c9f4bb51c2777e5cd2c8fafa4927c616344c3303f06",
+    "scripts/gin_synthetic/construct.py": "3cb2bdc3c562c3f517b0223354d325564bac2816b5970e2bb3f43342aa36d864",
+    "scripts/gin_synthetic/verify.py": "12c227c66d83b38d21257c95aa788cd0ac3ee15f83202fadb3253d0ef6d1bb53",
+    "tasks/05d-gin-synthetic.md": "a965fce37783b8cd06d06e6d4aacdce9fff08114a4fef9533ecd9b376d3593c7",
+    "tests/test_gin_synthetic.py": "3e5b2c4cfb011c54e5e2e9c36ded6717d754ba145e22beb73e0776a3e66abed3"
+  },
+  "spec": "d77f79e487997291d12f2412f97fe07e1ae43f49",
+  "stage": "smoke",
+  "tests": 14,
+  "threads": 1,
+  "trained_models": 0,
+  "utc": "2026-12-30T01:29:58+00:00",
+  "weights": null
+}
