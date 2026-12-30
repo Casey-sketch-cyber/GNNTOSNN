@@ -6,7 +6,7 @@
 
 | 报告 | 口径及定位 |
 |---|---|
-| preflight.json | 八份预检及调度演练的汇总和 SHA-256 |
+| preflight.json | 八份预检及调度演练的汇总和 SHA-256。另列独立人造的 CPU 计时、共用调度和两次计分检查，模拟中的排名不属于正式结果 |
 | training.json | prepared、fitted 及两者关联，诊断、限制与实际执行资源 |
 | fit-records.json | 每个任务与包的模型编号、参数、候选、模型摘要及训练与验证记录，不含曲线原表 |
 | prediction-audit.json | 每个单元的预测凭据，只有数量与摘要，不含逐图预测 |

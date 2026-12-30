@@ -11,6 +11,29 @@ from .recording import check_record, finish, location, probes, sources, stamp
 from .report_io import reports_for
 
 
+EXTRA = {
+    "cpuplan1": ("6a6561ae351fc9342a868b85e1f5fe9447c876e8",
+                 "cad2685747c3b4e43baa191d791d0a76fceb78ed030f2f379b058283ad6f7b08"),
+    "sharetest1": ("5fcdc19335e1d0a04255034ac6d8f50b416b6fa8",
+                   "ecfb04645b0a405738c87297519964bb0b2d46a8a32d54d2c3fd909f2eef78a8"),
+    "scoresim1": ("1969231ce0df112d68ca2e4948c5b8b882708621",
+                  "ff6f2e66905e4e99e7b0fd3320294e6d76b1b15419ee4cb108526aa4c3c2e3d7"),
+    "scoresim2": ("fb8992dca874b6c276eac2722542996d483e6d52",
+                  "e580d7fd24a6fb08083e7e9cc633a09648bef9336d45d2e458d05518ea3259f2"),
+}
+
+
+def supplemental(s):
+    """只记录独立人造检查。这些回执没有参与神经训练包的准备或选优。"""
+    items = {}
+    for key, (commit, sha) in EXTRA.items():
+        obj = fetch(s/"probes"/key/"receipt.json", sha)
+        check(obj["code"] == commit and obj.get("success", obj.get("ok")) is True and
+              obj["formal_data"] is False, "supplemental checks")
+        items[key] = {"sha": sha, "report": obj}
+    return items
+
+
 def extract(work, fit):
     out = {}
     for t, b in GROUPS:
@@ -139,7 +162,8 @@ def main():
     flags, odd = diagnose(meta)
     resources = verify_resources(work, fit, pre)
     inputs = probes(s, pre["probes"])
-    evidence = dict(protocol=doc["spec"], probes=inputs, receipt_sha=pre["probes"])
+    evidence = dict(protocol=doc["spec"], probes=inputs, receipt_sha=pre["probes"],
+                    supplemental_synthetic=supplemental(s))
     # 回执只含环境、设备、时间、训练元数据、汇总数及各阶段文件摘要。
     receipts = {"preflight.json": record(reports/"preflight.json", evidence),
                 "fit-records.json": record(reports/"fit-records.json", meta)}
