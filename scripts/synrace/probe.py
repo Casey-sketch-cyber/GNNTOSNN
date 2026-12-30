@@ -34,6 +34,9 @@ def sample(n, seed, large=False):
             edges = [(int(rng.integers(j)), j) for j in u]
         if k % 4 == 2:
             edges = sorted(set(edges + [(j-1, j) for j in u]))
+        if large and k % 3 != 2:
+            # 链连一个高次点，星图增加一条路径，覆盖每图边数接近点数两倍的情形。
+            edges = sorted(set(edges + [(0, j) for j in u] + [(j-1, j) for j in u]))
         graphs.append(dict(x=rng.integers(0, 4, size=nodes).tolist(), edges=edges))
         labels.append(k % 2)
     return graphs, labels
@@ -85,9 +88,14 @@ def reference(device):
     x = torch.randn((len(b.x), 8), dtype=torch.float64, device=device, requires_grad=True)
     eye = torch.eye(len(x), device=device, dtype=x.dtype)
     s = (a + eye).sum(1).rsqrt()
-    close(op.gcn(x, b), (a+eye) @ (x*s[:, None])*s[:, None])
-    close(op.graph_sum(x, b), F.one_hot(b.owner).T.double() @ x)
-    close(op.adjacent(x, b), a @ x)
+    for y, target in ((op.gcn(x, b), (a+eye) @ (x*s[:, None])*s[:, None]),
+                      (op.graph_sum(x, b), F.one_hot(b.owner).T.double() @ x),
+                      (op.adjacent(x, b), a @ x)):
+        close(y, target, atol=1.e-9, rtol=1.e-8)
+        vector = torch.randn_like(target)
+        dx, = torch.autograd.grad(y, x, vector)
+        reference_dx, = torch.autograd.grad(target, x, vector)
+        close(dx, reference_dx, atol=1.e-7, rtol=1.e-6)
     for layer, ref in ((op.Attention(8, 0.), ref_gat), (op.PNA(8, bank.avg), ref_pna)):
         layer = layer.to(device).double()
         params = (x, *layer.parameters())
@@ -105,10 +113,28 @@ def reference(device):
         grad = torch.tensor([2., -3., 0.], device=device, dtype=x.dtype).expand_as(out)
         back, = torch.autograd.grad(out, z, grad)
         close(back, (grad/b.deg[:, None]).index_select(0, b.row))
+        # 每个非空分段只保留前两条边并列，其余边的梯度必须为零。
+        local = torch.arange(len(b.row), device=device) - (b.deg.cumsum(0)-b.deg)[b.row]
+        check((local >= 2).any().item(), "partial ties missing")
+        partial = (local >= 2).double()[:, None].expand(-1, 3).contiguous()
+        trial = (partial if how == "min" else -partial).requires_grad_()
+        output = op.Extreme.apply(trial, b.deg, b.row, how)
+        got, = torch.autograd.grad(output, trial, grad)
+        expect = (grad/b.deg.clamp_max(2)[:, None])[b.row]*(local < 2)[:, None]
+        close(got, expect, atol=0., rtol=0.)
     pna = op.PNA(8, bank.avg).double().to(device)
     repeated = torch.full_like(x, .25, requires_grad=True)
-    check(torch.isfinite(torch.autograd.grad(pna(repeated, b).sum(), repeated)[0]).all(),
-          "zero variance")
+    tie = pna(repeated, b)
+    dense_tie = ref_pna(pna, repeated, a)
+    close(tie, dense_tie, atol=1.e-9, rtol=1.e-8)
+    weights = torch.randn_like(tie)
+    weights[0, :3] = x.new_tensor([2., -3., 0.])
+    params = (repeated, *pna.parameters())
+    actual = torch.autograd.grad(tie, params, weights)
+    expected = torch.autograd.grad(dense_tie, params, weights)
+    for u, v in zip(actual, expected, strict=True):
+        check(torch.isfinite(u).all().item(), "zero variance")
+        close(u, v, atol=1.e-7, rtol=1.e-6)
     direction = torch.randn_like(x)
     weight = torch.randn_like(x)
     derivative, = torch.autograd.grad((pna(x, b)*weight).sum(), x)
@@ -116,7 +142,8 @@ def reference(device):
         h = 1.e-6
         empirical = ((pna(x+h*direction, b)-pna(x-h*direction, b))*weight).sum()/(2*h)
     close((derivative*direction).sum(), empirical, atol=2.e-5, rtol=1.e-4)
-    return dict(dense=True, gradients=True, split_extremes=True, finite_difference=True)
+    return dict(dense=True, gradients=True, split_extremes=True, finite_difference=True,
+                partial_ties=True, tied_pna=True, dense_reductions=True)
 
 
 def architecture(device):
