@@ -1,0 +1,4 @@
+# 保留服务器原始报告的 LF 换行和 CSV 的 UTF-8 签名。
+*.csv text eol=lf
+*.json text eol=lf
+tables.md text eol=lf
