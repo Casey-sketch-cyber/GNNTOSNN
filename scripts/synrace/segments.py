@@ -48,16 +48,16 @@ def run(s, d, rev, head, pre, token):
     check(1 <= start <= len(jobs), "next job")
     tag = f"seg{len(head['segments']):03d}"
     check(os.environ["QUEUE_NAME"] == tag, "session tag")
+    packets = warm(s, last_end(head), time.time())
+    for r in packets:
+        for slot, lane in lanes.items():
+            lane.sample(r["ts"], r["cards"][slot], {}, {}, warm_only=True)
     base = work/"segments"
     base.mkdir(mode=0o700, exist_ok=True)
     check(base.resolve() == base, "segment path")
     out = base/tag
     out.mkdir(mode=0o700)
     signed = record(out/"prefix.json", head)
-    packets = warm(s, last_end(head), time.time())
-    for r in packets:
-        for slot, lane in lanes.items():
-            lane.sample(r["ts"], r["cards"][slot], {}, {}, warm_only=True)
     begin = dict(code=rev, source=sources(), previous=signed, states=head["states"], time=time.time(),
                  window=record(out/"warm.json", packets), origin=origin, test=token, test_dir=TEST_DIR)
     begin["from"] = start
@@ -80,7 +80,12 @@ def run(s, d, rev, head, pre, token):
         def verify(job, dev, rc):
             return accept(work, pre, job, dev, rc)
 
-        why, rows = loop(jobs, start, lanes, lambda: observe(origin), launch, verify, log, paused)
+        try:
+            why, rows = loop(jobs, start, lanes, lambda: observe(origin), launch, verify, log, paused)
+        except Exception as exc:
+            record(out/"end.json", dict(reason="error", message=str(exc), start=start_hash,
+                                         time=time.time(), observations=filehash(out/"monitor.jsonl")))
+            raise
     inventory(d)
     check(filehash(work/"STOP") == STOP and filehash(out/"prefix.json") == signed,
           "legacy state changed")

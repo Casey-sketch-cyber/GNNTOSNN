@@ -44,9 +44,12 @@ def anchors(s, old):
 
 def warm(s, latest_end, now):
     """只取上一训练单元结束以后的近段原始采样。过期时从空窗口开始。"""
-    lines = (s/"logs"/"gpuwindow4.log").read_bytes().splitlines()[1:]
-    rows = [json.loads(b) for b in lines if b.endswith(b"}")]
-    if not rows or not 0 <= now-rows[-1]["ts"] <= 8:
+    raw = (s/"logs"/"gpuwindow4.log").read_bytes()
+    rows = [json.loads(b) for b in raw[:raw.rfind(b"\n")+1].splitlines()[1:]]
+    ok = all("ts" in row and set(row.get("cards", ())) == set(SLOTS) and
+             all({"use", "free", "apps", "anchor", "single"} <= set(c)
+                 for c in row["cards"].values()) for row in rows)
+    if not ok or not rows or not 0 <= now-rows[-1]["ts"] <= 8:
         return []
     return [r for r in rows if r["ts"] >= now-650 and r["ts"] > latest_end]
 
@@ -136,7 +139,7 @@ class Lane:
         def result(n, why):
             return n, dict(evidence, reason=why, cuts=self.cuts, retired=self.retired,
                            cycle=self.generation, warm=len(self.window))
-        if warm_only and (left != {pid} or c["anchor"] != self.origin):
+        if warm_only and (left != {pid} or right != {pid} or c["anchor"] != self.origin):
             self.window.clear()
             return result(0, "unsuitable warm sample")
         if not left and not right:

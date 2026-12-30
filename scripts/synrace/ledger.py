@@ -257,6 +257,7 @@ def snapshot(s, pre, *, archived=False):
         check(p.name == tag and p.resolve() == p and
               head["segments"][-1]["stop"] != "complete", "segment directory")
         start, end = fetch(p/"start.json"), fetch(p/"end.json")
+        check(end["reason"] in ("complete", "idle", "deadline", "pause"), "forbidden stop")
         check(digest(encode(fetch(p/"prefix.json"))) == start["previous"] and
               start["window"] == filehash(p/"warm.json") and
               end["start"] == filehash(p/"start.json") and

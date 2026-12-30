@@ -11,7 +11,7 @@ from . import ledger
 from .coexist import FIT, SLOTS
 from .common import allow_only, check, date, digest, encode, fetch, label, record
 from .dispatch import queues
-from .lane import Lane
+from .lane import Lane, warm
 from .ledger import INITIAL, events, inventory_rows, manifest_head, next_head
 from .recording import location, sources
 from .segment_queue import END, IDLE, loop
@@ -90,7 +90,13 @@ def example(mode):
         lanes["1"].retired = True
         lanes["1"].window.clear()
     n = 3
-    jobs = queues()[1][:n+9]
+    shift = END-12-604 if mode == "last" else 0
+    if shift:
+        now[0] += shift
+        for lane in lanes.values():
+            lane.last += shift
+            lane.window = [(z+shift, c) for z, c in lane.window]
+    jobs = queues()[1][:n+(1 if shift else 9)]
     by_pid, sent, stopped, output = {}, [], [], []
     def clock():
         return now[0]
@@ -152,14 +158,17 @@ def example(mode):
     check(not by_pid and len(result) == len(sent), "unclosed")
     initial = copy.deepcopy(INITIAL)
     initial["1"]["retired"] = mode not in ("two", "free")
-    pre = [dict(ts=i*4, cards={d: sample(d) for d in SLOTS}) for i in range(151)]
+    pre = [dict(ts=i*4+shift, cards={d: sample(d) for d in SLOTS}) for i in range(151)]
     # 将元组转成数组，与真实日志的 JSON 往返一致。
     log = json.loads(encode(output))
     expected = {k: l.persist() for k, l in lanes.items()}
     check(ledger.replay(ORIG, initial, pre, -1, log) == expected, "replay")
     log[0]["capacity"]["0"][0] += 1
     reject(lambda: ledger.replay(ORIG, initial, pre, -1, log), "resource replay")
-    if mode == "cut":
+    if mode == "last":
+        check(why == "complete" and len(sent) == 1 and sent[0][0] < END < clock(),
+              "last job past deadline")
+    elif mode == "cut":
         check(why == "idle" and len(sent) == 3 and lanes["0"].cuts == 3 and
               all(v["trial"] and not v["resource_pass"] for v in result)
               and clock()-sent[-1][0] >= IDLE, "cut limit")
@@ -189,6 +198,15 @@ def reject(call, why):
 
 
 def fixtures(out):
+    logs = out/"logs"
+    logs.mkdir()
+    line = dict(ts=900, cards={d: sample(d) for d in SLOTS})
+    (logs/"gpuwindow4.log").write_bytes(b"mock\n"+encode(line)+b'{"incomplete":{}')
+    check(warm(out, 899, 902) == [line] and not warm(out, 900, 902)
+          and not warm(out, 899, 909), "partial line, boundary, stale window")
+    del line["cards"]["0"]["single"]
+    (logs/"gpuwindow4.log").write_bytes(b"mock\n"+encode(line))
+    check(not warm(out, 899, 902), "missing simultaneous activity")
     work = out/"ledger"
     cpu, gpu = queues()
     pre = dict(sets={})
@@ -255,7 +273,8 @@ def main():
     out.mkdir(mode=0o700)
     doc = dict(code=rev, sources=sources(), formal_data=False, start=date())
     rules()
-    cases = ("two", "free", "one", "cut", "pause", "fail", "deadline", "over", "danger", "timeout")
+    cases = ("two", "free", "one", "cut", "pause", "fail", "deadline", "last", "over", "danger",
+             "timeout")
     for mode in cases:
         example(mode)
     fixtures(out)

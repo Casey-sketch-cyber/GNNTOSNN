@@ -152,4 +152,4 @@ def loop(jobs, first, lanes, sample, launch, verify, log, paused,
     check(not current and sorted(v["index"] for v in finished) == list(range(first, index)),
           "incomplete run")
     check(index == len(jobs) or stopping in ("idle", "deadline", "pause"), "stopping cause")
-    return ("complete" if index == len(jobs) and not stopping else stopping), finished
+    return ("complete" if index == len(jobs) else stopping), finished
