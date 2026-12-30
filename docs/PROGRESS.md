@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-- **2026-12-30 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05e 普通模型比较](../tasks/05e-gin-synthetic-race.md)**。11:07 UTC 服务器已完成 62/252 个训练单元。全部 36 个经典单元共 6,336 次拟合，26 个神经单元共 332 次拟合和重载，含全部 24 个大档单元。尚余小档 190 个单元。[现有队列](../tasks/05e-segments.md)可在每张空卡同时运行两份训练。[第二编号段](../tasks/05e-spare.md)两小时内无可用卡，零派发、两卡新额度仍在。第三编号段 11:07:31 UTC 开始观察。已完成[联合演练及 19 份早期凭据核对](../results/synrace/REPRODUCE.md)。两种留出和边界均未打开，暂无排名，LIF 暂停。
+- **2026-12-30 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05e 普通 GIN 合成图比较完成](../results/synrace/summary.md)**。正式训练 252 个单元全部通过验收，612 个模型对两种留出各预测一次，独立复算覆盖 224 组比较。16 个场景无一由 GIN 单独胜出。GIN-0 在 B2、B3 大样本同规模并列第一，GIN-ε 在 B2 大样本同规模并列第一，32 项预登记主张均未通过。[确认记录](../results/synrace/model-scores.csv)显示 M 大样本两版 GIN 各有 2/5 次训练正确率在 50% 附近。已按原口径保留全部编号和[限制说明](../results/synrace/REPRODUCE.md)。若继续，建议先单独研究训练波动，后续比较另设新留出。本轮队列正常结束，未启动真实任务或脉冲实验，LIF 仍暂停。
 
 - **2026-12-30 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05d 合成数据验收](../results/gin-synthetic/summary.md)**。按[冻结定义](../tasks/05d-gin-synthetic.md)在原实验室服务器完成 [14 项独立测试](../results/gin-synthetic/smoke.json)及一次构图。[逐对复核](../results/gin-synthetic/audit.json)通过，7,168 对主任务图按 1、1、2、3 轮首次分开，12 对边界图保持不可分，留出及配对表已封存。[逐层推导](../results/gin-synthetic/expressivity.md)给出每项普通 GIN-0 的可行解。未训练，尚无准确率或领先证据。下一步需商定各模型独立调优和未见规模的比较办法，LIF 继续暂停。
 
