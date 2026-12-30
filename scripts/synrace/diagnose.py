@@ -8,6 +8,7 @@ from .common import (ALL, GRID, GROUPS, NEURAL, TASKS, TRAD, UNITS, check, date,
 from .corpus import inventory
 from .launch import recheck
 from .recording import check_record, finish, location, probes, sources, stamp
+from .report_io import reports_for
 
 
 def extract(work, fit):
@@ -133,9 +134,10 @@ def main():
     check(not any((work/k).exists() for k in ("blind", "pred", "diagnosed.json")), "phase")
     doc = stamp("diagnosed", rev)
     pre, fit = check_fit(s, d, expected)
-    reports = s/"reports"
+    reports = reports_for(s, ("preflight.json", "fit-records.json", "training.json"))
     meta = extract(work, fit)
     flags, odd = diagnose(meta)
+    resources = verify_resources(work, fit, pre)
     inputs = probes(s, pre["probes"])
     evidence = dict(protocol=doc["spec"], probes=inputs, receipt_sha=pre["probes"])
     # 回执只含环境、设备、时间、训练元数据、汇总数及各阶段文件摘要。
@@ -144,7 +146,7 @@ def main():
     report = dict(fitted_sha=expected, prepared_sha=fit["prepared_sha"], files=receipts,
                   prepared=pre, fitted=fit, diagnostics=flags, ineligible_nonchance=odd,
                   neural_grid=GRID, created=date(), code=rev, teacher=None,
-                  resources=verify_resources(work, fit, pre))
+                  resources=resources)
     doc.update(fitted_sha=expected, files=receipts, warnings=len(odd),
                report=record(reports/"training.json", report))
     print("excluded raw nonchance", len(odd), "counts", fit["counts"], flush=True)

@@ -12,6 +12,7 @@ from .metrics import evaluate, holm
 from .recheck import compare_report, indicators
 from .recording import location, sources
 from .score import mark, read_all
+from .extra_test import extra_files, more_stats
 
 
 def pretend_metadata():
@@ -145,7 +146,10 @@ def main():
         check("mismatch" in str(exc), "wrong corruption report")
     else:
         raise AssertionError("altered score accepted")
+    edges = more_stats()
+    chain = extra_files(out, pred)
     evidence = dict(code=rev, sources=sources(), mode="score_test", start=stage,
+                    edge_cases=edges, mock_receipts=chain,
                     checked_predictions=626688, checks=audit, malformed_refused=True,
                     score_mutation_refused=True, success=True, formal_data=False, finished=date())
     print("verified", record(out/"receipt.json", evidence), audit, flush=True)

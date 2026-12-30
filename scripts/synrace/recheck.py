@@ -9,6 +9,7 @@ import sys
 from .common import (ALL, NEURAL, RIVALS, SPLITS, TASKS, TRAD, allow_only, check, digest,
                      fetch, private, record)
 from .recording import check_record, finish, location, stamp
+from .report_io import reports_for
 
 
 def mean(data):
@@ -261,6 +262,7 @@ def compare_report(load, flags, scores):
 
 def main():
     s, d, rev = location()
+    reports_for(s, ("recheck.json",))
     expected, = sys.argv[1:]
     work = s/"run1"
     doc = stamp("verified", rev)

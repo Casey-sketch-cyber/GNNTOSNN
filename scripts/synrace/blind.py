@@ -10,6 +10,7 @@ from .diagnose import check_fit, diagnose, extract
 from .dispatch import dispatch, resources, target, validate
 from .launch import SLOTS
 from .recording import check_record, finish, location, stamp
+from .report_io import reports_for
 
 
 def ready(s, d, sha):
@@ -64,6 +65,7 @@ def audit_blind(work, fit, obj, original):
 
 def main():
     s, d, rev = location()
+    reports_for(s, ("scores.json", "prediction-audit.json", "recheck.json"))
     expected, = sys.argv[1:]
     work = s/"run1"
     check(not any((work/n).exists() for n in ("STOP", "blind", "pred", "predicted.json",

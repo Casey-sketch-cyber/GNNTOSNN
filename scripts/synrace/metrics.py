@@ -64,7 +64,7 @@ def contrast(x, y, k):
     check(x.shape == y.shape == (n, 256) and n in (5, 8) and k in (2, 8), "paired rows")
     diffs = delta.mean(axis=1)
     cols = delta.mean(axis=0).reshape(k, -1)
-    u = float(diffs.var(ddof=1))/n
+    u = float(diffs.var(ddof=1))/n if np.ptp(diffs) > 0 else 0.
     v = sum(float(s.var(ddof=1)) for s in cols if np.ptp(s) > 0)/(k*k*cols.shape[1])
     se = max(math.sqrt(u+v), 1/512)
     df = (u+v)**2/(u**2/(n-1)+v**2/(256-k)) if u+v else float(n-1)

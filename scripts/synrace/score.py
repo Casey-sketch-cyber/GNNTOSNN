@@ -12,6 +12,7 @@ from .common import (ALL, GROUPS, SPLITS, TASKS, TRAD, UNITS, check, count, date
 from .corpus import inventory, transient, truth
 from .metrics import SIZES, evaluate
 from .recording import check_record, finish, location, stamp
+from .report_io import reports_for
 
 
 def read_all(work, pred):
@@ -58,6 +59,7 @@ def mark(outputs, order, k):
 
 def main():
     s, d, rev = location()
+    reports_for(s, ("scores.json", "prediction-audit.json"))
     expected, = sys.argv[1:]
     pred = check_record(s, "predicted", expected)
     diag = check_record(s, "diagnosed", pred["diagnosed_sha"])
