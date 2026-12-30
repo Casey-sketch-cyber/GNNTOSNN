@@ -33,12 +33,14 @@ def clearance(s, rev, token):
     check(mock["mode"] == "scheduler" and mock["sources"] == sources() and
           mock["raw_denied"] and mock["checks"] == dict(
               fit_jobs=252, blind_jobs=252, timeout_recovery=True, pause_resume=True,
-              overlap_rejected=True, partial_failed=True, peak={"": 4, "0": 2, "1": 2}),
+              busy_cpu_only=True, third_timeout_stops=True, overlap_rejected=True, partial_failed=True,
+              peak={"": 4, "0": 2, "1": 2}),
           "scheduler checks")
     check(results["classic1"]["stress"]["fits"] == 176 and results["chain1"]["seal"]
           and results["chain1"]["units"] == 252, "chain")
     cards = [resources(slot, set()) for slot in SLOTS]
-    check(any(c["ok"] for c in cards), "waiting for a free card")
+    if not any(c["ok"] for c in cards):
+        print("CPU jobs first, GPU jobs deferred until available", flush=True)
     return dict(probes={**PREVIOUS, "schedule1": token}, devices=cards)
 
 
