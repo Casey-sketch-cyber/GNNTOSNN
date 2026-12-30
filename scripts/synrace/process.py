@@ -77,8 +77,9 @@ def main():
     gpu = os.environ["CUDA_VISIBLE_DEVICES"]
     check(gpu == spec["device"] and (gpu == "" if alg == "classic" else gpu in ("0", "1")),
           "wrong mask")
-    check(os.environ["OMP_NUM_THREADS"] == os.environ["OPENBLAS_NUM_THREADS"] ==
-          os.environ["MKL_NUM_THREADS"] == "1", "single thread")
+    check(sys.dont_write_bytecode and os.environ["OMP_NUM_THREADS"] ==
+          os.environ["OPENBLAS_NUM_THREADS"] == os.environ["MKL_NUM_THREADS"] ==
+          os.environ["NUMEXPR_NUM_THREADS"] == "1", "single thread")
     start = time.monotonic()
     at = date()
     result = run(phase, t, bag, alg, dest, work, spec["inputs"],

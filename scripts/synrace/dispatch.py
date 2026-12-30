@@ -22,7 +22,9 @@ def resources(slot, owned):
     (line,) = query("--query-gpu=index,name,memory.free,utilization.gpu")
     index, name, free, use = [x.strip() for x in line.split(",")]
     check(index == slot and name == "NVIDIA RTX 6000D", "GPU identity")
-    active = {int(z) for z in query("--query-compute-apps=pid")}
+    listed = query("--query-compute-apps=pid")
+    check(all(z.isdigit() and int(z) > 0 for z in listed), "unknown GPU occupancy")
+    active = {int(z) for z in listed}
     foreign = len(active - owned)
     suitable = (foreign == 0 and int(free) >= (16000 if owned else 64000)
                 and (bool(owned) or int(use) <= 10))
@@ -86,6 +88,7 @@ def dispatch(phase, work, rev, slots, per_card, *, sets=None, fits=None, graphs=
     results = {}
     busy = {}
     nextcheck = {d: 0. for d in slots}
+    timeouts = {d: 0 for d in slots}
     total, finished = len(cpulist)+len(gpulist), 0
     def info(job):
         return preassign(phase, *job, sets, fits, graphs)
@@ -122,7 +125,7 @@ def dispatch(phase, work, rev, slots, per_card, *, sets=None, fits=None, graphs=
         busy[proc] = (job, dev)
         print(date(), "begin", *job, "card="+(dev or "cpu"), flush=True)
 
-    failure = None
+    failures = []
     while busy or cpu or gpu:
         for process, (job, dev) in list(busy.items()):
             status = process.poll()
@@ -131,15 +134,15 @@ def dispatch(phase, work, rev, slots, per_card, *, sets=None, fits=None, graphs=
             del busy[process]
             record(path(job)/"exit.json", dict(status=status, end=date()))
             if status != 0:
-                failure = f"worker failed {job}, rc={status}"
-                print(failure, flush=True)
+                failures.append(f"worker failed {job}, rc={status}")
+                print(failures[-1], flush=True)
             else:
                 try:
                     done(job, dev)
                 except Exception as exc:
-                    failure = f"validation failed {job}: {exc}"
-                    print(failure, flush=True)
-        if failure or (work/"STOP").exists():
+                    failures.append(f"validation failed {job}: {exc}")
+                    print(failures[-1], flush=True)
+        if failures or (work/"STOP").exists():
             if not busy:
                 break
         else:
@@ -150,7 +153,15 @@ def dispatch(phase, work, rev, slots, per_card, *, sets=None, fits=None, graphs=
                     own = {p.pid for p, (_, d) in busy.items() if d == dev}
                     if not gpu or len(own) >= per_card or time.monotonic() < nextcheck[dev]:
                         continue
-                    evidence = resources(dev, own)
+                    try:
+                        evidence = resources(dev, own)
+                    except subprocess.TimeoutExpired:
+                        timeouts[dev] += 1
+                        print(date(), "GPU query timeout", dev, timeouts[dev], flush=True)
+                        check(timeouts[dev] < 3, "three GPU query timeouts")
+                        nextcheck[dev] = time.monotonic()+15.
+                        continue
+                    timeouts[dev] = 0
                     if not evidence["ok"]:
                         nextcheck[dev] = time.monotonic()+45.
                         print(date(), "occupied", dev, evidence["other_processes"],
@@ -160,11 +171,12 @@ def dispatch(phase, work, rev, slots, per_card, *, sets=None, fits=None, graphs=
                         start(gpu.popleft(), dev, evidence)
                         own = {p.pid for p, (_, d) in busy.items() if d == dev}
             except Exception as exc:
-                failure = "dispatch failure: "+repr(exc)
-                print(failure, flush=True)
+                failures.append("dispatch failure: "+repr(exc))
+                print(failures[-1], flush=True)
         if busy or cpu or gpu:
             time.sleep(.6 if busy else 5)
-    check(not failure, failure)
+    lock.close()
+    check(not failures, "; ".join(failures))
     check(finished == total == 252, "dispatch paused")
     check(len(results) == 36 and all(set(z) == set(UNITS) for z in results.values()),
           "coverage")
