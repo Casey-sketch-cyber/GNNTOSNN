@@ -88,6 +88,9 @@ class Guard:
     def __init__(self, grant):
         self.grant = grant
         self.recent = []
+        self.first = None
+        self.last = None
+        self.recover_until = 0.
         self.veto = False
         self.absent = False
         self.misses = 0
@@ -110,9 +113,15 @@ class Guard:
         if card["free"] < 64000:
             self.veto = True
             return hold("low headroom")
+        if self.first is None:
+            self.first = now
+        if self.last is not None and not 0 < now-self.last <= 8:
+            self.recover_until = now+120
+        self.last = now
         value = sm.get(ext[0])
         report["sm"] = value
         if value is None:
+            self.recover_until = now+120
             self.misses += 1
             if self.misses >= 3:
                 self.veto = True
@@ -122,6 +131,8 @@ class Guard:
         self.recent.append((now, value))
         self.recent = [z for z in self.recent if now-z[0] <= 135]
         active = window(self.recent, 120, now)
+        if self.recover_until > now or (not active and now-self.first >= 120):
+            return hold("stale window")
         if active:
             other = [v for _, v in active]
             report["sm120"] = statistics.mean(other)

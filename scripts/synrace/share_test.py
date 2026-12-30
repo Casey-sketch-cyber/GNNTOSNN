@@ -49,6 +49,13 @@ def rules():
         n, _ = q.capacity(4*j, card(70), {}, {"70": 61})
     check(n == 0 and q.veto, "persistent load")
     q = Guard(g)
+    for j in range(31):
+        check(q.capacity(j*4, card(70), {}, sm)[0] == 1, "complete low activity")
+    check(q.capacity(130, card(70), {}, sm)[1]["reason"] == "stale window", "gap admitted")
+    for j in range(1, 30):
+        check(q.capacity(130+j*4, card(70), {}, sm)[0] == 0, "premature admission")
+    check(q.capacity(250, card(70), {}, sm)[0] == 1, "window did not recover")
+    q = Guard(g)
     for j in range(3):
         n, _ = q.capacity(4*j, card(70), {}, {})
     check(n == 0 and q.veto, "missing metrics")

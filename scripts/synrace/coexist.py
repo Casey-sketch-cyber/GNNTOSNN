@@ -56,9 +56,11 @@ def handoff(s, pre, root, grants):
     cpu, gpu = prior(work, pre, root)
     check(not (s/"logs"/"fit05e.exit").exists(), "controller exited early")
     # 再次检查实时进程，若已变空闲则由原控制器接手。
+    sm = sm_usage()
     live = measure()["cards"]
     check(all(live[d]["apps"] for d in SLOTS) and any(g and
-          list(live[d]["apps"]) == [g["pid"]] and live[d]["free"] >= 64000
+          list(live[d]["apps"]) == [g["pid"]] and live[d]["free"] >= 64000 and
+          0 <= sm[d].get(g["pid"], 101) <= 100
           for d, g in grants.items()), "window expired")
     h = record(work/"STOP", dict(purpose="resource handoff", created=date(), prepared=PREP))
     end = time.monotonic()+90
@@ -129,8 +131,11 @@ def run_queue(jobs, grants, launch, verify, sample, log, pause, wait=time.sleep)
                 log(dict(at=date(), end=info["index"], completed=len(closed), trial=info["trial"]))
             except Exception as e:
                 problems.append(str(e))
-        if pause() and "pause" not in problems:
-            problems.append("pause")
+        try:
+            if pause() and "pause" not in problems:
+                problems.append("pause")
+        except Exception as e:
+            problems.append("pause marker: "+repr(e))
         if not active and (problems or cursor == len(jobs)):
             break
         try:
