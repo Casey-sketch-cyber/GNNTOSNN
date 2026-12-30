@@ -1,0 +1,39 @@
+{
+  "commit": "17c27f6038b144986fb176a19e8f18e8cd18aebb",
+  "plan_commit": "ed3631000d9a6ca91d283752f087142e1a85cb0c",
+  "base": "4644e9f39db913bf25885e2f36a3cfcf33f2d0f4",
+  "date_utc": "2026-12-30",
+  "scope": "仅 CIFAR10-SP 标准 GCN。任务 04m 的 7 组各 8 个编号。预检通过后训练、重载并冻结。开内部 H、诊断均须核准，不重跑历史模型，不打开原测试集。",
+  "reviewed_by": [
+    "Codex",
+    "Claude Opus 5.6",
+    "Gemini 4 Neon"
+  ],
+  "plan_sha256": "fabc0599cdad155766ca0b82357abb528eb46e9674f36f14b81444c3be2ea801",
+  "bundle_sha256": "530dea3745ed081335a5fc0c6bc8949a2b7d28e5c7b9efc90ce90fdf07e685e9",
+  "prior_seal": "263b9cdd2fcdc2a4c36ba789e857251c2775b07a019da4a64f3f27aebfe7050a",
+  "checks": {
+    "tests": [
+      "test_gcn_scale",
+      "test_gin_dose",
+      "test_gin_fit",
+      "test_gin_recovery_barrier"
+    ],
+    "passed": 56,
+    "skipped": 0,
+    "warnings": "2 条 torch.jit.script 弃用提醒。",
+    "log_sha256": "b18c0b588f1e6f27287a58797a35216da75f12942a3ae922d4ad1dce0ca6e72a",
+    "order_sha256": "7da8901106f0e3607d0dd04dd5eb816dc790008c42c140ea4418776a73c80cda",
+    "simulation_sha256": "b767eeeb3e70360a93201d33bbf31fb00f34cc428592e689f3c56fa70b1942e1",
+    "extra": "原服务器单独核对先重建初值再配置 GPU 的线程顺序。临时目录用模拟记录核对冻结、复核、封存及拒绝一张图计数不符，未读取 04m 真实图。"
+  },
+  "profile_sha256": {
+    "origin": "4baa519c349862b815deb5d999939dc7e62e23608594a4baad5b28a51bb23f6f",
+    "profile0": "90f8f9c407ab8ac17fe3860ed005ffcfc1ba287b814dcf6958648b4bef497826",
+    "profile1": "85eedd2dfbe65022448e5243ffcedf069f3324e627c3233716bed6e38a7aa606",
+    "budget": "2c466c169d6ca14af1b3e9a842ee4245aa2990887e95c1e8b735208f187b1c89"
+  },
+  "profile_exit": 0,
+  "snapshot": "实施检出取自核对过指纹的独立 Git bundle，审批和复算交付均在后继提交。",
+  "outcome": "三方逐轮审查任务设计、实现及预检结果，同意按同一实施提交执行训练、重载和冻结。按各份 240 轮、另加 0.75 小时估计共 7.257 小时，低于 8 小时的启动上限。实际停止轮次由旧调度决定。"
+}
