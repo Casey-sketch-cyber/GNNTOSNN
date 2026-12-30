@@ -1,0 +1,721 @@
+﻿任务,训练档,留出,模型,变体,图对数,单图正确率（%）,整对正确率（%）
+B2,full,held,GAT,0,128,100.0,100.0
+B2,full,held,GAT,1,128,100.0,100.0
+B2,full,held,GCN,0,128,100.0,100.0
+B2,full,held,GCN,1,128,100.0,100.0
+B2,full,held,GIN-0,0,128,100.0,100.0
+B2,full,held,GIN-0,1,128,100.0,100.0
+B2,full,held,GIN-ε,0,128,100.0,100.0
+B2,full,held,GIN-ε,1,128,100.0,100.0
+B2,full,held,PNA,0,128,99.609375,99.21875
+B2,full,held,PNA,1,128,99.921875,99.84375
+B2,full,held,GraphSAGE,0,128,100.0,100.0
+B2,full,held,GraphSAGE,1,128,100.0,100.0
+B2,full,held,局部统计 SVM,0,128,100.0,100.0
+B2,full,held,局部统计 SVM,1,128,100.0,100.0
+B2,full,held,LightGBM,0,128,99.21875,98.4375
+B2,full,held,LightGBM,1,128,98.4375,96.875
+B2,full,held,WL 核 SVM,0,128,100.0,100.0
+B2,full,held,WL 核 SVM,1,128,100.0,100.0
+B2,full,large,GAT,0,128,99.53125,99.0625
+B2,full,large,GAT,1,128,99.765625,99.53125
+B2,full,large,GCN,0,128,99.21875,98.4375
+B2,full,large,GCN,1,128,99.453125,98.90625
+B2,full,large,GIN-0,0,128,99.140625,98.28125
+B2,full,large,GIN-0,1,128,99.140625,98.28125
+B2,full,large,GIN-ε,0,128,98.984375,97.96875
+B2,full,large,GIN-ε,1,128,98.75,97.5
+B2,full,large,PNA,0,128,97.421875,94.84375
+B2,full,large,PNA,1,128,97.734375,95.46875
+B2,full,large,GraphSAGE,0,128,99.453125,98.90625
+B2,full,large,GraphSAGE,1,128,99.53125,99.0625
+B2,full,large,局部统计 SVM,0,128,98.4375,96.875
+B2,full,large,局部统计 SVM,1,128,98.4375,96.875
+B2,full,large,LightGBM,0,128,94.921875,89.84375
+B2,full,large,LightGBM,1,128,96.484375,92.96875
+B2,full,large,WL 核 SVM,0,128,100.0,100.0
+B2,full,large,WL 核 SVM,1,128,100.0,100.0
+B2,small,held,GAT,0,128,95.654296875,91.30859375
+B2,small,held,GAT,1,128,97.705078125,95.41015625
+B2,small,held,GCN,0,128,95.947265625,91.89453125
+B2,small,held,GCN,1,128,98.291015625,96.58203125
+B2,small,held,GIN-0,0,128,96.4599609375,92.919921875
+B2,small,held,GIN-0,1,128,97.9248046875,95.849609375
+B2,small,held,GIN-ε,0,128,93.212890625,86.42578125
+B2,small,held,GIN-ε,1,128,94.6044921875,89.208984375
+B2,small,held,PNA,0,128,89.8681640625,79.736328125
+B2,small,held,PNA,1,128,91.8701171875,83.740234375
+B2,small,held,GraphSAGE,0,128,96.5576171875,93.115234375
+B2,small,held,GraphSAGE,1,128,98.1201171875,96.240234375
+B2,small,held,局部统计 SVM,0,128,97.509765625,95.01953125
+B2,small,held,局部统计 SVM,1,128,98.92578125,97.8515625
+B2,small,held,LightGBM,0,128,97.265625,94.53125
+B2,small,held,LightGBM,1,128,97.607421875,95.21484375
+B2,small,held,WL 核 SVM,0,128,93.115234375,86.23046875
+B2,small,held,WL 核 SVM,1,128,94.677734375,89.35546875
+B2,small,large,GAT,0,128,90.13671875,80.2734375
+B2,small,large,GAT,1,128,92.7490234375,85.498046875
+B2,small,large,GCN,0,128,91.40625,82.8125
+B2,small,large,GCN,1,128,93.9453125,87.890625
+B2,small,large,GIN-0,0,128,91.2841796875,82.568359375
+B2,small,large,GIN-0,1,128,92.724609375,85.44921875
+B2,small,large,GIN-ε,0,128,88.57421875,77.1484375
+B2,small,large,GIN-ε,1,128,89.84375,79.6875
+B2,small,large,PNA,0,128,84.2529296875,68.505859375
+B2,small,large,PNA,1,128,88.0859375,76.171875
+B2,small,large,GraphSAGE,0,128,90.8935546875,81.787109375
+B2,small,large,GraphSAGE,1,128,93.6767578125,87.353515625
+B2,small,large,局部统计 SVM,0,128,89.892578125,79.78515625
+B2,small,large,局部统计 SVM,1,128,94.384765625,88.76953125
+B2,small,large,LightGBM,0,128,88.818359375,77.83203125
+B2,small,large,LightGBM,1,128,91.40625,82.8125
+B2,small,large,WL 核 SVM,0,128,87.59765625,75.1953125
+B2,small,large,WL 核 SVM,1,128,88.57421875,77.1484375
+B3,full,held,GAT,0,128,90.0,80.0
+B3,full,held,GAT,1,128,90.0,80.0
+B3,full,held,GCN,0,128,100.0,100.0
+B3,full,held,GCN,1,128,100.0,100.0
+B3,full,held,GIN-0,0,128,100.0,100.0
+B3,full,held,GIN-0,1,128,100.0,100.0
+B3,full,held,GIN-ε,0,128,89.921875,80.15625
+B3,full,held,GIN-ε,1,128,90.0,80.0
+B3,full,held,PNA,0,128,99.296875,98.59375
+B3,full,held,PNA,1,128,99.53125,99.0625
+B3,full,held,GraphSAGE,0,128,80.0,60.0
+B3,full,held,GraphSAGE,1,128,80.0,60.0
+B3,full,held,局部统计 SVM,0,128,96.09375,92.1875
+B3,full,held,局部统计 SVM,1,128,96.09375,92.1875
+B3,full,held,LightGBM,0,128,98.046875,96.09375
+B3,full,held,LightGBM,1,128,94.140625,88.28125
+B3,full,held,WL 核 SVM,0,128,96.484375,92.96875
+B3,full,held,WL 核 SVM,1,128,96.484375,92.96875
+B3,full,large,GAT,0,128,88.515625,77.03125
+B3,full,large,GAT,1,128,89.53125,79.0625
+B3,full,large,GCN,0,128,99.609375,99.21875
+B3,full,large,GCN,1,128,99.453125,98.90625
+B3,full,large,GIN-0,0,128,98.90625,97.8125
+B3,full,large,GIN-0,1,128,99.21875,98.4375
+B3,full,large,GIN-ε,0,128,89.453125,78.90625
+B3,full,large,GIN-ε,1,128,89.140625,78.28125
+B3,full,large,PNA,0,128,96.796875,93.59375
+B3,full,large,PNA,1,128,97.03125,94.0625
+B3,full,large,GraphSAGE,0,128,79.765625,59.53125
+B3,full,large,GraphSAGE,1,128,79.765625,59.53125
+B3,full,large,局部统计 SVM,0,128,90.234375,80.46875
+B3,full,large,局部统计 SVM,1,128,92.96875,85.9375
+B3,full,large,LightGBM,0,128,90.234375,80.46875
+B3,full,large,LightGBM,1,128,85.15625,71.09375
+B3,full,large,WL 核 SVM,0,128,89.84375,79.6875
+B3,full,large,WL 核 SVM,1,128,93.75,87.5
+B3,small,held,GAT,0,128,91.943359375,83.88671875
+B3,small,held,GAT,1,128,94.5068359375,89.013671875
+B3,small,held,GCN,0,128,96.6552734375,93.310546875
+B3,small,held,GCN,1,128,97.8759765625,95.751953125
+B3,small,held,GIN-0,0,128,96.0205078125,92.041015625
+B3,small,held,GIN-0,1,128,98.0712890625,96.142578125
+B3,small,held,GIN-ε,0,128,96.240234375,92.48046875
+B3,small,held,GIN-ε,1,128,97.5341796875,95.068359375
+B3,small,held,PNA,0,128,96.2158203125,92.431640625
+B3,small,held,PNA,1,128,97.4609375,94.921875
+B3,small,held,GraphSAGE,0,128,90.771484375,81.54296875
+B3,small,held,GraphSAGE,1,128,92.28515625,84.5703125
+B3,small,held,局部统计 SVM,0,128,89.35546875,78.7109375
+B3,small,held,局部统计 SVM,1,128,89.55078125,79.1015625
+B3,small,held,LightGBM,0,128,85.64453125,71.2890625
+B3,small,held,LightGBM,1,128,91.064453125,82.32421875
+B3,small,held,WL 核 SVM,0,128,71.2890625,43.5546875
+B3,small,held,WL 核 SVM,1,128,71.630859375,44.23828125
+B3,small,large,GAT,0,128,87.0361328125,74.072265625
+B3,small,large,GAT,1,128,90.52734375,81.0546875
+B3,small,large,GCN,0,128,91.015625,82.03125
+B3,small,large,GCN,1,128,93.3837890625,86.767578125
+B3,small,large,GIN-0,0,128,90.7958984375,81.591796875
+B3,small,large,GIN-0,1,128,93.5546875,87.109375
+B3,small,large,GIN-ε,0,128,90.6005859375,81.201171875
+B3,small,large,GIN-ε,1,128,93.115234375,86.23046875
+B3,small,large,PNA,0,128,90.576171875,81.15234375
+B3,small,large,PNA,1,128,92.919921875,85.83984375
+B3,small,large,GraphSAGE,0,128,85.0830078125,70.166015625
+B3,small,large,GraphSAGE,1,128,87.6953125,75.390625
+B3,small,large,局部统计 SVM,0,128,82.71484375,65.4296875
+B3,small,large,局部统计 SVM,1,128,80.2734375,60.546875
+B3,small,large,LightGBM,0,128,77.34375,54.8828125
+B3,small,large,LightGBM,1,128,74.951171875,51.26953125
+B3,small,large,WL 核 SVM,0,128,66.064453125,33.49609375
+B3,small,large,WL 核 SVM,1,128,65.72265625,33.0078125
+M,full,held,GAT,0,32,100.0,100.0
+M,full,held,GAT,1,32,100.0,100.0
+M,full,held,GAT,2,32,100.0,100.0
+M,full,held,GAT,3,32,100.0,100.0
+M,full,held,GAT,4,32,100.0,100.0
+M,full,held,GAT,5,32,100.0,100.0
+M,full,held,GAT,6,32,100.0,100.0
+M,full,held,GAT,7,32,100.0,100.0
+M,full,held,GCN,0,32,100.0,100.0
+M,full,held,GCN,1,32,100.0,100.0
+M,full,held,GCN,2,32,100.0,100.0
+M,full,held,GCN,3,32,100.0,100.0
+M,full,held,GCN,4,32,99.375,98.75
+M,full,held,GCN,5,32,100.0,100.0
+M,full,held,GCN,6,32,100.0,100.0
+M,full,held,GCN,7,32,100.0,100.0
+M,full,held,GIN-0,0,32,80.0,60.0
+M,full,held,GIN-0,1,32,80.0,60.0
+M,full,held,GIN-0,2,32,80.0,60.0
+M,full,held,GIN-0,3,32,80.0,60.0
+M,full,held,GIN-0,4,32,79.6875,59.375
+M,full,held,GIN-0,5,32,80.0,60.0
+M,full,held,GIN-0,6,32,79.375,59.375
+M,full,held,GIN-0,7,32,80.0,60.0
+M,full,held,GIN-ε,0,32,80.0,60.0
+M,full,held,GIN-ε,1,32,80.0,60.0
+M,full,held,GIN-ε,2,32,80.0,60.0
+M,full,held,GIN-ε,3,32,80.0,60.0
+M,full,held,GIN-ε,4,32,79.6875,59.375
+M,full,held,GIN-ε,5,32,80.0,60.0
+M,full,held,GIN-ε,6,32,80.0,60.0
+M,full,held,GIN-ε,7,32,80.0,60.0
+M,full,held,PNA,0,32,100.0,100.0
+M,full,held,PNA,1,32,100.0,100.0
+M,full,held,PNA,2,32,100.0,100.0
+M,full,held,PNA,3,32,100.0,100.0
+M,full,held,PNA,4,32,100.0,100.0
+M,full,held,PNA,5,32,100.0,100.0
+M,full,held,PNA,6,32,100.0,100.0
+M,full,held,PNA,7,32,100.0,100.0
+M,full,held,GraphSAGE,0,32,100.0,100.0
+M,full,held,GraphSAGE,1,32,100.0,100.0
+M,full,held,GraphSAGE,2,32,100.0,100.0
+M,full,held,GraphSAGE,3,32,100.0,100.0
+M,full,held,GraphSAGE,4,32,100.0,100.0
+M,full,held,GraphSAGE,5,32,100.0,100.0
+M,full,held,GraphSAGE,6,32,100.0,100.0
+M,full,held,GraphSAGE,7,32,99.6875,99.375
+M,full,held,局部统计 SVM,0,32,100.0,100.0
+M,full,held,局部统计 SVM,1,32,100.0,100.0
+M,full,held,局部统计 SVM,2,32,100.0,100.0
+M,full,held,局部统计 SVM,3,32,100.0,100.0
+M,full,held,局部统计 SVM,4,32,100.0,100.0
+M,full,held,局部统计 SVM,5,32,100.0,100.0
+M,full,held,局部统计 SVM,6,32,100.0,100.0
+M,full,held,局部统计 SVM,7,32,100.0,100.0
+M,full,held,LightGBM,0,32,100.0,100.0
+M,full,held,LightGBM,1,32,100.0,100.0
+M,full,held,LightGBM,2,32,100.0,100.0
+M,full,held,LightGBM,3,32,100.0,100.0
+M,full,held,LightGBM,4,32,100.0,100.0
+M,full,held,LightGBM,5,32,100.0,100.0
+M,full,held,LightGBM,6,32,100.0,100.0
+M,full,held,LightGBM,7,32,100.0,100.0
+M,full,held,WL 核 SVM,0,32,100.0,100.0
+M,full,held,WL 核 SVM,1,32,100.0,100.0
+M,full,held,WL 核 SVM,2,32,100.0,100.0
+M,full,held,WL 核 SVM,3,32,100.0,100.0
+M,full,held,WL 核 SVM,4,32,100.0,100.0
+M,full,held,WL 核 SVM,5,32,100.0,100.0
+M,full,held,WL 核 SVM,6,32,100.0,100.0
+M,full,held,WL 核 SVM,7,32,100.0,100.0
+M,full,large,GAT,0,32,99.6875,99.375
+M,full,large,GAT,1,32,100.0,100.0
+M,full,large,GAT,2,32,100.0,100.0
+M,full,large,GAT,3,32,99.6875,99.375
+M,full,large,GAT,4,32,99.6875,99.375
+M,full,large,GAT,5,32,100.0,100.0
+M,full,large,GAT,6,32,100.0,100.0
+M,full,large,GAT,7,32,99.6875,99.375
+M,full,large,GCN,0,32,100.0,100.0
+M,full,large,GCN,1,32,100.0,100.0
+M,full,large,GCN,2,32,99.6875,99.375
+M,full,large,GCN,3,32,97.8125,95.625
+M,full,large,GCN,4,32,98.125,96.25
+M,full,large,GCN,5,32,99.6875,99.375
+M,full,large,GCN,6,32,99.6875,99.375
+M,full,large,GCN,7,32,99.0625,98.125
+M,full,large,GIN-0,0,32,77.8125,55.625
+M,full,large,GIN-0,1,32,78.75,57.49999999999999
+M,full,large,GIN-0,2,32,76.875,53.75
+M,full,large,GIN-0,3,32,69.375,38.75
+M,full,large,GIN-0,4,32,72.5,45.0
+M,full,large,GIN-0,5,32,73.4375,46.875
+M,full,large,GIN-0,6,32,76.25,52.5
+M,full,large,GIN-0,7,32,77.5,55.00000000000001
+M,full,large,GIN-ε,0,32,80.0,60.0
+M,full,large,GIN-ε,1,32,79.6875,59.375
+M,full,large,GIN-ε,2,32,77.5,55.00000000000001
+M,full,large,GIN-ε,3,32,76.875,53.75
+M,full,large,GIN-ε,4,32,77.8125,55.625
+M,full,large,GIN-ε,5,32,79.6875,59.375
+M,full,large,GIN-ε,6,32,77.8125,55.625
+M,full,large,GIN-ε,7,32,78.125,56.25
+M,full,large,PNA,0,32,100.0,100.0
+M,full,large,PNA,1,32,99.375,98.75
+M,full,large,PNA,2,32,99.0625,98.125
+M,full,large,PNA,3,32,98.125,96.25
+M,full,large,PNA,4,32,99.375,98.75
+M,full,large,PNA,5,32,100.0,100.0
+M,full,large,PNA,6,32,98.75,97.5
+M,full,large,PNA,7,32,100.0,100.0
+M,full,large,GraphSAGE,0,32,99.6875,99.375
+M,full,large,GraphSAGE,1,32,100.0,100.0
+M,full,large,GraphSAGE,2,32,99.6875,99.375
+M,full,large,GraphSAGE,3,32,99.6875,99.375
+M,full,large,GraphSAGE,4,32,99.0625,98.125
+M,full,large,GraphSAGE,5,32,100.0,100.0
+M,full,large,GraphSAGE,6,32,99.6875,99.375
+M,full,large,GraphSAGE,7,32,100.0,100.0
+M,full,large,局部统计 SVM,0,32,100.0,100.0
+M,full,large,局部统计 SVM,1,32,100.0,100.0
+M,full,large,局部统计 SVM,2,32,100.0,100.0
+M,full,large,局部统计 SVM,3,32,98.4375,96.875
+M,full,large,局部统计 SVM,4,32,100.0,100.0
+M,full,large,局部统计 SVM,5,32,100.0,100.0
+M,full,large,局部统计 SVM,6,32,98.4375,96.875
+M,full,large,局部统计 SVM,7,32,100.0,100.0
+M,full,large,LightGBM,0,32,95.3125,90.625
+M,full,large,LightGBM,1,32,98.4375,96.875
+M,full,large,LightGBM,2,32,96.875,93.75
+M,full,large,LightGBM,3,32,95.3125,90.625
+M,full,large,LightGBM,4,32,98.4375,96.875
+M,full,large,LightGBM,5,32,96.875,93.75
+M,full,large,LightGBM,6,32,100.0,100.0
+M,full,large,LightGBM,7,32,98.4375,96.875
+M,full,large,WL 核 SVM,0,32,100.0,100.0
+M,full,large,WL 核 SVM,1,32,100.0,100.0
+M,full,large,WL 核 SVM,2,32,98.4375,96.875
+M,full,large,WL 核 SVM,3,32,98.4375,96.875
+M,full,large,WL 核 SVM,4,32,100.0,100.0
+M,full,large,WL 核 SVM,5,32,98.4375,96.875
+M,full,large,WL 核 SVM,6,32,100.0,100.0
+M,full,large,WL 核 SVM,7,32,100.0,100.0
+M,small,held,GAT,0,32,99.51171875,99.0234375
+M,small,held,GAT,1,32,99.51171875,99.0234375
+M,small,held,GAT,2,32,99.21875,98.4375
+M,small,held,GAT,3,32,99.90234375,99.8046875
+M,small,held,GAT,4,32,99.12109375,98.2421875
+M,small,held,GAT,5,32,99.609375,99.21875
+M,small,held,GAT,6,32,99.31640625,98.6328125
+M,small,held,GAT,7,32,99.90234375,99.8046875
+M,small,held,GCN,0,32,99.31640625,98.6328125
+M,small,held,GCN,1,32,99.31640625,98.6328125
+M,small,held,GCN,2,32,99.31640625,98.6328125
+M,small,held,GCN,3,32,99.90234375,99.8046875
+M,small,held,GCN,4,32,99.609375,99.21875
+M,small,held,GCN,5,32,99.90234375,99.8046875
+M,small,held,GCN,6,32,98.73046875,97.4609375
+M,small,held,GCN,7,32,99.90234375,99.8046875
+M,small,held,GIN-0,0,32,85.64453125,71.2890625
+M,small,held,GIN-0,1,32,86.1328125,72.265625
+M,small,held,GIN-0,2,32,85.3515625,70.703125
+M,small,held,GIN-0,3,32,87.20703125,74.4140625
+M,small,held,GIN-0,4,32,86.1328125,72.265625
+M,small,held,GIN-0,5,32,87.01171875,74.0234375
+M,small,held,GIN-0,6,32,85.44921875,71.09375
+M,small,held,GIN-0,7,32,86.62109375,73.2421875
+M,small,held,GIN-ε,0,32,77.05078125,54.1015625
+M,small,held,GIN-ε,1,32,76.66015625,53.3203125
+M,small,held,GIN-ε,2,32,75.48828125,50.9765625
+M,small,held,GIN-ε,3,32,76.953125,53.90625
+M,small,held,GIN-ε,4,32,75.48828125,50.9765625
+M,small,held,GIN-ε,5,32,75.48828125,50.9765625
+M,small,held,GIN-ε,6,32,76.26953125,52.5390625
+M,small,held,GIN-ε,7,32,77.9296875,56.25
+M,small,held,PNA,0,32,98.4375,96.875
+M,small,held,PNA,1,32,99.12109375,98.2421875
+M,small,held,PNA,2,32,98.2421875,96.484375
+M,small,held,PNA,3,32,99.51171875,99.0234375
+M,small,held,PNA,4,32,99.0234375,98.046875
+M,small,held,PNA,5,32,98.4375,96.875
+M,small,held,PNA,6,32,97.55859375,95.1171875
+M,small,held,PNA,7,32,99.70703125,99.4140625
+M,small,held,GraphSAGE,0,32,95.99609375,91.9921875
+M,small,held,GraphSAGE,1,32,96.38671875,92.7734375
+M,small,held,GraphSAGE,2,32,95.21484375,90.4296875
+M,small,held,GraphSAGE,3,32,96.58203125,93.1640625
+M,small,held,GraphSAGE,4,32,95.41015625,90.8203125
+M,small,held,GraphSAGE,5,32,96.38671875,92.7734375
+M,small,held,GraphSAGE,6,32,95.99609375,91.9921875
+M,small,held,GraphSAGE,7,32,95.703125,91.40625
+M,small,held,局部统计 SVM,0,32,99.0234375,98.046875
+M,small,held,局部统计 SVM,1,32,100.0,100.0
+M,small,held,局部统计 SVM,2,32,96.875,93.75
+M,small,held,局部统计 SVM,3,32,100.0,100.0
+M,small,held,局部统计 SVM,4,32,100.0,100.0
+M,small,held,局部统计 SVM,5,32,100.0,100.0
+M,small,held,局部统计 SVM,6,32,99.609375,99.21875
+M,small,held,局部统计 SVM,7,32,100.0,100.0
+M,small,held,LightGBM,0,32,100.0,100.0
+M,small,held,LightGBM,1,32,99.8046875,99.609375
+M,small,held,LightGBM,2,32,99.609375,99.21875
+M,small,held,LightGBM,3,32,100.0,100.0
+M,small,held,LightGBM,4,32,99.8046875,99.609375
+M,small,held,LightGBM,5,32,99.8046875,99.609375
+M,small,held,LightGBM,6,32,99.0234375,98.046875
+M,small,held,LightGBM,7,32,99.4140625,98.828125
+M,small,held,WL 核 SVM,0,32,100.0,100.0
+M,small,held,WL 核 SVM,1,32,100.0,100.0
+M,small,held,WL 核 SVM,2,32,99.609375,99.21875
+M,small,held,WL 核 SVM,3,32,100.0,100.0
+M,small,held,WL 核 SVM,4,32,100.0,100.0
+M,small,held,WL 核 SVM,5,32,100.0,100.0
+M,small,held,WL 核 SVM,6,32,100.0,100.0
+M,small,held,WL 核 SVM,7,32,100.0,100.0
+M,small,large,GAT,0,32,96.875,93.75
+M,small,large,GAT,1,32,98.53515625,97.0703125
+M,small,large,GAT,2,32,98.2421875,96.484375
+M,small,large,GAT,3,32,95.21484375,90.4296875
+M,small,large,GAT,4,32,97.65625,95.3125
+M,small,large,GAT,5,32,97.16796875,94.3359375
+M,small,large,GAT,6,32,95.60546875,91.2109375
+M,small,large,GAT,7,32,96.09375,92.1875
+M,small,large,GCN,0,32,96.58203125,93.1640625
+M,small,large,GCN,1,32,98.14453125,96.2890625
+M,small,large,GCN,2,32,99.0234375,98.046875
+M,small,large,GCN,3,32,97.55859375,95.1171875
+M,small,large,GCN,4,32,98.53515625,97.0703125
+M,small,large,GCN,5,32,98.73046875,97.4609375
+M,small,large,GCN,6,32,97.265625,94.53125
+M,small,large,GCN,7,32,96.97265625,93.9453125
+M,small,large,GIN-0,0,32,74.51171875,49.0234375
+M,small,large,GIN-0,1,32,76.3671875,52.734375
+M,small,large,GIN-0,2,32,79.00390625,58.0078125
+M,small,large,GIN-0,3,32,76.66015625,53.3203125
+M,small,large,GIN-0,4,32,75.68359375,51.3671875
+M,small,large,GIN-0,5,32,76.85546875,53.7109375
+M,small,large,GIN-0,6,32,76.85546875,53.7109375
+M,small,large,GIN-0,7,32,75.68359375,51.3671875
+M,small,large,GIN-ε,0,32,65.4296875,30.859375
+M,small,large,GIN-ε,1,32,66.89453125,33.7890625
+M,small,large,GIN-ε,2,32,66.89453125,33.7890625
+M,small,large,GIN-ε,3,32,66.796875,33.59375
+M,small,large,GIN-ε,4,32,62.59765625,25.1953125
+M,small,large,GIN-ε,5,32,68.1640625,36.328125
+M,small,large,GIN-ε,6,32,63.76953125,30.2734375
+M,small,large,GIN-ε,7,32,65.91796875,31.8359375
+M,small,large,PNA,0,32,93.45703125,86.9140625
+M,small,large,PNA,1,32,94.62890625,89.2578125
+M,small,large,PNA,2,32,96.09375,92.1875
+M,small,large,PNA,3,32,91.9921875,83.984375
+M,small,large,PNA,4,32,95.99609375,91.9921875
+M,small,large,PNA,5,32,93.75,87.5
+M,small,large,PNA,6,32,94.7265625,89.453125
+M,small,large,PNA,7,32,96.2890625,92.578125
+M,small,large,GraphSAGE,0,32,89.35546875,78.7109375
+M,small,large,GraphSAGE,1,32,95.21484375,90.4296875
+M,small,large,GraphSAGE,2,32,90.52734375,81.0546875
+M,small,large,GraphSAGE,3,32,95.3125,90.625
+M,small,large,GraphSAGE,4,32,91.2109375,82.421875
+M,small,large,GraphSAGE,5,32,95.8984375,91.796875
+M,small,large,GraphSAGE,6,32,94.62890625,89.2578125
+M,small,large,GraphSAGE,7,32,95.60546875,91.2109375
+M,small,large,局部统计 SVM,0,32,97.8515625,95.703125
+M,small,large,局部统计 SVM,1,32,100.0,100.0
+M,small,large,局部统计 SVM,2,32,92.7734375,85.546875
+M,small,large,局部统计 SVM,3,32,95.5078125,91.015625
+M,small,large,局部统计 SVM,4,32,97.4609375,94.921875
+M,small,large,局部统计 SVM,5,32,98.046875,96.09375
+M,small,large,局部统计 SVM,6,32,97.8515625,95.703125
+M,small,large,局部统计 SVM,7,32,100.0,100.0
+M,small,large,LightGBM,0,32,96.484375,92.96875
+M,small,large,LightGBM,1,32,95.3125,90.625
+M,small,large,LightGBM,2,32,95.8984375,91.796875
+M,small,large,LightGBM,3,32,91.015625,82.03125
+M,small,large,LightGBM,4,32,94.3359375,88.671875
+M,small,large,LightGBM,5,32,93.5546875,87.109375
+M,small,large,LightGBM,6,32,91.2109375,82.421875
+M,small,large,LightGBM,7,32,96.484375,92.96875
+M,small,large,WL 核 SVM,0,32,100.0,100.0
+M,small,large,WL 核 SVM,1,32,100.0,100.0
+M,small,large,WL 核 SVM,2,32,97.8515625,95.703125
+M,small,large,WL 核 SVM,3,32,98.4375,96.875
+M,small,large,WL 核 SVM,4,32,100.0,100.0
+M,small,large,WL 核 SVM,5,32,98.828125,97.65625
+M,small,large,WL 核 SVM,6,32,100.0,100.0
+M,small,large,WL 核 SVM,7,32,100.0,100.0
+R,full,held,GAT,0,32,100.0,100.0
+R,full,held,GAT,1,32,100.0,100.0
+R,full,held,GAT,2,32,100.0,100.0
+R,full,held,GAT,3,32,100.0,100.0
+R,full,held,GAT,4,32,100.0,100.0
+R,full,held,GAT,5,32,100.0,100.0
+R,full,held,GAT,6,32,100.0,100.0
+R,full,held,GAT,7,32,100.0,100.0
+R,full,held,GCN,0,32,100.0,100.0
+R,full,held,GCN,1,32,100.0,100.0
+R,full,held,GCN,2,32,100.0,100.0
+R,full,held,GCN,3,32,100.0,100.0
+R,full,held,GCN,4,32,100.0,100.0
+R,full,held,GCN,5,32,100.0,100.0
+R,full,held,GCN,6,32,100.0,100.0
+R,full,held,GCN,7,32,100.0,100.0
+R,full,held,GIN-0,0,32,80.0,60.0
+R,full,held,GIN-0,1,32,80.0,60.0
+R,full,held,GIN-0,2,32,80.0,60.0
+R,full,held,GIN-0,3,32,80.0,60.0
+R,full,held,GIN-0,4,32,79.6875,59.375
+R,full,held,GIN-0,5,32,80.0,60.0
+R,full,held,GIN-0,6,32,79.6875,59.375
+R,full,held,GIN-0,7,32,80.0,60.0
+R,full,held,GIN-ε,0,32,90.0,80.0
+R,full,held,GIN-ε,1,32,90.0,80.0
+R,full,held,GIN-ε,2,32,90.0,80.0
+R,full,held,GIN-ε,3,32,90.0,80.0
+R,full,held,GIN-ε,4,32,90.0,80.0
+R,full,held,GIN-ε,5,32,90.0,80.0
+R,full,held,GIN-ε,6,32,90.0,80.0
+R,full,held,GIN-ε,7,32,90.0,80.0
+R,full,held,PNA,0,32,100.0,100.0
+R,full,held,PNA,1,32,100.0,100.0
+R,full,held,PNA,2,32,99.6875,99.375
+R,full,held,PNA,3,32,100.0,100.0
+R,full,held,PNA,4,32,99.6875,99.375
+R,full,held,PNA,5,32,100.0,100.0
+R,full,held,PNA,6,32,99.375,98.75
+R,full,held,PNA,7,32,99.375,98.75
+R,full,held,GraphSAGE,0,32,100.0,100.0
+R,full,held,GraphSAGE,1,32,100.0,100.0
+R,full,held,GraphSAGE,2,32,100.0,100.0
+R,full,held,GraphSAGE,3,32,100.0,100.0
+R,full,held,GraphSAGE,4,32,100.0,100.0
+R,full,held,GraphSAGE,5,32,100.0,100.0
+R,full,held,GraphSAGE,6,32,100.0,100.0
+R,full,held,GraphSAGE,7,32,100.0,100.0
+R,full,held,局部统计 SVM,0,32,98.4375,96.875
+R,full,held,局部统计 SVM,1,32,100.0,100.0
+R,full,held,局部统计 SVM,2,32,100.0,100.0
+R,full,held,局部统计 SVM,3,32,100.0,100.0
+R,full,held,局部统计 SVM,4,32,100.0,100.0
+R,full,held,局部统计 SVM,5,32,100.0,100.0
+R,full,held,局部统计 SVM,6,32,100.0,100.0
+R,full,held,局部统计 SVM,7,32,100.0,100.0
+R,full,held,LightGBM,0,32,100.0,100.0
+R,full,held,LightGBM,1,32,96.875,93.75
+R,full,held,LightGBM,2,32,100.0,100.0
+R,full,held,LightGBM,3,32,100.0,100.0
+R,full,held,LightGBM,4,32,100.0,100.0
+R,full,held,LightGBM,5,32,100.0,100.0
+R,full,held,LightGBM,6,32,100.0,100.0
+R,full,held,LightGBM,7,32,100.0,100.0
+R,full,held,WL 核 SVM,0,32,100.0,100.0
+R,full,held,WL 核 SVM,1,32,100.0,100.0
+R,full,held,WL 核 SVM,2,32,100.0,100.0
+R,full,held,WL 核 SVM,3,32,100.0,100.0
+R,full,held,WL 核 SVM,4,32,100.0,100.0
+R,full,held,WL 核 SVM,5,32,100.0,100.0
+R,full,held,WL 核 SVM,6,32,100.0,100.0
+R,full,held,WL 核 SVM,7,32,100.0,100.0
+R,full,large,GAT,0,32,99.6875,99.375
+R,full,large,GAT,1,32,100.0,100.0
+R,full,large,GAT,2,32,100.0,100.0
+R,full,large,GAT,3,32,99.6875,99.375
+R,full,large,GAT,4,32,100.0,100.0
+R,full,large,GAT,5,32,100.0,100.0
+R,full,large,GAT,6,32,100.0,100.0
+R,full,large,GAT,7,32,100.0,100.0
+R,full,large,GCN,0,32,100.0,100.0
+R,full,large,GCN,1,32,100.0,100.0
+R,full,large,GCN,2,32,100.0,100.0
+R,full,large,GCN,3,32,100.0,100.0
+R,full,large,GCN,4,32,99.6875,99.375
+R,full,large,GCN,5,32,99.6875,99.375
+R,full,large,GCN,6,32,100.0,100.0
+R,full,large,GCN,7,32,100.0,100.0
+R,full,large,GIN-0,0,32,79.6875,59.375
+R,full,large,GIN-0,1,32,79.0625,58.12500000000001
+R,full,large,GIN-0,2,32,79.6875,59.375
+R,full,large,GIN-0,3,32,80.0,60.0
+R,full,large,GIN-0,4,32,80.0,60.0
+R,full,large,GIN-0,5,32,78.4375,56.875
+R,full,large,GIN-0,6,32,77.1875,54.37499999999999
+R,full,large,GIN-0,7,32,79.6875,59.375
+R,full,large,GIN-ε,0,32,90.0,80.0
+R,full,large,GIN-ε,1,32,88.4375,76.875
+R,full,large,GIN-ε,2,32,90.0,80.0
+R,full,large,GIN-ε,3,32,87.5,75.0
+R,full,large,GIN-ε,4,32,90.0,80.0
+R,full,large,GIN-ε,5,32,88.4375,76.875
+R,full,large,GIN-ε,6,32,90.0,80.0
+R,full,large,GIN-ε,7,32,89.6875,79.375
+R,full,large,PNA,0,32,96.875,93.75
+R,full,large,PNA,1,32,96.5625,93.125
+R,full,large,PNA,2,32,99.375,98.75
+R,full,large,PNA,3,32,99.6875,99.375
+R,full,large,PNA,4,32,97.1875,94.375
+R,full,large,PNA,5,32,95.3125,90.625
+R,full,large,PNA,6,32,97.8125,95.625
+R,full,large,PNA,7,32,98.125,96.25
+R,full,large,GraphSAGE,0,32,100.0,100.0
+R,full,large,GraphSAGE,1,32,100.0,100.0
+R,full,large,GraphSAGE,2,32,99.6875,99.375
+R,full,large,GraphSAGE,3,32,100.0,100.0
+R,full,large,GraphSAGE,4,32,100.0,100.0
+R,full,large,GraphSAGE,5,32,100.0,100.0
+R,full,large,GraphSAGE,6,32,99.6875,99.375
+R,full,large,GraphSAGE,7,32,100.0,100.0
+R,full,large,局部统计 SVM,0,32,100.0,100.0
+R,full,large,局部统计 SVM,1,32,96.875,93.75
+R,full,large,局部统计 SVM,2,32,100.0,100.0
+R,full,large,局部统计 SVM,3,32,100.0,100.0
+R,full,large,局部统计 SVM,4,32,98.4375,96.875
+R,full,large,局部统计 SVM,5,32,96.875,93.75
+R,full,large,局部统计 SVM,6,32,100.0,100.0
+R,full,large,局部统计 SVM,7,32,98.4375,96.875
+R,full,large,LightGBM,0,32,98.4375,96.875
+R,full,large,LightGBM,1,32,92.1875,84.375
+R,full,large,LightGBM,2,32,100.0,100.0
+R,full,large,LightGBM,3,32,98.4375,96.875
+R,full,large,LightGBM,4,32,100.0,100.0
+R,full,large,LightGBM,5,32,100.0,100.0
+R,full,large,LightGBM,6,32,92.1875,84.375
+R,full,large,LightGBM,7,32,100.0,100.0
+R,full,large,WL 核 SVM,0,32,100.0,100.0
+R,full,large,WL 核 SVM,1,32,100.0,100.0
+R,full,large,WL 核 SVM,2,32,100.0,100.0
+R,full,large,WL 核 SVM,3,32,100.0,100.0
+R,full,large,WL 核 SVM,4,32,100.0,100.0
+R,full,large,WL 核 SVM,5,32,100.0,100.0
+R,full,large,WL 核 SVM,6,32,100.0,100.0
+R,full,large,WL 核 SVM,7,32,100.0,100.0
+R,small,held,GAT,0,32,99.90234375,99.8046875
+R,small,held,GAT,1,32,99.90234375,99.8046875
+R,small,held,GAT,2,32,99.70703125,99.4140625
+R,small,held,GAT,3,32,99.90234375,99.8046875
+R,small,held,GAT,4,32,100.0,100.0
+R,small,held,GAT,5,32,99.70703125,99.4140625
+R,small,held,GAT,6,32,99.8046875,99.609375
+R,small,held,GAT,7,32,100.0,100.0
+R,small,held,GCN,0,32,100.0,100.0
+R,small,held,GCN,1,32,99.8046875,99.609375
+R,small,held,GCN,2,32,99.90234375,99.8046875
+R,small,held,GCN,3,32,100.0,100.0
+R,small,held,GCN,4,32,100.0,100.0
+R,small,held,GCN,5,32,100.0,100.0
+R,small,held,GCN,6,32,99.609375,99.21875
+R,small,held,GCN,7,32,100.0,100.0
+R,small,held,GIN-0,0,32,93.45703125,86.9140625
+R,small,held,GIN-0,1,32,95.21484375,90.4296875
+R,small,held,GIN-0,2,32,92.67578125,85.3515625
+R,small,held,GIN-0,3,32,98.046875,96.09375
+R,small,held,GIN-0,4,32,92.48046875,84.9609375
+R,small,held,GIN-0,5,32,97.65625,95.3125
+R,small,held,GIN-0,6,32,91.89453125,83.7890625
+R,small,held,GIN-0,7,32,96.19140625,92.3828125
+R,small,held,GIN-ε,0,32,90.625,81.25
+R,small,held,GIN-ε,1,32,92.08984375,84.1796875
+R,small,held,GIN-ε,2,32,90.13671875,80.2734375
+R,small,held,GIN-ε,3,32,94.62890625,89.2578125
+R,small,held,GIN-ε,4,32,90.91796875,81.8359375
+R,small,held,GIN-ε,5,32,94.82421875,89.6484375
+R,small,held,GIN-ε,6,32,90.234375,80.46875
+R,small,held,GIN-ε,7,32,95.5078125,91.015625
+R,small,held,PNA,0,32,97.0703125,94.140625
+R,small,held,PNA,1,32,96.875,93.75
+R,small,held,PNA,2,32,97.36328125,94.7265625
+R,small,held,PNA,3,32,98.6328125,97.265625
+R,small,held,PNA,4,32,93.84765625,87.6953125
+R,small,held,PNA,5,32,96.875,93.75
+R,small,held,PNA,6,32,94.140625,88.4765625
+R,small,held,PNA,7,32,92.28515625,84.5703125
+R,small,held,GraphSAGE,0,32,96.58203125,93.1640625
+R,small,held,GraphSAGE,1,32,95.01953125,90.0390625
+R,small,held,GraphSAGE,2,32,96.484375,92.96875
+R,small,held,GraphSAGE,3,32,96.484375,92.96875
+R,small,held,GraphSAGE,4,32,96.38671875,92.7734375
+R,small,held,GraphSAGE,5,32,96.38671875,92.7734375
+R,small,held,GraphSAGE,6,32,96.58203125,93.1640625
+R,small,held,GraphSAGE,7,32,96.77734375,93.5546875
+R,small,held,局部统计 SVM,0,32,96.875,93.75
+R,small,held,局部统计 SVM,1,32,96.2890625,92.578125
+R,small,held,局部统计 SVM,2,32,100.0,100.0
+R,small,held,局部统计 SVM,3,32,100.0,100.0
+R,small,held,局部统计 SVM,4,32,96.484375,92.96875
+R,small,held,局部统计 SVM,5,32,99.4140625,98.828125
+R,small,held,局部统计 SVM,6,32,96.2890625,92.578125
+R,small,held,局部统计 SVM,7,32,97.4609375,94.921875
+R,small,held,LightGBM,0,32,98.046875,96.09375
+R,small,held,LightGBM,1,32,95.5078125,91.015625
+R,small,held,LightGBM,2,32,98.6328125,97.265625
+R,small,held,LightGBM,3,32,99.21875,98.4375
+R,small,held,LightGBM,4,32,98.4375,96.875
+R,small,held,LightGBM,5,32,98.4375,96.875
+R,small,held,LightGBM,6,32,97.0703125,94.140625
+R,small,held,LightGBM,7,32,93.5546875,87.109375
+R,small,held,WL 核 SVM,0,32,100.0,100.0
+R,small,held,WL 核 SVM,1,32,100.0,100.0
+R,small,held,WL 核 SVM,2,32,100.0,100.0
+R,small,held,WL 核 SVM,3,32,100.0,100.0
+R,small,held,WL 核 SVM,4,32,99.8046875,99.609375
+R,small,held,WL 核 SVM,5,32,100.0,100.0
+R,small,held,WL 核 SVM,6,32,99.8046875,99.609375
+R,small,held,WL 核 SVM,7,32,100.0,100.0
+R,small,large,GAT,0,32,99.70703125,99.4140625
+R,small,large,GAT,1,32,98.73046875,97.4609375
+R,small,large,GAT,2,32,99.4140625,98.828125
+R,small,large,GAT,3,32,99.31640625,98.6328125
+R,small,large,GAT,4,32,98.92578125,97.8515625
+R,small,large,GAT,5,32,96.2890625,92.578125
+R,small,large,GAT,6,32,98.33984375,96.6796875
+R,small,large,GAT,7,32,98.828125,97.65625
+R,small,large,GCN,0,32,99.70703125,99.4140625
+R,small,large,GCN,1,32,98.33984375,96.6796875
+R,small,large,GCN,2,32,99.4140625,98.828125
+R,small,large,GCN,3,32,98.2421875,96.484375
+R,small,large,GCN,4,32,99.31640625,98.6328125
+R,small,large,GCN,5,32,98.73046875,97.4609375
+R,small,large,GCN,6,32,98.92578125,97.8515625
+R,small,large,GCN,7,32,98.92578125,97.8515625
+R,small,large,GIN-0,0,32,91.015625,82.03125
+R,small,large,GIN-0,1,32,90.91796875,81.8359375
+R,small,large,GIN-0,2,32,91.11328125,82.2265625
+R,small,large,GIN-0,3,32,89.55078125,79.1015625
+R,small,large,GIN-0,4,32,89.74609375,79.4921875
+R,small,large,GIN-0,5,32,90.4296875,80.859375
+R,small,large,GIN-0,6,32,87.98828125,75.9765625
+R,small,large,GIN-0,7,32,94.3359375,88.671875
+R,small,large,GIN-ε,0,32,89.0625,78.125
+R,small,large,GIN-ε,1,32,87.40234375,74.8046875
+R,small,large,GIN-ε,2,32,87.79296875,75.5859375
+R,small,large,GIN-ε,3,32,87.59765625,75.1953125
+R,small,large,GIN-ε,4,32,87.890625,75.78125
+R,small,large,GIN-ε,5,32,85.9375,71.875
+R,small,large,GIN-ε,6,32,84.47265625,68.9453125
+R,small,large,GIN-ε,7,32,91.89453125,83.7890625
+R,small,large,PNA,0,32,92.96875,85.9375
+R,small,large,PNA,1,32,91.9921875,83.984375
+R,small,large,PNA,2,32,92.87109375,85.7421875
+R,small,large,PNA,3,32,94.140625,88.28125
+R,small,large,PNA,4,32,91.40625,82.8125
+R,small,large,PNA,5,32,91.40625,82.8125
+R,small,large,PNA,6,32,91.30859375,82.6171875
+R,small,large,PNA,7,32,89.453125,78.90625
+R,small,large,GraphSAGE,0,32,96.09375,92.1875
+R,small,large,GraphSAGE,1,32,92.67578125,85.3515625
+R,small,large,GraphSAGE,2,32,94.3359375,88.671875
+R,small,large,GraphSAGE,3,32,93.75,87.5
+R,small,large,GraphSAGE,4,32,94.921875,89.84375
+R,small,large,GraphSAGE,5,32,93.26171875,86.5234375
+R,small,large,GraphSAGE,6,32,94.921875,89.84375
+R,small,large,GraphSAGE,7,32,95.60546875,91.2109375
+R,small,large,局部统计 SVM,0,32,95.8984375,91.796875
+R,small,large,局部统计 SVM,1,32,87.6953125,75.390625
+R,small,large,局部统计 SVM,2,32,97.265625,94.53125
+R,small,large,局部统计 SVM,3,32,97.65625,95.3125
+R,small,large,局部统计 SVM,4,32,93.359375,86.71875
+R,small,large,局部统计 SVM,5,32,93.5546875,87.109375
+R,small,large,局部统计 SVM,6,32,91.6015625,83.203125
+R,small,large,局部统计 SVM,7,32,93.359375,86.71875
+R,small,large,LightGBM,0,32,96.2890625,92.578125
+R,small,large,LightGBM,1,32,84.9609375,69.921875
+R,small,large,LightGBM,2,32,91.40625,82.8125
+R,small,large,LightGBM,3,32,93.9453125,87.890625
+R,small,large,LightGBM,4,32,91.015625,82.03125
+R,small,large,LightGBM,5,32,93.359375,86.71875
+R,small,large,LightGBM,6,32,85.546875,71.09375
+R,small,large,LightGBM,7,32,92.3828125,85.15625
+R,small,large,WL 核 SVM,0,32,100.0,100.0
+R,small,large,WL 核 SVM,1,32,98.046875,96.09375
+R,small,large,WL 核 SVM,2,32,100.0,100.0
+R,small,large,WL 核 SVM,3,32,100.0,100.0
+R,small,large,WL 核 SVM,4,32,98.046875,96.09375
+R,small,large,WL 核 SVM,5,32,98.4375,96.875
+R,small,large,WL 核 SVM,6,32,98.828125,97.65625
+R,small,large,WL 核 SVM,7,32,98.828125,97.65625
