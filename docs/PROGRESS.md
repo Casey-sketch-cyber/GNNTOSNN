@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-- **2026-12-30 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05e 普通模型比较](../tasks/05e-gin-synthetic-race.md)**。原服务器已核实 36 个经典单元共 6,336 次拟合和前三个神经单元共 39 次拟合与重载。新增外部作业使旧队列停派，04:17 UTC 自然结束等待。04:19 按[分段规则](../tasks/05e-segments.md)接回 39 个完整单元并等候合格卡，下一项为 B3 大档 PNA。余 213 个神经单元。两种留出及边界未打开。暂无排名，LIF 暂停。
+- **2026-12-30 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05e 普通模型比较](../tasks/05e-gin-synthetic-race.md)**。07:46 UTC 服务器已完成 62/252 个训练单元。全部 36 个经典单元共 6,336 次拟合，26 个神经单元共 332 次拟合和重载，含全部 24 个大档单元。尚余小档 190 个单元。[现有队列](../tasks/05e-segments.md)可在每张空卡同时运行两份训练。[备用低负载共用程序](../tasks/05e-spare.md)仅完成[隔离演练](../results/synrace/REPRODUCE.md)，未接管。两种留出和边界均未打开，暂无排名，LIF 暂停。
 
 - **2026-12-30 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05d 合成数据验收](../results/gin-synthetic/summary.md)**。按[冻结定义](../tasks/05d-gin-synthetic.md)在原实验室服务器完成 [14 项独立测试](../results/gin-synthetic/smoke.json)及一次构图。[逐对复核](../results/gin-synthetic/audit.json)通过，7,168 对主任务图按 1、1、2、3 轮首次分开，12 对边界图保持不可分，留出及配对表已封存。[逐层推导](../results/gin-synthetic/expressivity.md)给出每项普通 GIN-0 的可行解。未训练，尚无准确率或领先证据。下一步需商定各模型独立调优和未见规模的比较办法，LIF 继续暂停。
 
