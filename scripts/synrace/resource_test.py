@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 from copy import deepcopy
+import contextlib
+import io
 import sys
 from unittest.mock import patch
 
 from . import resource_audit as audit
-from .common import allow_only, check, date, digest, encode, label, record, write
+from .common import allow_only, check, date, digest, encode, fetch, label, record, write
 from .continue_fit import EVIDENCE, FIT, OLD, ORIGINAL_LOGS, PREFIX, PREP, STOP
 from .dispatch import queues
 from .recording import location, sources
@@ -97,10 +99,51 @@ def exercise(root):
         fail(lambda: audit.timeline(altered, rows, 1), "before successful trial")
         fail(lambda: audit.timeline(events[:-1], rows, 1), "queue boundaries")
         fail(lambda: audit.timeline(events+[events[-1]], rows, 1), "out of sequence")
+        fail(lambda: audit.timeline(events+[dict(draining=["mock"])], rows, 1), "recorded run")
+        (out/"window.json").rename(out/"old-window.json")
+        record(out/"window.json", {})
+        fail(assess, "queues")
+        (out/"window.json").rename(out/"bad-window.json")
+        (out/"old-window.json").rename(out/"window.json")
         (out/"monitor.jsonl").rename(out/"prior.jsonl")
         record(out/"monitor.jsonl", {})
         fail(assess, "queues")
-    return dict(jobs=216, first=1, suffix=215, shared=110, rejected=7, report=digest(encode(verified)))
+    return dict(jobs=216, first=1, suffix=215, shared=110, rejected=9, report=digest(encode(verified)))
+
+
+def entry(out, rev):
+    """用合成前置凭据走通完整报告写入和重读，诊断内容、真实目录及历史回执用替身。"""
+    from . import diagnose_live as live
+    fake = out/"entry"
+    phase = fake/"run1"
+    phase.mkdir(parents=True, mode=0o700)
+    for tag in ("sharetest2", "resourcetest1"):
+        (fake/"probes"/tag).mkdir(mode=0o700, parents=True)
+    earlier = record(fake/"probes"/"sharetest2"/"receipt.json", {"marker": "synthetic"})
+    simulated = record(fake/"probes"/"resourcetest1"/"receipt.json", dict(
+        code=rev, sources=sources(), success=True, formal_data=False, jobs=216, suffix=215,
+        rejected=9, entry=True))
+    pre = {"probes": {}}
+    fit = {"prepared_sha": "test", "counts": {}}
+    with patch.object(live, "TEST", earlier), \
+            patch.object(live, "location", return_value=(fake, None, rev)), \
+            patch.object(live, "check_fit", return_value=(pre, fit)), \
+            patch.object(live, "extract", return_value={"case": 1}), \
+            patch.object(live, "diagnose", return_value=({}, [])), \
+            patch.object(live, "assess", return_value={"mock": True}), \
+            patch.object(live, "supplemental", return_value={}), \
+            patch.object(sys, "argv", ["mock", "fit_test", simulated]), \
+            contextlib.redirect_stdout(io.StringIO()):
+        live.main()
+    doc = fetch(phase/"diagnosed.json")
+    evidence = fetch(fake/"reports"/"preflight.json", doc["files"]["preflight.json"])
+    training = fetch(fake/"reports"/"training.json", doc["report"])
+    metadata = fetch(fake/"reports"/"fit-records.json", doc["files"]["fit-records.json"])
+    check(doc["resource_test"] == simulated and doc["complete"] and metadata == {"case": 1}
+          and training["created"] and training["files"] == doc["files"] and
+          evidence["supplemental_synthetic"]["resourcetest1"]["sha"] == simulated,
+          "bound reports")
+    return True
 
 
 def main():
@@ -110,7 +153,7 @@ def main():
     out = s/"probes"/"resourcetest1"
     out.mkdir(mode=0o700)
     info = dict(start=date(), code=rev, sources=sources(), formal_data=False)
-    info.update(exercise(out), end=date(), success=True)
+    info.update(exercise(out), entry=entry(out, rev), end=date(), success=True)
     print("receipt", record(out/"receipt.json", info), flush=True)
 
 

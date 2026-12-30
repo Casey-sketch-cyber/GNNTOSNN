@@ -93,10 +93,12 @@ def assess(work, pre, fit, cfg, token):
     from .resource_pair import admission
     window = fetch(out/"window.json", doc["baseline"])
     # 准入时点必在两个采样序列最后一项之后；按较新的末项时刻复原稳定性判定。
-    latest = max(window["gpu"][-1]["ts"], window["sm"][-1]["ts"])
-    stable = admission(window, old["grants"], latest)
-    check(set(doc["grants"]) == {"0", "1"} and
-          all(not g or stable[k] == g for k, g in doc["grants"].items()), "admission")
+    check(set(doc["grants"]) == {"0", "1"}, "grant devices")
+    if any(doc["grants"].values()):
+        check(window["gpu"] and window["sm"], "missing samples")
+        latest = max(window["gpu"][-1]["ts"], window["sm"][-1]["ts"])
+        stable = admission(window, old["grants"], latest)
+        check(all(not g or stable[k] == g for k, g in doc["grants"].items()), "admission")
     tasks = sorted(doc["jobs"], key=lambda r: r["index"])
     check(all(not j["shared"] or doc["grants"][j["card"]] for j in tasks),
           "shared on unapproved card")
