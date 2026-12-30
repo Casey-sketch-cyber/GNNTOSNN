@@ -1,0 +1,739 @@
+{
+  "checks": {
+    "hand_example": [
+      [
+        [
+          14,
+          12
+        ],
+        66,
+        1
+      ],
+      [
+        [
+          13,
+          13
+        ],
+        66,
+        0
+      ]
+    ],
+    "partitions": {
+      "held": {
+        "B2": {
+          "cubic_difference": 0,
+          "first_wl_round": {
+            "2": 256
+          },
+          "graphs_per_class": 256,
+          "groups_by_variant": {
+            "0": {
+              "14": 41,
+              "16": 47,
+              "18": 40
+            },
+            "1": {
+              "14": 55,
+              "16": 30,
+              "18": 43
+            }
+          },
+          "max_nodes": 131,
+          "min_nodes": 83,
+          "pairs": 256
+        },
+        "B3": {
+          "cubic_difference": 0,
+          "first_wl_round": {
+            "3": 256
+          },
+          "graphs_per_class": 256,
+          "groups_by_variant": {
+            "0": {
+              "14": 41,
+              "16": 47,
+              "18": 40
+            },
+            "1": {
+              "14": 55,
+              "16": 30,
+              "18": 43
+            }
+          },
+          "max_nodes": 210,
+          "min_nodes": 132,
+          "pairs": 256
+        },
+        "M": {
+          "cubic_difference": 0,
+          "first_wl_round": {
+            "1": 256
+          },
+          "graphs_per_class": 256,
+          "groups_by_variant": {
+            "0": {
+              "14": 7,
+              "16": 14,
+              "18": 11
+            },
+            "1": {
+              "14": 6,
+              "16": 13,
+              "18": 13
+            },
+            "2": {
+              "14": 7,
+              "16": 12,
+              "18": 13
+            },
+            "3": {
+              "14": 10,
+              "16": 10,
+              "18": 12
+            },
+            "4": {
+              "14": 12,
+              "16": 9,
+              "18": 11
+            },
+            "5": {
+              "14": 8,
+              "16": 14,
+              "18": 10
+            },
+            "6": {
+              "14": 11,
+              "16": 6,
+              "18": 15
+            },
+            "7": {
+              "14": 12,
+              "16": 9,
+              "18": 11
+            }
+          },
+          "max_nodes": 230,
+          "min_nodes": 129,
+          "pairs": 256
+        },
+        "R": {
+          "cubic_difference": 0,
+          "first_wl_round": {
+            "1": 256
+          },
+          "graphs_per_class": 256,
+          "groups_by_variant": {
+            "0": {
+              "14": 10,
+              "16": 14,
+              "18": 8
+            },
+            "1": {
+              "14": 8,
+              "16": 16,
+              "18": 8
+            },
+            "2": {
+              "14": 7,
+              "16": 12,
+              "18": 13
+            },
+            "3": {
+              "14": 9,
+              "16": 13,
+              "18": 10
+            },
+            "4": {
+              "14": 10,
+              "16": 10,
+              "18": 12
+            },
+            "5": {
+              "14": 11,
+              "16": 11,
+              "18": 10
+            },
+            "6": {
+              "14": 5,
+              "16": 19,
+              "18": 8
+            },
+            "7": {
+              "14": 12,
+              "16": 7,
+              "18": 13
+            }
+          },
+          "max_nodes": 220,
+          "min_nodes": 112,
+          "pairs": 256
+        }
+      },
+      "large": {
+        "B2": {
+          "cubic_difference": 0,
+          "first_wl_round": {
+            "2": 256
+          },
+          "graphs_per_class": 256,
+          "groups_by_variant": {
+            "0": {
+              "22": 38,
+              "24": 46,
+              "26": 44
+            },
+            "1": {
+              "22": 37,
+              "24": 47,
+              "26": 44
+            }
+          },
+          "max_nodes": 189,
+          "min_nodes": 131,
+          "pairs": 256
+        },
+        "B3": {
+          "cubic_difference": 0,
+          "first_wl_round": {
+            "3": 256
+          },
+          "graphs_per_class": 256,
+          "groups_by_variant": {
+            "0": {
+              "22": 38,
+              "24": 46,
+              "26": 44
+            },
+            "1": {
+              "22": 37,
+              "24": 47,
+              "26": 44
+            }
+          },
+          "max_nodes": 304,
+          "min_nodes": 208,
+          "pairs": 256
+        },
+        "M": {
+          "cubic_difference": 0,
+          "first_wl_round": {
+            "1": 256
+          },
+          "graphs_per_class": 256,
+          "groups_by_variant": {
+            "0": {
+              "22": 8,
+              "24": 14,
+              "26": 10
+            },
+            "1": {
+              "22": 12,
+              "24": 9,
+              "26": 11
+            },
+            "2": {
+              "22": 10,
+              "24": 12,
+              "26": 10
+            },
+            "3": {
+              "22": 10,
+              "24": 12,
+              "26": 10
+            },
+            "4": {
+              "22": 12,
+              "24": 12,
+              "26": 8
+            },
+            "5": {
+              "22": 13,
+              "24": 10,
+              "26": 9
+            },
+            "6": {
+              "22": 13,
+              "24": 8,
+              "26": 11
+            },
+            "7": {
+              "22": 9,
+              "24": 11,
+              "26": 12
+            }
+          },
+          "max_nodes": 309,
+          "min_nodes": 196,
+          "pairs": 256
+        },
+        "R": {
+          "cubic_difference": 0,
+          "first_wl_round": {
+            "1": 256
+          },
+          "graphs_per_class": 256,
+          "groups_by_variant": {
+            "0": {
+              "22": 10,
+              "24": 10,
+              "26": 12
+            },
+            "1": {
+              "22": 15,
+              "24": 10,
+              "26": 7
+            },
+            "2": {
+              "22": 7,
+              "24": 16,
+              "26": 9
+            },
+            "3": {
+              "22": 8,
+              "24": 11,
+              "26": 13
+            },
+            "4": {
+              "22": 13,
+              "24": 10,
+              "26": 9
+            },
+            "5": {
+              "22": 11,
+              "24": 13,
+              "26": 8
+            },
+            "6": {
+              "22": 14,
+              "24": 10,
+              "26": 8
+            },
+            "7": {
+              "22": 15,
+              "24": 11,
+              "26": 6
+            }
+          },
+          "max_nodes": 308,
+          "min_nodes": 174,
+          "pairs": 256
+        }
+      },
+      "train": {
+        "B2": {
+          "cubic_difference": 0,
+          "first_wl_round": {
+            "2": 1024
+          },
+          "graphs_per_class": 1024,
+          "groups_by_variant": {
+            "0": {
+              "14": 170,
+              "16": 171,
+              "18": 171
+            },
+            "1": {
+              "14": 174,
+              "16": 160,
+              "18": 178
+            }
+          },
+          "max_nodes": 135,
+          "min_nodes": 84,
+          "pairs": 1024
+        },
+        "B3": {
+          "cubic_difference": 0,
+          "first_wl_round": {
+            "3": 1024
+          },
+          "graphs_per_class": 1024,
+          "groups_by_variant": {
+            "0": {
+              "14": 170,
+              "16": 171,
+              "18": 171
+            },
+            "1": {
+              "14": 174,
+              "16": 160,
+              "18": 178
+            }
+          },
+          "max_nodes": 216,
+          "min_nodes": 130,
+          "pairs": 1024
+        },
+        "M": {
+          "cubic_difference": 0,
+          "first_wl_round": {
+            "1": 1024
+          },
+          "graphs_per_class": 1024,
+          "groups_by_variant": {
+            "0": {
+              "14": 45,
+              "16": 47,
+              "18": 36
+            },
+            "1": {
+              "14": 44,
+              "16": 42,
+              "18": 42
+            },
+            "2": {
+              "14": 40,
+              "16": 55,
+              "18": 33
+            },
+            "3": {
+              "14": 39,
+              "16": 44,
+              "18": 45
+            },
+            "4": {
+              "14": 47,
+              "16": 49,
+              "18": 32
+            },
+            "5": {
+              "14": 37,
+              "16": 44,
+              "18": 47
+            },
+            "6": {
+              "14": 34,
+              "16": 40,
+              "18": 54
+            },
+            "7": {
+              "14": 43,
+              "16": 45,
+              "18": 40
+            }
+          },
+          "max_nodes": 226,
+          "min_nodes": 118,
+          "pairs": 1024
+        },
+        "R": {
+          "cubic_difference": 0,
+          "first_wl_round": {
+            "1": 1024
+          },
+          "graphs_per_class": 1024,
+          "groups_by_variant": {
+            "0": {
+              "14": 34,
+              "16": 52,
+              "18": 42
+            },
+            "1": {
+              "14": 49,
+              "16": 44,
+              "18": 35
+            },
+            "2": {
+              "14": 41,
+              "16": 34,
+              "18": 53
+            },
+            "3": {
+              "14": 40,
+              "16": 46,
+              "18": 42
+            },
+            "4": {
+              "14": 46,
+              "16": 36,
+              "18": 46
+            },
+            "5": {
+              "14": 42,
+              "16": 45,
+              "18": 41
+            },
+            "6": {
+              "14": 50,
+              "16": 34,
+              "18": 44
+            },
+            "7": {
+              "14": 39,
+              "16": 50,
+              "18": 39
+            }
+          },
+          "max_nodes": 223,
+          "min_nodes": 113,
+          "pairs": 1024
+        }
+      },
+      "validation": {
+        "B2": {
+          "cubic_difference": 0,
+          "first_wl_round": {
+            "2": 256
+          },
+          "graphs_per_class": 256,
+          "groups_by_variant": {
+            "0": {
+              "14": 42,
+              "16": 35,
+              "18": 51
+            },
+            "1": {
+              "14": 45,
+              "16": 40,
+              "18": 43
+            }
+          },
+          "max_nodes": 130,
+          "min_nodes": 85,
+          "pairs": 256
+        },
+        "B3": {
+          "cubic_difference": 0,
+          "first_wl_round": {
+            "3": 256
+          },
+          "graphs_per_class": 256,
+          "groups_by_variant": {
+            "0": {
+              "14": 42,
+              "16": 35,
+              "18": 51
+            },
+            "1": {
+              "14": 45,
+              "16": 40,
+              "18": 43
+            }
+          },
+          "max_nodes": 206,
+          "min_nodes": 134,
+          "pairs": 256
+        },
+        "M": {
+          "cubic_difference": 0,
+          "first_wl_round": {
+            "1": 256
+          },
+          "graphs_per_class": 256,
+          "groups_by_variant": {
+            "0": {
+              "14": 8,
+              "16": 15,
+              "18": 9
+            },
+            "1": {
+              "14": 10,
+              "16": 10,
+              "18": 12
+            },
+            "2": {
+              "14": 16,
+              "16": 7,
+              "18": 9
+            },
+            "3": {
+              "14": 8,
+              "16": 14,
+              "18": 10
+            },
+            "4": {
+              "14": 10,
+              "16": 12,
+              "18": 10
+            },
+            "5": {
+              "14": 13,
+              "16": 9,
+              "18": 10
+            },
+            "6": {
+              "14": 14,
+              "16": 12,
+              "18": 6
+            },
+            "7": {
+              "14": 10,
+              "16": 14,
+              "18": 8
+            }
+          },
+          "max_nodes": 217,
+          "min_nodes": 125,
+          "pairs": 256
+        },
+        "R": {
+          "cubic_difference": 0,
+          "first_wl_round": {
+            "1": 256
+          },
+          "graphs_per_class": 256,
+          "groups_by_variant": {
+            "0": {
+              "14": 13,
+              "16": 6,
+              "18": 13
+            },
+            "1": {
+              "14": 11,
+              "16": 12,
+              "18": 9
+            },
+            "2": {
+              "14": 8,
+              "16": 12,
+              "18": 12
+            },
+            "3": {
+              "14": 10,
+              "16": 11,
+              "18": 11
+            },
+            "4": {
+              "14": 12,
+              "16": 9,
+              "18": 11
+            },
+            "5": {
+              "14": 11,
+              "16": 12,
+              "18": 9
+            },
+            "6": {
+              "14": 10,
+              "16": 9,
+              "18": 13
+            },
+            "7": {
+              "14": 7,
+              "16": 14,
+              "18": 11
+            }
+          },
+          "max_nodes": 207,
+          "min_nodes": 112,
+          "pairs": 256
+        }
+      }
+    },
+    "regular_pairs_tied": 12,
+    "unique_capacity_templates": 3584,
+    "unique_ring_templates": 1792
+  },
+  "code": "5f3abe4dc0f264e864c65042b6b05727f629ab17",
+  "device": "CPU",
+  "elapsed_seconds": 12.832,
+  "files": {
+    "B2_held.graphs.jsonl": "e0d38820140fae55216f9ef32784185de57cf5921ce728fed5cae32111e1cab2",
+    "B2_held.labels.jsonl": "6c32f3905df27de0916e82a9ebb6e7d683bcda01869aa97126173c9b4c7a2cae",
+    "B2_held.pairs.jsonl": "d24797189719baeb87568d17fbbbdc4f5842a9287074481c6b19ab97c9450610",
+    "B2_large.graphs.jsonl": "2e9306eaf4a986a19f96fda0fd0b02fb35e17a5c89b44e556b3a633cee8cb766",
+    "B2_large.labels.jsonl": "67a33f4120add4ceaa85547e501fac5b187135c376df51e876ba3db1a8412a0a",
+    "B2_large.pairs.jsonl": "a9670d37b4bff7549dd2ae5dc384778070a883869f4ea3806bf52971fa0f57e7",
+    "B2_train.graphs.jsonl": "1a148fece4aa9cf68a638f656b4335e585d351ccef8eade59ae6fa648c913213",
+    "B2_train.labels.jsonl": "8d01213e7d989c93cad8494180ceebde7a64c4db8aa7c339e13cc68fdd65b6f9",
+    "B2_train.pairs.jsonl": "a2676561638171a8e14f38d72eb9f1320f4799339ac06ab3c4de8ec02a76a0da",
+    "B2_validation.graphs.jsonl": "0fed621fc190b0ef4c80a0d82adde5479cf6a14c3d40574adcedbcb33451e3b5",
+    "B2_validation.labels.jsonl": "7e010d09e915f19e85cca1aa20e7c676d845e3d7ed396d7a9e9076d43407e94f",
+    "B2_validation.pairs.jsonl": "009a77ad856b809331e5156e8aa88dc5b4e1502663eecdd6a368340eb8d43d32",
+    "B3_held.graphs.jsonl": "05da165432096bcf11d5f4cb7763aba665ce6a6671a0ebda0a5770d28ca72502",
+    "B3_held.labels.jsonl": "da8af398a5fde94f599ecacfe24d02c9d650317a6744ba7988fb44657c3438c9",
+    "B3_held.pairs.jsonl": "9f937ffe9244e2a781b22a387e5c502f00f892ea91dbd19ba3f3f250a2e9f6e4",
+    "B3_large.graphs.jsonl": "0f13e85997ff99ebad1fbe0974310c7e64ff227e8fbd5a0afa0198fb3d404c42",
+    "B3_large.labels.jsonl": "71751f0300cf9552e0cd6aaa8a4dd3e4e9f3ce24fde7a38ea7820e761567f0b9",
+    "B3_large.pairs.jsonl": "294c549b4736499ae0b456dbd98384d8d804b8671d5da6a9c22d5b8212350620",
+    "B3_train.graphs.jsonl": "33dabfa157374f1acb8b452f64b60a86f115b73f1af8c4ed31094d7e97f86194",
+    "B3_train.labels.jsonl": "ed7ae09dd4a1ad6c38ff5f344d9df966ed6f14eef618dbc888a63850410ade74",
+    "B3_train.pairs.jsonl": "dc66246d3c7f6a0ecd4e230f7060a01a21a9fc863da9c2df620407272e26c7a9",
+    "B3_validation.graphs.jsonl": "4f80478e1ea660cb579c086a0fcfd49f22d10a06cec569c18713b5ddc916ecce",
+    "B3_validation.labels.jsonl": "e780432536e9f095d45a1274f9ec79b2680d4a8bd5fb45b27973d36e68fdf63f",
+    "B3_validation.pairs.jsonl": "da435afd4e88eaa0a44c9c593a6a8c88049e0711ed090cab3c8e1397abc64042",
+    "M_held.graphs.jsonl": "c95569b377f0f0f62ab7305ace46f44332a9cb5a70f3b36c1f0f0ac53727a0e9",
+    "M_held.labels.jsonl": "8504dcf9323083f6b9ea3e4c246ad5fbe3e0cc94f248c78738057a9e5859825c",
+    "M_held.pairs.jsonl": "f9e9037f7d59e2c943f10cf6bc1923a1116dec8d315c22cab7496d79ce636e9c",
+    "M_large.graphs.jsonl": "916db469aa2ca85104b9d599ec8b90856cdaf3c3c5e7601967cd8ffc1ac7a397",
+    "M_large.labels.jsonl": "0ac0885de82c0bd810d4cc3e3aa256eb5f121ab7308b41f0e6ccb35f7a7b24bc",
+    "M_large.pairs.jsonl": "a8b92db0cca5df5aa699ed17e807f137636f6b1eae103e7470139c7a56c287dc",
+    "M_train.graphs.jsonl": "b3220fcd86ac7fa02e7baf41b54ac27e28b414e56a4c09ab058f24896ce7217f",
+    "M_train.labels.jsonl": "6c63b32ab31b31f55d6d7d47488a9e61a4e3ec95c3dbe7e26b9a01aadf347a0f",
+    "M_train.pairs.jsonl": "7714ca2c60e305a50a91e6471597b52749425b2b2c38cf3a0a25f535b8743221",
+    "M_validation.graphs.jsonl": "d40ad49522fc11e31e5bc8258cbea9a724cfaf796d76d94bdd1911d466bdd90f",
+    "M_validation.labels.jsonl": "37078277916a60af911f16558c3c4322a735841bc008f87a5ce2904d4e98ac63",
+    "M_validation.pairs.jsonl": "c4f52c8bfb104f67ce3e8d90e382e277cb3708e02af6a26527b7fa43af0fff88",
+    "R_held.graphs.jsonl": "21acf6564ec94bbfbd9043763955078b4805bf35e2945427b1da8ea84608884b",
+    "R_held.labels.jsonl": "5fde9119c88e4938a77c5f548d0e6408e8132128d60f69f547f1ad361bc118b6",
+    "R_held.pairs.jsonl": "8edc645ccc3813a282600afb26e5f3d4c66638b12be5c55f6aa60462d349f175",
+    "R_large.graphs.jsonl": "67d1894bf5c1638b9cf347027521940395dad518ed6dedc183c71a805e71accc",
+    "R_large.labels.jsonl": "9bc206bb6ca524b6e306ff5f4ce6d18b49d19f2ef5ed835345673e723a3ee997",
+    "R_large.pairs.jsonl": "7405b5948ab8e0926136367577e39bc29f850cc029fd44a1a580cd029f29e0bf",
+    "R_train.graphs.jsonl": "9091b7f77299ba5e454604dcd7166647a919dafc4435260b1f363e3cd96412a7",
+    "R_train.labels.jsonl": "d8c378decd021d8290201b00889b9681c17b8e3771b6ae01deff45e662f4724c",
+    "R_train.pairs.jsonl": "196dee84eeb759a3eff1ddf86d39d09b9cf13a65b12a9b15eff7a6183deb8b76",
+    "R_validation.graphs.jsonl": "f1579a75d406a15ed5a4d102c1af9f0e2fa3cf8ee8dfe4e1e97b3d62d347f657",
+    "R_validation.labels.jsonl": "421ba57039464820c2d836040ddc15386f9bf7f26b2b48a945516abe5f5acca8",
+    "R_validation.pairs.jsonl": "155c2b0167141a973dd41d157e7fcc7c234f4905e4e5b462fb7131649ab372eb",
+    "regular_boundary.graphs.jsonl": "bf781935d7f62aeda0f6bd561d8c20c1ec9f51181cd8675994973f34b44387de",
+    "regular_boundary.labels.jsonl": "053fa1a4218e846888d10af40e5463aea4bc10f5e9811c9621a76d5ae0df9279",
+    "regular_boundary.pairs.jsonl": "84dfc31064ab66c76a6dc0697e25da3e180d1e330771060fea15212923260e6f"
+  },
+  "permissions": {
+    "000": 35,
+    "400": 16
+  },
+  "python": "3.12.16",
+  "seed": 5401,
+  "smoke_sha256": "5473ab413ed1adad3534833ef910172f4f91c80f3dc339ade967a96411d7f1b9",
+  "sources": {
+    "scripts/gin_synthetic/audit.py": "34dcced4bf5c4b7e43a7f88adbd1092d9269436ebc45b7c4c1dd64e368384f48",
+    "scripts/gin_synthetic/build.py": "e83c3a8f0ddc669bd4472c9f4bb51c2777e5cd2c8fafa4927c616344c3303f06",
+    "scripts/gin_synthetic/construct.py": "3cb2bdc3c562c3f517b0223354d325564bac2816b5970e2bb3f43342aa36d864",
+    "scripts/gin_synthetic/verify.py": "12c227c66d83b38d21257c95aa788cd0ac3ee15f83202fadb3253d0ef6d1bb53",
+    "tasks/05d-gin-synthetic.md": "a965fce37783b8cd06d06e6d4aacdce9fff08114a4fef9533ecd9b376d3593c7",
+    "tests/test_gin_synthetic.py": "3e5b2c4cfb011c54e5e2e9c36ded6717d754ba145e22beb73e0776a3e66abed3"
+  },
+  "spec": "d77f79e487997291d12f2412f97fe07e1ae43f49",
+  "splits": {
+    "held": [
+      256,
+      [
+        14,
+        16,
+        18
+      ]
+    ],
+    "large": [
+      256,
+      [
+        22,
+        24,
+        26
+      ]
+    ],
+    "train": [
+      1024,
+      [
+        14,
+        16,
+        18
+      ]
+    ],
+    "validation": [
+      256,
+      [
+        14,
+        16,
+        18
+      ]
+    ]
+  },
+  "stage": "build",
+  "threads": 1,
+  "total_main_graphs": 14336,
+  "trained_models": 0,
+  "utc": "2026-12-30T01:30:12+00:00",
+  "weights": null
+}
