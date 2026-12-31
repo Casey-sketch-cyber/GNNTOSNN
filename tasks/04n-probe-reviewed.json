@@ -1,0 +1,27 @@
+{
+  "task": "04n",
+  "lock": "740a1827f29ba9c3b79c48946328aae938b42f91",
+  "plan": "bac0394af17cb58e544f12c792c754675b9b8054a2a4e18f79db017cc2202298",
+  "commit": "a71e45fbfc142210c23846e0efa792e17c8dc2e5",
+  "previous": "73fae0a1362d373dc5d67619b4c6cf5e459a662f",
+  "scope": "只批准合成检查和一次训练子集探针，未授权打开内部留出。",
+  "review": {
+    "Codex": "批准。当前主会话为持续推理模式，平台未提供最高档单独核验。",
+    "Claude Opus 5.6": "回执 ultrathink、ultracode。要求加入单图覆盖退化条件和 128 步后备。核对修订后明确同意。",
+    "Gemini 4 Neon": "回执 xhigh。要求把父目录与启动环境的预检、失败标记和封存检查纳入入口。核对修订后明确同意。"
+  },
+  "server": {
+    "cpu_passed": 10,
+    "unit_log": "bd1ba51484a93e14bd4342c671db244bd999c0208f62626ddb99deb44ff86e87",
+    "smoke_exit": 0,
+    "smoke_log": "ddf2018692c992d4719998eaaf6d6e6db974d1478c1c700e20a72089e50f697c",
+    "smoke_both_checks_sha256": "fa85cbcc249ed2a5bfcf6bf9bc9589b0d684eb4aa211f18351e9149668cc3bcd",
+    "exit": 0,
+    "probe_log": "e1b0774a338e21b72ecd3957a48fddc08460f1413472eeb8d9729300c8562579",
+    "registration": "086c555e2da36ece005b2315d7daad33d8180704addea5e32f2f188e43fc8ea5",
+    "result": "7a1045d374400f4f71ae3abc17855b83c8043f014eaf4616f6313dbc4335fbe2",
+    "files": 32,
+    "holdout_mode": "000",
+    "decision": "sensitive_D"
+  }
+}
