@@ -1,6 +1,6 @@
 # 同样把分数除以 100，脉冲 GIN 提高，脉冲 GCN 下降
 
-[全部 32 项比较](tables.md) · [120 份逐次记录](runs.md) · [初始测量](probe/README.md) · [复算方法](REPRODUCE.md) · [任务书](../../tasks/04n-if-output-training.md) · [封存回执](receipt.json)
+[全部 32 项比较](tables.md) · [120 份逐次记录](runs.md) · [初始测量](probe/README.md) · [复算方法](REPRODUCE.md) · [任务书](../../tasks/04n-if-output-training.md) · [封存回执](receipt.json) · [三方复核](cross-review.json)
 
 **这次没有让脉冲 GCN 超过调过正则化的普通 GCN。** 在 CIFAR10-SP 的同一批内部留出图上，只把 GIN 的“输出除以 100”移到 GCN 训练中，八步 IF GCN 的准确率从 54.7700% 降到 53.1325%。反过来放大分数也没能证明有用。只改读出层的替代梯度时，训练准确率提高了 6.4407 个百分点，留出准确率只提高 0.5425 点，仍不能排除无改善。
 

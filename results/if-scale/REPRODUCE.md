@@ -56,5 +56,6 @@ python -B scripts/report_if_scale.py check
 按编号核对[逐次表](runs.md)链接的训练记录。GCN 的 A、B、X2、X8、G 在每个编号内的初始参数摘要 `init` 相同，GIN 的 A 与 B 同样相同，普通 GCN 的 P、P2、P8 也相同。I 和 R 按设计修改实际参数初值。首轮训练损失按组取八份的算术平均，首次降率和训练轮数取中位数。核算 G 减 A 时，按 1011–1018 顺序将两组各自的留出 `correct` 整数相减。大表中的舍入值只作展示。
 
 - [执行回执](receipt.json)记录训练版本 `68cb5d12d071bd3cc40f3b165ff170025a0b19f4`、统计版本 `06f28082d48da097dd246d0744976d27f57ac13e`、含批准的导出版本 `47111c455e58cfae82e9f9f8dc5a492e61862fc1`。从头训练，无教师。
+- [三方复核](cross-review.json)列出用于独立复算的提交、复核分工、运行日志摘要和各归档文件的 LF 字节摘要。在原服务器独立检出 `c6adbb34ad26de3e0a79a2bdf0ae54c9ade11798` 后，112 项测试通过，出现两条 PyTorch 弃用警告。上述 `check` 在禁用 GPU 的条件下从归档重建 32 项比较和两张表，退出码为 0，检出仍然干净。
 - [冻结清单](records/frozen.json)绑定 244 个文件。[封存清单](records/seal.json)扩展到 486 个文件，再加它自身共 487 份记录。再加四份汇总 JSON 和两张表即 493 个导出文件。完整压力日志、原图、断点与权重只在原服务器保存。
 - 核对两种指纹时应区分对象和字节。用 `sha256sum` 核对文件原始字节，[回执](receipt.json)中的 `frozen` 和 `seal` 依次是 `f855f4a09aff4f31af8a5638ef34234ba147c8ab8b982fb369ad168d068ab057` 和 `e7096a204ea85e1f9b0a313c2a739751bab98213042175de3f588c8cddd3483a`。[解封记录](records/release.json)里的 `frozen` 则是 [content_hash](../../scripts/gin_study.py) 对解析后的对象按键排序、紧凑序列化后计算的摘要。[审计逻辑](../../scripts/if_scale_audit.py)分别检查二者。

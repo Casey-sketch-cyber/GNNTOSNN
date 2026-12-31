@@ -44,3 +44,16 @@
 若时序仍值得研究，保留[计数与同拍对照](../if-gcn-count-identity.md)。在冻结的中间层，按图、通道、计数分组交换节点的完整脉冲序列，比较额外的邻居同拍特征与静态边特征。这样不改变原网络预测。先确认有足够可交换的不同序列，否则不能作负面结论。只在最后线性层前保持计数并改变时序，分数在精确算术下必然不变，这一步可直接省去。
 
 本页建立了一个便宜的排除办法，尚未证明任何新配方优于普通 GCN，也没有对新颖性作判断。
+
+## 对上述想法的定向查证
+
+先在 `c6adbb3` 保存残差分解与系数换算，再核对跨层聚合和残差文献。三方审阅时补出五维限制，在 `cdbad23` 写下固定均值与分类差值判据，随后才查对应的基线和消融。以下均打开原文并核对所列页面或公式，未逐页通读。[检索记录](../../literature-tree/literature/if-gcn-search.md)另列。
+
+|已有证据|可以省掉什么|仍需本任务验证什么|
+|---|---|---|
+|Xu 等的 [JK-Net 第 5 页](https://proceedings.mlr.press/v80/xu18c/xu18c.pdf#page=5)说明多层特征拼接后可做线性变换。[GIN 式 4.2](https://arxiv.org/pdf/1810.00826#page=6)拼接从初始层起的逐层图表示|多层读出已有明确先例。冻结表示下的两种不受约束线性写法也已由上文换算|是否只需累计计数，是否要把深度分开，连续项是否影响分类|
+|Fang 等的 [SEW 第 5 页](https://proceedings.neurips.cc/paper_files/paper/2021/file/afe434653a898da20044041262b3ac74-Paper.pdf#page=5)讨论 ADD 路径与输出范围。Yao 等的 [Spike-driven Transformer 第 3 页](https://papers.nips.cc/paper_files/paper/2023/file/ca0f5358dbadda74b3049711887e9ead-Paper-Conference.pdf#page=3)区分了脉冲相加得到的多位整数和膜电位捷径|不能把加法残差后的信号一概称作二值。本项目有连续嵌入，不能照搬纯脉冲输入的界|需要单独计量本模型连续通路与分支发放带来的改判|
+|Dwivedi 等的[数据表第 17 页及附录 C.5](https://arxiv.org/pdf/2003.00982#page=17)确认 CIFAR10 超像素图的五维节点输入为 RGB 与坐标。Errica 等[第 5 页和 §6.1](https://arxiv.org/pdf/1912.09893#page=5)比较了不读邻接的基线|无邻接对照已有先例。本模型的连续直达项本身就是五维图均值的仿射映射|单靠这个低维信号是否可追平新头。已有无拓扑基线允许非线性，不能直接代替这一项|
+|Li 和 Janson 的 [Optimal ablation for interpretability 附录 D.2 式 11](https://lucasjanson.fas.harvard.edu/papers/Optimal_Ablation_For_Interpretability-Li_Janson-2024.pdf#page=23)讨论线性和平方距离条件下的均值替代|这里 W 是固定矩阵，可用训练分布的均值作相应分数平方误差的最优常数参照之一|分类准确率取决于类别次序。这个最优性不适用于交叉熵或准确率，也不等价于重训|
+
+在本次核对范围里，未找到把四层残差脉冲 GCN 的连续直达项、分支计数、静态九档和优化过的普通 GCN 一同放在该图分类任务上比较的结果。这只说明上述来源没有替我们回答全部问题。

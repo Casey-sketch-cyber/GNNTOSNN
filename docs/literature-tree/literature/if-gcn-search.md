@@ -465,3 +465,37 @@ Gütig 仅核摘要，Rapp 等核公式，阈值分界思想有清晰先例。
 - `"Revisiting Batch Normalization" low latency Kim Panda BNTT site:frontiersin.org`
 
 核对 BNTT 期刊全文第 3.2 节。TAS-GNN 未获原文，暂不据其下结论。
+
+## 04n 封存后追加的核查
+
+先在 `c6adbb3` 保留[读出推导](../../research/if-gcn/after-04n.md)，再查多层聚合和残差。五维上界与固定均值对照单独保存在 `cdbad23` 后，再查无拓扑对照和均值消融。以下为两批新增的网页检索，核对原文的范围、页码和判断都在该页最后一节。仅作后续解释，未修改实验定义或补评留出。
+
+### jk · 网页
+
+- `spiking graph neural networks residual readout residual branches spike count graph classification linear readout graph embeddings graph pooling jumping knowledge GCN`
+- `Jumping Knowledge networks concatenation residual graph layers representation equivalent differences layers readout graph-level node features GIN layer-wise linear prediction ICML`
+- `spiking neural networks classify spike count residual branch addition shortcut continuous default spiking graph convolution graph classification shortcut raw input features spikes rate layer aggregation`
+
+### sgi · 网页
+
+- `"spiking graph" "graph classification" "residual" graph-level graph convolution spike GCN readout SNN residual blocks linear shortcut superpixel`
+- `site:arxiv.org "spiking graph" "readout" graph-level graph classification pooling residual GNN readout spike count`
+
+### resid · 网页
+
+- `spiking neural networks residual multi-bit spike addition continuous shortcut spike driven transformer SEW residual identity add Spiking Resnet Fang Yao`
+- `site:openreview.net spiking graph convolutional network graph classification readout superpixel graph SNN Xu pooling graph-level`
+
+### jk2 · 网页
+
+- `layer difference residual intermediate layers readout Jumping knowledge GNN graph classification residuals linear combination telescoping differences jumping knowledge concatenation how powerful are graph neural networks READOUT Eq 4`
+
+### m0 · 网页
+
+- `graph classification baseline ignoring graph structure molecular social network mean of node features GNN graph image superpixel mean-pooling Errica fair comparison graph-agnostic`
+- `CIFAR10 superpixel GNN graph classification node features colors coordinates baseline structure-agnostic MLP GCN mean baseline CIFAR10 GNNBenchmarking graph neural networks`
+
+### m0control · 网页
+
+- `ablation feature mean replacement continuous shortcut constant baseline mean ablation neural networks activation patching causal effects mean ablate activation circuit edge mean original work`
+- `graph classification spiking residual spike count GCN CIFAR10 superpixel feature mean bypass add readout branch ablation graph classification structure skip input`
