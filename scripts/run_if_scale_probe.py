@@ -120,11 +120,19 @@ def summarize(root, reg):
 def coordinator(root, commit, phase):
     require(all(not guard.gpu_pids(c) for c in (0, 1)), "探针需要空闲卡")
     if phase == "smoke":
+        for path in (root.parent.parent, root.parent):
+            path.mkdir(mode=0o700, exist_ok=True)
+            require(path.resolve(strict=True) == path and path.stat().st_uid == os.getuid()
+                    and path.stat().st_mode & 0o777 == 0o700, "合成检查目录不符")
         root.mkdir(mode=0o700, exist_ok=False)
     else:
+        smoke_root = smoke_dir(root.parent, commit)
+        require(smoke_root.resolve(strict=True) == smoke_root
+                and not (smoke_root/"failed").exists(), "合成检查异常")
         for c in (0, 1):
-            check = read(smoke_dir(root.parent, commit)/f"passed{c}.json")
-            require(check["commit"] == commit and len(check["checks"]) == sum(1+len(divisors(j)) for j in jobs(c)[:4]), "合成检查未完成")
+            check = read(smoke_root/f"passed{c}.json")
+            expected = sum(1+len(divisors(j)) for j in jobs(c)[:4])
+            require(check["commit"] == commit and len(check["checks"]) == expected, "合成检查未完成")
         root.mkdir(mode=0o700, exist_ok=False)
         reg = dict(commit=commit, plan=PLAN_SHA, lock=LOCK, previous=OLD_SHA,
                    versions=versions(), start_ns=time.time_ns(), data=prepare(root))
@@ -137,8 +145,10 @@ def coordinator(root, commit, phase):
                                               __file__, phase, "--card", str(card)]))
     finally:
         codes = [p.wait() for p in children]
-    require(codes == [0, 0] and source() == commit, f"{phase} 失败 {codes}")
+    require(codes == [0, 0] and source() == commit and not (root/"failed").exists(),
+            f"{phase} 失败 {codes}")
     if phase == "probe":
+        require((root/"data/U.pt").stat().st_mode & 0o777 == 0, "留出已开启")
         result = summarize(root, reg)
         guard.write_record(root/"probe-summary.json", result)
         print("probe", sha256(root/"probe-summary.json"), result["decision"], flush=True)
@@ -153,6 +163,14 @@ def main():
     cli.add_argument("phase", choices=("smoke", "probe"))
     cli.add_argument("--card", type=int, choices=(0, 1))
     args = cli.parse_args()
+    os.umask(0o077)
+    torch.set_num_threads(1)
+    guard.thread_counts()
+    require(os.environ.get("CUBLAS_WORKSPACE_CONFIG") == ":4096:8"
+            and os.environ.get("OPENBLAS_NUM_THREADS") == "1", "进程启动环境不符")
+    if args.card is None:
+        require(not os.environ.get("CUDA_VISIBLE_DEVICES") and not torch.cuda.is_initialized(),
+                "协调器不得使用 CUDA")
     commit = source()
     base = guard.personal_dir()
     root = smoke_dir(base, commit) if args.phase == "smoke" else base/NEW
