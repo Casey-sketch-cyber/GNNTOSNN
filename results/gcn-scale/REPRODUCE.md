@@ -1,6 +1,6 @@
 # 04m 的核算方法
 
-[任务与门槛](../../tasks/04m-gcn-spike-scale.md) · [审批和预检](../../tasks/04m-reviewed.json) · [本批回执](receipt.json) · [结果解释](summary.md)
+[任务与门槛](../../tasks/04m-gcn-spike-scale.md) · [审批和预检](../../tasks/04m-reviewed.json) · [本批回执](receipt.json) · [三方复核与测试](cross-review.json) · [结果解释](summary.md)
 
 ## 从现有结果验证
 

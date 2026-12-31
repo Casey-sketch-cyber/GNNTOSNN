@@ -1,0 +1,92 @@
+{
+  "date_utc": "2026-12-31",
+  "task": "04m",
+  "scope": "CIFAR10-SP，标准 GCN，从头训练的八步 IF。内部开发比较，原外部测试集未打开。不改动 04j 历史记录、04m 实施或判据。",
+  "revisions": {
+    "base": "4644e9f39db913bf25885e2f36a3cfcf33f2d0f4",
+    "plan": "ed3631000d9a6ca91d283752f087142e1a85cb0c",
+    "implementation": "17c27f6038b144986fb176a19e8f18e8cd18aebb",
+    "initial_approval": "5bc823548b145f6015715b9fce4ec40f22d5b6aa",
+    "analysis": "f486259b7fe7cc284eba6949563e6a63284fe91e",
+    "archived": "87ebe15ff56ce0a77e260e89dacd7ddcaeafc81f",
+    "interpretation_reviewed": "28714ab2ff2528ded42bac3707b5d95dd87da020"
+  },
+  "evidence": {
+    "initial_approval": "../../tasks/04m-reviewed.json",
+    "receipt": "receipt.json",
+    "results": "summary.json",
+    "diagnostics": "details.json",
+    "transport_sha256": "d03ad88dbf8ee7b4484e5fb437ec2535c06f405b2851e102e680b020467c8933",
+    "transport_files": 235,
+    "record_files": 231,
+    "summary_files": [
+      "summary.json",
+      "details.json",
+      "diagnostics.json",
+      "receipt.json"
+    ],
+    "frozen_files": 117,
+    "sealed_files_before_manifest": 230,
+    "training": 56,
+    "reload": 56,
+    "opened": 56,
+    "holdout": 56,
+    "probes": 56,
+    "old_records_reused": 40,
+    "pending": 0,
+    "failures": 0,
+    "exit_codes": {
+      "profile": 0,
+      "train": 0,
+      "holdout": 0,
+      "diagnose": 0,
+      "collect": 0,
+      "check": 0
+    }
+  },
+  "verification": {
+    "execution": "Codex 在原服务器执行训练、重载和一次留出。原机的训练、封存演练与正式批次隔离。无教师模型。",
+    "approval_sequence": [
+      "任务版本锁定、精确实现、预检与训练的三方意见见初始审批。",
+      "冻结后，三方核对 56 份同卡重载、117 项冻结清单和 H 未打开，同意按顺序一次留出。",
+      "三方事先同意仅在留出成功、登记与位图各 56 份、230 项封存复核无误后，对新模型做一次训练子集诊断。",
+      "三方事先同意仅在诊断成功、无异常标记时，用独立检出执行计算与白名单导出。各项前提均已核实。"
+    ],
+    "recompute": "原机独立干净检出，显式隐藏 GPU，单线程。导出和归档后检查均通过。18 项比较均用两套实现、同一预定随机流，每项重抽 50,000 次。没有重新评估模型。",
+    "check_seal": "405c219b8f7166aef2b89ea09afa5108f8841a36a71505d186a9ef838ca59ed6",
+    "tests": {
+      "revision": "28714ab2ff2528ded42bac3707b5d95dd87da020",
+      "files": [
+        "test_gcn_scale.py",
+        "test_gcn_scale_report.py",
+        "test_gin_dose.py",
+        "test_gin_fit.py",
+        "test_gin_recovery_barrier.py"
+      ],
+      "passed": 59,
+      "skipped": 0,
+      "warnings": "两条 torch.jit.script 弃用提示。",
+      "log_sha256": "c19c179d4490c92d1fa5fcfc53b31eddfbaf780282984a19913f326a30f6601b"
+    },
+    "documents": "原机逐格比对 12 组准确率、18 项对照与三张诊断表，核对相对路径与表格列数。"
+  },
+  "reviews": [
+    {
+      "reviewer": "Codex",
+      "setting": "主会话为 persistent，无法从当前接口单独核实最高档。",
+      "decision": "同意归档、解释与提交 PR。核对过相关论文公开版本，具体核对深度见文献说明。"
+    },
+    {
+      "reviewer": "Claude Opus 5.6",
+      "setting": "ultrathink / ultracode，调用回执已核对",
+      "decision": "同意归档、解释与提交 PR。静态核对记录、差值方向、两类区间、判据、诊断和用词。建议明确旧基线来源、固定除数结论范围和双向不确定性。"
+    },
+    {
+      "reviewer": "Gemini 4 Neon",
+      "setting": "xhigh，调用回执已核对",
+      "decision": "同意归档、解释与提交 PR。静态核对冻结与封存、复算回执、组别和诊断、文献口径。建议补充普通版搜索边界并链接复核记录。"
+    }
+  ],
+  "limits": "两位复核者依据仓库材料和服务器回执作静态审查，未运行实验或另行查阅论文原文。三方对报告、留出范围和提交 PR 均无阻断意见。最终补充措辞、链接及本记录，原文件集与数字保持不变。",
+  "conclusion": "六项主比较中，三档缩放 IF 都落后于原普通 20%，零档缩放 IF 落后于未缩放零档。零档与 10%、20% 的差异均未定。后续合取判断均未开启。诊断仅给出线索。"
+}
