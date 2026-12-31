@@ -1,0 +1,106 @@
+{
+  "commit": "17c27f6038b144986fb176a19e8f18e8cd18aebb",
+  "card": 0,
+  "start_ns": 1798655279069459957,
+  "end_ns": 1798655343680171454,
+  "measured": [
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "gcn-scale-st0-s911",
+        "gcn-scale-st0-s913",
+        "gcn-scale-st0-s915",
+        "gcn-scale-st0-s917"
+      ],
+      "lanes": 4,
+      "train_seconds": 7.010915310005657,
+      "val_seconds": 1.8480343989795074,
+      "peak": 13505174016
+    },
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "gcn-scale-st10-s911",
+        "gcn-scale-st10-s913",
+        "gcn-scale-st10-s915",
+        "gcn-scale-st10-s917"
+      ],
+      "lanes": 4,
+      "train_seconds": 7.031254948989954,
+      "val_seconds": 1.8136678130249493,
+      "peak": 13614521856
+    },
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "gcn-scale-st20-s911",
+        "gcn-scale-st20-s913",
+        "gcn-scale-st20-s915",
+        "gcn-scale-st20-s917"
+      ],
+      "lanes": 4,
+      "train_seconds": 7.030295893957373,
+      "val_seconds": 1.8126888229744509,
+      "peak": 13614521856
+    },
+    {
+      "card": 0,
+      "side": "a",
+      "keys": [
+        "gcn-scale-at20-s911",
+        "gcn-scale-at20-s913",
+        "gcn-scale-at20-s915",
+        "gcn-scale-at20-s917"
+      ],
+      "lanes": 4,
+      "train_seconds": 1.0109829519642517,
+      "val_seconds": 0.39273936103563756,
+      "peak": 2201144320
+    },
+    {
+      "card": 0,
+      "side": "a",
+      "keys": [
+        "gcn-scale-ai20-s911",
+        "gcn-scale-ai20-s913",
+        "gcn-scale-ai20-s915",
+        "gcn-scale-ai20-s917"
+      ],
+      "lanes": 4,
+      "train_seconds": 1.0115669039660133,
+      "val_seconds": 0.3909075460396707,
+      "peak": 2201144320
+    },
+    {
+      "card": 0,
+      "side": "a",
+      "keys": [
+        "gcn-scale-ct20-s911",
+        "gcn-scale-ct20-s913",
+        "gcn-scale-ct20-s915",
+        "gcn-scale-ct20-s917"
+      ],
+      "lanes": 4,
+      "train_seconds": 1.0104591900017112,
+      "val_seconds": 0.39184656500583515,
+      "peak": 2201144320
+    },
+    {
+      "card": 0,
+      "side": "a",
+      "keys": [
+        "gcn-scale-qt0-s911",
+        "gcn-scale-qt0-s913",
+        "gcn-scale-qt0-s915",
+        "gcn-scale-qt0-s917"
+      ],
+      "lanes": 4,
+      "train_seconds": 1.0757645920384675,
+      "val_seconds": 0.4220289660152048,
+      "peak": 2277529600
+    }
+  ]
+}

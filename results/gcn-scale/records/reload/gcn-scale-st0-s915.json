@@ -1,0 +1,9 @@
+{
+  "key": "gcn-scale-st0-s915",
+  "training": "7ffd62fbe510e50024f8579749776b02e070a8b634d23d9619b7841570f54743",
+  "weights": "0638daeb6b515e5c43f40e89a46ce6bd52c2c5f31237b7159b8c68aa919d8783",
+  "epoch": 215,
+  "val": 2813,
+  "train": 25905,
+  "card": 0
+}

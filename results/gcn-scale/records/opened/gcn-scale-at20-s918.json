@@ -1,0 +1,9 @@
+{
+  "key": "gcn-scale-at20-s918",
+  "frozen": "7539690e49e04972991019c893b096d4b74b61a0b1e8d28a4f990b5462c55ff1",
+  "training": "4cbf1447dea468a7b29aac6d874cc1a33b627e17b7f977d6851171c6da6ac378",
+  "weights": "064569b0351fe78a51e9d9132d261b771ea4eab34964f5f843479656512d64ca",
+  "epoch": 130,
+  "card": 1,
+  "start_ns": 1798679477612204448
+}

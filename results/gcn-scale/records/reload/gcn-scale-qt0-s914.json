@@ -1,0 +1,9 @@
+{
+  "key": "gcn-scale-qt0-s914",
+  "training": "ebf572b321aff29770fd89e064d2f27fe537d97084e4cce80d4313c6adf67d62",
+  "weights": "acfafb51e746a66f66641a85c061f61ebb2b059d3a93573eff94b2d39cfab77f",
+  "epoch": 162,
+  "val": 2837,
+  "train": 29618,
+  "card": 1
+}

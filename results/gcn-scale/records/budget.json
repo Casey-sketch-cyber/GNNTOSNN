@@ -1,0 +1,19 @@
+{
+  "commit": "17c27f6038b144986fb176a19e8f18e8cd18aebb",
+  "origin": "bb1c603c8aa94e7eaa95a247ab467927b587d7ec773d54dbbb8cc42b94bcbe8e",
+  "seconds": {
+    "s": 27.145468986496173,
+    "a": 4.040896747810015
+  },
+  "hours": {
+    "s": 5.429093797299235,
+    "a": 1.0775724660826707
+  },
+  "wall": 7.256666263381906,
+  "feasible": true,
+  "epochs": 240,
+  "limit": 8.0,
+  "reserve": 0.75,
+  "train_batches": 96,
+  "val_batches": 32
+}

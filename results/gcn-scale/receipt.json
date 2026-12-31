@@ -1,0 +1,25 @@
+{
+  "commit": "17c27f6038b144986fb176a19e8f18e8cd18aebb",
+  "plan_commit": "ed3631000d9a6ca91d283752f087142e1a85cb0c",
+  "analysis_commit": "f486259b7fe7cc284eba6949563e6a63284fe91e",
+  "exit": 0,
+  "seal": "405c219b8f7166aef2b89ea09afa5108f8841a36a71505d186a9ef838ca59ed6",
+  "previous_seal": "263b9cdd2fcdc2a4c36ba789e857251c2775b07a019da4a64f3f27aebfe7050a",
+  "frozen": "bf573df1ee2a489ec90617aa62a5d4766c660fd127df2c71a9e929b6dc66872a",
+  "registration": "80bb5704f767a0bca67e4249b52109e217f735823290cd2596a8e70b6b4e1170",
+  "diagnostics": "fa6b0562a1d64c1379042da0faa40415afac7288f84f49a90921341d1342cf3c",
+  "opened": "dd1c037cea142f5ded902e27642709550fb883be5a4bba046767748beabfd38e",
+  "train_start": "2026-12-30T18:31:01+00:00",
+  "frozen_at": "2026-12-31T01:08:40+00:00",
+  "sealed_at": "2026-12-31T01:11:22+00:00",
+  "diagnosed_at": "2026-12-31T01:12:12+00:00",
+  "train_freeze_s": 23858.603843729,
+  "verification": {
+    "groups": 12,
+    "rows": 96,
+    "images": 5000,
+    "comparisons": 18,
+    "repeats": 50000,
+    "result": "\u901a\u8fc7\u4f4d\u56fe\u3001\u5747\u503c\u3001\u914d\u5bf9\u5dee\u3001\u4e24\u7c7b\u533a\u95f4\u3001\u5931\u8bad\u4fdd\u62a4\u4e0e\u5408\u53d6\u590d\u6838"
+  }
+}

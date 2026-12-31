@@ -1,0 +1,9 @@
+{
+  "key": "gcn-scale-st20-s916",
+  "training": "12fb02a99306e8d03591a2bccf6cbebbe4454b213a6a98937f16a5cc84b97b18",
+  "weights": "76769697dce7df82f96b18a99e3ffd94ff90d0a0d263f0ca8ae9df3bd9143f22",
+  "epoch": 229,
+  "val": 2777,
+  "train": 24326,
+  "card": 1
+}

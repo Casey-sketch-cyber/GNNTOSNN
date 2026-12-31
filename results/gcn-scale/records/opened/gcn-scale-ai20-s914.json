@@ -1,0 +1,9 @@
+{
+  "key": "gcn-scale-ai20-s914",
+  "frozen": "7539690e49e04972991019c893b096d4b74b61a0b1e8d28a4f990b5462c55ff1",
+  "training": "476b9b84711666c9f069bea6f01544212ab76faf8e736764fd6e5b8036aa1797",
+  "weights": "09534d3b17fec18cf31c74997f7b32ea0126a8c515c473acd71bb8389251e1e8",
+  "epoch": 141,
+  "card": 1,
+  "start_ns": 1798679478418519067
+}

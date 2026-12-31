@@ -1,0 +1,2359 @@
+{
+  "commit": "17c27f6038b144986fb176a19e8f18e8cd18aebb",
+  "seal": "405c219b8f7166aef2b89ea09afa5108f8841a36a71505d186a9ef838ca59ed6",
+  "models": {
+    "gcn-scale-st0-s911": {
+      "result": {
+        "n": 512,
+        "raw_sd": 181.1491275729728,
+        "effective_sd": 1.8114912366975788,
+        "norm": 574.9192013220069,
+        "upper": 11.328842755258083,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4832295,
+            "top": 1195620
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6752549,
+            "top": 56579
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6362749,
+            "top": 89866
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 4822316,
+            "top": 266489
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 20714,
+            "top": 2976
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 3785,
+            "top": 5833
+          }
+        }
+      },
+      "record_hash": "07e2f6f7c48049efd4c7a5be8a08c48069b66fbe07f2a3e2374c9627af0d7cc6"
+    },
+    "gcn-scale-st0-s912": {
+      "result": {
+        "n": 512,
+        "raw_sd": 180.28829593564777,
+        "effective_sd": 1.8028829201509609,
+        "norm": 578.6862427239622,
+        "upper": 10.767389903068542,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4995838,
+            "top": 1160257
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6653692,
+            "top": 57530
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6473086,
+            "top": 66699
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 4853858,
+            "top": 271870
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 19972,
+            "top": 3095
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 3655,
+            "top": 5648
+          }
+        }
+      },
+      "record_hash": "e18c9c345a8039a398f83dd19d57e2c4cbb7a776c500c2e49ed58a70ca059c36"
+    },
+    "gcn-scale-st0-s913": {
+      "result": {
+        "n": 512,
+        "raw_sd": 177.38280082235724,
+        "effective_sd": 1.7738279673534074,
+        "norm": 544.3417773060876,
+        "upper": 10.955056616067887,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4697828,
+            "top": 1349124
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6674213,
+            "top": 71129
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6361491,
+            "top": 70816
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 4829763,
+            "top": 226518
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 19238,
+            "top": 4249
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 4406,
+            "top": 5344
+          }
+        }
+      },
+      "record_hash": "6a77b62416311cac751741b2b1cf521f0c4b0b2cbd857b7238dcf038a95703bd"
+    },
+    "gcn-scale-st0-s914": {
+      "result": {
+        "n": 512,
+        "raw_sd": 175.62458939939458,
+        "effective_sd": 1.756245853074415,
+        "norm": 576.72496342348,
+        "upper": 11.37439733505249,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4971490,
+            "top": 1242291
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6659230,
+            "top": 73455
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6414087,
+            "top": 90892
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 4938207,
+            "top": 280142
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 20796,
+            "top": 3164
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 3610,
+            "top": 5777
+          }
+        }
+      },
+      "record_hash": "fbe4c6954f8f2d34e186fc178009454a63f2f1eddc9ee3bdd9e0c52a0bf3e672"
+    },
+    "gcn-scale-st0-s915": {
+      "result": {
+        "n": 512,
+        "raw_sd": 182.7202724856441,
+        "effective_sd": 1.8272026840399895,
+        "norm": 584.3146741506155,
+        "upper": 11.27691211462021,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4699587,
+            "top": 1317609
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6660566,
+            "top": 58566
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6589667,
+            "top": 71893
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 4758399,
+            "top": 295299
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 19510,
+            "top": 4083
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 3864,
+            "top": 5572
+          }
+        }
+      },
+      "record_hash": "ee2626246edb5a1cb4607c6303c7b21ca534f2aa1c2088b03b8312fb323e7932"
+    },
+    "gcn-scale-st0-s916": {
+      "result": {
+        "n": 512,
+        "raw_sd": 182.51506518422434,
+        "effective_sd": 1.8251506110661304,
+        "norm": 584.7753594171297,
+        "upper": 11.008564245700837,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4823815,
+            "top": 1344349
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6712121,
+            "top": 86367
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6404378,
+            "top": 86253
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 4943080,
+            "top": 291326
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 19919,
+            "top": 3693
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 4014,
+            "top": 5524
+          }
+        }
+      },
+      "record_hash": "7a2bf7d8b9c12e18e40c809d6c6d3ceb17968617e3fc66b0b19ba9b9a6e2d910"
+    },
+    "gcn-scale-st0-s917": {
+      "result": {
+        "n": 512,
+        "raw_sd": 176.8872603120981,
+        "effective_sd": 1.7688725642951824,
+        "norm": 567.0806685574473,
+        "upper": 11.396964640617371,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4878627,
+            "top": 1209986
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6626075,
+            "top": 59523
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6472043,
+            "top": 65281
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 4808987,
+            "top": 232490
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 19137,
+            "top": 3437
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 3783,
+            "top": 5730
+          }
+        }
+      },
+      "record_hash": "5734a7d2dbfd292388161d94c52b41e315d67605c3d56ea82151338572195c98"
+    },
+    "gcn-scale-st0-s918": {
+      "result": {
+        "n": 512,
+        "raw_sd": 180.66657246882713,
+        "effective_sd": 1.8066656841312219,
+        "norm": 580.1783902759154,
+        "upper": 10.787059094905853,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4838126,
+            "top": 1202478
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6665303,
+            "top": 70807
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6416032,
+            "top": 78728
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 4874903,
+            "top": 273767
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 20212,
+            "top": 2907
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 3461,
+            "top": 5974
+          }
+        }
+      },
+      "record_hash": "4b8af37c4c5018d5a70cb5760430936c64529fea640d1105e69fe54e45bcd29e"
+    },
+    "gcn-scale-st10-s911": {
+      "result": {
+        "n": 512,
+        "raw_sd": 184.87002573060798,
+        "effective_sd": 1.8487002166635351,
+        "norm": 596.7436030027181,
+        "upper": 11.050042606294156,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4850463,
+            "top": 1400663
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6864001,
+            "top": 68906
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6666862,
+            "top": 85806
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5261354,
+            "top": 347704
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 19375,
+            "top": 4533
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 4105,
+            "top": 6039
+          }
+        }
+      },
+      "record_hash": "c326cc42d60ed38c5a337b18ae0c42742d4852d6633ea11cffec69bb0020d412"
+    },
+    "gcn-scale-st10-s912": {
+      "result": {
+        "n": 512,
+        "raw_sd": 186.13720446658226,
+        "effective_sd": 1.861372003525175,
+        "norm": 592.7803464764692,
+        "upper": 11.12312305688858,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5071373,
+            "top": 1114468
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6644849,
+            "top": 61040
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6726408,
+            "top": 71280
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5171755,
+            "top": 290519
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 19107,
+            "top": 3677
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 4198,
+            "top": 5818
+          }
+        }
+      },
+      "record_hash": "b9cca2f01e8b7eb386fed35f55d14ce4fba2e7f947b1a88c16b405c0a5e18854"
+    },
+    "gcn-scale-st10-s913": {
+      "result": {
+        "n": 512,
+        "raw_sd": 182.248388928865,
+        "effective_sd": 1.8224838493632598,
+        "norm": 564.0357836776867,
+        "upper": 11.099161813259125,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5102572,
+            "top": 1167793
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6771696,
+            "top": 56460
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6678190,
+            "top": 72677
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5097889,
+            "top": 261251
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 18573,
+            "top": 4531
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 4703,
+            "top": 5522
+          }
+        }
+      },
+      "record_hash": "624a61d9c6f53f638fbb0167e6a8c410b0a2e85ce00ec7e59f743eadc1657ca3"
+    },
+    "gcn-scale-st10-s914": {
+      "result": {
+        "n": 512,
+        "raw_sd": 189.03257069059458,
+        "effective_sd": 1.890325665484201,
+        "norm": 610.2075770558972,
+        "upper": 11.579631628394127,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5114670,
+            "top": 1212228
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6772110,
+            "top": 66295
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6652263,
+            "top": 76509
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5201556,
+            "top": 323821
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 21456,
+            "top": 2780
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 4072,
+            "top": 5539
+          }
+        }
+      },
+      "record_hash": "db12d6e99ab747fa493c9a204800a4ab0e2f11b629d69e14c927a46a05500b91"
+    },
+    "gcn-scale-st10-s915": {
+      "result": {
+        "n": 512,
+        "raw_sd": 188.02634257334506,
+        "effective_sd": 1.8802633816683498,
+        "norm": 603.7136153194812,
+        "upper": 11.715673506259918,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4743631,
+            "top": 1500411
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6782242,
+            "top": 84082
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6696845,
+            "top": 91674
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5153185,
+            "top": 367062
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 19215,
+            "top": 4735
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 4358,
+            "top": 5950
+          }
+        }
+      },
+      "record_hash": "598e3c01540b98fc737e180343117856fa30a334f027b7ee1ac2abdb3501e663"
+    },
+    "gcn-scale-st10-s916": {
+      "result": {
+        "n": 512,
+        "raw_sd": 180.81062546569993,
+        "effective_sd": 1.8081062132152914,
+        "norm": 573.0674784413634,
+        "upper": 10.857261283397674,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4848361,
+            "top": 1319502
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6712174,
+            "top": 81812
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6611906,
+            "top": 83552
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5109489,
+            "top": 309361
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 18288,
+            "top": 4803
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 4247,
+            "top": 6007
+          }
+        }
+      },
+      "record_hash": "9872f017ef91f35598ebd66ee0d398b9b7b2722143d95ccd3d06b7ce05015240"
+    },
+    "gcn-scale-st10-s917": {
+      "result": {
+        "n": 512,
+        "raw_sd": 177.98870566699676,
+        "effective_sd": 1.7798870169972407,
+        "norm": 563.1581250009893,
+        "upper": 10.317524764779956,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4773648,
+            "top": 1351872
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6628378,
+            "top": 81970
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6782667,
+            "top": 63499
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5075608,
+            "top": 338458
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 20865,
+            "top": 3051
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 4173,
+            "top": 5854
+          }
+        }
+      },
+      "record_hash": "4a7f3804efed0cf01463fde1195bb42e4c349efec2c8086ca08e49c64537abcc"
+    },
+    "gcn-scale-st10-s918": {
+      "result": {
+        "n": 512,
+        "raw_sd": 175.46173648793555,
+        "effective_sd": 1.7546173256882738,
+        "norm": 554.9735767986807,
+        "upper": 10.028687236011029,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4977041,
+            "top": 1226722
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6666254,
+            "top": 67468
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6665099,
+            "top": 73908
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5131798,
+            "top": 291737
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 20054,
+            "top": 3104
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 4099,
+            "top": 6343
+          }
+        }
+      },
+      "record_hash": "1d89fc4bdfea0c922e27f1d1c84354c39bdc0d57e725e6524f5e03a3699d1e53"
+    },
+    "gcn-scale-st20-s911": {
+      "result": {
+        "n": 512,
+        "raw_sd": 182.38798037347652,
+        "effective_sd": 1.8238797630488457,
+        "norm": 594.339124097826,
+        "upper": 11.085123801231385,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5242583,
+            "top": 1048495
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6746618,
+            "top": 64408
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6807632,
+            "top": 57264
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5388985,
+            "top": 321347
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 19952,
+            "top": 4087
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 4103,
+            "top": 5797
+          }
+        }
+      },
+      "record_hash": "d833a7299ac65ac9c5027c53de4e95909786b96dd09b35784757ce1639946390"
+    },
+    "gcn-scale-st20-s912": {
+      "result": {
+        "n": 512,
+        "raw_sd": 185.8651995736393,
+        "effective_sd": 1.8586519530237524,
+        "norm": 618.5708713823934,
+        "upper": 11.336506438851357,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4833119,
+            "top": 1576173
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6819622,
+            "top": 83962
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6767817,
+            "top": 83677
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5528249,
+            "top": 289963
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 18686,
+            "top": 5023
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 4221,
+            "top": 5717
+          }
+        }
+      },
+      "record_hash": "870d6246825d280a518da5c9fe44812e536a8a4a0fa693358f85e04663e16bfc"
+    },
+    "gcn-scale-st20-s913": {
+      "result": {
+        "n": 512,
+        "raw_sd": 184.86160782173056,
+        "effective_sd": 1.8486160382407353,
+        "norm": 605.368826323246,
+        "upper": 12.089869360923768,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4964551,
+            "top": 1312033
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6834154,
+            "top": 80103
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6846566,
+            "top": 86415
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5474028,
+            "top": 291111
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 20862,
+            "top": 3287
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 4376,
+            "top": 5764
+          }
+        }
+      },
+      "record_hash": "9172063f20a888768286b7636c4ab10835871f28e92eb0a3429402bf40f71790"
+    },
+    "gcn-scale-st20-s914": {
+      "result": {
+        "n": 512,
+        "raw_sd": 186.04764658535007,
+        "effective_sd": 1.860476424140112,
+        "norm": 621.419597259208,
+        "upper": 11.488507890701294,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5002228,
+            "top": 1376204
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6824970,
+            "top": 87998
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6856317,
+            "top": 85016
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5552748,
+            "top": 313579
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 20069,
+            "top": 4071
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 4404,
+            "top": 5713
+          }
+        }
+      },
+      "record_hash": "3d1e30be66e9c598d2a64eaab5f8218875aad7c17f18dacf05510337fddb23cd"
+    },
+    "gcn-scale-st20-s915": {
+      "result": {
+        "n": 512,
+        "raw_sd": 183.39423273899274,
+        "effective_sd": 1.8339422862247434,
+        "norm": 615.3457112553847,
+        "upper": 11.915910224914551,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4804779,
+            "top": 1595759
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6877447,
+            "top": 106471
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6947694,
+            "top": 93012
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5531594,
+            "top": 389871
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 20275,
+            "top": 5392
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 4410,
+            "top": 6148
+          }
+        }
+      },
+      "record_hash": "0b80f7792c990b1f1d291ef9c9ddaa6a3ca1acf69acbbc83f92a0e1d7213eae4"
+    },
+    "gcn-scale-st20-s916": {
+      "result": {
+        "n": 512,
+        "raw_sd": 179.66837709732877,
+        "effective_sd": 1.796683731651142,
+        "norm": 571.0447906324836,
+        "upper": 10.367608001828193,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5029338,
+            "top": 1272187
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6759741,
+            "top": 77585
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6726377,
+            "top": 71942
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5362347,
+            "top": 329663
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 20946,
+            "top": 3644
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 3971,
+            "top": 6334
+          }
+        }
+      },
+      "record_hash": "131dd182ce24f63e5818792e7ecb581e2c633e10784e985f516ae58dbaa36d9e"
+    },
+    "gcn-scale-st20-s917": {
+      "result": {
+        "n": 512,
+        "raw_sd": 181.97984749581067,
+        "effective_sd": 1.8197984343007183,
+        "norm": 602.7732280661962,
+        "upper": 11.01171277999878,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 4906296,
+            "top": 1422978
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6716162,
+            "top": 99028
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6734970,
+            "top": 84163
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5388815,
+            "top": 398123
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 20963,
+            "top": 4436
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 4533,
+            "top": 5868
+          }
+        }
+      },
+      "record_hash": "f4027020532fe3e2c4539937abdea88877611ab2f56d2b9573b27a00056e3e26"
+    },
+    "gcn-scale-st20-s918": {
+      "result": {
+        "n": 512,
+        "raw_sd": 183.45483356709812,
+        "effective_sd": 1.834548295696563,
+        "norm": 593.1204477797975,
+        "upper": 11.26056487083435,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5215529,
+            "top": 1126437
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6776432,
+            "top": 59291
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6809670,
+            "top": 54032
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5327829,
+            "top": 258796
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 20051,
+            "top": 2690
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 3861,
+            "top": 5977
+          }
+        }
+      },
+      "record_hash": "a6c617812145a1ab14951aa730be3b187e8ad4c1512d5abb1c4d3be13d5292ba"
+    },
+    "gcn-scale-at20-s911": {
+      "result": {
+        "n": 512,
+        "raw_sd": 260.7999077343619,
+        "effective_sd": 2.6079990200785024,
+        "norm": 12.287623085599975,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6030419,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7080875,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6691744,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5069428,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 23180,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 10722,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "902dd620462eedb27d5c5c16d8eb8d7e7dd8ca065533c180ae0a9bdbe2b6c9b1"
+    },
+    "gcn-scale-at20-s912": {
+      "result": {
+        "n": 512,
+        "raw_sd": 293.1760117876787,
+        "effective_sd": 2.931760055114363,
+        "norm": 16.368297022208775,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6017507,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7212971,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6851166,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5428062,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 22854,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 9302,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "a62dd39fc16e3c6b2a28ff34a53da7857263ec8b783b934cae35261eae020d45"
+    },
+    "gcn-scale-at20-s913": {
+      "result": {
+        "n": 512,
+        "raw_sd": 257.48578237240025,
+        "effective_sd": 2.574857766936348,
+        "norm": 14.938183590072809,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6053536,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7077746,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6646892,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 4960948,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 24841,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 9463,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "e8fe42f37863d9a5458ce7b856e7a77b98a60023c439be2ee2485cf551060962"
+    },
+    "gcn-scale-at20-s914": {
+      "result": {
+        "n": 512,
+        "raw_sd": 276.36680234590403,
+        "effective_sd": 2.763667960041041,
+        "norm": 13.419507681813194,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5938899,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7241303,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6857050,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5122678,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 22870,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 11396,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "2193b91cb0a2520db8be564e4ba36aa655c127afe4d02637b5ca53d011fb2d4a"
+    },
+    "gcn-scale-at20-s915": {
+      "result": {
+        "n": 512,
+        "raw_sd": 273.32881541312304,
+        "effective_sd": 2.7332880915547766,
+        "norm": 14.638262272162194,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6180284,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7237120,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6685517,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5235366,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 23533,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 10159,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "005b63a5ebb8e360f3cea12c6fe7c8e1fe8ac3059c53c939f8388938edae3521"
+    },
+    "gcn-scale-at20-s916": {
+      "result": {
+        "n": 512,
+        "raw_sd": 279.58443619667474,
+        "effective_sd": 2.7958442981235536,
+        "norm": 16.507586545519647,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6065996,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7224292,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6822444,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5388018,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 23787,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 9572,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "f4853a4822e46b070d1a61a21bbc922b71b6ce8e8ef674c6f1298ed7859f4a85"
+    },
+    "gcn-scale-at20-s917": {
+      "result": {
+        "n": 512,
+        "raw_sd": 271.8966371818137,
+        "effective_sd": 2.718966311842372,
+        "norm": 17.871293319038276,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5969621,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7232374,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6912342,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5391714,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 24887,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 8710,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "0dff9d4b93d92f6f199bbc5c9e99fd5bb83e5b3e111db2d05b0b62c502e2d035"
+    },
+    "gcn-scale-at20-s918": {
+      "result": {
+        "n": 512,
+        "raw_sd": 277.0614088494715,
+        "effective_sd": 2.7706140273960878,
+        "norm": 17.020471699959497,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6012105,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7269754,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6761566,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5455154,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 23359,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 9868,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "4ce076e7ab4b4bd2b6526d4ae9e7009f7812c40f8fc4e53fed344f15b9f98b36"
+    },
+    "gcn-scale-ai20-s911": {
+      "result": {
+        "n": 512,
+        "raw_sd": 2.7037219572730353,
+        "effective_sd": 2.7037219572730353,
+        "norm": 6.901810990413414,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6546326,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7885725,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 7269989,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 6818184,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 23120,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 10477,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "47f0140927ec5c3002bdbe8fc0fb3135ba29ba3e95ddf7d6cd08036d4a556933"
+    },
+    "gcn-scale-ai20-s912": {
+      "result": {
+        "n": 512,
+        "raw_sd": 2.701242082826491,
+        "effective_sd": 2.701242082826491,
+        "norm": 7.1936902652936485,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6456244,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7688572,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 7346594,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 6559723,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 22745,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 10781,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "6b99f57d9694a59564e19d3f44ce890f6763c0717e1baaa019fe5b24802357d0"
+    },
+    "gcn-scale-ai20-s913": {
+      "result": {
+        "n": 512,
+        "raw_sd": 2.6440497588777503,
+        "effective_sd": 2.6440497588777503,
+        "norm": 7.257985011239722,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6735241,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7775529,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 7291528,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 6756798,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 23363,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 9565,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "04a8168a3db884b7bbcfcc7635d18855e66ae53399225f19408b90d31a6b7c99"
+    },
+    "gcn-scale-ai20-s914": {
+      "result": {
+        "n": 512,
+        "raw_sd": 2.7018062581025646,
+        "effective_sd": 2.7018062581025646,
+        "norm": 7.6096079543564485,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6873032,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7752878,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 7375554,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 6828541,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 23330,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 10704,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "1a9768ae14bb29fc00b8cb207cc244dea63271134ea4f45029db8cd93cc8251d"
+    },
+    "gcn-scale-ai20-s915": {
+      "result": {
+        "n": 512,
+        "raw_sd": 2.699028965208336,
+        "effective_sd": 2.699028965208336,
+        "norm": 7.939096077980179,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6456179,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7525830,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 7483400,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 6475332,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 22595,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 9194,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "eccc68458f0073b733c1fdf9cd6d1e435c6bbea7bdfcd1589785d70ec0d8d0e3"
+    },
+    "gcn-scale-ai20-s916": {
+      "result": {
+        "n": 512,
+        "raw_sd": 2.677965857903555,
+        "effective_sd": 2.677965857903555,
+        "norm": 7.006911726384441,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6673494,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7724854,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 7278564,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 6714955,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 23983,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 10109,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "5f985b52005f47cc31167223d10d2f8d05af95744213515e357a4ac9f0c002ca"
+    },
+    "gcn-scale-ai20-s917": {
+      "result": {
+        "n": 512,
+        "raw_sd": 2.7395214282643088,
+        "effective_sd": 2.7395214282643088,
+        "norm": 8.41789689895763,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6649143,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7804376,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 7350581,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 6624719,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 23983,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 9470,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "02b8feab38a3f5f448d2b891267bf914eb7d683351efac15c0dab165bd896639"
+    },
+    "gcn-scale-ai20-s918": {
+      "result": {
+        "n": 512,
+        "raw_sd": 2.6889156726856913,
+        "effective_sd": 2.6889156726856913,
+        "norm": 7.808825718804635,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6610833,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7772136,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 7209212,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 6458728,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 22882,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 9055,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "6546217fb03f74e7d4a70e07ec968999e63f7a221932ab0f87cf7acac56e6285"
+    },
+    "gcn-scale-ct20-s911": {
+      "result": {
+        "n": 512,
+        "raw_sd": 270.83540180386007,
+        "effective_sd": 2.708353955029016,
+        "norm": 12.486790018487772,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5989915,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7169953,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6748650,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5185931,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 23836,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 11774,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "d47763cb9f6ea9d6fb6d0a7b9a447d54036db01badd6d2a108f0187dc44f53b2"
+    },
+    "gcn-scale-ct20-s912": {
+      "result": {
+        "n": 512,
+        "raw_sd": 266.5893710274195,
+        "effective_sd": 2.665893648996883,
+        "norm": 14.668003999486292,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6100712,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7139345,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6741789,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 4967061,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 23254,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 10482,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "2e6d40be702318e2bb7ce0b88ccef0dcfec9ca9453e754ce16271ccd5c58e7e6"
+    },
+    "gcn-scale-ct20-s913": {
+      "result": {
+        "n": 512,
+        "raw_sd": 272.32880073688267,
+        "effective_sd": 2.7232879477723286,
+        "norm": 14.746097465893456,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5970956,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7151444,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6816650,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5468301,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 25435,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 11075,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "fe640f1c70694a4bf0ad1d22d4c4323d2ee13280ae2c0a9f9445f716c18d7188"
+    },
+    "gcn-scale-ct20-s914": {
+      "result": {
+        "n": 512,
+        "raw_sd": 263.00929427269557,
+        "effective_sd": 2.6300928850820355,
+        "norm": 11.236227489666156,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5850260,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7153148,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6677933,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 4939215,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 23679,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 13098,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "3350e34ad31099e9d688c666d86089f31e8976839fa6940ed56f181826fcaa97"
+    },
+    "gcn-scale-ct20-s915": {
+      "result": {
+        "n": 512,
+        "raw_sd": 269.2569443580277,
+        "effective_sd": 2.6925693851406796,
+        "norm": 14.59894245540685,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6110867,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7075187,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6674121,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5192627,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 25368,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 10395,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "2772df00e649ee835def6e2af86573c259f6a4468f254b6b02cb7038b223f7a0"
+    },
+    "gcn-scale-ct20-s916": {
+      "result": {
+        "n": 512,
+        "raw_sd": 276.6169977086461,
+        "effective_sd": 2.7661699155753063,
+        "norm": 16.314561200535113,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5946878,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7159266,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6903966,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5445067,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 24025,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 10052,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "caac7463cfed80bb5224efc58c2e5ac13ef25a780b8bcf2a4cf60c10d44cb961"
+    },
+    "gcn-scale-ct20-s917": {
+      "result": {
+        "n": 512,
+        "raw_sd": 272.89782728011545,
+        "effective_sd": 2.728978208077908,
+        "norm": 16.898547929441563,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6078082,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7123840,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6867868,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5320067,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 25136,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 9211,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "33abc4c1103add012c41ec4f7796c0a8fb5b1fa9b28922a15fcdbd04305db68b"
+    },
+    "gcn-scale-ct20-s918": {
+      "result": {
+        "n": 512,
+        "raw_sd": 275.74101483082626,
+        "effective_sd": 2.757410085524178,
+        "norm": 17.518020776623967,
+        "upper": null,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 6030863,
+            "top": null
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 7117200,
+            "top": null
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6750542,
+            "top": null
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5423241,
+            "top": null
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 24299,
+            "top": null
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 9548,
+            "top": null
+          }
+        }
+      },
+      "record_hash": "cf4977b419bed0c0af93831af1c764b71fe8f9ddcb950a0ba2574f1d5f323b00"
+    },
+    "gcn-scale-qt0-s911": {
+      "result": {
+        "n": 512,
+        "raw_sd": 172.8863805185972,
+        "effective_sd": 1.728863767458144,
+        "norm": 571.7716591700479,
+        "upper": 9.136109834611416,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5584322,
+            "top": 74480
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6771586,
+            "top": 57676
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6527094,
+            "top": 139664
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5406228,
+            "top": 709852
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 25849,
+            "top": 6050
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 10699,
+            "top": 5082
+          }
+        }
+      },
+      "record_hash": "880d79a8f8e3941c0dfb85b15824b1704c1ebcccf5964c6ee8e258b032c870e7"
+    },
+    "gcn-scale-qt0-s912": {
+      "result": {
+        "n": 512,
+        "raw_sd": 180.11659508690022,
+        "effective_sd": 1.801165910583699,
+        "norm": 587.3469564904158,
+        "upper": 9.821018174812197,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5540796,
+            "top": 66558
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6886651,
+            "top": 76343
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6509261,
+            "top": 171388
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5456165,
+            "top": 793605
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 25382,
+            "top": 6373
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 9939,
+            "top": 5350
+          }
+        }
+      },
+      "record_hash": "d020a714cb4ab6d20238ea5825ae9f589ea9dff0bfb8990630d1885dbd3d8986"
+    },
+    "gcn-scale-qt0-s913": {
+      "result": {
+        "n": 512,
+        "raw_sd": 183.31773929698363,
+        "effective_sd": 1.8331773513434513,
+        "norm": 681.0548999403844,
+        "upper": 9.710343442428858,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5633983,
+            "top": 117546
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6687384,
+            "top": 83860
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6562970,
+            "top": 196549
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5444158,
+            "top": 1048865
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 21903,
+            "top": 10105
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 11147,
+            "top": 4896
+          }
+        }
+      },
+      "record_hash": "43d76b56d859752bf257ad99d9122836dc24bf1d5249e1d125074a41088e0a69"
+    },
+    "gcn-scale-qt0-s914": {
+      "result": {
+        "n": 512,
+        "raw_sd": 197.94222385875153,
+        "effective_sd": 1.9794221951355937,
+        "norm": 646.635502302426,
+        "upper": 11.331716993241571,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5621240,
+            "top": 112375
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6918339,
+            "top": 73826
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6394727,
+            "top": 218690
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5356168,
+            "top": 949981
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 22404,
+            "top": 9607
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 8573,
+            "top": 5987
+          }
+        }
+      },
+      "record_hash": "310b32ffdb1d1a3cbe810c375510fae748a3ba1565bd977c3ba1844ce60f4464"
+    },
+    "gcn-scale-qt0-s915": {
+      "result": {
+        "n": 512,
+        "raw_sd": 180.8562301544331,
+        "effective_sd": 1.808562262538799,
+        "norm": 630.968950525574,
+        "upper": 9.666655608471483,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5820348,
+            "top": 75011
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6837931,
+            "top": 67726
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6633322,
+            "top": 190915
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5372131,
+            "top": 978944
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 21819,
+            "top": 10692
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 10867,
+            "top": 4670
+          }
+        }
+      },
+      "record_hash": "15a8400fee3d5d859e6dae4f037280d4ea8fc36221c17b4c2955d688447bc5ad"
+    },
+    "gcn-scale-qt0-s916": {
+      "result": {
+        "n": 512,
+        "raw_sd": 182.58615525071454,
+        "effective_sd": 1.8258615113902394,
+        "norm": 609.7891819016921,
+        "upper": 9.601004666388034,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5701922,
+            "top": 91350
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6886251,
+            "top": 64317
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6511140,
+            "top": 163579
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5247394,
+            "top": 999136
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 18954,
+            "top": 13419
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 8644,
+            "top": 5870
+          }
+        }
+      },
+      "record_hash": "a0e4070ff1132f17444b56be019e35751c9c80526d5449a8b5f7e373afa4818d"
+    },
+    "gcn-scale-qt0-s917": {
+      "result": {
+        "n": 512,
+        "raw_sd": 169.79595856273076,
+        "effective_sd": 1.6979595464789563,
+        "norm": 518.7872323766928,
+        "upper": 9.012359882183373,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5813618,
+            "top": 54654
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6762060,
+            "top": 55405
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6571898,
+            "top": 103751
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5315971,
+            "top": 777928
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 22066,
+            "top": 10689
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 7776,
+            "top": 6120
+          }
+        }
+      },
+      "record_hash": "fa521d614ffcb706812b02658d82358922ea024aecf595944aa475377151b40d"
+    },
+    "gcn-scale-qt0-s918": {
+      "result": {
+        "n": 512,
+        "raw_sd": 184.91530369250825,
+        "effective_sd": 1.849152995066439,
+        "norm": 582.9030847113173,
+        "upper": 10.154486271422357,
+        "layers": {
+          "block1": {
+            "total": 8793726,
+            "zero": 5711345,
+            "top": 69254
+          },
+          "block2": {
+            "total": 8793726,
+            "zero": 6915142,
+            "top": 61517
+          },
+          "block3": {
+            "total": 8793726,
+            "zero": 6523923,
+            "top": 157323
+          },
+          "block4": {
+            "total": 8793726,
+            "zero": 5424167,
+            "top": 816923
+          },
+          "head.1": {
+            "total": 37376,
+            "zero": 24457,
+            "top": 6863
+          },
+          "head.3": {
+            "total": 18432,
+            "zero": 7394,
+            "top": 7049
+          }
+        }
+      },
+      "record_hash": "5b7066002cb7de890d7c14ff7c42ff6153ac00f779aefb5c13de129bca501ee7"
+    }
+  },
+  "done_ns": 1798679532011139960
+}
