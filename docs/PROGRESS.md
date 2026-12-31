@@ -4,6 +4,8 @@
 
 ## 当前状态
 
+- **2026-12-31 UTC · Codex 启动 [04n 原机训练](../tasks/04n-if-output-training.md)。** [32 份探针](../results/if-scale/probe/README.md)显示八步 IF GCN 刚初始化时，八个编号的最后分类器输入均为零，原版 32 步后已有 975 至 1,024 张图发放。去偏移与保留偏移的更新匹配相差两档，按要求停机复议。三方统一保留乘 2 与乘 8 两个候选，后者标注定尺不稳。两张空卡预检已通过，[正式训练登记](../tasks/04n-training-reviewed.json)包含 120 份。全部冻结且单独复核前不能解封 U。已在原机核对 56 项新测试和 56 项历史回归，另有[替代梯度与精度调研](research/snn-accuracy-limit.md)。
+
 - **2026-12-31 UTC · Codex 完成 [04m 标准 GCN 迁移](../results/gcn-scale/summary.md)。** 7 组 56 份新模型均通过同卡重载与一次内部 H，另复用 04j 的 40 份记录。普通 20% 为 58.0875%。输出除以 100 的八步 IF 在 0%、10%、20% 三档依次为 54.0450%、54.6925%、54.5825%，均落后。零档相对未缩放 IF 低 1.5950 点，八个编号全部下降。零档能否胜 10% 或 20% 均未定。[两套复算](../results/gcn-scale/REPRODUCE.md)、[诊断](../results/gcn-scale/diagnosis.md)及[三方复核](../results/gcn-scale/cross-review.json)已完成，原服务器 59 项测试通过，另有[文献正例与反例](research/gcn-spikes-evidence.md)。未开外部测试，未重跑旧模型或 LIF。
 
 - **2026-12-27 UTC · Codex 完成 [04k](../results/gin-spike-fit/summary.md) 的 48 份 IF 与对照确认。** 每份首次最佳 V 与重载整数相符，各评一次内部 H。八步 IF、20% 分支 dropout、输出分数除以 100 的 Sτ20 为 65.0025%，比 30% dropout 的普通 A30 高 2.30 点，八个编号全赢，亦通过三项普通配方调整。相同缩放的静态九档为 64.565%，差 0.4375 点，未校正交叉重抽区间跨零。结果支持整套配方，机制尚未分离。原训练环境重算、[三方复核](../results/gin-dose/cross-review.json)与 20 项测试完成，未动原测试集。负责人暂停 LIF，未启动。后续先检验普通 GIN 在真实回复树任务中的位置。
