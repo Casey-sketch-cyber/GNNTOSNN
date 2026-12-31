@@ -1,0 +1,20 @@
+{
+  "analysis_commit": "06f28082d48da097dd246d0744976d27f57ac13e",
+  "approval_sha256": "327b1a492017740953d10a759212c7886db8539dce5c0b9f978d939e4502dfe0",
+  "commit": "68cb5d12d071bd3cc40f3b165ff170025a0b19f4",
+  "count": 120,
+  "exit": 0,
+  "export_commit": "47111c455e58cfae82e9f9f8dc5a492e61862fc1",
+  "frozen": "f855f4a09aff4f31af8a5638ef34234ba147c8ab8b982fb369ad168d068ab057",
+  "log_sha256": {
+    "holdout": "ac2200e294cd60d5ee4747253aad523c015b8890cd9b9d5a34b45f49f8e3ae60",
+    "profile": "9af233f550401f5ddca9c03de89062cfb73a4846aff80598d97a1bae30d1fe38",
+    "train": "1e325c1cb8f9bc4a47ee7a5be6147072b0be6443cd0816e7f53f944b900dab3c"
+  },
+  "pressure": "e1540214513b983b17b5ec563b207d998ba200e7602ea2492680ee872cb55d1b",
+  "profile_exit": 0,
+  "release": "41d3e70ae74647d48783f64fab2b849003cb01bab5d709cb8fe9a3ecd3d9bf88",
+  "seal": "e7096a204ea85e1f9b0a313c2a739751bab98213042175de3f588c8cddd3483a",
+  "teacher": null,
+  "train_exit": 0
+}

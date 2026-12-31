@@ -1,0 +1,9 @@
+{
+  "key": "response-gcn-P2-s1011",
+  "training": "fa1d8841fb39959b2985d96295e8a0d4dcfad114df44be643b0dfde8099e1cdb",
+  "weights": "9e99ede67879c39274451d7edd6cfb3cdbd76326b0681c123083119b915bf949",
+  "epoch": 143,
+  "val": 2982,
+  "train": 25152,
+  "card": 0
+}

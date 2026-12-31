@@ -40,3 +40,21 @@ python -B scripts/report_if_scale.py check
 - [双卡预检](../../scripts/if_scale_budget.py)用合成批次估算运行时间。显存指标是四个进程各自的 PyTorch 已分配内存峰值之和，不等同于显卡驱动报告的整卡用量，也不代表能耗。预检的 240 轮只用于预算，实际停止遵循训练规则。
 - [共用检查](../../scripts/if_scale_pressure.py)覆盖开跑、每 20 轮、重载前后。记录中的最小空闲显存和外来负载峰值只代表采样点。原始压力记录留服务器，归档仅含匿名汇总与清单摘要。仅凭仓库能核对这份汇总与批准的一致性，无法重建两次采样之间的实际负载。
 - [模拟测试](../../tests/test_if_scale_receipts.py)在原机临时目录执行。训练审批中的 `simulation_source_sha256` 对应当时送入临时目录的字节，末尾比 Git 中的 LF 文件多一个换行。要核对该项可用 `(git show HEAD:tests/test_if_scale_receipts.py && printf '\n') | sha256sum`。它与真实训练记录的指纹分开。
+
+## 本批实测与凭据
+
+在两张 RTX 6000D 上每卡四路，单份只用其中一张卡。[预检](records/budget.json)允许纳入 G。以下时间由记录中的纳秒时间戳相减，含协调与并行开销，不能当成 GPU 时或能耗。
+
+|步骤|原始依据|本批记录|
+|---|---|---|
+|训练登记到全体冻结|[登记](records/registration.json)的 start_ns 至[冻结](records/frozen.json)的 frozen_ns|44,238.27 秒，约 12 小时 17 分|
+|训练、同卡重载|[逐次表](runs.md)及其链接的训练和重载文件|120 份，共 20,654 轮，同卡重载的 120 个验证正确数全部吻合|
+|压力检查|[采样汇总](pressure.json)|卡 0、1 分别 673、669 次，采样未见外部进程，未触发重查或暂停|
+|获[批准](../../tasks/04n-holdout-reviewed.json)后一次内部留出|[解封](records/release.json)的 start_ns 至[封存](records/seal.json)的 done_ns|43.65 秒，120 份独占登记和 120 份成绩|
+|两套程序复核|[结果](verified.json)、[点差和区间](tables.md)|15 组，每组 8 个编号，每项 50,000 次重抽，共 32 项，绝对容差 2×10⁻¹⁰|
+
+按编号核对[逐次表](runs.md)链接的训练记录。GCN 的 A、B、X2、X8、G 在每个编号内的初始参数摘要 `init` 相同，GIN 的 A 与 B 同样相同，普通 GCN 的 P、P2、P8 也相同。I 和 R 按设计修改实际参数初值。首轮训练损失按组取八份的算术平均，首次降率和训练轮数取中位数。核算 G 减 A 时，按 1011–1018 顺序将两组各自的留出 `correct` 整数相减。大表中的舍入值只作展示。
+
+- [执行回执](receipt.json)记录训练版本 `68cb5d12d071bd3cc40f3b165ff170025a0b19f4`、统计版本 `06f28082d48da097dd246d0744976d27f57ac13e`、含批准的导出版本 `47111c455e58cfae82e9f9f8dc5a492e61862fc1`。从头训练，无教师。
+- [冻结清单](records/frozen.json)绑定 244 个文件。[封存清单](records/seal.json)扩展到 486 个文件，再加它自身共 487 份记录。再加四份汇总 JSON 和两张表即 493 个导出文件。完整压力日志、原图、断点与权重只在原服务器保存。
+- 核对两种指纹时应区分对象和字节。用 `sha256sum` 核对文件原始字节，[回执](receipt.json)中的 `frozen` 和 `seal` 依次是 `f855f4a09aff4f31af8a5638ef34234ba147c8ab8b982fb369ad168d068ab057` 和 `e7096a204ea85e1f9b0a313c2a739751bab98213042175de3f588c8cddd3483a`。[解封记录](records/release.json)里的 `frozen` 则是 [content_hash](../../scripts/gin_study.py) 对解析后的对象按键排序、紧凑序列化后计算的摘要。[审计逻辑](../../scripts/if_scale_audit.py)分别检查二者。

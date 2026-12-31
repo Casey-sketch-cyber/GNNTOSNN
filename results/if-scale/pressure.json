@@ -1,0 +1,32 @@
+{
+  "cards": [
+    {
+      "card": 0,
+      "checks": 673,
+      "events": 673,
+      "external_samples": 0,
+      "first_external_ns": null,
+      "last_external_ns": null,
+      "max_external_mib": 0,
+      "max_external_sm": 0.0,
+      "min_free_mib": 42419,
+      "rechecked": 0
+    },
+    {
+      "card": 1,
+      "checks": 669,
+      "events": 669,
+      "external_samples": 0,
+      "first_external_ns": null,
+      "last_external_ns": null,
+      "max_external_mib": 0,
+      "max_external_sm": 0.0,
+      "min_free_mib": 46779,
+      "rechecked": 0
+    }
+  ],
+  "commit": "68cb5d12d071bd3cc40f3b165ff170025a0b19f4",
+  "events": 1342,
+  "frozen": "f855f4a09aff4f31af8a5638ef34234ba147c8ab8b982fb369ad168d068ab057",
+  "manifest_sha256": "938969a8a90cf29e487615455e17aa611f0fcf0ffa008e74afc913bb9a51fa9e"
+}

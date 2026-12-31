@@ -4,6 +4,8 @@
 
 ## 当前状态
 
+- **2026-12-31 UTC · Codex 完成 [04n](../results/if-scale/summary.md) 120 份从头训练、同卡重载与一次内部 U。** 同一除数 100 令 IF GIN 提高 2.9600 点、IF GCN 下降 1.6375 点，效应差 +4.5975 点通过主检。IF GCN 乘 2 和乘 8 均未定，后续合取未开启。只改读出替代梯度的 IF 为 55.3125%，低于普通 20% 加 L2 的 56.7500%。[全部比较](../results/if-scale/tables.md)与[复算依据](../results/if-scale/REPRODUCE.md)已存档。[下一步建议](research/if-gcn/after-04n.md)先区分图读出的连续捷径和发放计数。无新增训练，旧 H 和外部测试未打开。
+
 - **2026-12-31 UTC · Codex 在 U 解封前保存[脉冲 GCN 研究评估](research/if-gcn/INNOVATION.md)。** 按负责人的要求先独立写下可能的突破和反例，再做[文献核对](literature-tree/literature-tree-v3.md)。三方手推核对[有限窗相邻计数](research/if-gcn-single-crossing.md)和[随机初值的连续递推及损失界](research/if-gcn-initial-phase.md)。这些是理论候选。未改 04n 的实验或评分，不代表新增运行审批。
 
 - **2026-12-31 UTC · Codex 启动 [04n 原机训练](../tasks/04n-if-output-training.md)。** [32 份探针](../results/if-scale/probe/README.md)显示八步 IF GCN 刚初始化时，八个编号的最后分类器输入均为零，原版 32 步后已有 975 至 1,024 张图发放。去偏移与保留偏移的更新匹配相差两档，按要求停机复议。三方统一保留乘 2 与乘 8 两个候选，后者标注定尺不稳。两张空卡预检已通过，[正式训练登记](../tasks/04n-training-reviewed.json)包含 120 份。全部冻结且单独复核前不能解封 U。已在原机核对 56 项新测试和 56 项历史回归，另有[替代梯度与精度调研](research/snn-accuracy-limit.md)。

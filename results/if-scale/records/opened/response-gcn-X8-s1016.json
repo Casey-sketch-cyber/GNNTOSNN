@@ -1,0 +1,9 @@
+{
+  "key": "response-gcn-X8-s1016",
+  "frozen": "66d24362353d43bba769b58f6ef21dc4cf3caa7d8f6fd9cda1cf2fec6e6a679a",
+  "training": "0c56b109e625622c69cf1a3b12911e0b7504e74b637f995ab856c1b97e6a4d22",
+  "weights": "8469d3a44319663c95218bd980f47cc4b5653fae8d84fcdef80f1fc8361302c9",
+  "epoch": 133,
+  "card": 1,
+  "start_ns": 1798732808007437510
+}
