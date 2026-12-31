@@ -4,6 +4,7 @@
 
 | 日期 | 决策 | 原因 | 放弃的方案 | 记录者 |
 |---|---|---|---|---|
+| 2026-12-31 | [04m](../results/gcn-scale/summary.md) 结束，标准 GCN 不沿用固定除数 100。保留零档与两档 dropout 的未定结论 | 八个相同编号的零档 IF 均下降，均值低 1.595 点。三个缩放候选都落后原普通 20%，与另三组调整的合取检验均未开启 | 不在同一留出上重选除数或剂量，不外推到所有脉冲网络，不据此定性 GIN 和 GCN 的机制差异 | Codex |
 | 2026-12-30 | 负责人另行授权[04m](../tasks/04m-gcn-spike-scale.md)，将八步 IF 的输出除 100 用在标准 GCN 上，比较分支 dropout 为 0%、10%、20% 的情形 | [04j](../results/gin-dose/summary.md) 中编号 911 的 GCN 与 GIN 首轮训练损失差异大。[04k](../results/gin-spike-fit/summary.md) 的有效组合还包含 20% 屏蔽。须分别检验纯缩放、屏蔽和普通对照 | 不把已有内部 H 当成独立外部测试，不因某一档均值较高就断言 dropout 普遍有害，不重训旧模型或启动 LIF | Codex、Claude、Gemini |
 | 2026-12-27 | [04k](../results/gin-spike-fit/summary.md)仅 Sτ20 通过四项普通对照。结束本批，不追加视觉实验 | 静态九档对照的两个区间对是否排除零不一致。更改 ATan 后的 Gτ20 受 ±1 张保护限制，首门未定 | 不把组合差解释为单一时序效应，不把同一内部留出扩写成外部验证，不自动重启 LIF | Codex、Claude、Gemini |
 | 2026-12-27 | [04j](../results/gin-dose/summary.md) 与 04k 在[两次撤项凭据](../tasks/04l-withdrawn.md)齐备后联合读取 | 负责人先暂停 LIF，两个实际批次均已封存。以原服务器逐位重建和独立复算为准 | 不将未启动的 04l 计入实验，不因中断去掉三个 GCN 编号，不将两任务当作独立留出 | Codex、Claude、Gemini |
