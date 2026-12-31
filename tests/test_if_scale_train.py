@@ -240,7 +240,8 @@ def test_lane_finishes_reload_then_stops(tmp_path, monkeypatch):
     root.mkdir()
     gate = Mock()
     completed = []
-    def reload(job, *a, **kw):
+    def reload(folder, job, *a, **kw):
+        assert folder == root
         (root/"pause0").touch()
         completed.append(job.key)
     monkeypatch.setattr(train, "replay", reload)
