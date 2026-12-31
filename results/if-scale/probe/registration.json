@@ -1,0 +1,38 @@
+{
+  "commit": "a71e45fbfc142210c23846e0efa792e17c8dc2e5",
+  "plan": "bac0394af17cb58e544f12c792c754675b9b8054a2a4e18f79db017cc2202298",
+  "lock": "740a1827f29ba9c3b79c48946328aae938b42f91",
+  "previous": "80bb5704f767a0bca67e4249b52109e217f735823290cd2596a8e70b6b4e1170",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "torch_geometric": "2.8.1",
+    "spikingjelly": "2.1.0",
+    "cuda": "12.8"
+  },
+  "start_ns": 1798686276585073155,
+  "data": {
+    "seed": 46027,
+    "source": "62240e97d3cbc169f77cc853d7070e19d64939bd58ee2f1a7b791d8e60737696",
+    "splits": {
+      "F": {
+        "count": 35000,
+        "indices": "e2cf08390b0fd3631029aa645a597b113a03323082d2c4f12ffafb92b78ab308",
+        "input": "b5226ded158c68ce220a2f19415c5926beb2360db13b957577662836c928b466",
+        "file": "09f895e3ca4ce8c9d170211cadb09c2fd9cd640226a4c6f3b13ee2a4fda68ede",
+        "nodes": 4117796,
+        "edges": 32942368
+      },
+      "U": {
+        "count": 5000,
+        "indices": "91358bc2b776336ddca52a14d3e1f389b858e8d16dbb98220d99eb09fb05bc51",
+        "input": "dfeb5bb4223f755fa3d1762585955ae73b96fd07162cb671c00ada7686c4aafb",
+        "file": "818eb6b89ff27b70f86f10669ba15465543b71598e69a564d7c3eba44de5382c",
+        "nodes": 587849,
+        "edges": 4702792
+      }
+    },
+    "order": 46028,
+    "warm": "ec0e1fb6bf72d864898b19747799d69a835e32f3467e18576a28c3d8e5252fd2",
+    "measurement": "a7590b0b488a9b927f8bb53de6d70225c696474d8ebe0cfa94ee106cf4f02df6"
+  }
+}

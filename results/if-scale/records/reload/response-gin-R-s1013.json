@@ -1,0 +1,9 @@
+{
+  "key": "response-gin-R-s1013",
+  "training": "2e56e50c226b4329be5ac4f05cb6a0812be23d0c7377de95ba23c74acb6a297b",
+  "weights": "6a75d01e25b90be141f46217b4ccc45ec57ae5418946dae11b96d32e095c3e23",
+  "epoch": 138,
+  "val": 2922,
+  "train": 22800,
+  "card": 0
+}

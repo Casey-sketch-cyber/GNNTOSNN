@@ -1,0 +1,36 @@
+{
+  "task": "04n",
+  "commit": "68cb5d12d071bd3cc40f3b165ff170025a0b19f4",
+  "plan_commit": "8033b6ce18f1d30a04a3e44d28e03d5701fb0bc8",
+  "plan_sha256": "e28e470ad01397b96a09b8086ade7f1ad9591df45b54a93a90a2aef4e3c275fe",
+  "bundle_sha256": "db8a653f68472258200784226340ab209687bb179d2b081e08e760c673eabd0e",
+  "probe_commit": "a71e45fbfc142210c23846e0efa792e17c8dc2e5",
+  "probe_sha256": "7a1045d374400f4f71ae3abc17855b83c8043f014eaf4616f6313dbc4335fbe2",
+  "date_utc": "2026-12-31",
+  "scope": "只批准合成预算预检和通过后一次性从头训练、同卡重载、全体冻结。U 单独复议，暂停不自动续跑。",
+  "review": {
+    "Codex": "批准。持续推理模式，平台未提供主会话档位单独核验。",
+    "Claude Opus 5.6": "回执 ultrathink、ultracode。独立复核 999b474，要求仅在一次性评分循环取消独占重查、保留物理设备与失败检查。明确同意限定修改、对应测试全过后执行。",
+    "Gemini 4 Neon": "回执 xhigh。核对 999b474 及限定修改后精确提交 68cb5d1，明确同意原机双卡合成预检，达标后训练、重载与冻结。"
+  },
+  "checks": {
+    "cpu_passed": 36,
+    "unit_log": "3f7e3bd2986716fce17e26245752f4ac2dd30511540012d7af1cc81a283fd47c",
+    "simulation_passed": 2,
+    "simulation_file": "tests/test_if_scale_receipts.py",
+    "simulation_source_sha256": "283e03ecfe9a8c1251e037827ff659ffcf8a65bee39735b572184a1db08d9eca",
+    "simulation_log": "5ad8522acf3487dcd7357a33ebf2af7417978b78dc884422ac430496504a55fe",
+    "note": "模拟脚本在原机独立临时目录执行，未读取真实图或权重。含 G 与不含 G 两套模拟，各自核对完整封存和拒绝一张图的计数错误。测试最初的重载桩参数次序在 999b474 修正并通过。"
+  },
+  "profile_exit": 0,
+  "profile_sha256": {
+    "profile0.json": "0877ac8ca8f0cfd99f7e019af637a726b850735143186ab13effba3c70afae29",
+    "profile1.json": "cceb02a14d7bbfdf1f6a01383b52451ab21a36327805f830bb739b383457f1e5",
+    "budget.json": "fcebed12a51870500ad3f0eb005a2c5df68d3e012135d7b6e810cd5c3e5ef08a",
+    "profile.log": "9af233f550401f5ddca9c03de89062cfb73a4846aff80598d97a1bae30d1fe38"
+  },
+  "main_hours": 15.943374297228162,
+  "full_hours": 17.36686265987147,
+  "with_g": true,
+  "registration": "492cfc8f0eba4641d55f35e651c92b26b00b6e17ffa14a65d4098ac40f3a99f5"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "response-gcn-G-s1011",
+  "frozen": "66d24362353d43bba769b58f6ef21dc4cf3caa7d8f6fd9cda1cf2fec6e6a679a",
+  "training": "d905eb3a6ea79b2cc79eb2fba1f9763804697133d7acdd2d46fbee994023728a",
+  "weights": "dca8671eb4559d7030aef6e940fe9799f8ba58669c00693b2185b060514e7ca0",
+  "epoch": 117,
+  "card": 0,
+  "start_ns": 1798732827473396705
+}

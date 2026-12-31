@@ -1,0 +1,99 @@
+{
+  "date_utc": "2026-12-31",
+  "task": "04n",
+  "scope": "标准 CIFAR10-SP，八步 IF 从头训练，GCN 为目标，GIN 为输出除数的架构对照。U 为本批内部留出，曾参与早期训练。未读旧 H、外部测试或教师权重。未启动下一轮。",
+  "revisions": {
+    "base": "73fae0a1362d373dc5d67619b4c6cf5e459a662f",
+    "probe": "a71e45fbfc142210c23846e0efa792e17c8dc2e5",
+    "plan": "8033b6ce18f1d30a04a3e44d28e03d5701fb0bc8",
+    "training": "68cb5d12d071bd3cc40f3b165ff170025a0b19f4",
+    "analysis": "06f28082d48da097dd246d0744976d27f57ac13e",
+    "holdout_approval_and_export": "47111c455e58cfae82e9f9f8dc5a492e61862fc1",
+    "archive_and_review": "c6adbb34ad26de3e0a79a2bdf0ae54c9ade11798",
+    "interpretation_clarifications": "cdbad239b247ccff980d7a7fdf25067658a68450"
+  },
+  "evidence": {
+    "probe_approval": "../../tasks/04n-probe-reviewed.json",
+    "training_approval": "../../tasks/04n-training-reviewed.json",
+    "holdout_approval": "../../tasks/04n-holdout-reviewed.json",
+    "receipt": "receipt.json",
+    "pressure": "pressure.json",
+    "summary": "summary.json",
+    "verification": "verified.json",
+    "training": 120,
+    "reload": 120,
+    "opened": 120,
+    "holdout": 120,
+    "epochs": 20654,
+    "frozen_files": 244,
+    "sealed_files_before_manifest": 486,
+    "record_files_including_seal": 487,
+    "exported_files": 493,
+    "transport_sha256": "d7ea0185ad16e8b42fdec35a95be4786f856f54bc5780363fdd359fa5696d50d",
+    "transport_bytes": 2238171,
+    "teacher": null,
+    "pending": 0,
+    "failed": 0
+  },
+  "verification": {
+    "scope": "仅在原机执行。统计代码在解封前锁定。封存后两套实现用同一份匿名逐图记录及同一随机流交叉核算。复算使用另一个干净检出，禁用 GPU，不载入图数据或权重。逐份记录与共用摘要可核对，不能仅由仓库复原现场的原始权重或连续负载。",
+    "test_command": "python -B -m pytest -q --basetemp=\"$NEW_PRIVATE_TMP/pytest\" tests/test_if_scale_{probe,train,receipts,stats,pressure,report}.py tests/test_gcn_scale.py tests/test_gin_dose.py tests/test_gin_fit.py tests/test_gin_recovery_barrier.py",
+    "archive_command": "python -B scripts/report_if_scale.py check",
+    "prescore": "审批文件列有 56 项实现测试和全量模拟统计的回执。另有历史回归与本次干净检出测试重叠，不能累加为独立样本。",
+    "temp_note": "复现时将 NEW_PRIVATE_TMP 设置成原机个人空间内的空临时目录。测试文件组采用 Bash 花括号展开。",
+    "exit_codes": {
+      "profile": 0,
+      "train": 0,
+      "holdout": 0,
+      "ship": 0,
+      "archive_check": 0
+    },
+    "tests_passed": 112,
+    "warnings": "两条 PyTorch torch.jit.script 弃用警告",
+    "checked_at_utc": "2026-12-31T16:14:16Z",
+    "git_clean": true,
+    "archive_files_lf_sha256": {
+      "summary.json": "64409fae85c696ca340f850b882609e7b31cc9e7be3ec538f3fbbd9522187c51",
+      "verified.json": "61f5a98db033e8888d031c364e476d9206e1c52eb59c50500beaff35ebf490a7",
+      "pressure.json": "e1540214513b983b17b5ec563b207d998ba200e7602ea2492680ee872cb55d1b",
+      "receipt.json": "3871675a6e7eb31e3093b564078d83f3c78ade341c459c68b4ffed56fd3fb7ac",
+      "tables.md": "7ec226b63b90fad222e78cd2004db577ee429ca24812c7d549f4a12dfed60292",
+      "runs.md": "9ce9ac6a0026a61375c74167c316cd6deb3d372ac09595b46ef3cbed8043fb85",
+      "records/seal.json": "e7096a204ea85e1f9b0a313c2a739751bab98213042175de3f588c8cddd3483a"
+    },
+    "server_log_sha256": {
+      "archivecheck.log": "6f0f7ba331f17ee13e6e638ccfa0bd8c9077636620fd3f29c1728847dd0f05fd",
+      "ship.log": "cec74e37b800f5c5222ebac666000c5d0d53bbab31f18bca36fd575dcf960202"
+    }
+  },
+  "review": {
+    "codex": "核对预检、全部训练、验证重载、冻结和一次评分顺序。封存后用逐份正确整数核算主要差值、训练轨迹、同编号初始参数与卡的一致性。主会话无可独立核实的具体思考档位。",
+    "claude": {
+      "model": "claude-opus-5-6",
+      "settings": [
+        {
+          "id": "effort",
+          "value": "ultrathink"
+        },
+        {
+          "id": "ultracode",
+          "value": true
+        }
+      ],
+      "scope": "静态阅读归档，手算抽查。核对三项主检、关闭的次级路径、失训门槛、±1 张保护和读出分解。以独立检出复算成功为条件，同意结项。",
+      "response": "按意见区分移植输出除数和整套 GIN 配方，前置说明两个单独效应是描述项，明确等效 ε 与训练随机性的范围。补入五维连续直达项的限制。"
+    },
+    "gemini": {
+      "model": "gemini-4-neon-xhigh",
+      "settings": [
+        {
+          "id": "thought_level",
+          "value": "xhigh"
+        }
+      ],
+      "scope": "静态阅读归档，核对 G 减 A 逐编号变化、调度中位数、等效参数和反向规则的证据边界，认为无阻断，待独立检出复算。",
+      "response": "补充 G 和 A 都关闭屏蔽和 L2、两者训练与内部留出的差距，以及冻结探针不能替代端到端比较的限制。"
+    }
+  },
+  "conclusion": "按既定规则保留两架构缩放效应之差为正、两个放大候选未定、两条次级检验路径未开启。G 只作描述。静态审阅不等同于两名审阅者各自重跑。后续推导、查证和预测不构成新实验授权。"
+}

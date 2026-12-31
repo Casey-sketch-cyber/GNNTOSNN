@@ -1,0 +1,9 @@
+{
+  "key": "response-gcn-P8-s1011",
+  "training": "45efc88d9bf1c7bc647e9faf868ee6d8995a1f52452117834245fdac0a2fe8df",
+  "weights": "1ee53a6253e42b2e25960a62784c03eab40858fb6f3de7975a68d6bf2fc5e41b",
+  "epoch": 129,
+  "val": 2970,
+  "train": 25753,
+  "card": 0
+}

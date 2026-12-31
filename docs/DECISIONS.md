@@ -4,6 +4,9 @@
 
 | 日期 | 决策 | 原因 | 放弃的方案 | 记录者 |
 |---|---|---|---|---|
+| 2026-12-31 | 04n 全部冻结并[三方复核](../tasks/04n-holdout-reviewed.json)后仅评一次内部 U，按[原判据](../tasks/04n-if-output-training.md)结束本批 | [三项主检](../results/if-scale/tables.md)中两架构对除数 100 的反应差异通过，IF GCN 放大两项均未定。更换读出替代梯度的留出差值区间跨零 | 不启用两条次级检验路径，不按 U 选倍率，不把替代梯度间的差说成相对理想梯度的损失，不自动启动[新方案](research/if-gcn/after-04n.md) | Codex |
+| 2026-12-31 | 负责人要求突破问题先按现有证据独立构思，再交换竞争解释，保存能推翻各自想法的条件，最后针对候选查论文 | [本轮原始构思](research/if-gcn-ideas-before-search.md)与[检索次序](literature-tree/literature/if-gcn-search.md)分开记录。查到相同问题已充分解决就不重复，只有部分重合时只补缺少的强对照 | 不把既有知识说成盲想，不以未搜到为首创证据，不据新设想更改已冻结的 04n | 负责人、Codex |
+| 2026-12-31 | [04n](../tasks/04n-if-output-training.md) 用同批 35,000 张 F、5,000 张 V、5,000 张内部 U，分别对照输出初值、等效读出步长、普通版尺度和读出替代梯度。仅批准冻结前流程 | [原始测量](../results/if-scale/probe/README.md)的更新定尺触发 sensitive_D。三方复议后保留原定去偏移的乘 2、乘 8 两项，乘 8 始终标注为不稳定探索项。正式矩阵通过合成预算门槛，包含 G | 不换锚、不追加乘 4 或乘 32、不按 U 选参数，不据固定候选的成败评价自动定尺算法，不与原 H 的数值直接做差 | [Codex、Claude、Gemini](../tasks/04n-training-reviewed.json) |
 | 2026-12-31 | [04m](../results/gcn-scale/summary.md) 结束，CIFAR10-SP 上这套标准八步 IF GCN 不沿用固定除数 100。保留零档与两档 dropout 的未定结论 | 八个相同编号的零档 IF 均下降，均值低 1.595 点。三个缩放候选都落后原普通 20%，与另三组调整的合取检验均未开启 | 不在同一留出上重选除数或剂量，不外推到所有脉冲网络，不据此定性 GIN 和 GCN 的机制差异 | [Codex、Claude、Gemini](../results/gcn-scale/cross-review.json) |
 | 2026-12-30 | 负责人另行授权[04m](../tasks/04m-gcn-spike-scale.md)，将八步 IF 的输出除 100 用在标准 GCN 上，比较分支 dropout 为 0%、10%、20% 的情形 | [04j](../results/gin-dose/summary.md) 中编号 911 的 GCN 与 GIN 首轮训练损失差异大。[04k](../results/gin-spike-fit/summary.md) 的有效组合还包含 20% 屏蔽。须分别检验纯缩放、屏蔽和普通对照 | 不把已有内部 H 当成独立外部测试，不因某一档均值较高就断言 dropout 普遍有害，不重训旧模型或启动 LIF | Codex、Claude、Gemini |
 | 2026-12-27 | [04k](../results/gin-spike-fit/summary.md)仅 Sτ20 通过四项普通对照。结束本批，不追加视觉实验 | 静态九档对照的两个区间对是否排除零不一致。更改 ATan 后的 Gτ20 受 ±1 张保护限制，首门未定 | 不把组合差解释为单一时序效应，不把同一内部留出扩写成外部验证，不自动重启 LIF | Codex、Claude、Gemini |

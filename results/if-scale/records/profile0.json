@@ -1,0 +1,219 @@
+{
+  "commit": "68cb5d12d071bd3cc40f3b165ff170025a0b19f4",
+  "plan": "e28e470ad01397b96a09b8086ade7f1ad9591df45b54a93a90a2aef4e3c275fe",
+  "card": 0,
+  "start_ns": 1798687694906576110,
+  "end_ns": 1798687869632597024,
+  "measured": [
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "response-gcn-A-s1011",
+        "response-gcn-A-s1013",
+        "response-gcn-A-s1015",
+        "response-gcn-A-s1017"
+      ],
+      "lanes": 4,
+      "train_seconds": 6.837778253015131,
+      "val_seconds": 1.842260838020593,
+      "peak": 13554243584
+    },
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "response-gin-A-s1011",
+        "response-gin-A-s1013",
+        "response-gin-A-s1015",
+        "response-gin-A-s1017"
+      ],
+      "lanes": 4,
+      "train_seconds": 6.555849422002211,
+      "val_seconds": 1.4804036510176957,
+      "peak": 13932607488
+    },
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "response-gcn-B-s1011",
+        "response-gcn-B-s1013",
+        "response-gcn-B-s1015",
+        "response-gcn-B-s1017"
+      ],
+      "lanes": 4,
+      "train_seconds": 6.679892849992029,
+      "val_seconds": 1.813685191969853,
+      "peak": 13554552320
+    },
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "response-gin-B-s1011",
+        "response-gin-B-s1013",
+        "response-gin-B-s1015",
+        "response-gin-B-s1017"
+      ],
+      "lanes": 4,
+      "train_seconds": 6.528123472002335,
+      "val_seconds": 1.4807380069978535,
+      "peak": 13933412864
+    },
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "response-gcn-X2-s1011",
+        "response-gcn-X2-s1013",
+        "response-gcn-X2-s1015",
+        "response-gcn-X2-s1017"
+      ],
+      "lanes": 4,
+      "train_seconds": 6.681275593000464,
+      "val_seconds": 1.8113360070274211,
+      "peak": 13554552320
+    },
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "response-gcn-X8-s1011",
+        "response-gcn-X8-s1013",
+        "response-gcn-X8-s1015",
+        "response-gcn-X8-s1017"
+      ],
+      "lanes": 4,
+      "train_seconds": 6.684054642973933,
+      "val_seconds": 1.811643834982533,
+      "peak": 13554552320
+    },
+    {
+      "card": 0,
+      "side": "a",
+      "keys": [
+        "response-gcn-P-s1011",
+        "response-gcn-P-s1013",
+        "response-gcn-P-s1015",
+        "response-gcn-P-s1017"
+      ],
+      "lanes": 4,
+      "train_seconds": 1.0113830199697986,
+      "val_seconds": 0.39260319800814614,
+      "peak": 2202059776
+    },
+    {
+      "card": 0,
+      "side": "a",
+      "keys": [
+        "response-gcn-P2-s1011",
+        "response-gcn-P2-s1013",
+        "response-gcn-P2-s1015",
+        "response-gcn-P2-s1017"
+      ],
+      "lanes": 4,
+      "train_seconds": 1.0177529660286382,
+      "val_seconds": 0.39119205897441134,
+      "peak": 2202059776
+    },
+    {
+      "card": 0,
+      "side": "a",
+      "keys": [
+        "response-gcn-P8-s1011",
+        "response-gcn-P8-s1013",
+        "response-gcn-P8-s1015",
+        "response-gcn-P8-s1017"
+      ],
+      "lanes": 4,
+      "train_seconds": 1.017723605968058,
+      "val_seconds": 0.3915435709641315,
+      "peak": 2202059776
+    },
+    {
+      "card": 0,
+      "side": "a",
+      "keys": [
+        "response-gcn-C-s1011",
+        "response-gcn-C-s1013",
+        "response-gcn-C-s1015",
+        "response-gcn-C-s1017"
+      ],
+      "lanes": 4,
+      "train_seconds": 0.9783422640175559,
+      "val_seconds": 0.3918700290378183,
+      "peak": 2171089920
+    },
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "response-gcn-I-s1011",
+        "response-gcn-I-s1013",
+        "response-gcn-I-s1015",
+        "response-gcn-I-s1017"
+      ],
+      "lanes": 4,
+      "train_seconds": 6.6820709080202505,
+      "val_seconds": 1.8122594279702753,
+      "peak": 13554552320
+    },
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "response-gin-I-s1011",
+        "response-gin-I-s1013",
+        "response-gin-I-s1015",
+        "response-gin-I-s1017"
+      ],
+      "lanes": 4,
+      "train_seconds": 6.526755426020827,
+      "val_seconds": 1.4832073809811845,
+      "peak": 13933412864
+    },
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "response-gcn-R-s1011",
+        "response-gcn-R-s1013",
+        "response-gcn-R-s1015",
+        "response-gcn-R-s1017"
+      ],
+      "lanes": 4,
+      "train_seconds": 6.685727345000487,
+      "val_seconds": 1.8116669169976376,
+      "peak": 13554552320
+    },
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "response-gin-R-s1011",
+        "response-gin-R-s1013",
+        "response-gin-R-s1015",
+        "response-gin-R-s1017"
+      ],
+      "lanes": 4,
+      "train_seconds": 6.528279040998314,
+      "val_seconds": 1.4819731320021674,
+      "peak": 13933412864
+    },
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "response-gcn-G-s1011",
+        "response-gcn-G-s1013",
+        "response-gcn-G-s1015",
+        "response-gcn-G-s1017"
+      ],
+      "lanes": 4,
+      "train_seconds": 6.684301143977791,
+      "val_seconds": 1.8112907899776474,
+      "peak": 13554552320
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "key": "response-gin-I-s1013",
+  "frozen": "66d24362353d43bba769b58f6ef21dc4cf3caa7d8f6fd9cda1cf2fec6e6a679a",
+  "training": "d3b6e750ee8734869cc62a65c33dde459c6d30656f6c104dae1f68938127a3a8",
+  "weights": "de2c5ce89ebf59402231219c6e520c4f1b4baf136603e6c7ad5a29de0a3814cf",
+  "epoch": 128,
+  "card": 0,
+  "start_ns": 1798732819723600031
+}

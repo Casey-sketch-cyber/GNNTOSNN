@@ -1,0 +1,11 @@
+{
+  "conjunction": 6,
+  "contrasts": 32,
+  "descriptive": 23,
+  "draws": 50000,
+  "groups": 15,
+  "max_abs_tolerance": 2e-10,
+  "primary": 3,
+  "samples": 5000,
+  "seeds": 8
+}
