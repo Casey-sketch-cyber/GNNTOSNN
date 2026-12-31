@@ -1,0 +1,9 @@
+{
+  "key": "gcn-scale-ct20-s915",
+  "frozen": "7539690e49e04972991019c893b096d4b74b61a0b1e8d28a4f990b5462c55ff1",
+  "training": "8bb8b3dc2a7955a6f6ea15db19141522abb466bc41344e051a5670c7cb963360",
+  "weights": "3e6c7e1475ca402ba668194d722cd419cb5d93de0166be7b79b58a1c5180fd58",
+  "epoch": 161,
+  "card": 0,
+  "start_ns": 1798679480238361374
+}

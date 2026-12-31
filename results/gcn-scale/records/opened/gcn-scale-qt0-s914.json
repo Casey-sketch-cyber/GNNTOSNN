@@ -1,0 +1,9 @@
+{
+  "key": "gcn-scale-qt0-s914",
+  "frozen": "7539690e49e04972991019c893b096d4b74b61a0b1e8d28a4f990b5462c55ff1",
+  "training": "ebf572b321aff29770fd89e064d2f27fe537d97084e4cce80d4313c6adf67d62",
+  "weights": "acfafb51e746a66f66641a85c061f61ebb2b059d3a93573eff94b2d39cfab77f",
+  "epoch": 162,
+  "card": 1,
+  "start_ns": 1798679481646312182
+}

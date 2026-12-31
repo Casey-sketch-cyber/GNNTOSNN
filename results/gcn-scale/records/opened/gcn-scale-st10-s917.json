@@ -1,0 +1,9 @@
+{
+  "key": "gcn-scale-st10-s917",
+  "frozen": "7539690e49e04972991019c893b096d4b74b61a0b1e8d28a4f990b5462c55ff1",
+  "training": "ee65a7d7aa1268a0ef364f78c05a606b6175f6f32fdccdb77764d331fd964259",
+  "weights": "5dff1bde384273f655a786fb130bef88961348580dad4e52700027bf1aceb5eb",
+  "epoch": 187,
+  "card": 0,
+  "start_ns": 1798679472303220958
+}

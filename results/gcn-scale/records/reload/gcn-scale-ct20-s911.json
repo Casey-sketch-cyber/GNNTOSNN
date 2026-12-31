@@ -1,0 +1,9 @@
+{
+  "key": "gcn-scale-ct20-s911",
+  "training": "ab866a037dd392cbc7bbb7390a945efdbe4d1c07e76f3c63073c794713c3e527",
+  "weights": "c3b81501e4ae4a67ff3237f23ec580efafeddf3e3f0317c23df7bfdc26377c7f",
+  "epoch": 131,
+  "val": 2945,
+  "train": 28023,
+  "card": 0
+}

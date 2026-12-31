@@ -1,0 +1,9 @@
+{
+  "key": "gcn-scale-ai20-s918",
+  "training": "db058da8f1f6e9d9ab58802979c901ab65132cfa1d206ccfaca6804f943a71a0",
+  "weights": "807f3e6cbfdbe2ec5a1dd152ce54a411ceb7c9f390755f1412bc8b1bb4973b50",
+  "epoch": 161,
+  "val": 3002,
+  "train": 28466,
+  "card": 1
+}
