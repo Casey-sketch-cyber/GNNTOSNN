@@ -1,6 +1,7 @@
 """04n 只从封存文件生成统计与全量表。check 在原环境复核，不触碰图、断点或模型。"""
 import argparse
 import json
+import re
 from pathlib import Path
 
 import if_scale_stats as stats
@@ -11,6 +12,18 @@ from gin_noise_sources import lf
 from if_scale_model import LOCK, PLAN_SHA, PROBE_RESULT, REPORT, TAGS
 
 APPROVAL = Path("tasks/04n-training-reviewed.json")
+RELEASE = Path("tasks/04n-holdout-reviewed.json")
+
+
+def validate_release(root, approval, commit, pressure):
+    require(approval["commit"] == commit and approval["frozen"] == lf(root/"frozen.json")
+            and approval["registration"] == lf(root/"registration.json")
+            and approval["approved"] == ["Codex", "Claude Opus 5.6", "Gemini 4 Neon"]
+            and approval["pressure_manifest"] == pressure["manifest_sha256"]
+            and approval["count"] == read(root/"frozen.json")["count"]
+            and approval["train_exit"] == 0 and approval["mode_before_release"] == "000"
+            and re.fullmatch("[0-9a-f]{40}", approval["analysis_commit"]),
+            "训练、冻结、共用记录或三方复核不一致")
 
 
 def interval(limits):
@@ -144,13 +157,19 @@ def output(result, checked):
 
 def check():
     root = REPORT/"records"
+    receipt = read(REPORT/"receipt.json")
+    pressure = read(REPORT/"pressure.json")
+    release = read(RELEASE)
+    validate_release(root, release, receipt["commit"], pressure)
+    require(receipt["analysis_commit"] == release["analysis_commit"]
+            and receipt["approval_sha256"] == lf(RELEASE)
+            and re.fullmatch("[0-9a-f]{40}", receipt["export_commit"]),
+            "统计版本或解封复核不符")
     result = stats.archived()
     validate_identity(root, result)
     status = verify(root, result)
     for name, body in output(result, status).items():
         require((REPORT/name).read_text(encoding="utf8") == body, name+" 无法复现")
-    receipt = read(REPORT/"receipt.json")
-    pressure = read(REPORT/"pressure.json")
     require(receipt["pressure"] == lf(REPORT/"pressure.json")
             and pressure["commit"] == result["commit"] and pressure["frozen"] == result["frozen"]
             and pressure["events"] == sum(c["events"] for c in pressure["cards"])

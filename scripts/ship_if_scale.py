@@ -3,7 +3,7 @@ import hashlib
 import io
 import json
 import os
-from pathlib import Path
+import subprocess
 import tarfile
 
 import direct_guard as guard
@@ -15,7 +15,15 @@ from if_scale_data import NEW
 from if_scale_model import jobs
 from if_scale_pressure import summarize
 from if_scale_stats import compute
-from report_if_scale import APPROVAL, as_json, output, validate_identity, verify
+from report_if_scale import APPROVAL, RELEASE, as_json, output, validate_identity, validate_release, verify
+
+
+def source_revision(analysis):
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    subprocess.run(["git", "merge-base", "--is-ancestor", analysis, head], check=True)
+    subprocess.run(["git", "diff", "--quiet", analysis, head, "--", "scripts", "src", "configs",
+                    "requirements", "tasks/04n-if-output-training.md", str(APPROVAL)], check=True)
+    return head
 
 
 def files(with_g):
@@ -83,13 +91,10 @@ def main():
     require(all((work/"checks"/(k+".exit")).read_text().strip() == "0" for k in phases)
             and not (root/"failed").exists() and (root/"seal.json").is_file()
             and not any((root/f"pause{i}").exists() for i in (0, 1)), "没有完整封存，禁止统计")
-    release = read(Path("tasks/04n-holdout-reviewed.json"))
-    require(release["commit"] == commit and release["frozen"] == lf(root/"frozen.json")
-            and release["registration"] == lf(root/"registration.json")
-            and release["approved"] == ["Codex", "Claude Opus 5.6", "Gemini 4 Neon"],
-            "留出复核记录不符")
+    release = read(RELEASE)
     pressure = summarize(root, commit)
-    require(pressure["manifest_sha256"] == release["pressure_manifest"], "共用记录变化")
+    validate_release(root, release, commit, pressure)
+    head = source_revision(release["analysis_commit"])
     result = compute(root, commit)
     validate_identity(root, result)
     print("primary ready", result["count"], flush=True)
@@ -97,6 +102,8 @@ def main():
     products = output(result, status)
     products["pressure.json"] = as_json(pressure)
     receipt = dict(commit=commit, count=result["count"], teacher=None,
+                   analysis_commit=release["analysis_commit"], export_commit=head,
+                   approval_sha256=lf(RELEASE),
                    profile_exit=0, train_exit=0, exit=0, frozen=result["frozen"],
                    release=lf(root/"release.json"), seal=result["seal"],
                    log_sha256={p: sha256(work/"logs"/(p+".log")) for p in phases},

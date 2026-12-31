@@ -1,7 +1,9 @@
 """04n 报告与导出白名单。测试只在临时目录构造虚拟记录。"""
 import json
+import os
 import sys
 import tarfile
+from unittest.mock import Mock
 
 import pytest
 from conftest import ROOT
@@ -54,3 +56,51 @@ def test_sensitive_record(tmp_path, bad):
     path.write_text(json.dumps(bad), encoding="utf8")
     with pytest.raises(ValueError):
         ship.checked_record(path)
+
+
+@pytest.mark.parametrize("case", ["partial", "paused", "fail", "exit", "missing", "review", "head"])
+def test_no_early_statistics(tmp_path, monkeypatch, case):
+    root = tmp_path/ship.NEW/"fit"
+    work = tmp_path/(ship.NEW+"-work")/"checks"
+    root.mkdir(parents=True)
+    work.mkdir(parents=True)
+    monkeypatch.delenv("CUDA_VISIBLE_DEVICES", raising=False)
+    monkeypatch.setattr(ship.guard, "check_sources", lambda: None)
+    monkeypatch.setattr(ship.guard, "personal_dir", lambda: tmp_path)
+    monkeypatch.setattr(ship, "RELEASE", tmp_path/"approval.json")
+    monkeypatch.setattr(ship, "summarize", lambda *a: {"manifest_sha256": "e"*64})
+    check = Mock(side_effect=AssertionError("不应提前进入统计"))
+    monkeypatch.setattr(ship, "compute", check)
+    for phase in ("profile", "train", "holdout"):
+        (work/(phase+".exit")).write_text("75" if phase == "train" and case == "exit" else "0")
+    if case != "partial":
+        (root/"seal.json").touch()
+    if case in ("paused", "fail"):
+        (root/("pause1" if case == "paused" else "failed")).touch()
+    (root/"frozen.json").write_text('{"count":120}', encoding="utf8")
+    (root/"registration.json").write_text("{}", encoding="utf8")
+    approval = dict(commit=ship.read(ship.APPROVAL)["commit"], frozen=ship.lf(root/"frozen.json"),
+                    registration=ship.lf(root/"registration.json"), pressure_manifest="e"*64,
+                    count=120, train_exit=0, mode_before_release="000", analysis_commit="1"*40,
+                    approved=["Codex", "Claude Opus 5.6", "Gemini 4 Neon"])
+    if case == "review":
+        approval["approved"].pop()
+    if case != "missing":
+        ship.RELEASE.write_text(json.dumps(approval), encoding="utf8")
+    revision = Mock(side_effect=ValueError("版本异常"))
+    monkeypatch.setattr(ship, "source_revision", revision)
+    mask = os.umask(0o077)
+    try:
+        with pytest.raises((ValueError, FileNotFoundError)):
+            ship.main()
+    finally:
+        os.umask(mask)
+    assert revision.call_count == int(case == "head")
+    check.assert_not_called()
+
+
+def test_analysis_revision():
+    head = ship.subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    assert ship.source_revision(head) == head
+    with pytest.raises(ship.subprocess.CalledProcessError):
+        ship.source_revision(ship.read(ship.APPROVAL)["plan_commit"])
