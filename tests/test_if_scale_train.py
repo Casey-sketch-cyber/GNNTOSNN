@@ -263,3 +263,41 @@ def test_one_shot(tmp_path, monkeypatch):
     assert predict.call_count == 1
     obj = read(tmp_path/"holdout"/(j.key+".json"))
     assert obj["training"] == content_hash(row) and np.array_equal(unpack_bits(obj["bitmap"]), bits)
+
+
+def test_holdout_device_and_failure(tmp_path, monkeypatch):
+    # 模拟已由协调器执行完空卡检查的子进程。评估中别的任务入卡不应废掉已评部分。
+    check = Mock()
+    monkeypatch.setattr(run, "check_device", check)
+    monkeypatch.setattr(run.guard, "check_card", Mock(side_effect=AssertionError("不重查独占")))
+    monkeypatch.setattr(run, "configure", lambda *a: None)
+    monkeypatch.setattr(run, "checked", lambda *a: None)
+    stamp = {"commit": "a"*40, "frozen_ns": 11}
+    reg = {"with_g": False, "data": {"splits": {"U": {}}}}
+    monkeypatch.setattr(audit, "registration", lambda *a: reg)
+    monkeypatch.setattr(audit, "verified", lambda *a: stamp)
+    release = dict(commit=stamp["commit"], frozen=content_hash(stamp), start_ns=12)
+    roots = [tmp_path/"full", tmp_path/"interrupted"]
+
+    def predict_once(root, job, *args, **kwargs):
+        seen.append(job.key)
+        if root == roots[1]:
+            (root/"failed").touch()
+
+    monkeypatch.setattr(run, "holdout", predict_once)
+    expected = [j.key for j in jobs(False) if j.seed % 2 == 0]
+    for root in roots:
+        run.guard.write_record(root/"control"/"holdout.json", stamp)
+        run.guard.write_record(root/"release.json", release)
+        seen = []
+        if root == roots[0]:
+            run.at_card(root, stamp["commit"], "holdout", 1)
+            assert seen == expected and check.call_count == 1+len(expected)
+            assert all(c.args == (1,) for c in check.call_args_list)
+        else:
+            with pytest.raises(ValueError, match="停止评估"):
+                run.at_card(root, stamp["commit"], "holdout", 1)
+            assert seen == expected[:1]
+    monkeypatch.setattr(run.guard, "gpu_pids", lambda card: {77} if card else set())
+    with pytest.raises(ValueError, match="两张空卡"):
+        run.clear()

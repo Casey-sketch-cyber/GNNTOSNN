@@ -100,7 +100,9 @@ def at_card(root, commit, phase, card):
     data = checked(root.parent/"data/U.pt", reg["data"]["splits"]["U"])
     device = configure(card, 0)
     for job in for_card(jobs(reg["with_g"]), card):
-        require(not (root/"failed").exists() and guard.check_card()["card"] == card, "停止评估")
+        # 双空卡由协调器在起跑前核对。一次性评估中仅查本进程归属与错误标记。
+        check_device(card)
+        require(not (root/"failed").exists(), "停止评估")
         holdout(root, job, reg, device, card, data, fingerprint, builder=build)
         print("held", job.key, flush=True)
 
