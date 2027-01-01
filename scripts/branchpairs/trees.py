@@ -138,7 +138,42 @@ def degree_features(g):
     return np.stack(out)
 
 
-def audit(left, right, split, changes):
+def stable_features(g):
+    """先用整数表示三跳均值，逐列排序后才转成浮点摘要。每张图单独算。"""
+    a, b = np.asarray(g["edges"], dtype=np.int64).T
+    src, dst = np.r_[a, b], np.r_[b, a]
+    n = len(g["x"])
+    graph = sparse.csr_matrix((np.ones(len(src), dtype=np.int64), (src, dst)), shape=(n, n))
+    deg = np.bincount(src)
+    q = int(np.lcm.reduce(deg))
+    check(0 < q <= 720720 and np.all(q % deg == 0) and int(deg.max()) <= 26, "integer bounds")
+    count = np.column_stack((np.eye(4, dtype=np.int64)[g["x"]],
+                             np.eye(16, dtype=np.int64)[np.minimum(deg, 16)-1]))
+    num, den = count, 1
+    blocks, scales = [count], [1]
+    for _ in range(3):
+        count = graph@count
+        num = (graph@num)*(q//deg)[:, None]
+        den *= q
+        check(0 <= num.min() and num.max() <= den, "integer mean overflow")
+        blocks.extend((count, num))
+        scales.extend((1, den))
+    exact = np.sort(np.hstack(blocks), axis=0)
+    v = exact / np.repeat(np.array(scales, dtype=np.int64), 20)
+    bins = np.minimum(v, 16).astype(np.int64)
+    for j in (40, 80, 120):
+        bins[:, j:j+20] = np.rint(np.round(16*v[:, j:j+20], 10)).astype(np.int64)
+    tags = bins+17*np.arange(140)
+    hist = np.bincount(tags.ravel(), minlength=17*140).reshape(-1, 17)
+    features = np.column_stack((hist, v[0], v[-1], v.mean(0), v.std(0))).ravel()
+    return features, q, exact
+
+
+def single(graphs):
+    return np.round(np.stack([stable_features(g)[0] for g in graphs]), 7)
+
+
+def audit(left, right, split, changes, evidence=None):
     p, pn, pq = recover(left, split)
     n, nn, nq = recover(right, split)
     check(pq == nq and len(p) == len(n) and nn == len(n)//2-1 and pn == nn+changes,
@@ -149,7 +184,17 @@ def audit(left, right, split, changes):
     check(separating_round(left, right) == 4, "wrong WL depth")
     x, y = stat_one(left), stat_one(right)
     error = float(np.abs(x-y).max())
-    check(error < 1e-9 and np.array_equal(np.round(x, 7), np.round(y, 7))
+    xx, qx, nx = stable_features(left)
+    yy, qy, ny = stable_features(right)
+    drift = float(max(np.abs(xx-x).max(), np.abs(yy-y).max()))
+    check(qx == qy and np.array_equal(nx, ny) and np.array_equal(xx, yy)
+          and np.array_equal(np.round(xx, 7), np.round(yy, 7)) and drift < 1e-9,
+          "exact integer statistics")
+    if evidence is not None:
+        evidence["rounding_splits"] += int(not np.array_equal(np.round(x, 7), np.round(y, 7)))
+        evidence["worst_change"] = max(evidence["worst_change"], drift)
+        evidence["max_q"] = max(evidence["max_q"], qx)
+    check(error < 1e-9
           and np.array_equal(x.reshape(-1, 21)[:, :17], y.reshape(-1, 21)[:, :17])
           and np.array_equal(joint_one(left), joint_one(right)), "old statistical separation")
     changed = np.flatnonzero(np.any(degree_features(left) != degree_features(right), axis=1))

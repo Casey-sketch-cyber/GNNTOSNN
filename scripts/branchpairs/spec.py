@@ -7,8 +7,9 @@ import subprocess
 from jointcount.spec import ALL, CLASSIC, checkin, hashes
 from synrace.common import GRID, NEURAL, check, count, filehash, private
 
-LOCK = "5b74fae42a5833edb606d3c9183ea8147ab2d66c"
+LOCK = "d9569884883a0b6eec7a86d54b22db992c00ff19"
 PLAN = Path("tasks/05g-branch-pairs.md")
+CORRECTION = Path("tasks/05g-precision.md")
 HELD = ("same", "larger", "swap")
 SMALL = tuple(range(8))
 BAGS = SMALL+(8,)
@@ -17,14 +18,14 @@ SPLITS = dict(train=1024, valid=256, **dict.fromkeys(HELD, 256))
 
 def source():
     return hashes() | {str(f): filehash(f) for f in sorted(Path("scripts/branchpairs").glob("*.py"))
-                       } | {str(PLAN): filehash(PLAN)}
+                       } | {str(p): filehash(p) for p in (PLAN, CORRECTION)}
 
 
 def checked_root(create=False):
     base, head = checkin()
-    subprocess.run(["git", "diff", "--exit-code", LOCK, head, "--", str(PLAN),
+    subprocess.run(["git", "diff", "--exit-code", LOCK, head, "--", str(PLAN), str(CORRECTION),
                     "scripts/jointcount", "scripts/joint_witness.py"], check=True)
-    root = base/"structure"
+    root = base/"structure-v2"
     if create:
         root.mkdir(mode=0o700)
     check(root.resolve(strict=True) == root and root.stat().st_uid == os.getuid()

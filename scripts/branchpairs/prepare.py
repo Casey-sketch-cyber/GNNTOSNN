@@ -72,6 +72,7 @@ def build(root):
     seen, items, checks = set(), {}, {}
     for split, size in SPLITS.items():
         rows, err, redraws, sizes = [], 0., 0, []
+        evidence = dict(rounding_splits=0, worst_change=0., max_q=0)
         for m, first in product((1, 2), (0, 1)):
             for _ in range(size//4):
                 for _ in range(1000):
@@ -82,7 +83,7 @@ def build(root):
                 else:
                     raise ValueError("templates exhausted")
                 u, v = graph(rng, p), graph(rng, n)
-                left, right, error = audit(u, v, split, m)
+                left, right, error = audit(u, v, split, m, evidence)
                 check((left, right) == (p, n), "wrong inverse")
                 seen.update((p, n))
                 err = max(err, error)
@@ -93,7 +94,7 @@ def build(root):
                              vertices=[min(sizes), max(sizes)], max_abs_marginal_error=err,
                              duplicates_redrawn=redraws, first_wl=4, first_degree_joint=3,
                              identical_old_histograms=size, identical_rounded_features=size,
-                             identical_color_joint=size)
+                             identical_color_joint=size, integer=evidence)
         print("audited", split, len(rows), "pairs", flush=True)
     check(len(seen) == 2*sum(SPLITS.values()), "repeated graphs")
     files = {}

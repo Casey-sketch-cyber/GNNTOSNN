@@ -1,11 +1,12 @@
 from itertools import product
 import random
 
+import numpy as np
 import pytest
 
 from branchpairs.prepare import demonstrate
 from branchpairs.spec import HELD, choose, tasks
-from branchpairs.trees import audit, draw, graph, recover, separating_round
+from branchpairs.trees import audit, draw, graph, recover, separating_round, stable_features
 
 
 def test_manual_solution():
@@ -20,7 +21,7 @@ def test_choices():
     assert len(set(tasks("confirm"))) == 126
 
 
-@pytest.mark.parametrize("split,m,sign", product(HELD, (1, 2), (0, 1)))
+@pytest.mark.parametrize("split,m,sign", tuple(product(HELD, (1, 2), (0, 1))))
 def test_switch(split, m, sign):
     rng = random.Random(17+sign+2*m)
     for _ in range(3):
@@ -33,3 +34,14 @@ def test_switch(split, m, sign):
             recover(dict(x=x["x"], edges=x["edges"][1:]), split)
         with pytest.raises(ValueError):
             audit(y, x, split, m)
+
+
+def test_permutation_invariance():
+    rng = random.Random(3)
+    for split in HELD:
+        for _ in range(4):
+            p, n = draw(rng, split, 2, 0)
+            a = stable_features(graph(rng, p))
+            for t in (p, n):
+                b = stable_features(graph(rng, t))
+                assert all(np.array_equal(x, y) for x, y in zip(a, b, strict=True))
