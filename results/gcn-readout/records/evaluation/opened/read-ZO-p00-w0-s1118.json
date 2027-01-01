@@ -1,0 +1,12 @@
+{
+  "key": "read-ZO-p00-w0-s1118",
+  "seed": 1118,
+  "card": 1,
+  "capture": "plain",
+  "commit": "5d56c4aec27fce62e93d9f2e791c93d33bc5a943",
+  "joint": "4aa488bf160c5568160e1ca47ccf29c2a005a591c3948956472c3fb086048b77",
+  "training": "0a8b2de660f24792556f972164bba127f9ca3464f44db45a92cbeb5ad163adb6",
+  "weights": "8336943a553e6363e3ba2f5666c329ee571175e0bed1b7155f23df5609791e39",
+  "best": 124,
+  "start_ns": 1798803939707836925
+}

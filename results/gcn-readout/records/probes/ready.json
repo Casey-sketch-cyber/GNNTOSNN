@@ -1,0 +1,1220 @@
+{
+  "commit": "1ffd0a74c9a88255499822fcd81e029bec80e81e",
+  "tests": [
+    {
+      "commit": "1ffd0a74c9a88255499822fcd81e029bec80e81e",
+      "card": 0,
+      "lanes": [
+        {
+          "index": 0,
+          "card": 0,
+          "seed": 1111,
+          "rows": [
+            {
+              "job": "read-IO-p00-w0-s1111",
+              "count": 129,
+              "checks": 3,
+              "error": 3.4608807394331607e-15
+            },
+            {
+              "job": "read-IL-p20-w1-s1111",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            },
+            {
+              "job": "read-RO-p20-w3-s1111",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            },
+            {
+              "job": "read-ZO-p20-w1-s1111",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            }
+          ],
+          "heads": [
+            {
+              "job": "response-gcn-A-s1011",
+              "summaries": [
+                {
+                  "train": 7,
+                  "val": 2,
+                  "parameters": 13765,
+                  "initial": "a3295204155c095427e9ae93902bf63c6abd93c7243ad56f3fa6201101aa57cc",
+                  "trained": "473d7a4ca48bc1607e8b9ae072fa3ed5c1f7b9ef87d636f3358da07ef7d443b7",
+                  "loss": [
+                    2.3263579560804737,
+                    2.3248209121615386
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1011,
+                  "shuffle": "56065d132be2ad0c3aae759e2fb3c8bf60f9601a98247b404fad78244b512355"
+                },
+                {
+                  "train": 13,
+                  "val": 3,
+                  "parameters": 13765,
+                  "initial": "a3295204155c095427e9ae93902bf63c6abd93c7243ad56f3fa6201101aa57cc",
+                  "trained": "45d99a2eb70dbb035b393c60c61d093f3716a1a4d1c1aeb8d8e91dfecb7eb305",
+                  "loss": [
+                    2.3309295048085295,
+                    2.3152303067288655
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1011,
+                  "shuffle": "56065d132be2ad0c3aae759e2fb3c8bf60f9601a98247b404fad78244b512355"
+                }
+              ]
+            },
+            {
+              "job": "response-gcn-P-s1011",
+              "summaries": [
+                {
+                  "train": 13,
+                  "val": 3,
+                  "parameters": 13765,
+                  "initial": "a3295204155c095427e9ae93902bf63c6abd93c7243ad56f3fa6201101aa57cc",
+                  "trained": "4420fe2ef44929841a81e61891fe7f182bf42244c805c9added96ab5dbaee12e",
+                  "loss": [
+                    2.3285781597906303,
+                    2.2928752418636353
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1011,
+                  "shuffle": "56065d132be2ad0c3aae759e2fb3c8bf60f9601a98247b404fad78244b512355"
+                }
+              ]
+            },
+            {
+              "job": "response-gcn-C-s1011",
+              "summaries": [
+                {
+                  "train": 13,
+                  "val": 3,
+                  "parameters": 13765,
+                  "initial": "a3295204155c095427e9ae93902bf63c6abd93c7243ad56f3fa6201101aa57cc",
+                  "trained": "4420fe2ef44929841a81e61891fe7f182bf42244c805c9added96ab5dbaee12e",
+                  "loss": [
+                    2.3285781597906303,
+                    2.2928752418636353
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1011,
+                  "shuffle": "56065d132be2ad0c3aae759e2fb3c8bf60f9601a98247b404fad78244b512355"
+                }
+              ]
+            }
+          ],
+          "ridge": {
+            "shape": [
+              30000,
+              4234
+            ],
+            "seconds": 86.09812472795602,
+            "solve": 81.21183850994566,
+            "tested": [
+              "m0",
+              "branches",
+              "sum",
+              "separate",
+              "B",
+              "T",
+              "P"
+            ],
+            "features": 4234,
+            "used": 4234,
+            "penalties": [
+              0.0001,
+              0.001,
+              0.01,
+              0.1,
+              1.0,
+              10.0
+            ],
+            "correct": [
+              296,
+              297,
+              297,
+              296,
+              302,
+              300
+            ],
+            "selected": 1.0,
+            "boundary": false,
+            "fingerprint": "4ad3b11d365fcb1b9c4609788f66ff873e9ac303f4cbbf339b074bc45e27cf94",
+            "train": 12633,
+            "val": 464
+          },
+          "peak": 1835505152,
+          "rss": 7087566848,
+          "available": 250892152832,
+          "start_ns": 1798802767382903802,
+          "done_ns": 1798802858625387022
+        },
+        {
+          "index": 1,
+          "card": 0,
+          "seed": 1113,
+          "rows": [
+            {
+              "job": "read-IO-p00-w0-s1113",
+              "count": 129,
+              "checks": 3,
+              "error": 3.1763061159198478e-15
+            },
+            {
+              "job": "read-IL-p20-w1-s1113",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            },
+            {
+              "job": "read-RO-p20-w3-s1113",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            },
+            {
+              "job": "read-ZO-p20-w1-s1113",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            }
+          ],
+          "heads": [
+            {
+              "job": "response-gcn-A-s1013",
+              "summaries": [
+                {
+                  "train": 11,
+                  "val": 3,
+                  "parameters": 13765,
+                  "initial": "d751acf3a99dd7b9afd87f79083305bc03095fe49cedb48193831587788b279d",
+                  "trained": "698d81fab169a4ed7a51f885e5c57da4ff80447262f746c19a87f9d6b6196574",
+                  "loss": [
+                    2.305679820304693,
+                    2.3044968002526334
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1013,
+                  "shuffle": "9f27f6c7aa9a5b4b213dc55f76cd6dd213644af6d0999f4a72d2a11dba17e5e3"
+                },
+                {
+                  "train": 11,
+                  "val": 3,
+                  "parameters": 13765,
+                  "initial": "d751acf3a99dd7b9afd87f79083305bc03095fe49cedb48193831587788b279d",
+                  "trained": "bdfe5bdcbeb8186c5f4d6c79080396bc2f23fd8de3351ec3ef9752cb42ffc6a0",
+                  "loss": [
+                    2.304239359936973,
+                    2.2904343808344167
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1013,
+                  "shuffle": "9f27f6c7aa9a5b4b213dc55f76cd6dd213644af6d0999f4a72d2a11dba17e5e3"
+                }
+              ]
+            },
+            {
+              "job": "response-gcn-P-s1013",
+              "summaries": [
+                {
+                  "train": 11,
+                  "val": 3,
+                  "parameters": 13765,
+                  "initial": "d751acf3a99dd7b9afd87f79083305bc03095fe49cedb48193831587788b279d",
+                  "trained": "a340b7f5b02d6bbb90ac09b7828009c7858756dc9b436d940d97e1ad04c8da36",
+                  "loss": [
+                    2.307859030804893,
+                    2.2839417476062627
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1013,
+                  "shuffle": "9f27f6c7aa9a5b4b213dc55f76cd6dd213644af6d0999f4a72d2a11dba17e5e3"
+                }
+              ]
+            },
+            {
+              "job": "response-gcn-C-s1013",
+              "summaries": [
+                {
+                  "train": 11,
+                  "val": 3,
+                  "parameters": 13765,
+                  "initial": "d751acf3a99dd7b9afd87f79083305bc03095fe49cedb48193831587788b279d",
+                  "trained": "a340b7f5b02d6bbb90ac09b7828009c7858756dc9b436d940d97e1ad04c8da36",
+                  "loss": [
+                    2.307859030804893,
+                    2.2839417476062627
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1013,
+                  "shuffle": "9f27f6c7aa9a5b4b213dc55f76cd6dd213644af6d0999f4a72d2a11dba17e5e3"
+                }
+              ]
+            }
+          ],
+          "ridge": {
+            "shape": [
+              30000,
+              4234
+            ],
+            "seconds": 36.04273592401296,
+            "solve": 31.60126135702012,
+            "tested": [],
+            "features": 4234,
+            "used": 4234,
+            "penalties": [
+              0.0001,
+              0.001,
+              0.01,
+              0.1,
+              1.0,
+              10.0
+            ],
+            "correct": [
+              309,
+              309,
+              307,
+              308,
+              294,
+              297
+            ],
+            "selected": 0.001,
+            "boundary": false,
+            "fingerprint": "7fcf62f5043fbc4011afb5978af617eaa9f00c94c0440773e42ff281f76703a5",
+            "train": 13000
+          },
+          "peak": 1741259776,
+          "rss": 6768164864,
+          "available": 222600163328,
+          "start_ns": 1798802767382943764,
+          "done_ns": 1798802808567608441
+        },
+        {
+          "index": 2,
+          "card": 0,
+          "seed": 1115,
+          "rows": [
+            {
+              "job": "read-IO-p00-w0-s1115",
+              "count": 129,
+              "checks": 3,
+              "error": 3.923893651174133e-15
+            },
+            {
+              "job": "read-IL-p20-w1-s1115",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            },
+            {
+              "job": "read-RO-p20-w3-s1115",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            },
+            {
+              "job": "read-ZO-p20-w1-s1115",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            }
+          ],
+          "heads": [
+            {
+              "job": "response-gcn-A-s1015",
+              "summaries": [
+                {
+                  "train": 14,
+                  "val": 3,
+                  "parameters": 13765,
+                  "initial": "31ae7131596bc9333183baca0d67c9c59114d22c1643552b2a3509078d655a67",
+                  "trained": "df2e117e9fbf13a2c83a2efddcd64f22442653c9b21434daccefc8ce28ca7258",
+                  "loss": [
+                    2.307903441347817,
+                    2.3071819682453953
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1015,
+                  "shuffle": "6e38c98ad1390e2737a92d5efde0e58c76eac3e5c5198394eb0e47197ab2131a"
+                },
+                {
+                  "train": 9,
+                  "val": 3,
+                  "parameters": 13765,
+                  "initial": "31ae7131596bc9333183baca0d67c9c59114d22c1643552b2a3509078d655a67",
+                  "trained": "5aa06a3c19a94c448d3e31c8c5dba7681bf9c029a2208642b572341dfd95d024",
+                  "loss": [
+                    2.31211835654207,
+                    2.304895752160124
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1015,
+                  "shuffle": "6e38c98ad1390e2737a92d5efde0e58c76eac3e5c5198394eb0e47197ab2131a"
+                }
+              ]
+            },
+            {
+              "job": "response-gcn-P-s1015",
+              "summaries": [
+                {
+                  "train": 9,
+                  "val": 3,
+                  "parameters": 13765,
+                  "initial": "31ae7131596bc9333183baca0d67c9c59114d22c1643552b2a3509078d655a67",
+                  "trained": "f167f0a7bc1203bce17c47025d778663ad1ad319c2e3782f1a4e41ad895f1d4b",
+                  "loss": [
+                    2.32175576039987,
+                    2.309583902359009
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1015,
+                  "shuffle": "6e38c98ad1390e2737a92d5efde0e58c76eac3e5c5198394eb0e47197ab2131a"
+                }
+              ]
+            },
+            {
+              "job": "response-gcn-C-s1015",
+              "summaries": [
+                {
+                  "train": 9,
+                  "val": 3,
+                  "parameters": 13765,
+                  "initial": "31ae7131596bc9333183baca0d67c9c59114d22c1643552b2a3509078d655a67",
+                  "trained": "f167f0a7bc1203bce17c47025d778663ad1ad319c2e3782f1a4e41ad895f1d4b",
+                  "loss": [
+                    2.32175576039987,
+                    2.309583902359009
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1015,
+                  "shuffle": "6e38c98ad1390e2737a92d5efde0e58c76eac3e5c5198394eb0e47197ab2131a"
+                }
+              ]
+            }
+          ],
+          "ridge": {
+            "shape": [
+              30000,
+              4234
+            ],
+            "seconds": 36.055274242011365,
+            "solve": 31.541263009014074,
+            "tested": [],
+            "features": 4234,
+            "used": 4234,
+            "penalties": [
+              0.0001,
+              0.001,
+              0.01,
+              0.1,
+              1.0,
+              10.0
+            ],
+            "correct": [
+              279,
+              279,
+              281,
+              285,
+              291,
+              286
+            ],
+            "selected": 1.0,
+            "boundary": false,
+            "fingerprint": "6f78dec8238052cb48d6e7d3f085d843bc7b89a2fd0e8a90d0e0153b4ab2e34f",
+            "train": 12778
+          },
+          "peak": 1804702208,
+          "rss": 6757605376,
+          "available": 225364287488,
+          "start_ns": 1798802767382860969,
+          "done_ns": 1798802808580606012
+        },
+        {
+          "index": 3,
+          "card": 0,
+          "seed": 1117,
+          "rows": [
+            {
+              "job": "read-IO-p00-w0-s1117",
+              "count": 129,
+              "checks": 3,
+              "error": 2.8437684638819754e-15
+            },
+            {
+              "job": "read-IL-p20-w1-s1117",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            },
+            {
+              "job": "read-RO-p20-w3-s1117",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            },
+            {
+              "job": "read-ZO-p20-w1-s1117",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            }
+          ],
+          "heads": [
+            {
+              "job": "response-gcn-A-s1017",
+              "summaries": [
+                {
+                  "train": 18,
+                  "val": 1,
+                  "parameters": 13765,
+                  "initial": "3ebc8291830fc6b00bc81d8f4988bd4f4450a387aa640009958e2d2673caff3d",
+                  "trained": "3aaf56b34ee13e3257eff28ae6f47acd1228756f384170c27ab898bef153d5ab",
+                  "loss": [
+                    2.2902689386707866,
+                    2.289535775665165
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1017,
+                  "shuffle": "131592cf2b2ac7dec6c00f7e56fd2349c12f024c2f0ddf9e98840dbb4625be80"
+                },
+                {
+                  "train": 18,
+                  "val": 1,
+                  "parameters": 13765,
+                  "initial": "3ebc8291830fc6b00bc81d8f4988bd4f4450a387aa640009958e2d2673caff3d",
+                  "trained": "5c9bdaf063e86ad3b76e90b4d33bb7d34bc3020b9cc48decc81d77a0b22320f0",
+                  "loss": [
+                    2.2898102693779525,
+                    2.2842505625052048
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1017,
+                  "shuffle": "131592cf2b2ac7dec6c00f7e56fd2349c12f024c2f0ddf9e98840dbb4625be80"
+                }
+              ]
+            },
+            {
+              "job": "response-gcn-P-s1017",
+              "summaries": [
+                {
+                  "train": 10,
+                  "val": 2,
+                  "parameters": 13765,
+                  "initial": "3ebc8291830fc6b00bc81d8f4988bd4f4450a387aa640009958e2d2673caff3d",
+                  "trained": "c54a8639842765fa25d2e8b2cad655ac56712b0fddb54ef4c5271f65e49d634f",
+                  "loss": [
+                    2.289855576300806,
+                    2.2872575595397358
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1017,
+                  "shuffle": "131592cf2b2ac7dec6c00f7e56fd2349c12f024c2f0ddf9e98840dbb4625be80"
+                }
+              ]
+            },
+            {
+              "job": "response-gcn-C-s1017",
+              "summaries": [
+                {
+                  "train": 10,
+                  "val": 2,
+                  "parameters": 13765,
+                  "initial": "3ebc8291830fc6b00bc81d8f4988bd4f4450a387aa640009958e2d2673caff3d",
+                  "trained": "c54a8639842765fa25d2e8b2cad655ac56712b0fddb54ef4c5271f65e49d634f",
+                  "loss": [
+                    2.289855576300806,
+                    2.2872575595397358
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1017,
+                  "shuffle": "131592cf2b2ac7dec6c00f7e56fd2349c12f024c2f0ddf9e98840dbb4625be80"
+                }
+              ]
+            }
+          ],
+          "ridge": {
+            "shape": [
+              30000,
+              4234
+            ],
+            "seconds": 34.77172963600606,
+            "solve": 30.246220057015307,
+            "tested": [],
+            "features": 4234,
+            "used": 4234,
+            "penalties": [
+              0.0001,
+              0.001,
+              0.01,
+              0.1,
+              1.0,
+              10.0
+            ],
+            "correct": [
+              294,
+              295,
+              294,
+              301,
+              310,
+              319
+            ],
+            "selected": 10.0,
+            "boundary": true,
+            "fingerprint": "8f3863fd43cd032c7c415a07b00039196d0fa6f4a8acd6678d65044e20d12764",
+            "train": 12330
+          },
+          "peak": 1773028352,
+          "rss": 6766432256,
+          "available": 219561590784,
+          "start_ns": 1798802767382844083,
+          "done_ns": 1798802807297195039
+        }
+      ]
+    },
+    {
+      "commit": "1ffd0a74c9a88255499822fcd81e029bec80e81e",
+      "card": 1,
+      "lanes": [
+        {
+          "index": 0,
+          "card": 1,
+          "seed": 1112,
+          "rows": [
+            {
+              "job": "read-IO-p00-w0-s1112",
+              "count": 129,
+              "checks": 3,
+              "error": 3.296794356478374e-15
+            },
+            {
+              "job": "read-IL-p20-w1-s1112",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            },
+            {
+              "job": "read-RO-p20-w3-s1112",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            },
+            {
+              "job": "read-ZO-p20-w1-s1112",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            }
+          ],
+          "heads": [
+            {
+              "job": "response-gcn-A-s1012",
+              "summaries": [
+                {
+                  "train": 16,
+                  "val": 2,
+                  "parameters": 13765,
+                  "initial": "7ec8b6bb6d1e79171dbdf58d303e86cd5db5453b0f4d04cb45757e447eaf3f46",
+                  "trained": "18f3d435a3b4cea4f9139e8981edfb15ace472c3d5a0102a8ad5de2b1466adbd",
+                  "loss": [
+                    2.305064474889474,
+                    2.304177483846975
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1012,
+                  "shuffle": "d12320bdfb6d1e2cab155fcb6b16bf70d03a1ea381c6af0c03b4f24e2ba22f6f"
+                },
+                {
+                  "train": 13,
+                  "val": 1,
+                  "parameters": 13765,
+                  "initial": "7ec8b6bb6d1e79171dbdf58d303e86cd5db5453b0f4d04cb45757e447eaf3f46",
+                  "trained": "69a5453206da826e5a237167f33823d8dca4e97307afff4d106d9e8da5fa377d",
+                  "loss": [
+                    2.306516076243201,
+                    2.298967195111652
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1012,
+                  "shuffle": "d12320bdfb6d1e2cab155fcb6b16bf70d03a1ea381c6af0c03b4f24e2ba22f6f"
+                }
+              ]
+            },
+            {
+              "job": "response-gcn-P-s1012",
+              "summaries": [
+                {
+                  "train": 13,
+                  "val": 1,
+                  "parameters": 13765,
+                  "initial": "7ec8b6bb6d1e79171dbdf58d303e86cd5db5453b0f4d04cb45757e447eaf3f46",
+                  "trained": "6214fecc829d7b59064a1dcf6d50f1922b16ddd4cbc69ad15bed56b3872bac20",
+                  "loss": [
+                    2.31003278724907,
+                    2.309711968251901
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1012,
+                  "shuffle": "d12320bdfb6d1e2cab155fcb6b16bf70d03a1ea381c6af0c03b4f24e2ba22f6f"
+                }
+              ]
+            },
+            {
+              "job": "response-gcn-C-s1012",
+              "summaries": [
+                {
+                  "train": 13,
+                  "val": 1,
+                  "parameters": 13765,
+                  "initial": "7ec8b6bb6d1e79171dbdf58d303e86cd5db5453b0f4d04cb45757e447eaf3f46",
+                  "trained": "6214fecc829d7b59064a1dcf6d50f1922b16ddd4cbc69ad15bed56b3872bac20",
+                  "loss": [
+                    2.31003278724907,
+                    2.309711968251901
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1012,
+                  "shuffle": "d12320bdfb6d1e2cab155fcb6b16bf70d03a1ea381c6af0c03b4f24e2ba22f6f"
+                }
+              ]
+            }
+          ],
+          "ridge": {
+            "shape": [
+              30000,
+              4234
+            ],
+            "seconds": 41.05711966700619,
+            "solve": 37.69995785597712,
+            "tested": [
+              "m0",
+              "branches",
+              "sum",
+              "separate"
+            ],
+            "features": 4234,
+            "used": 4234,
+            "penalties": [
+              0.0001,
+              0.001,
+              0.01,
+              0.1,
+              1.0,
+              10.0
+            ],
+            "correct": [
+              281,
+              281,
+              278,
+              279,
+              284,
+              279
+            ],
+            "selected": 1.0,
+            "boundary": false,
+            "fingerprint": "ed4893cd8a07290e79d6465edc31a6a60b553fba2c52d210b704e75ab1ad1b93",
+            "train": 12915
+          },
+          "peak": 1777659904,
+          "rss": 6785277952,
+          "available": 239480578048,
+          "start_ns": 1798802767840249941,
+          "done_ns": 1798802813840147822
+        },
+        {
+          "index": 1,
+          "card": 1,
+          "seed": 1114,
+          "rows": [
+            {
+              "job": "read-IO-p00-w0-s1114",
+              "count": 129,
+              "checks": 3,
+              "error": 2.9286560551743995e-15
+            },
+            {
+              "job": "read-IL-p20-w1-s1114",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            },
+            {
+              "job": "read-RO-p20-w3-s1114",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            },
+            {
+              "job": "read-ZO-p20-w1-s1114",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            }
+          ],
+          "heads": [
+            {
+              "job": "response-gcn-A-s1014",
+              "summaries": [
+                {
+                  "train": 10,
+                  "val": 2,
+                  "parameters": 13765,
+                  "initial": "d3a046bd2e08468bb8ee843847354c091afb43ae8c8971d6b0fa80258530b027",
+                  "trained": "add8f9d79afd1a95c2d07102878b9c57cef46fa6c3bcc22d1a3fb3e4bd87e7a3",
+                  "loss": [
+                    2.312291328297105,
+                    2.3112672595090644
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1014,
+                  "shuffle": "bdf0117011306f2f8c22f919068846b4077c3c581c5c29f9b38444904aff326f"
+                },
+                {
+                  "train": 15,
+                  "val": 3,
+                  "parameters": 13765,
+                  "initial": "d3a046bd2e08468bb8ee843847354c091afb43ae8c8971d6b0fa80258530b027",
+                  "trained": "3ff6c9da28824d087afd84d14a5af328603e76780cd90132d32d5e17564bea8b",
+                  "loss": [
+                    2.3164821687594865,
+                    2.301193431366322
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1014,
+                  "shuffle": "bdf0117011306f2f8c22f919068846b4077c3c581c5c29f9b38444904aff326f"
+                }
+              ]
+            },
+            {
+              "job": "response-gcn-P-s1014",
+              "summaries": [
+                {
+                  "train": 15,
+                  "val": 3,
+                  "parameters": 13765,
+                  "initial": "d3a046bd2e08468bb8ee843847354c091afb43ae8c8971d6b0fa80258530b027",
+                  "trained": "4032ff4d6a3c452e0e678e9568295bd6a5aa94154da495ae6dce77f7b5d227c4",
+                  "loss": [
+                    2.3097659062969593,
+                    2.2994341998137244
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1014,
+                  "shuffle": "bdf0117011306f2f8c22f919068846b4077c3c581c5c29f9b38444904aff326f"
+                }
+              ]
+            },
+            {
+              "job": "response-gcn-C-s1014",
+              "summaries": [
+                {
+                  "train": 15,
+                  "val": 3,
+                  "parameters": 13765,
+                  "initial": "d3a046bd2e08468bb8ee843847354c091afb43ae8c8971d6b0fa80258530b027",
+                  "trained": "4032ff4d6a3c452e0e678e9568295bd6a5aa94154da495ae6dce77f7b5d227c4",
+                  "loss": [
+                    2.3097659062969593,
+                    2.2994341998137244
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1014,
+                  "shuffle": "bdf0117011306f2f8c22f919068846b4077c3c581c5c29f9b38444904aff326f"
+                }
+              ]
+            }
+          ],
+          "ridge": {
+            "shape": [
+              30000,
+              4234
+            ],
+            "seconds": 39.54418487200746,
+            "solve": 36.07239654503064,
+            "tested": [],
+            "features": 4234,
+            "used": 4234,
+            "penalties": [
+              0.0001,
+              0.001,
+              0.01,
+              0.1,
+              1.0,
+              10.0
+            ],
+            "correct": [
+              294,
+              294,
+              293,
+              286,
+              295,
+              294
+            ],
+            "selected": 1.0,
+            "boundary": false,
+            "fingerprint": "9b3a19d59ba2fcceda118b129bacacce960a4bb6d7fa24318415ee863e3f19c4",
+            "train": 12672
+          },
+          "peak": 1768663040,
+          "rss": 6764482560,
+          "available": 237475360768,
+          "start_ns": 1798802767840287454,
+          "done_ns": 1798802812326484348
+        },
+        {
+          "index": 2,
+          "card": 1,
+          "seed": 1116,
+          "rows": [
+            {
+              "job": "read-IO-p00-w0-s1116",
+              "count": 129,
+              "checks": 3,
+              "error": 3.53318874894576e-15
+            },
+            {
+              "job": "read-IL-p20-w1-s1116",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            },
+            {
+              "job": "read-RO-p20-w3-s1116",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            },
+            {
+              "job": "read-ZO-p20-w1-s1116",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            }
+          ],
+          "heads": [
+            {
+              "job": "response-gcn-A-s1016",
+              "summaries": [
+                {
+                  "train": 11,
+                  "val": 2,
+                  "parameters": 13765,
+                  "initial": "330a83df0fd7d13213b121777644490a15dafc26b929046243c13416736a675d",
+                  "trained": "35045bf7169a7e6688f227740c9628f24ffd1cb59278d84d5d6fdc32b190a2cd",
+                  "loss": [
+                    2.3217407178509144,
+                    2.3200879318769587
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1016,
+                  "shuffle": "b2ede109bf60423cf774d19b6aedb8743612058715cb013fa7a116c01c88ee03"
+                },
+                {
+                  "train": 9,
+                  "val": 4,
+                  "parameters": 13765,
+                  "initial": "330a83df0fd7d13213b121777644490a15dafc26b929046243c13416736a675d",
+                  "trained": "8a46e02adf6e5d62757db6cbed5f8c7e2c3f84f44f5896c511730b69ccaece0f",
+                  "loss": [
+                    2.3263763605162153,
+                    2.3154057255086973
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1016,
+                  "shuffle": "b2ede109bf60423cf774d19b6aedb8743612058715cb013fa7a116c01c88ee03"
+                }
+              ]
+            },
+            {
+              "job": "response-gcn-P-s1016",
+              "summaries": [
+                {
+                  "train": 11,
+                  "val": 2,
+                  "parameters": 13765,
+                  "initial": "330a83df0fd7d13213b121777644490a15dafc26b929046243c13416736a675d",
+                  "trained": "968acd0e7097f3f93f9e617c8817c06fb1dee03791a91777d5d55205c1a401dd",
+                  "loss": [
+                    2.3481152187022127,
+                    2.320864531420922
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1016,
+                  "shuffle": "b2ede109bf60423cf774d19b6aedb8743612058715cb013fa7a116c01c88ee03"
+                }
+              ]
+            },
+            {
+              "job": "response-gcn-C-s1016",
+              "summaries": [
+                {
+                  "train": 11,
+                  "val": 2,
+                  "parameters": 13765,
+                  "initial": "330a83df0fd7d13213b121777644490a15dafc26b929046243c13416736a675d",
+                  "trained": "968acd0e7097f3f93f9e617c8817c06fb1dee03791a91777d5d55205c1a401dd",
+                  "loss": [
+                    2.3481152187022127,
+                    2.320864531420922
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1016,
+                  "shuffle": "b2ede109bf60423cf774d19b6aedb8743612058715cb013fa7a116c01c88ee03"
+                }
+              ]
+            }
+          ],
+          "ridge": {
+            "shape": [
+              30000,
+              4234
+            ],
+            "seconds": 37.90365270199254,
+            "solve": 34.47319916402921,
+            "tested": [],
+            "features": 4234,
+            "used": 4234,
+            "penalties": [
+              0.0001,
+              0.001,
+              0.01,
+              0.1,
+              1.0,
+              10.0
+            ],
+            "correct": [
+              288,
+              287,
+              287,
+              290,
+              295,
+              304
+            ],
+            "selected": 10.0,
+            "boundary": true,
+            "fingerprint": "c877979a4de0d4d78efdf4f0f2dbb94b6a4ac8016c6df31b26dcb60a7d70a6f3",
+            "train": 12328
+          },
+          "peak": 1766544384,
+          "rss": 6766682112,
+          "available": 231259885568,
+          "start_ns": 1798802767840359404,
+          "done_ns": 1798802810685950157
+        },
+        {
+          "index": 3,
+          "card": 1,
+          "seed": 1118,
+          "rows": [
+            {
+              "job": "read-IO-p00-w0-s1118",
+              "count": 129,
+              "checks": 3,
+              "error": 2.8355693321783993e-15
+            },
+            {
+              "job": "read-IL-p20-w1-s1118",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            },
+            {
+              "job": "read-RO-p20-w3-s1118",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            },
+            {
+              "job": "read-ZO-p20-w1-s1118",
+              "count": 129,
+              "checks": 0,
+              "error": 0.0
+            }
+          ],
+          "heads": [
+            {
+              "job": "response-gcn-A-s1018",
+              "summaries": [
+                {
+                  "train": 8,
+                  "val": 0,
+                  "parameters": 13765,
+                  "initial": "d3772565ab404a5deafe65ba290b24f35eb9c2cd45968ca97f341494444cbef4",
+                  "trained": "6d2e1c15fdd5412c63c5b67fb2d4ab4bfe7a63b364b7154c4590782ffdb1281a",
+                  "loss": [
+                    2.312213576117227,
+                    2.3109278900678767
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1018,
+                  "shuffle": "616a3c8121338a2cfdea0d549c7ab7c36d712d7ef2ad941b1c520d1452b2e007"
+                },
+                {
+                  "train": 16,
+                  "val": 1,
+                  "parameters": 13765,
+                  "initial": "d3772565ab404a5deafe65ba290b24f35eb9c2cd45968ca97f341494444cbef4",
+                  "trained": "743c2154167651af08aff191904f012b874b1b44d70377c6e0136b79b2728b93",
+                  "loss": [
+                    2.308584739995557,
+                    2.2937480312909266
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1018,
+                  "shuffle": "616a3c8121338a2cfdea0d549c7ab7c36d712d7ef2ad941b1c520d1452b2e007"
+                }
+              ]
+            },
+            {
+              "job": "response-gcn-P-s1018",
+              "summaries": [
+                {
+                  "train": 17,
+                  "val": 4,
+                  "parameters": 13765,
+                  "initial": "d3772565ab404a5deafe65ba290b24f35eb9c2cd45968ca97f341494444cbef4",
+                  "trained": "5ffef0a2efa3127ea92a8833a40105053369aa8d90d8850522b6acc4f15523ca",
+                  "loss": [
+                    2.3129120335098383,
+                    2.2888511982999105
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1018,
+                  "shuffle": "616a3c8121338a2cfdea0d549c7ab7c36d712d7ef2ad941b1c520d1452b2e007"
+                }
+              ]
+            },
+            {
+              "job": "response-gcn-C-s1018",
+              "summaries": [
+                {
+                  "train": 17,
+                  "val": 4,
+                  "parameters": 13765,
+                  "initial": "d3772565ab404a5deafe65ba290b24f35eb9c2cd45968ca97f341494444cbef4",
+                  "trained": "5ffef0a2efa3127ea92a8833a40105053369aa8d90d8850522b6acc4f15523ca",
+                  "loss": [
+                    2.3129120335098383,
+                    2.2888511982999105
+                  ],
+                  "epochs": 2,
+                  "lr": 0.004,
+                  "batch": 128,
+                  "seed": 1018,
+                  "shuffle": "616a3c8121338a2cfdea0d549c7ab7c36d712d7ef2ad941b1c520d1452b2e007"
+                }
+              ]
+            }
+          ],
+          "ridge": {
+            "shape": [
+              30000,
+              4234
+            ],
+            "seconds": 37.96255720598856,
+            "solve": 34.49719590804307,
+            "tested": [],
+            "features": 4234,
+            "used": 4234,
+            "penalties": [
+              0.0001,
+              0.001,
+              0.01,
+              0.1,
+              1.0,
+              10.0
+            ],
+            "correct": [
+              295,
+              295,
+              294,
+              299,
+              298,
+              295
+            ],
+            "selected": 0.1,
+            "boundary": false,
+            "fingerprint": "2d8bb1de651c3434a57f1f206384a417a75132de9181be0813858e5f1101b429",
+            "train": 13006
+          },
+          "peak": 1788929024,
+          "rss": 6760632320,
+          "available": 234711314432,
+          "start_ns": 1798802767840317764,
+          "done_ns": 1798802810743762513
+        }
+      ]
+    }
+  ],
+  "available": 257838014464,
+  "peak_sum": 54456844288,
+  "compiled": "747b42857aa179036a56dc5c10226bd4d366baaa9a8e9c79a0595fe2469d5026",
+  "code": "8c856f0873efe8e37b1cec644841091421e4f0a9162cd4541010320d2083932f",
+  "done_ns": 1798802860649175673
+}

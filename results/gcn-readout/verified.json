@@ -1,0 +1,16 @@
+{
+  "absolute_tolerance": 2e-10,
+  "aliases_skipped": 0,
+  "archived_probes": 24,
+  "bitmaps": 256,
+  "components": 5,
+  "descriptive": 28,
+  "draws": 50000,
+  "io_probes": 7,
+  "models": 144,
+  "n": 16,
+  "primary": 3,
+  "samples": 5000,
+  "screen": 72,
+  "seal": "915afea8c3fbbfd1f2f802281e5901f3373b2b9c9931b19af8729781bd149d90"
+}

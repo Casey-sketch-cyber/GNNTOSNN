@@ -1,0 +1,9 @@
+{
+  "key": "read-IH-p00-w0-s1115",
+  "training": "692be57524ab022e49004bfc3c879b524bba20161c558911aa4232c196e9b890",
+  "weights": "2bb82bd8e1d134ca7d316bb09ed34d7d0e4e003e26357e5c2f61594013c339c1",
+  "epoch": 127,
+  "val": 2786,
+  "train": 20780,
+  "card": 0
+}

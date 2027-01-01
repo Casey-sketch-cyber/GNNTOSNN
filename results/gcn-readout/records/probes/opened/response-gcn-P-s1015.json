@@ -1,0 +1,12 @@
+{
+  "key": "response-gcn-P-s1015",
+  "kind": "old",
+  "seed": 1015,
+  "card": 0,
+  "commit": "1ffd0a74c9a88255499822fcd81e029bec80e81e",
+  "start_ns": 1798803012251179900,
+  "training": "4c6777829b7f0d2b414ee689ac80b610cc3c03cecd41d4c0121f3a82530b1981",
+  "weights": "1d4ffd156daa3825a134e67d8df171277286cfc64e14d6e76ac1b8407b0d71d7",
+  "train_commit": "68cb5d12d071bd3cc40f3b165ff170025a0b19f4",
+  "best": 117
+}

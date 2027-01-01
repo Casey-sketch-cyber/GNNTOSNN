@@ -1,0 +1,12 @@
+{
+  "key": "read-IH-p00-w0-s1113",
+  "seed": 1113,
+  "card": 0,
+  "capture": "plain",
+  "commit": "5d56c4aec27fce62e93d9f2e791c93d33bc5a943",
+  "joint": "4aa488bf160c5568160e1ca47ccf29c2a005a591c3948956472c3fb086048b77",
+  "training": "6514f735ea7bc901c7fd980d5dc45bef4e92aa3ad0399e07aabc1d4a88cca7ec",
+  "weights": "3492c5f0cccb8379bba63538ffe550e9bd3cd96400616c4d203e0adfa90220a1",
+  "best": 112,
+  "start_ns": 1798803931270724654
+}

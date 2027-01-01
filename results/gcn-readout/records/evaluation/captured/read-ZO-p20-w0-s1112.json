@@ -1,0 +1,16 @@
+{
+  "key": "read-ZO-p20-w0-s1112",
+  "seed": 1112,
+  "card": 1,
+  "capture": "plain",
+  "commit": "5d56c4aec27fce62e93d9f2e791c93d33bc5a943",
+  "joint": "4aa488bf160c5568160e1ca47ccf29c2a005a591c3948956472c3fb086048b77",
+  "training": "43d6a15e143cb45faca7e89b480e09414cef4d287ba8d2cbaff90430e74c8441",
+  "weights": "0947509730fec4901fefb0d90a63cb088dd61f738b527ac11d785934969a4220",
+  "best": 139,
+  "start_ns": 1798803946299702306,
+  "rows": 5000,
+  "raw": "75c054c7c36fa6351103e95dfa88a316917d3215b9e962b410ba35ad84bde604",
+  "labels": "f055a4526c3c044855f1ca3a8353cfd41efe07f4ff77fd196aa1cc49091180b7",
+  "done_ns": 1798803946670212714
+}

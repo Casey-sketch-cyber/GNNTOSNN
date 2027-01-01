@@ -1,0 +1,9 @@
+{
+  "key": "read-RL-p10-w3-s1115",
+  "training": "be35813d2c14a4edaa37c1d7b5a7f86aa91bb485f4d067d697ee82c34af5fea2",
+  "weights": "bcb7147ad28edcd766f6c082672b80790f935dae55239f65e50a33ed62388035",
+  "epoch": 123,
+  "val": 2848,
+  "train": 21257,
+  "card": 0
+}

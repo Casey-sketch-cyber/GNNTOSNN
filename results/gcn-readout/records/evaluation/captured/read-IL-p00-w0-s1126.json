@@ -1,0 +1,16 @@
+{
+  "key": "read-IL-p00-w0-s1126",
+  "seed": 1126,
+  "card": 1,
+  "capture": "center",
+  "commit": "5d56c4aec27fce62e93d9f2e791c93d33bc5a943",
+  "joint": "4aa488bf160c5568160e1ca47ccf29c2a005a591c3948956472c3fb086048b77",
+  "training": "3d1dcc10ec036704f5046b4e08dc884bc8890c63079cff3834070cf028b230b4",
+  "weights": "2fe5b5f51c6197c93164b4da7fb412de0cc0de1320a1c8c129f68f561e310dd1",
+  "best": 85,
+  "start_ns": 1798804029533899876,
+  "rows": 5000,
+  "raw": "952706e58d1ff5c4f6e207a41d73bf8fb0671489e126aaf4d52850580ecce09b",
+  "labels": "f055a4526c3c044855f1ca3a8353cfd41efe07f4ff77fd196aa1cc49091180b7",
+  "done_ns": 1798804030399379591
+}

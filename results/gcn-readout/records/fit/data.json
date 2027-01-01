@@ -1,0 +1,32 @@
+{
+  "seed": 47027,
+  "previous": "492cfc8f0eba4641d55f35e651c92b26b00b6e17ffa14a65d4098ac40f3a99f5",
+  "source": "09f895e3ca4ce8c9d170211cadb09c2fd9cd640226a4c6f3b13ee2a4fda68ede",
+  "splits": {
+    "R": {
+      "count": 30000,
+      "indices": "ad9d089121d9688710a2bfe409622f933d7f92f8aab7a4b268807fed556fe88d",
+      "input": "fee834e0fbdc8da748b9855ac605c5d30d9aa1f7d59f8168a334ac3acdcb10d8",
+      "file": "7442a52adcb06b3d33c4eda7fea3c2403693b43988c27adc9676936cefe4983b",
+      "nodes": 3529184,
+      "edges": 28233472
+    },
+    "W": {
+      "count": 5000,
+      "indices": "2cff237164e386e99f02e4f6a9465a646b77c445c3465538cf4b152b91e5a753",
+      "input": "db594eeacc6c8dd10706049b4b00a7952145669c1ffbc2f1ce1b6e8bace256fc",
+      "file": "38f22dcb0a9432dff2a7143260e431b84be6cd3a570612cebec13937a154b56a",
+      "nodes": 588612,
+      "edges": 4708896
+    },
+    "V": {
+      "source": "beac2036d94e8e677447daba2387c44b7f8997f9865e042e70814c7c1283c613",
+      "count": 5000,
+      "indices": "a3d44437f284b46e5d827df6101e63efe16f752040ad67db809c061bc367bde5",
+      "input": "78428a6ef0d5fe6317d9b583a0c59f7b343a10ce08c967bf82657360d2eb68d4",
+      "file": "720a3bdb53bb87dd7e0b6c3f27a0cb447431c7794b9ed3790e7582995f40c300",
+      "nodes": 587924,
+      "edges": 4703392
+    }
+  }
+}

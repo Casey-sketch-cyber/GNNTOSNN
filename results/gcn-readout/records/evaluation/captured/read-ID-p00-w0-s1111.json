@@ -1,0 +1,16 @@
+{
+  "key": "read-ID-p00-w0-s1111",
+  "seed": 1111,
+  "card": 0,
+  "capture": "plain",
+  "commit": "5d56c4aec27fce62e93d9f2e791c93d33bc5a943",
+  "joint": "4aa488bf160c5568160e1ca47ccf29c2a005a591c3948956472c3fb086048b77",
+  "training": "4cad92c24cb383ed3c5d75b1711e7aa2dfe111c9abcddd9f20491c88336ca008",
+  "weights": "488452542b7fc2242ac45f3b297aa2b086deb2284b029edc0000cc11dc289f86",
+  "best": 134,
+  "start_ns": 1798803926995532086,
+  "rows": 5000,
+  "raw": "42eba4358e4636ea15aad63b77cbf7f57e3f4b43960098c65057af74a73fe5e6",
+  "labels": "f055a4526c3c044855f1ca3a8353cfd41efe07f4ff77fd196aa1cc49091180b7",
+  "done_ns": 1798803927683901194
+}

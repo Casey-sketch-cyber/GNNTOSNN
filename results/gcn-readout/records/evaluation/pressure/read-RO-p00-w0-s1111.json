@@ -1,0 +1,14 @@
+{
+  "card": 0,
+  "key": "read-RO-p00-w0-s1111",
+  "checks": [
+    {
+      "ns": 1798803933812064911,
+      "ratio": null,
+      "free": 80219,
+      "loads": 0,
+      "sm": 0.0
+    }
+  ],
+  "reason": null
+}

@@ -1,0 +1,9 @@
+{
+  "key": "read-IL-p10-w0-s1102",
+  "training": "caad3be7e1e0fffaeb19306f9c088b8e8cae791098d294f122c2f79eac676537",
+  "weights": "5e245f9b215be6c8ef60c1b68702631e57ddca3e89a603b65629b72e3529f665",
+  "epoch": 170,
+  "val": 2798,
+  "train": 19469,
+  "card": 1
+}

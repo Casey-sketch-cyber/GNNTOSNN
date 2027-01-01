@@ -1,0 +1,12 @@
+{
+  "key": "read-IO-p00-w0-s1124",
+  "kind": "sync",
+  "seed": 1124,
+  "card": 1,
+  "commit": "1ffd0a74c9a88255499822fcd81e029bec80e81e",
+  "start_ns": 1798803262457161812,
+  "training": "2ca852ec85a1ea3c12b706921a9d1a413cb26aa560ef29f885d3d2776a4f5466",
+  "weights": "2252f28940f11da49288fea6da7c776e472d68309b765e9faf85da3fe3bb1b2c",
+  "train_commit": "f250c15558576403ff38bd65045ad6cd19e4870e",
+  "best": 143
+}

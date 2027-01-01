@@ -1,0 +1,9 @@
+{
+  "key": "read-ZL-p20-w1-s1102",
+  "training": "8721e09e08d50743f62d274fdb2ecff73000757060c3f3613e9f8f203d1a23c8",
+  "weights": "68cd3d4061402eef529a8b341448b2b1afe0522532aabe54fdca9975420f63a5",
+  "epoch": 163,
+  "val": 2853,
+  "train": 20044,
+  "card": 1
+}

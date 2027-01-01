@@ -1,0 +1,12 @@
+{
+  "key": "read-IL-p00-w0-s1118",
+  "seed": 1118,
+  "card": 1,
+  "capture": "center",
+  "commit": "5d56c4aec27fce62e93d9f2e791c93d33bc5a943",
+  "joint": "4aa488bf160c5568160e1ca47ccf29c2a005a591c3948956472c3fb086048b77",
+  "training": "2f46d9e3533fc19a4733a5f8c1bfcfa0824755ed02ac49ba18e54bcabef703e2",
+  "weights": "b208080ac76005f704cd62091bc4a1dcc145ad7da338a9e44ea4f133334f6f28",
+  "best": 173,
+  "start_ns": 1798803925968477079
+}

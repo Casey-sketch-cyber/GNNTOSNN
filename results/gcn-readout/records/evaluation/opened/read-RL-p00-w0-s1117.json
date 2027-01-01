@@ -1,0 +1,12 @@
+{
+  "key": "read-RL-p00-w0-s1117",
+  "seed": 1117,
+  "card": 0,
+  "capture": "plain",
+  "commit": "5d56c4aec27fce62e93d9f2e791c93d33bc5a943",
+  "joint": "4aa488bf160c5568160e1ca47ccf29c2a005a591c3948956472c3fb086048b77",
+  "training": "645520d7867e477fb8545553960494a383a71d5f6ca924542628908013e8c8b5",
+  "weights": "a4fd8c50c48a83382b365554308d66eb568189833f63468962417c99e0654aa4",
+  "best": 90,
+  "start_ns": 1798803937756795544
+}
