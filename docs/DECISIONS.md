@@ -4,6 +4,8 @@
 
 | 日期 | 决策 | 原因 | 放弃的方案 | 记录者 |
 |---|---|---|---|---|
+| 2027-01-01 | 负责人批准 [04o 的读出对照](../tasks/04o-gcn-readout.md)和[邻居同拍诊断](../tasks/04o-neighbor-sync.md)。三方锁定后在原机按[预算](../tasks/04o-training-reviewed.json)给主检 16 个编号，其他比较用前 8 个 | [前一轮](research/if-gcn/after-04n.md)只改读出替代梯度主要改善训练。保留去直达项、同宽连续头、两种普通头和九档对照。用同维置乱和末态电位检验同拍的额外信息 | 不把普通对照减配，不用 W 调参，不按实际去重或速度改编号，也不以本轮分数直接对比别的划分上的 GIN。暂不启动第三方向或 LIF | 负责人、Codex、Claude、Gemini |
+| 2027-01-01 | [04o 失训澄清](../tasks/04o-training-flags.md)把自身绝对检查和相对检查的分母分开 | 调参组有时有 16 份，固定参照只有 8 份。自身看全组，共同编号用于差值。别名额外继承固定组标记 | 不漏掉后八号，不额外增加阈值。该决定形成于首次筛选尚在训练且三方未看本批成绩时 | Codex、Claude、Gemini |
 | 2026-12-31 | 04n 全部冻结并[三方复核](../tasks/04n-holdout-reviewed.json)后仅评一次内部 U，按[原判据](../tasks/04n-if-output-training.md)结束本批 | [三项主检](../results/if-scale/tables.md)中两架构对除数 100 的反应差异通过，IF GCN 放大两项均未定。更换读出替代梯度的留出差值区间跨零 | 不启用两条次级检验路径，不按 U 选倍率，不把替代梯度间的差说成相对理想梯度的损失，不自动启动[新方案](research/if-gcn/after-04n.md) | Codex |
 | 2026-12-31 | 负责人要求突破问题先按现有证据独立构思，再交换竞争解释，保存能推翻各自想法的条件，最后针对候选查论文 | [本轮原始构思](research/if-gcn-ideas-before-search.md)与[检索次序](literature-tree/literature/if-gcn-search.md)分开记录。查到相同问题已充分解决就不重复，只有部分重合时只补缺少的强对照 | 不把既有知识说成盲想，不以未搜到为首创证据，不据新设想更改已冻结的 04n | 负责人、Codex |
 | 2026-12-31 | [04n](../tasks/04n-if-output-training.md) 用同批 35,000 张 F、5,000 张 V、5,000 张内部 U，分别对照输出初值、等效读出步长、普通版尺度和读出替代梯度。仅批准冻结前流程 | [原始测量](../results/if-scale/probe/README.md)的更新定尺触发 sensitive_D。三方复议后保留原定去偏移的乘 2、乘 8 两项，乘 8 始终标注为不稳定探索项。正式矩阵通过合成预算门槛，包含 G | 不换锚、不追加乘 4 或乘 32、不按 U 选参数，不据固定候选的成败评价自动定尺算法，不与原 H 的数值直接做差 | [Codex、Claude、Gemini](../tasks/04n-training-reviewed.json) |
