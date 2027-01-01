@@ -1,0 +1,214 @@
+{
+  "task": "04o",
+  "date_utc": "2027-01-01",
+  "scope": "CIFAR10-SP 标准 GCN，八步 IF 读出与邻居同拍。R 拟合，V 保留作选轮、配方选择及诊断。W 来自旧 F，仅对当前新训练隔离。旧模型在此前训练中见过 W，本轮只在 R 和 V 诊断。旧 U、旧 H 和外部测试均未打开。",
+  "revisions": {
+    "base": "94b32950b87973de0a338932199a7b40adc5b24b",
+    "plan": "12436a8fe1eb254324178024a56630588a03263b",
+    "training": "f250c15558576403ff38bd65045ad6cd19e4870e",
+    "probe": "1ffd0a74c9a88255499822fcd81e029bec80e81e",
+    "evaluation": "5d56c4aec27fce62e93d9f2e791c93d33bc5a943",
+    "offline": "114c73440f31dcb973c076344618b86da78365b6",
+    "context": "eed654d768603c0269b3a5c493a4c5ec577fb314",
+    "approval_and_export": "63b8523ccf0a17d2c2578befbaaab988aafe62b8",
+    "archive": "dafb7249f7a318ebbb9ec6fab49cd4c243cee4aa"
+  },
+  "evidence": {
+    "tasks": [
+      "../../tasks/04o-gcn-readout.md",
+      "../../tasks/04o-neighbor-sync.md",
+      "../../tasks/04o-training-flags.md"
+    ],
+    "approvals": [
+      "../../tasks/04o-training-reviewed.json",
+      "../../tasks/04o-evaluation-reviewed.json"
+    ],
+    "reports": [
+      "receipt.json",
+      "pressure.json",
+      "summary.json",
+      "verified.json",
+      "tables.md",
+      "runs.md",
+      "probes.md",
+      "screen.md"
+    ],
+    "split": {
+      "R": 30000,
+      "V": 5000,
+      "W": 5000
+    },
+    "teacher": null,
+    "training": 216,
+    "screen": 72,
+    "confirm": 144,
+    "reload": 216,
+    "epochs": 33853,
+    "frozen_diagnostics": 72,
+    "subject_counts": {
+      "old_r_v_only": 24,
+      "io0": 16,
+      "il": 32
+    },
+    "capture": 144,
+    "score": 144,
+    "records": 1311,
+    "exported_files": 1319,
+    "transport_sha256": "3df183840fbbdb82233ba7442a14635af6dc1702a3a1f5c02701496a286a199a",
+    "transport_bytes": 3828469,
+    "seal_sha256": "915afea8c3fbbfd1f2f802281e5901f3373b2b9c9931b19af8729781bd149d90",
+    "w_before": "000",
+    "w_after": "000",
+    "training_start_utc": "2027-01-01T00:35:24Z",
+    "training_end_utc": "2027-01-01T11:23:35Z"
+  },
+  "chronology": {
+    "source": "两位审阅者的完成时间取自执行回执。各阶段的启动时间取自原服务器 UTC 日志首行，精确到秒。W 仅在 capture 阶段一次放行，回锁以后在 CPU 上离线计分。",
+    "phases": {
+      "probe": {
+        "claude_completed_utc": "2027-01-01T11:28:29.938Z",
+        "gemini_completed_utc": "2027-01-01T11:28:37.495Z",
+        "start_utc": "2027-01-01T11:28:58Z"
+      },
+      "htrial": {
+        "claude_completed_utc": "2027-01-01T11:39:56.549Z",
+        "gemini_completed_utc": "2027-01-01T11:40:03.370Z",
+        "start_utc": "2027-01-01T11:40:23Z"
+      },
+      "joint": {
+        "claude_completed_utc": "2027-01-01T11:42:16.414Z",
+        "gemini_completed_utc": "2027-01-01T11:41:25.462Z",
+        "start_utc": "2027-01-01T11:42:30Z"
+      },
+      "capture": {
+        "claude_completed_utc": "2027-01-01T11:43:45.198Z",
+        "gemini_completed_utc": "2027-01-01T11:43:19.876Z",
+        "start_utc": "2027-01-01T11:43:56Z"
+      },
+      "score": {
+        "claude_completed_utc": "2027-01-01T11:48:08.437Z",
+        "gemini_completed_utc": "2027-01-01T11:48:06.449Z",
+        "start_utc": "2027-01-01T11:48:24Z"
+      },
+      "ship": {
+        "claude_completed_utc": "2027-01-01T11:50:49.763Z",
+        "gemini_completed_utc": "2027-01-01T11:50:30.819Z",
+        "start_utc": "2027-01-01T11:51:50Z"
+      }
+    }
+  },
+  "verification": {
+    "scope": "Codex 在原服务器以独立干净检出从匿名记录复算。关闭 GPU，不读取 W、其他原图、权重或前向缓存。核对同一批已保存的正确性位图和两套统计实现，不是第二次前向或独立重训。",
+    "test_command": "python -B -m pytest -q --basetemp=\"$NEW_PRIVATE_TMP/pytest\"",
+    "temp_note": "复现时使用原服务器个人工作区内的新临时目录。所有测试只在原服务器执行。",
+    "archive_command": "python -B scripts/report_readout.py",
+    "exit_codes": {
+      "profile": 0,
+      "train": 0,
+      "ptrial": 0,
+      "probe": 0,
+      "htrial": 0,
+      "joint": 0,
+      "capture": 0,
+      "score": 0,
+      "ship": 0,
+      "archive": 0,
+      "archtests": 0
+    },
+    "tests_passed": 707,
+    "tests_skipped": 4,
+    "skips": "未设置 GNN2SNN_DATA。tests/test_graphs.py 中四次 U1 全量重算未执行。",
+    "warnings": [
+      "torch.jit.script 弃用警告两条",
+      "禁用 GPU 时 pin_memory 不生效的警告一条"
+    ],
+    "archive_completed_utc": "2027-01-01T11:59:58Z",
+    "tests_completed_utc": "2027-01-01T12:04:32Z",
+    "git_clean": true,
+    "checked_against_approval": {
+      "logs": 8,
+      "anchors": 10,
+      "timing_utc_ns": 10,
+      "match": true
+    },
+    "archive_check": {
+      "absolute_tolerance": 2e-10,
+      "aliases_skipped": 0,
+      "archived_probes": 24,
+      "bitmaps": 256,
+      "components": 5,
+      "descriptive": 28,
+      "draws": 50000,
+      "io_probes": 7,
+      "models": 144,
+      "n": 16,
+      "primary": 3,
+      "samples": 5000,
+      "screen": 72,
+      "seal": "915afea8c3fbbfd1f2f802281e5901f3373b2b9c9931b19af8729781bd149d90",
+      "byte_identical_products": 6
+    },
+    "server_log_sha256": {
+      "ship.log": "1308b6e6c29e8ce43e82efe6500209bd0cb58a3ab130529125ca5ec72da9997a",
+      "archive.log": "42f5af4cd245a91671c445db08566f8ec76438314f07dbbfac78cd668ea45307",
+      "archtests.log": "4de23b2f10777b916c24b064fd886fa5c8749b4e1840e3838d3914e8346fa52a"
+    },
+    "archive_files_lf_sha256": {
+      ".gitattributes": "3f142fa4d164c2efd7c4a473db4bd894756df2063a4a721687383359130579de",
+      "REPRODUCE.md": "d7a8bb785dc06599c02b03643ab7559aae1524db1102a01a8f8f76147c998a8a",
+      "pressure.json": "328f3e07bfd887532d0c4edaa29e90e5a50f550f2ae3912114597f92570637f9",
+      "probes.md": "b7cbd521f2bb2e8fdb619ede80742c8053a9144a0917e70d664b1a4cf89dc6b4",
+      "receipt.json": "3eacac42d868949d77c6a69becbb1c2a704d665cdfbb64136d85b845c11b6b05",
+      "runs.md": "707cb18dd0ba60efc6c6dc66f5c9e1bf2d4e90280084bc4924c86d2348445603",
+      "screen.md": "58bef146efd955fd18c660278c9ebe5b287973ce064dc8ef2fdb43078ee95f1a",
+      "summary.json": "869382595cf42887c608527144d0c3131544cfe0989d2a62d24d0e086c9a9c32",
+      "tables.md": "652217ab8edcac8cc35711e302bc1c0584cf48a680830db76c952076de5c160d",
+      "verified.json": "5d74e7cf2395f0ebed63eab12a7320e590cf04c649f4d8fcbada1f3f10863829"
+    }
+  },
+  "review": {
+    "codex": "原机操作，核对全部训练和重载、双审先后、授权顺序、逐份记录和归档，完成双实现复算。当前会话使用持久推理，无法独立确认本身是否为最高思考档位。",
+    "claude": {
+      "model": "claude-opus-5-6",
+      "settings": [
+        {
+          "id": "effort",
+          "value": "ultrathink"
+        },
+        {
+          "id": "ultracode",
+          "value": true
+        }
+      ],
+      "scope": "静态复核，未连接服务器或执行计算。核对五项对照和审批时序，同意按原标准结题。要求区分前八号与全十六号，补齐九档、组级时间信息、保护下界和旧模型接触过 W 的限定。"
+    },
+    "gemini": {
+      "model": "gemini-4-neon-xhigh",
+      "settings": [
+        {
+          "id": "thought_level",
+          "value": "xhigh"
+        }
+      ],
+      "scope": "静态复核，未连接服务器或执行计算。同意按原标准结题。要求说明分类头参数及网格边界、冻结岭探针范围，以及固定直达项和从头训练的区别。"
+    },
+    "conditions": "发起 PR 前补齐结论和项目记录，独立检出测试退出码为零。审阅者对原机状态的判断来自执行回执。未授权合并或启动下一批。"
+  },
+  "decision": {
+    "primary": {
+      "readout": "未定",
+      "versus_relu": [
+        "普通原头领先",
+        "普通线性头领先"
+      ],
+      "neighbor_synchrony": [
+        "实用相当",
+        "实用相当"
+      ]
+    },
+    "passed": 0,
+    "impaired": [],
+    "sensitive": [],
+    "limitations": "三项主检共用 16 个新编号。其余预设对照只取前八个编号。邻居同拍探针的基线已含组级时间信息。没有面向外部测试、能耗、所有脉冲模型或时序因果效应的结论。"
+  }
+}

@@ -4,7 +4,9 @@
 
 ## 当前状态
 
-- **2027-01-01 UTC · Codex 开始 [04o 读出](../tasks/04o-gcn-readout.md)和[邻居同拍](../tasks/04o-neighbor-sync.md)两项实验。** 已锁定[训练配置与预算](../tasks/04o-training-reviewed.json)，两张卡各四路，仅用本轮 R、V。主检 16 个确认编号，其他比较取前 8 个。筛选、确认、探针及评分分别核对。原机训练和重新加载持续中，W 仍然关闭。已核对[失训分母](../tasks/04o-training-flags.md)，另整理了[标准脉冲 GIN 的训练配方和匹配对照](research/if-gcn/gin-recipe-reference.md)及[首次放电编码的时间精度和延迟](research/ttfs-conversion-budget.md)。未开启新转换实验。
+- **2027-01-01 UTC · Codex 完成 [04o 两个方向](../results/gcn-readout/summary.md)。** 原服务器 72 份筛选、144 份确认均完成训练和同卡重载，另有 72 份冻结诊断。保留验证集。内部 W 每个确认模型只前向一次，已回锁。16 对编号中，IF 换线性头均值高 0.90375 点，15 胜，未达 1 点。各自调参后 IF 为 54.39625%，普通原头和线性头分别为 55.83375%、56.22125%，两项均 16 负。已含组级时间信息时，邻居同拍残差的两个增量均在 ±1 点内实用相当。[统计与保护](../results/gcn-readout/tables.md)、[分阶段放行](../tasks/04o-evaluation-reviewed.json)、[复算](../results/gcn-readout/REPRODUCE.md)与[三方复核](../results/gcn-readout/cross-review.json)已存档。独立检出逐字节复现六份报告，回归测试 707 通过、4 跳过。旧 U、旧 H 和外部测试均未打开。本轮不追加训练，也不再用 W 确认新构想。
+
+- **2027-01-01 UTC · Codex 开始 [04o 读出](../tasks/04o-gcn-readout.md)和[邻居同拍](../tasks/04o-neighbor-sync.md)两项实验。** 已锁定[训练配置与预算](../tasks/04o-training-reviewed.json)，两张卡各四路，仅用本轮 R、V。主检 16 个确认编号，其他比较取前 8 个。筛选、确认、探针及评分分别核对。启动时 W 关闭，原机训练和重新加载的最终状态见上条。已核对[失训分母](../tasks/04o-training-flags.md)，另整理了[标准脉冲 GIN 的训练配方和匹配对照](research/if-gcn/gin-recipe-reference.md)及[首次放电编码的时间精度和延迟](research/ttfs-conversion-budget.md)。未开启新转换实验。
 
 - **2026-12-31 UTC · Codex 完成 [04n](../results/if-scale/summary.md) 120 份从头训练、同卡重载与一次内部 U。** 同一除数 100 令 IF GIN 提高 2.9600 点、IF GCN 下降 1.6375 点，效应差 +4.5975 点通过主检。IF GCN 乘 2 和乘 8 均未定，后续合取未开启。只改读出替代梯度的 IF 为 55.3125%，低于普通 20% 加 L2 的 56.7500%。[全部比较](../results/if-scale/tables.md)与[复算依据](../results/if-scale/REPRODUCE.md)已存档。原机独立检出通过 112 项测试，32 项比较全部复现，[三方复核](../results/if-scale/cross-review.json)已收尾。[下一步建议](research/if-gcn/after-04n.md)先区分图读出的连续捷径和发放计数。无新增训练，旧 H 和外部测试未打开。
 
