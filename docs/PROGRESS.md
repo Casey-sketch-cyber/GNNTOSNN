@@ -4,6 +4,8 @@
 
 ## 当前状态
 
+- **2027-01-01 UTC · Codex · [05f 联合计数](../tasks/05f-joint-counts.md)及[05g 无色配对](../tasks/05g-branch-pairs.md)已在原服务器启动。** 四题共 8,192 对，纯结构补题 2,048 对。前四题的[手工表达检查](research/paired-witness.md)发现均值可从颜色比例求得分母，补题在单独登记后去掉全部颜色提示。单通道统计逐对配平，05g 额外处理了舍入边界，未删图。正式模型仍在拟合。
+
 - **2027-01-01 UTC · Codex · [各模型结构与脉冲增量](research/gin-model-atlas.md)**。汇总视觉、论坛、Reddit、NCI1 和合成任务中已跑的实现。04j 同学习率、零 dropout 和零 L2 的内部留出比较中，GIN 的脉冲增量比 GCN 多 1.730 点。跨分支结果固定引用 04o 提交。[合成图复查](research/gin-synthetic-audit.md)由生成器和实际输入手推 M、R、B2 三题可用局部直方图精确判别，未验证训练模型实际用了何种规则。保留 05e 原结论，未训练、未重开数据、未修改判据。读出与聚合仍需分别验证。
 
 - **2026-12-30 UTC · Codex、Claude Opus 5.6、Gemini 4 Neon · [05e 普通 GIN 合成图比较完成](../results/synrace/summary.md)**。正式训练 252 个单元全部通过验收，612 个模型对两种留出各预测一次，独立复算覆盖 224 组比较。16 个场景无一由 GIN 单独胜出。GIN-0 在 B2、B3 大样本同规模并列第一，GIN-ε 在 B2 大样本同规模并列第一，32 项预登记主张均未通过。[确认记录](../results/synrace/model-scores.csv)显示 M 大样本两版 GIN 各有 2/5 次训练正确率在 50% 附近。已按原口径保留全部编号和[限制说明](../results/synrace/REPRODUCE.md)。若继续，建议先单独研究训练波动，后续比较另设新留出。本轮队列正常结束，未启动真实任务或脉冲实验，LIF 仍暂停。

@@ -1,0 +1,21 @@
+{
+  "id": "05f/05g",
+  "commit": "e0865c7bc71305b4bf27b696e17d2ca57d384e3e",
+  "passed": 746,
+  "failed": 1,
+  "skipped": 17,
+  "warnings": 9,
+  "subtests_passed": 57,
+  "log_sha256": "355270578eacf3d4a626f8929638dcd3f43e9f4b7e0f94db41db81974b8b995d",
+  "base_reproduction": {
+    "commit": "4be29c5316a5b05c452923f0c5c466f1ef98354d",
+    "failure": "tests/test_teachers.py::test_all_configs",
+    "extra_file": "configs/gin-author/source.json",
+    "same_error": true,
+    "changed_teacher_configs_or_test": false
+  },
+  "checked_at_utc_date": "2027-01-01",
+  "command": "python -B -m pytest -p no:cacheprovider -q --tb=short --disable-warnings",
+  "cuda_visible_devices": "",
+  "gnn2snn_data": null
+}
