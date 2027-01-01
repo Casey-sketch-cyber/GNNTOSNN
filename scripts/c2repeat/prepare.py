@@ -31,9 +31,10 @@ def legacy_signatures():
     return {digest(encode(p)) for p in seen}
 
 
-def draw(b, sizes=SIZES):
+def draw(b, sizes=SIZES, *, testing=False):
     start = base_seed(b)
-    rng = random.Random(580101+b)
+    check(testing or sizes == SIZES, "full registered splits")
+    rng = random.Random((980101 if testing else 580101)+b)
     data, info, keys = {}, {}, set()
     for split, n in sizes.items():
         check(n > 0 and n % 4 == 0, "strata")

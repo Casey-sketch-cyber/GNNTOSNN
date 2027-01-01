@@ -1,10 +1,9 @@
-import random
 from collections import Counter
 from itertools import chain
 
 import pytest
 
-from c2repeat.design import (ALL, BATCHES, base_seed, jobs, run_seed, uid, where)
+from c2repeat.design import (BATCHES, base_seed, jobs, run_seed, uid, where)
 from c2repeat.prepare import draw, legacy_signatures
 from jointcount.audit import recover
 
@@ -29,8 +28,8 @@ def test_c2_disjoint_splits():
     assert len(prior) == 4096
     for b in (0, 8, 63):
         sizes = dict(train=8, valid=4, same=12)
-        data, keys, info = draw(b, sizes)
-        assert (data, keys, info) == draw(b, sizes)
+        data, keys, info = draw(b, sizes, testing=True)
+        assert (data, keys, info) == draw(b, sizes, testing=True)
         assert len(keys) == 48 and not prior.intersection(keys)
         prior.update(keys)
         for split, n in sizes.items():
