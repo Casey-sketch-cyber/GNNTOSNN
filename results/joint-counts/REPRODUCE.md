@@ -40,4 +40,6 @@ unset GNN2SNN_DATA
 python -B scripts/report_paired.py 05f verify
 ```
 
+[三个合成任务的专项测试](../c2-repeat/suite.json)共通过 71 项。
+
 本轮由负责人要求单独执行，第二套复核算法和主程序由同一执行者实现，无其他模型审查。会话提供持续推理模式，未显示可独立核验的最高推理档。
