@@ -1,0 +1,9 @@
+{
+  "key": "read-ID-p00-w0-s1116",
+  "training": "5e9cbe1d1f369783dc16d64d58e2a7f5e6620606bf6d21eddce67b1e6d99640a",
+  "weights": "db3c404d6666955e7255257aa3ddcea815981381c92921be790f1af2ce6ff717",
+  "epoch": 120,
+  "val": 2797,
+  "train": 19413,
+  "card": 1
+}

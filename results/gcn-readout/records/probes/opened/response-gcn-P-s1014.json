@@ -1,0 +1,12 @@
+{
+  "key": "response-gcn-P-s1014",
+  "kind": "old",
+  "seed": 1014,
+  "card": 1,
+  "commit": "1ffd0a74c9a88255499822fcd81e029bec80e81e",
+  "start_ns": 1798803012244703867,
+  "training": "d7a40f119ddca92f0d48fb90f297514ed9fc0207b6a3c4e02bf14fc38038ef67",
+  "weights": "4592c9caa41c8bb4ba628476a3f1d9abfe14f33f603d978d05725011087ea0eb",
+  "train_commit": "68cb5d12d071bd3cc40f3b165ff170025a0b19f4",
+  "best": 144
+}

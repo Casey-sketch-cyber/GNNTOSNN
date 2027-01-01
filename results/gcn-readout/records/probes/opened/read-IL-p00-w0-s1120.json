@@ -1,0 +1,12 @@
+{
+  "key": "read-IL-p00-w0-s1120",
+  "kind": "center",
+  "seed": 1120,
+  "card": 1,
+  "commit": "1ffd0a74c9a88255499822fcd81e029bec80e81e",
+  "start_ns": 1798803438191414567,
+  "training": "1fd4f63ca442ba975f6f9cc30a2397003d59dd711fc8a29cb3f95a951b52742f",
+  "weights": "4117560bc5b0330becff1460bbb91ecbc967e6900e363efc52e64fd8b76ae8fa",
+  "train_commit": "f250c15558576403ff38bd65045ad6cd19e4870e",
+  "best": 154
+}

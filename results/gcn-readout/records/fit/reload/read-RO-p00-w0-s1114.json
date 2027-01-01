@@ -1,0 +1,9 @@
+{
+  "key": "read-RO-p00-w0-s1114",
+  "training": "d86ed55eee4a458abd36c461ddb5038c310e4619831f39e2628a3c8879f16675",
+  "weights": "56a15582e3bfde74ffc4635f46017538ebfd3a3cc7aaf85c840bca5c0a8bf656",
+  "epoch": 120,
+  "val": 2679,
+  "train": 23281,
+  "card": 1
+}

@@ -1,0 +1,37 @@
+{
+  "task": "04o",
+  "commit": "f250c15558576403ff38bd65045ad6cd19e4870e",
+  "plan_commit": "12436a8fe1eb254324178024a56630588a03263b",
+  "date_utc": "2027-01-01",
+  "plans": {
+    "tasks/04o-gcn-readout.md": "b06110362d9c356a7633fd2a534dbc5b6a531d9d51400d4fd21682379a718398",
+    "tasks/04o-neighbor-sync.md": "732c49308805b3e52f6d8c977b516a16a6c4fced15fdc0e8ad26445de5697566"
+  },
+  "bundle_sha256": "24d89f36bb2fe2c4f5e9899fd6ac4bc36ace49574c37bdb20f3cea5468464cd5",
+  "scope": "只包含合成计时和一次数据隔离、筛选、确认、重载与冻结。探针和 W 分别复核。",
+  "review": {
+    "Codex": "按持久推理执行，当前会话档位无法独立核验。核对 9 个文件字节、远端、锁版、空卡、目录和预算，批准。",
+    "Claude Opus 5.6": "回执 ultrathink、ultracode。要求补筛选到确认的全流程演练，复核提交及实测预算后明确同意执行。",
+    "Gemini 4 Neon": "回执 xhigh。要求确保新环境父目录存在并校验权限，复核提交及实测预算后明确同意执行。"
+  },
+  "checks": {
+    "passed": 658,
+    "skipped": 4,
+    "note": "只在原机运行。完整测试用与正式训练检出逐文件相同的代码，跳过未设置 GNN2SNN_DATA 的四次全图重算。新增 19 项覆盖数值、去重、故障、屏障和确认封存。",
+    "log_sha256": "e53fd652683addcde9d9f68ee5e5023e06d8452b5ed8096c4d48fe1087658010"
+  },
+  "profile": {
+    "files": {
+      "profile0.json": "7f7cc017d85f6e8d2cdf744e51c9016f52303bd19f0c6694bf9902e1ed9fa218",
+      "profile1.json": "d79c0480c3cafd68dc4c7a500a97e508f82b848f2d950034350fe3558fe89ef8",
+      "budget.json": "5a841151fb1b6b62cc8ff62f2c3872cac2bdeae27d80d6f423502ef9585cf9a7"
+    },
+    "base_hours": 13.418846427931081,
+    "full_hours": 17.66035801972248,
+    "extra": true,
+    "note": "三方按未去重的最坏情形核对实测预检后，确定主检用 16 个编号。预检没有打开真实图。"
+  },
+  "train_start_utc": "2027-01-01T00:35:24Z",
+  "split_sha256": "e3974c9f46ad8fe1df77f0862e656b9a24a2c1056fea8b27d6229878e6b608b9",
+  "screen_sha256": "20ca4d58792a0e0d5548b29512459dd3e8585ef96c5bded0b58e7e78123da8fb"
+}

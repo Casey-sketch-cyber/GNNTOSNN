@@ -1,0 +1,9 @@
+{
+  "key": "read-ZL-p00-w0-s1116",
+  "training": "dc56949ed3d201ae3872c94d58ef5c3f125371787cba55b967a7ac871ed020b6",
+  "weights": "5d6287248162794a88e8b18e108d80abdef4d380969e8531669ca6fdcd3d1aad",
+  "epoch": 125,
+  "val": 2816,
+  "train": 22796,
+  "card": 1
+}

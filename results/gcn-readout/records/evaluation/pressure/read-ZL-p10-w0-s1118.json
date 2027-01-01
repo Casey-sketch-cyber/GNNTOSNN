@@ -1,0 +1,14 @@
+{
+  "card": 1,
+  "key": "read-ZL-p10-w0-s1118",
+  "checks": [
+    {
+      "ns": 1798803949879676862,
+      "ratio": null,
+      "free": 80219,
+      "loads": 0,
+      "sm": 0.0
+    }
+  ],
+  "reason": null
+}

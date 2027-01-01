@@ -1,0 +1,160 @@
+{
+  "task": "04o",
+  "plan": "12436a8fe1eb254324178024a56630588a03263b",
+  "train": "f250c15558576403ff38bd65045ad6cd19e4870e",
+  "probe": "1ffd0a74c9a88255499822fcd81e029bec80e81e",
+  "commit": "5d56c4aec27fce62e93d9f2e791c93d33bc5a943",
+  "anchors": {
+    "fit/data.json": "e3974c9f46ad8fe1df77f0862e656b9a24a2c1056fea8b27d6229878e6b608b9",
+    "fit/selected.json": "b1907544eb6a45f9d5b65912ed7e7fdcf8608e9568941d058de52c57c992d536",
+    "fit/frozen.json": "a42fa89a2919929ac96b1ff7ecfff407a1e91a332100691f046ed803fb58303a",
+    "probes/ready.json": "9b0c8430a7d05c94ee9c184e5f859710450e4d62410af31a4e09d7e58d3a0667",
+    "probes/registration.json": "2a419f89a84c6916a993eb637ea6dacd99a0f47046e5b245033d1d0cb841e6f6",
+    "probes/frozen.json": "e7bd4ccd3a3b3f8d3fc69e3871b37e12421bfc47ed7c02d1a55a91c46f828ece",
+    "evaluation/joint.json": "df89d072db2926e526a435e5d21ab86e0341cc04930d58055f4968540c9c5182",
+    "fit/release.json": "8cfbdb9925dd64caebbb2ab9bc4f4758c879ddbd419a07f4a1877fae5e1105fb",
+    "evaluation/capture.json": "a53881f42a301ff58cf39b467d82bd9931dc28df976753f0d77e77e6d05cd267",
+    "evaluation/seal.json": "915afea8c3fbbfd1f2f802281e5901f3373b2b9c9931b19af8729781bd149d90"
+  },
+  "decisions": {
+    "ptrial": [
+      "Codex",
+      "Claude Opus 5.6",
+      "Gemini 4 Neon"
+    ],
+    "probe": [
+      "Codex",
+      "Claude Opus 5.6",
+      "Gemini 4 Neon"
+    ],
+    "htrial": [
+      "Codex",
+      "Claude Opus 5.6",
+      "Gemini 4 Neon"
+    ],
+    "joint": [
+      "Codex",
+      "Claude Opus 5.6",
+      "Gemini 4 Neon"
+    ],
+    "capture": [
+      "Codex",
+      "Claude Opus 5.6",
+      "Gemini 4 Neon"
+    ],
+    "score": [
+      "Codex",
+      "Claude Opus 5.6",
+      "Gemini 4 Neon"
+    ]
+  },
+  "checks": {
+    "mode_before": "000",
+    "mode_after": "000",
+    "screen": 72,
+    "confirm": 144,
+    "probes": 72,
+    "train_pressure": "fd9eeac4030e1cf1ee8e4f17a5acc79006453c93d7fccd25fbc311318442096a",
+    "probe_pressure": "718f37a9dda2bb9f386d980b49c161925507a9b425cc88793fe91212630c0aaa",
+    "training_flags": "3a854914372fc3b0d5cdb4e6093bb6ce64946203c88077762b425d1982de247f"
+  },
+  "logs": {
+    "profile": "0cde06a86c46a04272e1bf37b901d95ca86ad7d470b2fabd35d7faffe274cc48",
+    "train": "361be1c61f12714780277c61bd15a100468a91084a9fd9025c980c7c7d5d7ae7",
+    "ptrial": "836fb0351182db847fb629783d003754b648e8e43eca6f5443107b217e298401",
+    "probe": "eccacab015972f719392171353ba334c8742291df62cbce28b9af4fe9a0aa830",
+    "htrial": "0fbf2bff5b8396139a3fa34b8ba63052a2ddf077736d1017fd86d176cd52e6b3",
+    "joint": "76d3324193b5fbe547eec4d90f7ae69ce9a85c2845c6de009c8780b1d8fc2722",
+    "capture": "4dbb29664d97713ca89cecd269ebb60d2e1a79d8f63eec4e90c154282e208928",
+    "score": "10e7677f4f2905205db341d297975793ee3ae10a497c5ac69a12f04cb542c05d"
+  },
+  "tests": {
+    "probe": {
+      "passed": 684,
+      "skipped": 4,
+      "log": "79b399cd9747d8f3e86ebf8b0d6d692a53b0876cb754b2311c59bab3b6030fb0"
+    },
+    "held": {
+      "passed": 698,
+      "skipped": 4,
+      "log": "b87a3a403237cb70a5bbc1c41d9946df6726b0042a77c94240a10d4aadeb0ef3"
+    },
+    "export": {
+      "commit": "114c73440f31dcb973c076344618b86da78365b6",
+      "passed": 707,
+      "skipped": 4,
+      "log": "38a55bb8c5abcdf10df75698e6abf6f1d0c5a5ece2a218c76975be01e85a704c"
+    },
+    "synthetic": {
+      "log": "94fa447ab3aea23edaeb03f7efaee456d734a7092d0f2610821ffdc7df4fc5d4",
+      "draws": 50000,
+      "n": 16,
+      "images": 5000,
+      "tolerance": 2e-10
+    },
+    "skips": "原机测试未设置 GNN2SNN_DATA，故不做四次 U1 全量重算。"
+  },
+  "date_utc": "2027-01-01",
+  "scope": "记录分阶段复核。只在原服务器运行。W 为本轮训练隔离的内部留出，每份确认模型只对这 5,000 张图前向一次。没有评旧 U、H 或外部测试。",
+  "roles": {
+    "Codex": "实施、原机核对和记录。当前会话为持久推理，无法单独证实根会话的最高思考档位。",
+    "Claude Opus 5.6": "按回执为 ultrathink 和 ultracode。静态核对代码与原机回执，重点核对同卡、首次放行、回锁、计分和异常处置。",
+    "Gemini 4 Neon": "按回执为 xhigh。静态核对代码与原机回执，重点核对按组失训、置换、拟合覆盖、压力记录和权限。"
+  },
+  "execution": {
+    "ptrial": "训练完整冻结后，在双空卡用合成数据核对八路图级前向、特征归约、旧头重拟合和 4,234 列岭回归。卡 0 与卡 1 的第 0 路分别覆盖 7 和 4 个完整探针。",
+    "probe": "只用 R、V。24 份旧主体、16 份新 IO0、32 份新 IL 实际共 72 份，不重训主体。检查 R 的 48 个逐图直算对照，冻结后核对每份参数和 280 项压力记录。",
+    "htrial": "探针封存之后，在另一个独立目录运行全合成留出预演。每张卡的 sync、center 和 plain 各 5,000 图。新建目录且无放行凭证，预演前后 W 均为 000。",
+    "joint": "同一检出在 CPU 上联合冻结。训练、探针、预演和联合冻结顺序核对通过。权重、系数、随机流程和确认清单同时锁定。此时未执行放行。",
+    "capture": "在双空卡启动，每卡 72 份。不计分。一次前向同时提取确认模型及其预定诊断所需信息。恢复 000 后核对模型、全部缓存摘要、图序摘要和 144 份压力记录。",
+    "score": "一次 CPU 离线计分。使用前向缓存和冻结系数，W 保持 000。完整封存之前不查看分数。"
+  },
+  "audit": {
+    "exits": {
+      "profile": 0,
+      "train": 0,
+      "ptrial": 0,
+      "probe": 0,
+      "htrial": 0,
+      "joint": 0,
+      "capture": 0,
+      "score": 0
+    },
+    "timing_utc_ns": {
+      "train_frozen": "1798802614895976944",
+      "probes_frozen": "1798803473283219820",
+      "trial_start": "1798803629511531606",
+      "trial_end": "1798803649308343533",
+      "joint": "1798803757405656924",
+      "release": "1798803845441854568",
+      "first_forward": "1798803850348935147",
+      "last_forward": "1798804038709028843",
+      "first_score": "1798804110848917336",
+      "last_score": "1798804136838029410"
+    },
+    "training_events": 2235,
+    "probe_events": 280,
+    "real_spot_checks": 48,
+    "real_max_abs_error": 3.857079361764157e-15,
+    "probe_by_kind": {
+      "sync": 16,
+      "center": 32,
+      "old": 24
+    },
+    "trial_receipt": "58ab490d69a968d0d78a69c38f3a0f0bd6151126cd16f57ea6946406742e2d45",
+    "counts": {
+      "opened": 144,
+      "captured": 144,
+      "pressure": 144,
+      "raw": 144,
+      "scoring": 144,
+      "scores": 144
+    },
+    "joint_content": "4aa488bf160c5568160e1ca47ccf29c2a005a591c3948956472c3fb086048b77",
+    "labels": "f055a4526c3c044855f1ca3a8353cfd41efe07f4ff77fd196aa1cc49091180b7",
+    "weight_and_parameter_hashes_checked": true,
+    "all_cache_hashes_checked": true,
+    "pre_release_reports": "仅查看了 R 和 V 的开发诊断，未调整本轮训练、编号、判据或统计。",
+    "limits": "统计只读取匿名 JSON 及回执。旧主体未参与 W。无权重、断点、原始图、标签或前向缓存导出。"
+  }
+}

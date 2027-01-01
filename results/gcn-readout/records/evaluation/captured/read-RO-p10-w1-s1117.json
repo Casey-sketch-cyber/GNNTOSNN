@@ -1,0 +1,16 @@
+{
+  "key": "read-RO-p10-w1-s1117",
+  "seed": 1117,
+  "card": 0,
+  "capture": "plain",
+  "commit": "5d56c4aec27fce62e93d9f2e791c93d33bc5a943",
+  "joint": "4aa488bf160c5568160e1ca47ccf29c2a005a591c3948956472c3fb086048b77",
+  "training": "cd45ebbdda984e21bf3a05fbfd1a060fa28a3fd65dc78ab5d446e637a7861f80",
+  "weights": "739317d2181f0f80576e3a37d23ca8ae6a7abe555d32b768551dc36e0fc3f4a5",
+  "best": 119,
+  "start_ns": 1798803953876193261,
+  "rows": 5000,
+  "raw": "05ef24b09f8b60ce27430b980014e94365c237c2363359983d3d16a89c2fa69d",
+  "labels": "f055a4526c3c044855f1ca3a8353cfd41efe07f4ff77fd196aa1cc49091180b7",
+  "done_ns": 1798803954261003571
+}

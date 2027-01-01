@@ -1,0 +1,12 @@
+{
+  "key": "read-RO-p00-w0-s1118",
+  "seed": 1118,
+  "card": 1,
+  "capture": "plain",
+  "commit": "5d56c4aec27fce62e93d9f2e791c93d33bc5a943",
+  "joint": "4aa488bf160c5568160e1ca47ccf29c2a005a591c3948956472c3fb086048b77",
+  "training": "65e5be3922039dbe16a99dc9273b4134a02ed975d0ddefd7c23db94bfeb12599",
+  "weights": "1f73ecceb258376d5bef7693fb9500c02f289772a3781a86874860d938ee2d86",
+  "best": 78,
+  "start_ns": 1798803935508563980
+}

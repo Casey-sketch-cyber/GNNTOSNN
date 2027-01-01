@@ -1,0 +1,9 @@
+{
+  "key": "read-IO-p00-w0-s1114",
+  "training": "a46fbb190f2fab66f97de772f1d32f0e3fe2597cb9410cde64260372b08b9ba9",
+  "weights": "51339833c3b3d358af9dd4c181f55b52b8bbd99347427bbd5752dd2443246dbb",
+  "epoch": 177,
+  "val": 2819,
+  "train": 18960,
+  "card": 1
+}

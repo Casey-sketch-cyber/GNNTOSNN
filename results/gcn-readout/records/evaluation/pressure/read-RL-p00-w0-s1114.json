@@ -1,0 +1,14 @@
+{
+  "card": 1,
+  "key": "read-RL-p00-w0-s1114",
+  "checks": [
+    {
+      "ns": 1798803936500052994,
+      "ratio": null,
+      "free": 80219,
+      "loads": 0,
+      "sm": 0.0
+    }
+  ],
+  "reason": null
+}

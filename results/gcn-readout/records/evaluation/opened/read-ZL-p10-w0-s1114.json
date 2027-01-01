@@ -1,0 +1,12 @@
+{
+  "key": "read-ZL-p10-w0-s1114",
+  "seed": 1114,
+  "card": 1,
+  "capture": "plain",
+  "commit": "5d56c4aec27fce62e93d9f2e791c93d33bc5a943",
+  "joint": "4aa488bf160c5568160e1ca47ccf29c2a005a591c3948956472c3fb086048b77",
+  "training": "cb160082dc24ea8f8a71bdff4a48995d584745794962c84d70ab9844afb820eb",
+  "weights": "d657163e331a84cc23c863bff9e666241d720013a713659b2c35501ab902da71",
+  "best": 109,
+  "start_ns": 1798803948877832993
+}

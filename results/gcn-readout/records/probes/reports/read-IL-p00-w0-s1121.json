@@ -1,0 +1,24 @@
+{
+  "key": "read-IL-p00-w0-s1121",
+  "kind": "center",
+  "seed": 1121,
+  "card": 0,
+  "commit": "1ffd0a74c9a88255499822fcd81e029bec80e81e",
+  "start_ns": 1798803423255334281,
+  "training": "e7d9b016b6ae625d5429b4c3fcffff315f0c2c1240386d36bf5e59e682db5963",
+  "weights": "43a223109385d31a5685bee7580badd204687409c16b19128bb07ae41b566a5e",
+  "train_commit": "f250c15558576403ff38bd65045ad6cd19e4870e",
+  "best": 134,
+  "train": 19226,
+  "val": 2775,
+  "fixed_v": {
+    "before": 2775,
+    "after": 2437,
+    "gain": 219,
+    "loss": 557,
+    "changed": 1185
+  },
+  "parameters_sha256": "5da75e25b5fe30a272af4f4859e86ecfc19cd4a4207683c6476ba308feb563f1",
+  "arrays": "ca378dc609b9744272c2393ca7ad314ec73129743e53324ac2d2ad7cb9ca254d",
+  "done_ns": 1798803439273769507
+}

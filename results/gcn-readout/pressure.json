@@ -1,0 +1,83 @@
+{
+  "capture": [
+    {
+      "card": 0,
+      "checks": 72,
+      "events": 72,
+      "external_samples": 0,
+      "max_external_mib": 0,
+      "max_external_sm": 0.0,
+      "min_free_mib": 80219,
+      "rechecked": 0
+    },
+    {
+      "card": 1,
+      "checks": 72,
+      "events": 72,
+      "external_samples": 0,
+      "max_external_mib": 0,
+      "max_external_sm": 0.0,
+      "min_free_mib": 80219,
+      "rechecked": 0
+    }
+  ],
+  "probe": {
+    "cards": [
+      {
+        "card": 0,
+        "checks": 140,
+        "events": 140,
+        "external_samples": 0,
+        "max_external_mib": 0,
+        "max_external_sm": 0.0,
+        "min_free_mib": 61283,
+        "rechecked": 0
+      },
+      {
+        "card": 1,
+        "checks": 140,
+        "events": 140,
+        "external_samples": 0,
+        "max_external_mib": 0,
+        "max_external_sm": 0.0,
+        "min_free_mib": 61283,
+        "rechecked": 0
+      }
+    ],
+    "events": 280,
+    "frozen": "e7bd4ccd3a3b3f8d3fc69e3871b37e12421bfc47ed7c02d1a55a91c46f828ece",
+    "manifest_sha256": "718f37a9dda2bb9f386d980b49c161925507a9b425cc88793fe91212630c0aaa"
+  },
+  "train": {
+    "cards": [
+      {
+        "card": 0,
+        "checks": 1116,
+        "events": 1116,
+        "external_samples": 0,
+        "first_external_ns": null,
+        "last_external_ns": null,
+        "max_external_mib": 0,
+        "max_external_sm": 0.0,
+        "min_free_mib": 33651,
+        "rechecked": 0
+      },
+      {
+        "card": 1,
+        "checks": 1119,
+        "events": 1119,
+        "external_samples": 0,
+        "first_external_ns": null,
+        "last_external_ns": null,
+        "max_external_mib": 0,
+        "max_external_sm": 0.0,
+        "min_free_mib": 35987,
+        "rechecked": 0
+      }
+    ],
+    "commit": "f250c15558576403ff38bd65045ad6cd19e4870e",
+    "events": 2235,
+    "frozen": "a42fa89a2919929ac96b1ff7ecfff407a1e91a332100691f046ed803fb58303a",
+    "manifest_sha256": "fd9eeac4030e1cf1ee8e4f17a5acc79006453c93d7fccd25fbc311318442096a"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "key": "read-IO-p00-w0-s1121",
+  "seed": 1121,
+  "card": 0,
+  "capture": "sync",
+  "commit": "5d56c4aec27fce62e93d9f2e791c93d33bc5a943",
+  "joint": "4aa488bf160c5568160e1ca47ccf29c2a005a591c3948956472c3fb086048b77",
+  "training": "347d05f956580e0e3528ec619a5c4ba6f448222b380f15434d7324b933b2ebb8",
+  "weights": "cf9a943889ea9b13238fbd138ee9b722c4db52bd5f7a9e42bfea4d0f5382a682",
+  "best": 150,
+  "start_ns": 1798803973356010803,
+  "rows": 5000,
+  "raw": "7fc90a28d6e00e7590d84d5e3b5df7b53e2b43131fe30b05101031a2cce2a908",
+  "labels": "f055a4526c3c044855f1ca3a8353cfd41efe07f4ff77fd196aa1cc49091180b7",
+  "done_ns": 1798803991016440980
+}

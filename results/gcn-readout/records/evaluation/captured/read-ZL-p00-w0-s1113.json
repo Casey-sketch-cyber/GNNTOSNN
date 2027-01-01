@@ -1,0 +1,16 @@
+{
+  "key": "read-ZL-p00-w0-s1113",
+  "seed": 1113,
+  "card": 0,
+  "capture": "plain",
+  "commit": "5d56c4aec27fce62e93d9f2e791c93d33bc5a943",
+  "joint": "4aa488bf160c5568160e1ca47ccf29c2a005a591c3948956472c3fb086048b77",
+  "training": "f0c7ce2edd31de513cc59b4f71a2565b5ed927f9fe6952a8095af16dc6e6e6dc",
+  "weights": "de4494a4ed79e8219867642b2587cc92c8e2d76dda4a716a52e6f9da720a1dd8",
+  "best": 108,
+  "start_ns": 1798803941624882533,
+  "rows": 5000,
+  "raw": "e7a589531eaca4ffd2126a19941b21e225f55dd5343cafea588d4942deda5ad1",
+  "labels": "f055a4526c3c044855f1ca3a8353cfd41efe07f4ff77fd196aa1cc49091180b7",
+  "done_ns": 1798803942050918875
+}

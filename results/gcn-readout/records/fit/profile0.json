@@ -1,0 +1,124 @@
+{
+  "commit": "f250c15558576403ff38bd65045ad6cd19e4870e",
+  "plans": {
+    "tasks/04o-gcn-readout.md": "b06110362d9c356a7633fd2a534dbc5b6a531d9d51400d4fd21682379a718398",
+    "tasks/04o-neighbor-sync.md": "732c49308805b3e52f6d8c977b516a16a6c4fced15fdc0e8ad26445de5697566"
+  },
+  "card": 0,
+  "start_ns": 1798763598110761253,
+  "end_ns": 1798763675497224987,
+  "measured": [
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "read-IO-p00-w0-s1111",
+        "read-IO-p00-w0-s1113",
+        "read-IO-p00-w0-s1115",
+        "read-IO-p00-w0-s1117"
+      ],
+      "lanes": 4,
+      "train_seconds": 6.8426473119761795,
+      "val_seconds": 1.8462375100352801,
+      "peak": 13489232384
+    },
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "read-IL-p20-w1-s1111",
+        "read-IL-p20-w1-s1113",
+        "read-IL-p20-w1-s1115",
+        "read-IL-p20-w1-s1117"
+      ],
+      "lanes": 4,
+      "train_seconds": 7.004393297014758,
+      "val_seconds": 1.8089965240214951,
+      "peak": 13597449728
+    },
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "read-ID-p00-w0-s1111",
+        "read-ID-p00-w0-s1113",
+        "read-ID-p00-w0-s1115",
+        "read-ID-p00-w0-s1117"
+      ],
+      "lanes": 4,
+      "train_seconds": 6.718965316948015,
+      "val_seconds": 1.8205786630278453,
+      "peak": 13525566464
+    },
+    {
+      "card": 0,
+      "side": "s",
+      "keys": [
+        "read-IH-p00-w0-s1111",
+        "read-IH-p00-w0-s1113",
+        "read-IH-p00-w0-s1115",
+        "read-IH-p00-w0-s1117"
+      ],
+      "lanes": 4,
+      "train_seconds": 6.698158703977242,
+      "val_seconds": 1.8187009019893594,
+      "peak": 13489945600
+    },
+    {
+      "card": 0,
+      "side": "a",
+      "keys": [
+        "read-RO-p20-w3-s1111",
+        "read-RO-p20-w3-s1113",
+        "read-RO-p20-w3-s1115",
+        "read-RO-p20-w3-s1117"
+      ],
+      "lanes": 4,
+      "train_seconds": 1.0109971570200287,
+      "val_seconds": 0.39036100899102166,
+      "peak": 2200912896
+    },
+    {
+      "card": 0,
+      "side": "a",
+      "keys": [
+        "read-RL-p20-w3-s1111",
+        "read-RL-p20-w3-s1113",
+        "read-RL-p20-w3-s1115",
+        "read-RL-p20-w3-s1117"
+      ],
+      "lanes": 4,
+      "train_seconds": 0.9299920899793506,
+      "val_seconds": 0.3806664379662834,
+      "peak": 2200110080
+    },
+    {
+      "card": 0,
+      "side": "a",
+      "keys": [
+        "read-ZO-p20-w1-s1111",
+        "read-ZO-p20-w1-s1113",
+        "read-ZO-p20-w1-s1115",
+        "read-ZO-p20-w1-s1117"
+      ],
+      "lanes": 4,
+      "train_seconds": 1.0968432319932617,
+      "val_seconds": 0.420182452944573,
+      "peak": 2310183936
+    },
+    {
+      "card": 0,
+      "side": "a",
+      "keys": [
+        "read-ZL-p20-w1-s1111",
+        "read-ZL-p20-w1-s1113",
+        "read-ZL-p20-w1-s1115",
+        "read-ZL-p20-w1-s1117"
+      ],
+      "lanes": 4,
+      "train_seconds": 1.0249908689875156,
+      "val_seconds": 0.4082487089908682,
+      "peak": 2309381120
+    }
+  ]
+}
