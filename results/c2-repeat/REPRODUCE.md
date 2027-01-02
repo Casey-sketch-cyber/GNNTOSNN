@@ -16,6 +16,8 @@
 
 [模型记录](scores.csv)包含训练、验证、单图和整对准确率，均为百分数。经典模型没有对应的训练迭代或网络参数时相应字段留空。[配对对照](comparisons.csv)与[机器汇总](summary.json)以 1 为 100%，[结果表](tables.md)中差值已经换为百分点。[入选配置](selection.json)是各批根据验证包选择的索引。[凭据](evidence.json.gz)是 gzip 压缩的 UTF-8 JSON，含代码、种子、输入摘要、冻结记录、预测摘要和每对正确数。脚本的第二种计算按字符串计数和独立配对检验重做 640 个批次均值、10 个名次及 16 项对手比较。[校验记录](verified.json)保留摘要。程序均由同一执行者复核，按负责人要求未调用其他模型，平台未显示可独立确认的最高推理档。
 
+[训练稳定性分解](stability.json)在 64 批评分后补充。不调用训练代码，不接触新图。只使用逐份成绩对齐模型、批号和确认序号，将全部均差按双方是否触发 52% 界线分解。还按是否入选加度格列出未调整的描述值。加度配置由验证集选择，分组差值不能解释为加度的因果作用。WL 的胜负以 64 批为单位，将经典预测复用到两个编号时只用于还原均差贡献，不作 128 个独立样本的推断。核对见[只读脚本](../../scripts/check_c2stability.py)。
+
 [本轮三个合成任务的测试](suite.json)共通过 71 项，包含本批 10 项。首轮全仓回归另有一条与来源说明文件有关的历史错误，[上游复现](../joint-counts/code-tests.json)已留档。
 
 仅在原服务器干净检出中运行以下只读流程。使用已登记的个人环境，将目录 src、scripts 和同版本额外科学计算依赖加入 PYTHONPATH，临时和缓存目录指向服务器个人目录。复算只读匿名归档，不能重新执行预测。
@@ -25,4 +27,5 @@ export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_
 unset GNN2SNN_DATA
 python -B -m pytest -p no:cacheprovider -q tests/test_c2repeat*.py
 python -B scripts/report_c2repeat.py verify
+python -B scripts/check_c2stability.py
 ```
