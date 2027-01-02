@@ -1,0 +1,9 @@
+{
+  "commit": "8383b57abae8c10a88c5a2b414aff7b9d0401aa9",
+  "command": "python -B -m pytest -p no:cacheprovider -q tests/test_joint*.py tests/test_branch*.py tests/test_paired_report.py tests/test_c2repeat*.py --tb=short --disable-warnings",
+  "separate_cpu_only": true,
+  "passed": 71,
+  "warnings": 9,
+  "returncode": 0,
+  "sha256_log": "dc0a3f687610c4070b35061ff162e8485ef676686aa75f0565af888a5b2f883f"
+}
