@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-- **2027-01-02 UTC · Codex · 两批改良合成图与 64 批独立重复均已完成。** [05f 联合计数](../results/joint-counts/summary.md)在 24 个场景中 GIN-ε 两项独占第一、一项并列，48 项主张未通过。[05g 无色四跳](../results/branch-pairs/summary.md)中 WL 核与联合 SVM 分获 2、4 个第一，42 份 GIN 确认在选中轮训练准确率均为 50%，两种架构实现均有[手工可行解](research/paired-witness.md)。[05h 全新 C2](../results/c2-repeat/summary.md)复核 WL 核 93.73%，GCN 92.40%，GIN-ε 89.96%。同模型两个编号同批也会出现低拟合差异。全部在原服务器执行，保留所有确认编号和旧图结果。新任务 71 项专项测试通过，原有全仓教师配置断言失败，已在基线上复现。未运行合成脉冲任务。
+- **2027-01-02 UTC · Codex · 两批改良合成图与 64 批独立重复均已完成。** [05f 联合计数](../results/joint-counts/summary.md)在 24 个场景中 GIN-ε 两项独占第一、一项并列，48 项主张未通过。[换容量逐份检查](../results/joint-counts/summary.md)显示 3 个 GIN-ε 和 GCN 都在原容量满分的编号仍有分化，保留全部 5 个编号，不重评。[05g 无色四跳](../results/branch-pairs/summary.md)中 WL 核与联合 SVM 分获 2、4 个第一，42 份 GIN 确认在选中轮训练准确率均为 50%，两种架构实现均有[手工可行解](research/paired-witness.md)。[05h 全新 C2](../results/c2-repeat/summary.md)复核 WL 核 93.73%，GCN 92.40%，GIN-ε 89.96%。同模型两个编号同批也会出现低拟合差异。全部在原服务器执行，保留所有确认编号和旧图结果。新任务 71 项专项测试通过，原有全仓教师配置断言失败，已在基线上复现。未运行合成脉冲任务。
 
 - **2027-01-01 UTC · Codex · [各模型结构与脉冲增量](research/gin-model-atlas.md)**。汇总视觉、论坛、Reddit、NCI1 和合成任务中已跑的实现。04j 同学习率、零 dropout 和零 L2 的内部留出比较中，GIN 的脉冲增量比 GCN 多 1.730 点。跨分支结果固定引用 04o 提交。[合成图复查](research/gin-synthetic-audit.md)由生成器和实际输入手推 M、R、B2 三题可用局部直方图精确判别，未验证训练模型实际用了何种规则。保留 05e 原结论，未训练、未重开数据、未修改判据。读出与聚合仍需分别验证。
 
