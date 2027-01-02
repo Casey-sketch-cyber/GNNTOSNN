@@ -1,0 +1,20 @@
+{
+  "commit": "578721e545f8d830bbe07ca73cf68a8b7f8d2128",
+  "summary": "51daf0f02b5d57a591bedf910957f62ca92c8c5573885da15882eef65b96a61e",
+  "audit": "cae872fefa72e13c9e4f39b55c02f841126ccfa1530668171e94799676275330",
+  "checked": {
+    "arms": 23,
+    "runs": 184,
+    "comparisons": 54,
+    "repeatedly_scored_graphs": 0,
+    "independent_indices": true,
+    "independently_decoded": true,
+    "draws": 50000,
+    "primary": {
+      "IM IL": "unclear",
+      "IM IX": "unclear",
+      "IM IL RM RL": "unclear",
+      "IM IL ZM ZL": "unclear"
+    }
+  }
+}

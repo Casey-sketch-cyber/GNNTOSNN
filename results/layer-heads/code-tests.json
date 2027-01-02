@@ -1,0 +1,13 @@
+{
+  "id": "04p",
+  "commit": "578721e545f8d830bbe07ca73cf68a8b7f8d2128",
+  "passed": 741,
+  "failed": 0,
+  "skipped": 4,
+  "warnings": 3,
+  "log_sha256": "e99a16e1b4fdaac15e1c8e15c53b878c27bf2cfd17be9953072d3918b2be946a",
+  "checked_at_utc_date": "2027-01-01",
+  "command": "python -B -m pytest -p no:cacheprovider -q --tb=short --disable-warnings",
+  "cuda_visible_devices": "",
+  "gnn2snn_data": null
+}

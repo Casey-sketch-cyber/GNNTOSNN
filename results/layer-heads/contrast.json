@@ -1,0 +1,85 @@
+{
+  "draws": 50000,
+  "extra_graph_evaluations": 0,
+  "paths": {
+    "IF-ReLU": {
+      "difference": 7.4925,
+      "gcn": -2.0425,
+      "gin": 5.45,
+      "nominal95": [
+        6.3125,
+        8.675062500000005
+      ],
+      "per_seed": [
+        6.86,
+        6.92,
+        7.62,
+        7.86,
+        6.56,
+        8,
+        7.5,
+        8.62
+      ],
+      "tags": [
+        "GI",
+        "GR",
+        "IT",
+        "RT"
+      ]
+    },
+    "IF-grid": {
+      "difference": 2.5175,
+      "gcn": -2.3125,
+      "gin": 0.205,
+      "nominal95": [
+        1.5275,
+        3.5
+      ],
+      "per_seed": [
+        2.72,
+        1.52,
+        3.5,
+        1.98,
+        1.66,
+        2.62,
+        2.66,
+        3.48
+      ],
+      "tags": [
+        "GI",
+        "GZ",
+        "IT",
+        "ZT"
+      ]
+    },
+    "grid-ReLU": {
+      "difference": 4.975,
+      "gcn": 0.27,
+      "gin": 5.245,
+      "nominal95": [
+        3.9175,
+        6.05
+      ],
+      "per_seed": [
+        4.14,
+        5.4,
+        4.12,
+        5.88,
+        4.9,
+        5.38,
+        4.84,
+        5.14
+      ],
+      "tags": [
+        "GZ",
+        "GR",
+        "ZT",
+        "RT"
+      ]
+    }
+  },
+  "script_sha256": "e6439f3e2511c44f0188f1da1069595f802ad0f74f2b41dfe4a0a3cb8f8da08d",
+  "seed": 48401,
+  "status": "posthoc_development",
+  "summary": "51daf0f02b5d57a591bedf910957f62ca92c8c5573885da15882eef65b96a61e"
+}
