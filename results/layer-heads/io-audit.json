@@ -1,0 +1,130 @@
+{
+  "extra_graph_evaluations": 0,
+  "rows": {
+    "head-IO-s1211": {
+      "last": {
+        "certified_silent": false,
+        "max_abs_charge_bound": 230.3596175611019
+      },
+      "last_sha256": "834f64631eee16986eeeb561a2e1a85075d4f739b2bf37531cf666e7aed094d8",
+      "selected": {
+        "certified_silent": false,
+        "max_abs_charge_bound": 228.06300580501556
+      },
+      "selected_epoch": 176,
+      "train_correct": 26310,
+      "val_correct": 2832,
+      "weights_sha256": "b83b46ecc65233c5560a78e8e553cab53dc6451198faf472b3ccca473b247a85"
+    },
+    "head-IO-s1212": {
+      "last": {
+        "certified_silent": true,
+        "max_abs_charge_bound": 3.4830024426770206e-38
+      },
+      "last_sha256": "05fb2a0d818da66b7f4ff88cad9ad5e69a27b32589bc9df36e3f41c4328e04b6",
+      "selected": {
+        "certified_silent": true,
+        "max_abs_charge_bound": 0.024944953620442346
+      },
+      "selected_epoch": 2,
+      "train_correct": 4480,
+      "val_correct": 520,
+      "weights_sha256": "d87694dbc39da6cfc027ea1e06d626d2377296877e3c98bacbb1bd9f00f63281"
+    },
+    "head-IO-s1213": {
+      "last": {
+        "certified_silent": false,
+        "max_abs_charge_bound": 165.99224334955215
+      },
+      "last_sha256": "57ea1f5e67358a77ff2d7c1fa64e9e28b9976cbac216a573907a6c4157902580",
+      "selected": {
+        "certified_silent": false,
+        "max_abs_charge_bound": 165.8774255812168
+      },
+      "selected_epoch": 224,
+      "train_correct": 26211,
+      "val_correct": 2760,
+      "weights_sha256": "1db30f58ea92f2e54200a7b78724b69cb220f933377e47f0bf710cb4ef0da5a8"
+    },
+    "head-IO-s1214": {
+      "last": {
+        "certified_silent": true,
+        "max_abs_charge_bound": 3.474411922571324e-38
+      },
+      "last_sha256": "0a7569459e7cd6f88d494035daf6934ca1dc766da9d6eb83d920799c10a34707",
+      "selected": {
+        "certified_silent": true,
+        "max_abs_charge_bound": 0.02343202941123628
+      },
+      "selected_epoch": 2,
+      "train_correct": 4481,
+      "val_correct": 519,
+      "weights_sha256": "5a685bc570014ed01208f0471c762d6b0811e3858aef5250d22f6bd9c1c28f99"
+    },
+    "head-IO-s1215": {
+      "last": {
+        "certified_silent": true,
+        "max_abs_charge_bound": 3.458439362155564e-38
+      },
+      "last_sha256": "d4778e2a24d1729f0160ee24998c714c4b1c73c2f97a25a34503a46070ce4cc5",
+      "selected": {
+        "certified_silent": true,
+        "max_abs_charge_bound": 0.00019324812456034124
+      },
+      "selected_epoch": 21,
+      "train_correct": 4480,
+      "val_correct": 520,
+      "weights_sha256": "004bd5978c98768cc4603bb5037703c1a24247a485c6ca4263d096a7d84c0e6a"
+    },
+    "head-IO-s1216": {
+      "last": {
+        "certified_silent": false,
+        "max_abs_charge_bound": 249.7441941285506
+      },
+      "last_sha256": "da9a4d08eda8d94a29fe3240ab9f2fec936c9060367b6558aba9be843beecb60",
+      "selected": {
+        "certified_silent": false,
+        "max_abs_charge_bound": 249.70111842174083
+      },
+      "selected_epoch": 243,
+      "train_correct": 26158,
+      "val_correct": 2785,
+      "weights_sha256": "b45d4aae6f8c788e4b95fc73c746882e59f3b55763db6ef54c7ec9a36dcc38ed"
+    },
+    "head-IO-s1217": {
+      "last": {
+        "certified_silent": true,
+        "max_abs_charge_bound": 3.4431999610963385e-38
+      },
+      "last_sha256": "822ef45b37ad8b1c2265956502cbdaa62376ea6e575a231f2828b35d61a77ef3",
+      "selected": {
+        "certified_silent": true,
+        "max_abs_charge_bound": 8.431692453595198e-38
+      },
+      "selected_epoch": 16,
+      "train_correct": 4480,
+      "val_correct": 520,
+      "weights_sha256": "82135b2f05cc27b899234f11699b5254c575a029b0e6bd61dccffb9e1e6b71cb"
+    },
+    "head-IO-s1218": {
+      "last": {
+        "certified_silent": false,
+        "max_abs_charge_bound": 208.08229625225067
+      },
+      "last_sha256": "7ecb01b8fc2b67424c9dea5f7785bfa44033cc947c4753e9c2b6f02ff23db7e5",
+      "selected": {
+        "certified_silent": false,
+        "max_abs_charge_bound": 207.7666151598096
+      },
+      "selected_epoch": 220,
+      "train_correct": 25753,
+      "val_correct": 2805,
+      "weights_sha256": "ff005e1ef095b6a03a28f5c8002acdf94fcf8fd827d8d47137aed96b11c2eb54"
+    }
+  },
+  "script_sha256": "768b913dbbbfbfe6813d11b1a94b72489336f9f34d13c71413935c6432d533e4",
+  "steps": 8,
+  "sufficient_bound_below": 2,
+  "threshold": 4,
+  "training": "e1f8b4731d9e92b90b31db06da0d7bc73fb3650a"
+}

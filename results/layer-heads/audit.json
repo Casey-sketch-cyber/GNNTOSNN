@@ -1,0 +1,114 @@
+{
+  "training": "e1f8b4731d9e92b90b31db06da0d7bc73fb3650a",
+  "collection": "578721e545f8d830bbe07ca73cf68a8b7f8d2128",
+  "trials": {
+    "1211": {
+      "commit": "e1f8b4731d9e92b90b31db06da0d7bc73fb3650a",
+      "card": 0,
+      "seed": 1211,
+      "peaks": {
+        "IM": 3227723264,
+        "IT": 3253989888,
+        "GI": 3395716608,
+        "ZL": 542513664,
+        "RSa": 523196928
+      }
+    },
+    "1212": {
+      "commit": "e1f8b4731d9e92b90b31db06da0d7bc73fb3650a",
+      "card": 1,
+      "seed": 1212,
+      "peaks": {
+        "IM": 3227723264,
+        "IT": 3253989888,
+        "GI": 3395716608,
+        "ZL": 542513664,
+        "RSa": 523196928
+      }
+    },
+    "1213": {
+      "commit": "e1f8b4731d9e92b90b31db06da0d7bc73fb3650a",
+      "card": 0,
+      "seed": 1213,
+      "peaks": {
+        "IM": 3227723264,
+        "IT": 3253989888,
+        "GI": 3395716608,
+        "ZL": 542513664,
+        "RSa": 523196928
+      }
+    },
+    "1214": {
+      "commit": "e1f8b4731d9e92b90b31db06da0d7bc73fb3650a",
+      "card": 1,
+      "seed": 1214,
+      "peaks": {
+        "IM": 3227723264,
+        "IT": 3253989888,
+        "GI": 3395716608,
+        "ZL": 542513664,
+        "RSa": 523196928
+      }
+    },
+    "1215": {
+      "commit": "e1f8b4731d9e92b90b31db06da0d7bc73fb3650a",
+      "card": 0,
+      "seed": 1215,
+      "peaks": {
+        "IM": 3227723264,
+        "IT": 3253989888,
+        "GI": 3395716608,
+        "ZL": 542513664,
+        "RSa": 523196928
+      }
+    },
+    "1216": {
+      "commit": "e1f8b4731d9e92b90b31db06da0d7bc73fb3650a",
+      "card": 1,
+      "seed": 1216,
+      "peaks": {
+        "IM": 3227723264,
+        "IT": 3253989888,
+        "GI": 3395716608,
+        "ZL": 542513664,
+        "RSa": 523196928
+      }
+    },
+    "1217": {
+      "commit": "e1f8b4731d9e92b90b31db06da0d7bc73fb3650a",
+      "card": 0,
+      "seed": 1217,
+      "peaks": {
+        "IM": 3227723264,
+        "IT": 3253989888,
+        "GI": 3395716608,
+        "ZL": 542513664,
+        "RSa": 523196928
+      }
+    },
+    "1218": {
+      "commit": "e1f8b4731d9e92b90b31db06da0d7bc73fb3650a",
+      "card": 1,
+      "seed": 1218,
+      "peaks": {
+        "IM": 3227723264,
+        "IT": 3253989888,
+        "GI": 3395716608,
+        "ZL": 542513664,
+        "RSa": 523196928
+      }
+    }
+  },
+  "runs": 184,
+  "files": {
+    "records.json.gz": "bed92813391a5faf895d8d5bd5193e114b8ed23528bfd93775a3e04e852b3ef3",
+    "registration.json": "a4829b115c8b810d1066f973d0bb35fda8354dc375c78441e2320226379355ac"
+  },
+  "uncompressed_sha256": "c473196a8dbfb3182c53af25c82f75babd0c703068339203d37e0ff737986025",
+  "checkpoint_matches": 184,
+  "validation_matches": 184,
+  "data_rechecked": true,
+  "identical_shuffle_prefixes": true,
+  "recreated_initializations": 184,
+  "test_evaluations": 0
+}
