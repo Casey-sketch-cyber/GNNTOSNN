@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-- **2027-01-02 UTC · Codex · [04p 跨层五头移植完成](../results/layer-heads/summary.md)。** 原服务器上固定 45,000 张训练、5,000 张验证，23 组 184 次从头训练、同卡重载及[54 项对照复算](../results/layer-heads/verified.json)均完成。脉冲 GCN 跨层五头 58.0775%，末层单头 57.6525%，同参数末层五头 58.3325%。多层和脉冲特异性两项均未定。同期脉冲 GIN 66.9900%，普通入选版 65.1650%，静态九档 66.7850%。单独记录[原分类头失训](../results/layer-heads/io-audit.json)和[架构间增量差](../results/layer-heads/contrast.json)两项事后描述。以上全是开发验证集，未开启外部测试。
+- **2027-01-02 UTC · Codex · [04p 跨层五头移植完成](../results/layer-heads/summary.md)。** 原服务器上固定 45,000 张训练、5,000 张验证，23 组 184 次从头训练、同卡重载及[54 项对照复算](../results/layer-heads/verified.json)均完成。脉冲 GCN 跨层五头 58.0775%，末层单头 57.6525%，同参数末层五头 58.3325%。多层和脉冲特异性两项均未定。同期脉冲 GIN 66.9900%，普通入选版 65.1650%，静态九档 66.7850%。单独记录[原分类头失训](../results/layer-heads/io-audit.json)和[架构间增量差](../results/layer-heads/contrast.json)两项事后描述。以上全是开发验证集，未开启外部测试。 [干净检出回归](../results/layer-heads/verification-run.json) 750 项通过、4 项跳过，原服务器任务全部退出。
 
 - **2027-01-01 UTC · Codex 完成 [04o 两个方向](../results/gcn-readout/summary.md)。** 原服务器 72 份筛选、144 份确认均完成训练和同卡重载，另有 72 份冻结诊断。保留验证集。内部 W 每个确认模型只前向一次，已回锁。16 对编号中，IF 换线性头均值高 0.90375 点，15 胜，未达 1 点。各自调参后 IF 为 54.39625%，普通原头和线性头分别为 55.83375%、56.22125%，两项均 16 负。已含组级时间信息时，邻居同拍残差的两个增量均在 ±1 点内实用相当。[统计与保护](../results/gcn-readout/tables.md)、[分阶段放行](../tasks/04o-evaluation-reviewed.json)、[复算](../results/gcn-readout/REPRODUCE.md)与[三方复核](../results/gcn-readout/cross-review.json)已存档。独立检出逐字节复现六份报告，回归测试 707 通过、4 跳过。旧 U、旧 H 和外部测试均未打开。本轮不追加训练，也不再用 W 确认新构想。
 

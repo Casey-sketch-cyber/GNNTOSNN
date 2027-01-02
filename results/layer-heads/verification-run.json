@@ -1,0 +1,37 @@
+{
+  "commit": "2615e12f25d1a050eec76e78a1146cb59714ac4c",
+  "clean": true,
+  "server_only": true,
+  "command": "python -B -m pytest -p no:cacheprovider -q --tb=short --disable-warnings",
+  "passed": 750,
+  "failed": 0,
+  "skipped": 4,
+  "warnings": 3,
+  "archived_arms": 23,
+  "archived_runs": 184,
+  "verified_comparisons": 54,
+  "io_weights_checked": 8,
+  "posthoc_contrasts": 3,
+  "processes": {
+    "layerfit": {
+      "exit": 0,
+      "log_sha256": "ed009f1e224b51d5b69b038bb4ecda52e2064fc4a34629d0c2270fcd24ab75b3"
+    },
+    "layerpublish": {
+      "exit": 0,
+      "log_sha256": "9628a62cb9d587b9f86620bbdf1b474aa7054323b7e1815224df80d95eb4ed05"
+    },
+    "layerverify": {
+      "exit": 0,
+      "log_sha256": "fec72e47bb0f936edaf270786f460f45f7b29f3f4eb1921ba8b8e9098cb76332"
+    },
+    "layersupplement": {
+      "exit": 0,
+      "log_sha256": "24911516815f0b1ec8734aece653b801c31c64abe4b9b165e4b9e2078cbca563"
+    },
+    "layerregress": {
+      "exit": 0,
+      "log_sha256": "758a0c64509b147cacec28e4b4de81b62e7a75ee84103c78c5f3f3210de11fc8"
+    }
+  }
+}
